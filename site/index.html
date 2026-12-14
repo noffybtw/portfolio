@@ -1,1152 +1,561 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Yaroslav Kostyk - AI Automation Developer</title>
-<meta name="google-site-verification" content="FYnZV4Pc5-LWBZXcgLJF8uyzJNF9k3SUbLmhLPjGYpo">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="AI Automation Developer, Python and LLM agents. 15 AI agents I built run every day on my own server: email, tasks, code, research and documents.">
-<meta property="og:title" content="Yaroslav Kostyk - AI Automation Developer">
-<meta property="og:description" content="15 AI agents I built run every day on my own server, a Chrome extension with 100+ users and 100+ documents made by my AI agent at work.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Yaroslav Kostyk">
+<script>document.documentElement.className+=' js';try{if(location.hash==='#machine'||(!location.hash&&localStorage.getItem('yk-mode')==='machine'))document.documentElement.className+=' is-machine'}catch(e){}</script>
+<title>Yaroslav Kostyk - AI Automation Developer</title>
+<meta name="description" content="AI Automation Developer. I build AI agents that do real work: 14 run every day on my own server. Chrome extension with 177 users, document automation with 160+ documents.">
 <link rel="canonical" href="https://yaroslavkostyk.space/">
+<meta name="theme-color" content="#050507">
+<meta name="color-scheme" content="dark">
+<meta name="google-site-verification" content="FYnZV4Pc5-LWBZXcgLJF8uyzJNF9k3SUbLmhLPjGYpo">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://yaroslavkostyk.space/">
+<meta property="og:title" content="Yaroslav Kostyk - AI Automation Developer">
+<meta property="og:description" content="AI Automation Developer. I build AI agents that do real work: 14 run every day on my own server. Chrome extension with 177 users, document automation with 160+ documents.">
 <meta property="og:image" content="https://yaroslavkostyk.space/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yaroslav Kostyk, AI Automation Developer: 14 AI agents in daily use">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#030c12">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta name="twitter:title" content="Yaroslav Kostyk - AI Automation Developer">
+<meta name="twitter:description" content="AI Automation Developer. I build AI agents that do real work: 14 run every day on my own server. Chrome extension with 177 users, document automation with 160+ documents.">
+<meta name="twitter:image" content="https://yaroslavkostyk.space/assets/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yaroslavkostyk.space/#website","url":"https://yaroslavkostyk.space/","name":"Yaroslav Kostyk","inLanguage":"en","publisher":{"@id":"https://yaroslavkostyk.space/#person"}},{"@type":"Person","@id":"https://yaroslavkostyk.space/#person","name":"Yaroslav Kostyk","url":"https://yaroslavkostyk.space/","jobTitle":"AI Automation Developer","sameAs":["https://www.linkedin.com/in/yaroslav-kostyk-73773b310/","https://github.com/noffybtw","https://t.me/noffybtw"]}]}</script>
-<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" href="assets/hero-m-800.avif" imagesrcset="assets/hero-m-800.avif 800w, assets/hero-m-1200.avif 1200w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/avif" href="assets/hero-d-1440.avif" imagesrcset="assets/hero-d-1440.avif 1440w, assets/hero-d-2400.avif 2400w" imagesizes="100vw" media="(min-width:761px)" fetchpriority="high">
-<link rel="stylesheet" href="vendor/lenis.css">
-<script>document.documentElement.classList.add('js')</script>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
-<style>
-@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Onest";font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Onest";font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-
-/* palette B (petrol night), one accent */
-:root{
-  --gx:4.5vw;                       /* side margin */
-  --name-fs:min(12.4vw,21svh);      /* Anton caps = .859em */
-  --base:5.5svh;                    /* name baseline, distance from the hero bottom edge */
-  --peek:64px;                      /* canvas band under the hero */
-  --canvas:#030c12; --canvas-2:#0e1f29;
-  --ink:#fff; --mute:#aab5bb; --line:rgba(255,255,255,.28); --hair:rgba(255,255,255,.13);
-  --accent:#d2f637; --on-accent:#0b0d12;
-  --h-mute:#b4bfc5;
-  --out:cubic-bezier(.16,1,.3,1);
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--canvas-2) linear-gradient(180deg,var(--canvas) 0,var(--canvas-2) 100%);-webkit-text-size-adjust:100%;scrollbar-width:none}
-html::-webkit-scrollbar{display:none}
-body{font:400 14px/1.5 "Onest",system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-img{display:block}
-::selection{background:var(--accent);color:var(--on-accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1560px;margin:0 auto;padding:0 var(--gx)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------- first screen (approved) ---------- */
-.hero{position:relative;height:calc(100vh - var(--peek));height:calc(100svh - var(--peek));min-height:520px;overflow:hidden;
-  background:#05080e;isolation:isolate;color:var(--ink)}
-.bg,.bg img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bg img{object-fit:cover;object-position:50% 0}
-.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(3,8,14,.55) 0,rgba(3,8,14,0) 15%),
-    linear-gradient(180deg,rgba(3,12,18,0) 44%,rgba(3,12,18,.66) 74%,rgb(3,12,18) 100%)}
-
-.top{position:absolute;z-index:5;left:var(--gx);right:var(--gx);top:28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.nav{display:flex;gap:28px;font-weight:500;font-size:13px}
-.nav a,.menu{padding:8px 0;transition:opacity .2s}
-.nav a:hover,.menu:hover{opacity:.66}
-.menu{display:none;font:500 13px/1 "Onest",sans-serif;color:inherit;background:none;border:0;cursor:pointer}
-.ico{grid-column:3;display:flex;gap:10px;justify-content:flex-end}
-.ico a{width:36px;height:36px;border:1px solid rgba(255,255,255,.34);border-radius:50%;display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
-.ico a:hover{background:#fff;border-color:#fff;color:#0b0d12}
-.ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-
-.name{position:absolute;z-index:2;left:var(--gx);right:var(--gx);bottom:var(--base);
-  display:flex;justify-content:space-between;
-  font:400 var(--name-fs)/.86 "Anton",Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase;color:var(--ink);pointer-events:none}
-.name span{display:block}
-
-.band{position:absolute;z-index:3;left:var(--gx);right:var(--gx);display:flex;justify-content:space-between;align-items:flex-end;
-  bottom:calc(var(--base) + var(--name-fs) * .859 + 24px)}
-.lead{font-size:14px;line-height:1.5;color:var(--h-mute);max-width:23em}
-.lead span{display:block}
-.lead span:first-child{color:var(--ink)}
-.lead b{font-weight:500;color:var(--accent)}
-.pill{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:999px;background:#fff;color:#0b0d12;font-weight:500;font-size:14px;white-space:nowrap;transition:box-shadow .2s,background .2s,color .2s}
-.pill:hover{box-shadow:0 10px 24px -10px rgba(0,0,0,.6);background:var(--accent)}
-.avail{display:inline-flex;align-items:center;gap:10px;height:30px;margin-bottom:14px;padding:0 13px 0 12px;border:1px solid var(--hair);border-radius:999px;background:rgba(3,12,18,.5);font-size:13px;line-height:1;color:var(--ink);white-space:nowrap;transition:border-color .2s}
-.avail:hover{border-color:var(--line)}
-.avail i{position:relative;flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.avail i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2.4s ease-out infinite}
-@keyframes ping{from{transform:scale(1);opacity:.45}to{transform:scale(2.4);opacity:0}}
-@media (prefers-reduced-motion:reduce){.avail i::after{animation:none;display:none}}
-
-.peek{height:var(--peek);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gx);font-weight:500;font-size:13px;color:var(--ink)}
-.peek a{display:inline-flex;align-items:center;gap:12px}
-.peek i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);transition:transform .2s}
-.peek a:hover i{transform:translateY(2px)}
-.peek svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-/* mobile menu overlay */
-.mnav{position:fixed;inset:0;z-index:40;background:rgba(3,12,18,.97);display:none;flex-direction:column;justify-content:center;gap:6px;padding:0 20px}
-.mnav.open{display:flex}
-.mnav a{font:500 34px/1.25 "Onest",sans-serif;letter-spacing:-.02em;padding:6px 0}
-.mnav button{position:absolute;top:16px;left:20px;background:none;border:0;font:500 13px/1 "Onest",sans-serif;padding:8px 0;cursor:pointer}
-
-/* ---------- shared section pieces ---------- */
-.sec{padding:clamp(72px,9vw,150px) 0 0}
-.h2{font-weight:500;font-size:clamp(28px,3.7vw,56px);line-height:1.08;letter-spacing:-.03em;max-width:21em;text-wrap:balance}
-.h2 span{color:var(--mute)}
-.sechead{margin-bottom:clamp(36px,4.5vw,64px)}
-
-/* pills entry to Work */
-.pills{display:flex;flex-direction:column;align-items:center;gap:.12em;font:500 clamp(18px,1.9vw,30px)/1 "Onest",sans-serif;margin-bottom:clamp(64px,8vw,130px)}
-.pills .row{display:flex;justify-content:center;gap:.12em}
-.pl{display:inline-flex;align-items:center;height:1.55em;padding:0 .45em;border-radius:999px;letter-spacing:-.01em;white-space:nowrap}
-.pl--paper{background:#fff;color:#0b0d12}
-.pl--mute{background:rgba(255,255,255,.22);color:#fff}
-.pl--accent{background:var(--accent);color:var(--on-accent)}
-
-/* work grid: 2 large + 3 small */
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4vw,64px) 20px;align-items:start}
-.case{grid-column:span 4;min-width:0}
-.case--lg{grid-column:span 6}
-.card{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:20px}
-.stage{position:relative;display:block;overflow:hidden;border-radius:20px;container-type:inline-size;
-  background:radial-gradient(90% 65% at 50% 0,rgba(255,255,255,.15),rgba(255,255,255,0) 70%),var(--c);
-  aspect-ratio:423/500;clip-path:inset(0 round 20px)}
-.case--lg .stage{aspect-ratio:645/600}
-.stage picture,.stage img{display:block;width:100%;height:auto}
-.stage img{transition:transform .6s var(--out)}
-.arrow{position:absolute;z-index:4;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#fff;color:#0b0d12;display:grid;place-items:center;
-  transition:transform .3s var(--out),background .2s}
-.arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card:hover .arrow,.card:focus-visible .arrow{background:var(--accent);transform:rotate(-45deg)}
-.card[aria-expanded="true"] .arrow{background:var(--accent);transform:rotate(90deg)}
-.card:hover .stage img{transform:scale(1.03)}
-.tag{position:absolute;z-index:4;top:18px;left:18px;height:26px;padding:0 12px;border-radius:999px;background:#0b0d12;color:#fff;font-weight:500;font-size:12px;display:inline-flex;align-items:center;gap:7px}
-.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
-
-/* phones and windows inside cards, sized in card-width units */
-.ph{position:absolute;width:var(--w);overflow:hidden;border-radius:calc(var(--w) * .125);
-  box-shadow:0 0 0 .55cqw #0a0a0c,0 2.5cqw 6cqw rgba(0,0,0,.42)}
-.win{position:absolute;width:var(--w);overflow:hidden;border-radius:1.8cqw;background:#0b0d12;padding-top:4.4cqw;
-  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 2.2cqw 5cqw rgba(0,0,0,.4)}
-.win::before{content:"";position:absolute;left:2.2cqw;top:1.55cqw;width:1.3cqw;height:1.3cqw;border-radius:50%;background:#59636b;box-shadow:2.2cqw 0 #59636b,4.4cqw 0 #59636b}
-.s-assistant .ph{--w:46.5cqw;left:calc(50% - 23.25cqw);top:6.8cqw}
-.s-igw .ph{--w:48cqw}
-.s-igw .ph:nth-of-type(1){left:3cqw;top:8cqw}
-.s-igw .ph:nth-of-type(2){right:3cqw;top:20cqw}
-.s-logram .ph{--w:52cqw;left:calc(50% - 26cqw);top:10cqw}
-.s-sub .win{--w:77.5cqw}
-.s-sub .win:nth-of-type(1){left:6cqw;top:21cqw}
-.s-sub .win:nth-of-type(2){right:6cqw;top:50cqw}
-.s-ws .win{--w:72cqw}
-.s-ws .win:nth-of-type(2){left:6cqw;top:14cqw}
-.s-ws .win:nth-of-type(3){right:6cqw;top:52cqw}
-.s-docs .ph{--w:52cqw;left:calc(50% - 26cqw);top:10cqw}
-.s-vid .win{--w:72cqw}
-.s-vid .win:nth-of-type(1){left:6cqw;top:14cqw}
-.s-vid .win:nth-of-type(2){right:6cqw;top:52cqw}
-.s-dc .ph{--w:48cqw}
-.s-dc .ph:nth-of-type(1){left:3cqw;top:8cqw}
-.s-dc .ph:nth-of-type(2){right:3cqw;top:20cqw}
-
-.cap{padding:18px 4px 0}
-.cap h3{font-weight:500;font-size:clamp(19px,1.6vw,24px);line-height:1.2;letter-spacing:-.02em}
-.cap p{margin-top:4px;font-size:14px;color:var(--mute)}
-.more{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s var(--out)}
-.js .more{grid-template-rows:0fr}
-.js .more.open{grid-template-rows:1fr}
-.more-in{overflow:hidden;min-height:0;padding:0 4px}
-.cs{margin-top:16px;max-width:66ch}
-.cs div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--hair)}
-.cs div:last-child{border-bottom:1px solid var(--hair)}
-.cs dt{font-size:13px;line-height:1.5;color:var(--mute);padding-top:2px}
-.cs dd{font-size:14.5px;line-height:1.6;color:#dbe2e6}
-.cs strong{font-weight:500;color:var(--accent)}
-.cap .res{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;line-height:1.5;color:var(--mute)}
-.cap .res b{font-weight:500;color:var(--accent)}
-.cap .res svg{flex:none;width:12px;height:12px;fill:var(--accent)}
-@media (max-width:640px){.cs div{grid-template-columns:1fr;gap:4px;padding:12px 0}}
-.more-in .lnk{display:inline-block;margin-top:14px;font-weight:500;font-size:14px;color:var(--accent);border-bottom:1px solid rgba(210,246,55,.4);transition:border-color .2s}
-.more-in .lnk:hover{border-color:var(--accent)}
-.more-in .lnks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}
-.more-in .lnks .lnk{margin-top:0}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
-.stack li{list-style:none;font-size:12px;color:var(--mute);border:1px solid var(--hair);border-radius:999px;padding:4px 11px}
-
-/* how I work */
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px)}
-.rule{border-top:1px solid var(--hair);padding-top:22px}
-.rule i{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-bottom:40px}
-.rule h3{font-weight:500;font-size:clamp(20px,1.9vw,28px);line-height:1.15;letter-spacing:-.025em}
-.rule p{margin-top:14px;font-size:15px;line-height:1.6;color:var(--mute);max-width:32em}
-
-/* process */
-.proc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pc{min-width:0}
-.pc-img{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:423/521;background:#0b1a23;box-shadow:inset 0 0 0 1px var(--hair)}
-.pc-img picture,.pc-img img{display:block;width:100%;height:100%;object-fit:cover}
-.pc figcaption{padding:16px 4px 0;font-size:14.5px;line-height:1.55;color:var(--mute);max-width:30em}
-.pc-img{container-type:inline-size}
-.touch{position:absolute;z-index:3;left:52%;top:72%;margin:-20px 0 0 -20px;display:flex;align-items:flex-start;pointer-events:none}
-.touch i{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.62),0 8px 22px rgba(0,0,0,.4)}
-.touch i:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px var(--accent);opacity:0}
-.touch b{margin:30px 0 0 -6px;padding:4px 10px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-weight:500;font-size:12px;line-height:1.3;box-shadow:0 6px 12px rgba(0,0,0,.35)}
-
-.toast{position:fixed;z-index:60;left:50%;bottom:28px;padding:12px 18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:500;font-size:14px;line-height:1.2;
-  box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.toast{transition:opacity .2s}}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,6vw,120px);align-items:end}
-.facts{margin-top:clamp(32px,4vw,56px);max-width:640px}
-.facts div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--hair)}
-.facts div:last-child{border-bottom:1px solid var(--hair)}
-.facts dt{font-size:13px;color:var(--mute);padding-top:3px}
-.facts dd{font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.015em;line-height:1.3}
-.photo{border-radius:20px;overflow:hidden;background:#0b1a23;aspect-ratio:4/5;width:100%;max-width:420px;justify-self:end}
-.photo img{width:100%;height:100%;object-fit:cover}
-
-/* certificates: numbered by a CSS counter, so a new course is one more <li> */
-.certs{list-style:none;counter-reset:cert}
-.certs li{position:relative;counter-increment:cert;display:grid;grid-template-columns:9em minmax(0,1fr) auto 4em 5.5em;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--hair)}
-.certs li:last-child{border-bottom:1px solid var(--hair)}
-.certs li::before{content:counter(cert,decimal-leading-zero);font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.certs b{font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.015em;line-height:1.3}
-.certs span,.certs time{font-size:13px;color:var(--mute)}
-.certs time{text-align:right;font-variant-numeric:tabular-nums}
-.certs .ver{justify-self:end;font-weight:500;font-size:13px;color:var(--accent);border-bottom:1px solid rgba(210,246,55,.4);transition:border-color .2s}
-.certs .ver::after{content:"";position:absolute;inset:0}
-.certs .ver i{display:inline-block;font-style:normal;transition:transform .25s var(--out)}
-.certs li:hover .ver{border-color:var(--accent)}
-.certs li:hover .ver i{transform:translate(2px,-2px)}
-.xp{list-style:none}
-.xp li{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,1.15fr) 6.5em;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--hair)}
-.xp li:last-child{border-bottom:1px solid var(--hair)}
-.xp time,.xp span,.xp em{font-size:13px;color:var(--mute);font-style:normal}
-.xp time{font-variant-numeric:tabular-nums}
-.xp em{text-align:right}
-.xp b{font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.015em;line-height:1.3}
-.sk div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--hair)}
-.sk div:last-child{border-bottom:1px solid var(--hair)}
-.sk dt{font-size:13px;color:var(--mute)}
-.sk dd{font-weight:500;font-size:clamp(16px,1.3vw,19px);letter-spacing:-.01em;line-height:1.45;max-width:48em}
-
-/* contact */
-.contact{margin-top:clamp(72px,9vw,150px);position:relative;overflow:hidden;border-radius:28px;padding:clamp(40px,6vw,96px);
-  background:radial-gradient(70% 120% at 92% 110%,#1d4a5c 0,rgba(29,74,92,0) 62%),linear-gradient(160deg,#0e2732,#0a1b24);
-  box-shadow:inset 0 0 0 1px var(--hair)}
-.contact h2{font-weight:500;font-size:clamp(28px,4.4vw,68px);line-height:1.06;letter-spacing:-.035em;max-width:16em;text-wrap:balance}
-.contact h2 span{white-space:nowrap}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,4vw,56px)}
-.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap;
-  border:1px solid rgba(255,255,255,.4);transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
-.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.btn:hover{background:#fff;border-color:#fff;color:#0b0d12}
-.btn--main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn--main:hover{background:#e3ff5c;border-color:#e3ff5c;box-shadow:0 14px 30px -14px rgba(210,246,55,.6)}
-
-footer{padding:clamp(40px,5vw,72px) 0 clamp(28px,3vw,44px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-footer b{font-weight:500;color:var(--ink);font-size:15px;letter-spacing:-.005em}
-
-/* motion states: content is visible without JS */
-.js .reveal{opacity:0;transform:translateY(24px)}
-.settled .reveal{opacity:1 !important;transform:none !important}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){
-  .bg img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes settle{from{transform:scale(1.045)}to{transform:none}}
-  .touch{animation:glide 6s cubic-bezier(.45,0,.2,1) infinite}
-  .touch i{animation:press 6s ease-out infinite}
-  .touch i:after{animation:ring 6s ease-out infinite}
-  @keyframes glide{0%,30%{transform:none}48%,80%{transform:translate(-6cqw,-34.5cqw)}98%,100%{transform:none}}
-  @keyframes press{0%,11%,21%,61%,71%,100%{transform:scale(1);background:rgba(255,255,255,.28)}15%,65%{transform:scale(.84);background:rgba(255,255,255,.45)}}
-  @keyframes ring{0%,14%,40%,64%,90%,100%{transform:scale(1);opacity:0}15%,65%{transform:scale(1);opacity:.9}30%,80%{transform:scale(2);opacity:0}}
-}
-@media (prefers-reduced-motion:reduce){.more,.arrow,.stage img{transition:none}}
-@media (hover:none){.card:hover .stage img{transform:none}}
-
-/* hero lead: word swap + counter */
-.lead-swap .static-lead{display:inline}
-.lead-swap .swap-lead,.lead-swap .swap-sr{display:none}
-.swap-on .lead-swap .static-lead{display:none}
-.swap-on .lead-swap .swap-lead{display:inline}
-.swap-on .lead-swap .swap-sr{display:inline}
-.lead-swap .word-slot{display:inline-grid;overflow:hidden;vertical-align:top}
-.word-slot .word{grid-area:1/1;color:var(--ink);white-space:nowrap;opacity:0;transform:translateY(100%);
-  transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .35s ease-out}
-.word-slot .word.active{opacity:1;transform:translateY(0)}
-.word-slot .word.leaving{opacity:0;transform:translateY(-100%)}
-.counter{font-variant-numeric:tabular-nums;display:inline-block;min-width:2ch}
-
-/* work cards: lime glow behind the mockup + rim-light */
-.s-assistant,.s-igw,.s-logram,.s-ws,.s-docs,.s-vid,.s-dc{position:relative}
-.s-assistant::before,.s-igw::before,.s-logram::before,.s-ws::before,.s-docs::before,.s-vid::before,.s-dc::before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(50% 46% at 50% 46%,rgba(210,246,55,.62),rgba(210,246,55,.18) 55%,rgba(210,246,55,0) 78%);
-  mix-blend-mode:screen;filter:blur(30px);opacity:.75;transform:scale(.94);
-  transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.card:hover .s-assistant::before,.card:hover .s-igw::before,.card:hover .s-logram::before,.card:hover .s-ws::before,.card:hover .s-docs::before,.card:hover .s-vid::before,.card:hover .s-dc::before,
-.case.in-view .s-assistant::before,.case.in-view .s-igw::before,.case.in-view .s-logram::before,.case.in-view .s-ws::before,.case.in-view .s-docs::before,.case.in-view .s-vid::before,.case.in-view .s-dc::before{opacity:1;transform:scale(1.04)}
-/* purple (IGWatch) and brown (Web Studio) cards: softer, cooler glow so the lime does not go muddy */
-.s-igw::before,.s-ws::before,.s-vid::before,.s-dc::before{background:radial-gradient(50% 46% at 50% 46%,rgba(226,252,190,.46),rgba(226,252,190,.12) 55%,rgba(226,252,190,0) 78%);opacity:.55}
-.card:hover .s-igw::before,.card:hover .s-ws::before,.card:hover .s-vid::before,.card:hover .s-dc::before,.case.in-view .s-igw::before,.case.in-view .s-ws::before,.case.in-view .s-vid::before,.case.in-view .s-dc::before{opacity:.75}
-.ph{box-shadow:0 0 0 .55cqw #0a0a0c,0 0 0 calc(.55cqw + 1px) rgba(210,246,55,.42),0 0 7cqw rgba(210,246,55,.28),0 2.5cqw 6cqw rgba(0,0,0,.42)}
-.win{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 2px rgba(210,246,55,.3),0 0 6cqw rgba(210,246,55,.24),0 2.2cqw 5cqw rgba(0,0,0,.4)}
-.s-igw .ph,.s-dc .ph{box-shadow:0 0 0 .55cqw #0a0a0c,0 0 0 calc(.55cqw + 1px) rgba(226,252,190,.34),0 0 7cqw rgba(226,252,190,.16),0 2.5cqw 6cqw rgba(0,0,0,.42)}
-.s-ws .win,.s-vid .win{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 2px rgba(226,252,190,.24),0 0 6cqw rgba(226,252,190,.14),0 2.2cqw 5cqw rgba(0,0,0,.4)}
-
-/* ambient node network, behind everything except the hero's own opaque background */
-.netbg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;display:block}
-@media (max-width:760px){.netbg{opacity:.1}}
-
-/* live island on the phone mockups: a pill over the real island of the screenshot springs into a notification.
-   Sized in phone-width units (island measured on the images: centre 50%, top 2.83%, 32.3% x 9.5% of the width) */
-.ph{container-type:inline-size}
-.isl-z{position:absolute;inset:0;z-index:2;pointer-events:none;transition:transform .6s var(--out)}
-.card:hover .isl-z{transform:scale(1.03)}
-.isl{position:absolute;left:50%;top:2.83cqw;width:32.4cqw;height:9.6cqw;border-radius:4.8cqw;background:#000;overflow:hidden;transform:translateX(-50%);
-  box-shadow:0 0 0 0 rgba(0,0,0,0);
-  transition:width .48s cubic-bezier(.34,1.32,.64,1),height .48s cubic-bezier(.34,1.32,.64,1),border-radius .48s cubic-bezier(.34,1.32,.64,1),box-shadow .3s ease;
-  transition:width .48s linear(0,.053,.181,.344,.511,.664,.792,.892,.965,1.014,1.042,1.056,1.058,1.054,1.046,1.036,1.027,1.018,1.011,1.005,1.001,.999,.997,.997,1),
-    height .48s linear(0,.053,.181,.344,.511,.664,.792,.892,.965,1.014,1.042,1.056,1.058,1.054,1.046,1.036,1.027,1.018,1.011,1.005,1.001,.999,.997,.997,1),
-    border-radius .48s linear(0,.053,.181,.344,.511,.664,.792,.892,.965,1.014,1.042,1.056,1.058,1.054,1.046,1.036,1.027,1.018,1.011,1.005,1.001,.999,.997,.997,1),box-shadow .3s ease}
-.isl.open{width:92cqw;height:24.5cqw;border-radius:9cqw;box-shadow:0 3cqw 7cqw -2cqw rgba(0,0,0,.55)}
-.isl-c{position:absolute;left:50%;top:0;width:92cqw;height:24.5cqw;margin-left:-46cqw;display:flex;align-items:center;gap:3.4cqw;padding:0 5.5cqw 0 4.2cqw;
-  font-family:"Onest",system-ui,sans-serif;color:#fff;text-align:left;opacity:0;filter:blur(6px);transition:opacity .12s ease,filter .12s ease}
-.isl.open .isl-c{opacity:1;filter:blur(0);transition:opacity .25s ease .14s,filter .25s ease .14s}
-.isl-av{flex:none;width:12.5cqw;height:12.5cqw;border-radius:50%;display:grid;place-items:center;background:var(--av,#2a2c30);color:#fff}
-.isl-av svg{width:6.6cqw;height:6.6cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.isl-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.isl-t{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;gap:.5cqw 2cqw;align-items:baseline}
-.isl-t b{font-weight:500;font-size:4.5cqw;line-height:1.15;letter-spacing:-.01em}
-.isl-t em{font-style:normal;font-size:3.7cqw;color:rgba(235,240,245,.55)}
-.isl-t span{grid-column:1/-1;font-size:4.2cqw;line-height:1.28;color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media (hover:none){.card:hover .isl-z{transform:none}}
-@media (prefers-reduced-motion:reduce){
-  .isl,.isl-z{transition:none}
-  .isl-c,.isl.open .isl-c{filter:none;transition:opacity .15s linear}
-}
-
-/* closing signature: the name filled with the hero night photo, drifting slowly with scroll.
-   Anton caps rise ~.016em above a .86 line box; the .06em padding keeps them inside the painted background (margins give it back) */
-.sig{margin-top:calc(clamp(64px,8vw,140px) - .06em);margin-bottom:-.06em;padding:.06em 0;font:400 var(--sig-fs,calc((min(100vw,1560px) - 9vw) / 6.76))/.86 "Anton",Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap;
-  color:#c9d2d6;text-align:center;user-select:none}
-.sig span{display:inline}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .sig{color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;
-    background-color:#56636a;background-repeat:no-repeat;background-size:200% auto;background-position:96% var(--sig-y,22%);
-    -webkit-text-stroke:1px rgba(235,242,245,.2);filter:brightness(1.32) saturate(1.08)}
-  .sig.lit,html:not(.js) .sig{background-image:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)),url(assets/hero-d-1440.webp);
-    background-image:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)),image-set(url(assets/hero-d-1440.avif) type("image/avif"),url(assets/hero-d-1440.webp) type("image/webp"))}
-}
-
-/* contact: soft lime horizon, three pre-blurred layers (no filter), drift only while on screen */
-.contact>:not(.hz){position:relative;z-index:1}
-.hz{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
-.hz i{position:absolute;left:-10%;width:120%;bottom:0;height:100%;will-change:transform}
-@media (max-width:760px){.hz i{left:-30%;width:160%}}
-.hz i:nth-child(1){background:radial-gradient(58% 62% at 64% 108%,rgba(210,246,55,.13),rgba(210,246,55,.05) 48%,rgba(210,246,55,0) 74%)}
-.hz i:nth-child(2){background:radial-gradient(40% 34% at 60% 104%,rgba(210,246,55,.16),rgba(210,246,55,.04) 55%,rgba(210,246,55,0) 78%);
-  animation:hz-a 11s ease-in-out infinite alternate paused}
-.hz i:nth-child(3){background:radial-gradient(26% 15% at 62% 100%,rgba(236,255,178,.2),rgba(236,255,178,0) 72%);mix-blend-mode:screen;mix-blend-mode:plus-lighter;
-  animation:hz-b 14s ease-in-out infinite alternate paused}
-.hz.run i{animation-play-state:running}
-@keyframes hz-a{to{transform:translate3d(-3%,-3%,0) scaleX(1.06)}}
-@keyframes hz-b{to{transform:translate3d(3%,-1.5%,0) scaleX(1.1)}}
-@media (prefers-reduced-motion:reduce){.hz i{animation:none!important}}
-@media (max-width:760px){
-  .sig{--sig-fs:23.8vw;white-space:normal;line-height:.98;text-align:left}
-  .sig span{display:block}
-  @supports ((-webkit-background-clip:text) or (background-clip:text)){
-    .sig{background-size:240% auto;background-position:96% var(--sig-y,22%)}
-  }
-}
-
-@media (max-width:1000px){
-  .case{grid-column:span 6}
-  .case--lg{grid-column:span 12}
-  .rules{grid-template-columns:1fr;gap:34px}
-  .rule i{margin-bottom:16px}
-  .proc{grid-template-columns:1fr 1fr}
-  .proc .pc:last-child{grid-column:span 2}
-  .proc .pc:last-child .pc-img{aspect-ratio:2/1}
-  .about{grid-template-columns:1fr}
-  .photo{justify-self:start}
-}
-@media (max-width:760px){
-  :root{--gx:20px;--name-fs:23.5vw;--base:4svh;--peek:44px}
-  .nav{display:none}
-  .menu{display:block;justify-self:start}
-  .top{top:16px}
-  .ico a:not(.tg){display:none}
-  .name{display:block;line-height:.9;left:5vw;right:5vw}
-  .band{display:block;bottom:calc(var(--base) + var(--name-fs) * 1.759 + 14px)}
-  .lead{font-size:13px;max-width:none}
-  .pill{margin-top:14px}
-  .peek{font-size:12px}
-  .peek i{width:28px;height:28px}
-  .case,.case--lg{grid-column:span 12}
-  .proc{grid-template-columns:1fr}
-  .proc .pc:last-child{grid-column:auto}
-  .proc .pc:last-child .pc-img{aspect-ratio:423/521}
-  .facts div{grid-template-columns:7.5em 1fr;gap:12px}
-  .certs li{grid-template-columns:3em minmax(0,1fr) auto auto;gap:6px 12px;padding:18px 0}
-  .certs b{grid-column:2 / -1}
-  .certs span{grid-column:2}
-  .xp li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:18px 0}
-  .xp b{grid-column:1 / -1;grid-row:2}
-  .xp span{grid-column:1 / -1;grid-row:3}
-  .xp em{grid-row:1;grid-column:2}
-  .sk div{grid-template-columns:1fr;gap:6px;padding:18px 0}
-  .btn{height:50px}
-  .contact{border-radius:22px}
-  .arrow{width:40px;height:40px;top:12px;right:12px}
-  .tag{top:14px;left:14px}
-}
-/* sticky section pill (appears once the hero has scrolled out) */
-.spill{position:fixed;z-index:30;top:14px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:2px;height:44px;padding:4px;border:1px solid var(--hair);border-radius:999px;
-  background:rgba(3,12,18,.94);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 32px -16px rgba(0,0,0,.7);
-  font:500 13px/1 "Onest",system-ui,sans-serif;white-space:nowrap;
-  opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;
-  transition:opacity .18s ease-in,transform .18s ease-in,visibility 0s linear .18s}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.spill{background:rgba(3,12,18,.72);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}}
-.spill.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .28s var(--out),transform .28s var(--out),visibility 0s}
-.spill a{position:relative;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 13px;border-radius:999px;color:#c3ccd1;transition:color .2s,box-shadow .2s,filter .2s}
-.spill a::before{content:"";position:absolute;inset:-4px -1px}
-.spill a:hover,.spill a[aria-current]{color:var(--ink)}
-.spill a[aria-current]::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent)}
-.spill a.cta{margin-left:4px;padding:0 18px;background:var(--accent);color:var(--on-accent)}
-.spill a.cta:hover{color:var(--on-accent);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);filter:brightness(1.08)}
-.spill a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:999px}
-body:has(.mnav.open) .spill{visibility:hidden;opacity:0}
-#work,#approach,#process,#about,#experience,#skills,#certs,#contact{scroll-margin-top:24px}
-@media (max-width:760px){.spill{top:10px;height:42px}.spill a{height:32px;padding:0 10px}.spill a.cta{padding:0 14px;margin-left:2px}}
-@media (prefers-reduced-motion:reduce){.spill,.spill.on{transform:none;transition:opacity .12s linear,visibility 0s linear .12s}.spill.on{transition:opacity .12s linear,visibility 0s}}
-</style>
+<link rel="alternate" type="text/markdown" href="/profile.md" title="Profile for AI assistants">
+<link rel="preload" href="/fonts/host-grotesk-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://yaroslavkostyk.space/#website","url":"https://yaroslavkostyk.space/","name":"Yaroslav Kostyk","inLanguage":"en","publisher":{"@id":"https://yaroslavkostyk.space/#person"}},
+{"@type":"Person","@id":"https://yaroslavkostyk.space/#person","name":"Yaroslav Kostyk","url":"https://yaroslavkostyk.space/","jobTitle":"AI Automation Developer","email":"mailto:yarick2021k@gmail.com","knowsLanguage":["uk","ru","en","cs"],"sameAs":["https://www.linkedin.com/in/yaroslav-kostyk-73773b310/","https://github.com/noffybtw","https://t.me/noffybtw"]}
+]}
+</script>
+<script src="/js/hero.js?v=1" defer></script>
+<script src="/js/main.js?v=1" defer></script>
 </head>
 <body>
-<canvas class="netbg" aria-hidden="true"></canvas>
-<main>
-<section class="hero" id="top">
-  <picture class="bg">
-    <source media="(max-width:760px)" type="image/avif" srcset="assets/hero-m-800.avif 800w, assets/hero-m-1200.avif 1200w" sizes="100vw">
-    <source media="(max-width:760px)" type="image/webp" srcset="assets/hero-m-800.webp 800w, assets/hero-m-1200.webp 1200w" sizes="100vw">
-    <source type="image/avif" srcset="assets/hero-d-1440.avif 1440w, assets/hero-d-2400.avif 2400w" sizes="100vw">
-    <source type="image/webp" srcset="assets/hero-d-1440.webp 1440w, assets/hero-d-2400.webp 2400w" sizes="100vw">
-    <img src="assets/hero-d-1440.webp" width="1440" height="900" alt="Portrait of Yaroslav Kostyk on a canal street at night" fetchpriority="high" decoding="async">
-  </picture>
-  <div class="scrim" aria-hidden="true"></div>
-  <header class="top">
-    <nav class="nav" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">Menu</button>
-    <div class="ico">
-      <a class="tg" href="https://t.me/noffybtw" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M20.5 4 3.5 10.6l5.6 2.2L11.3 20l2.7-4.2 4.2 3.2z"/><path d="m9.1 12.8 11.4-8.8"/></svg></a>
-      <a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.2 10.5V16M8.2 7.9v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.2-2.6 1.3 0 1.9.9 1.9 2.3V16"/></svg></a>
-      <a href="https://github.com/noffybtw" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <a href="mailto:yarick2021k@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 8.5 7.5 5.5 7.5-5.5"/></svg></a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="bar">
+    <a class="ident" href="#top" aria-label="Yaroslav Kostyk, back to top">
+      <img class="avatar" src="/assets/avatar.svg" width="28" height="28" alt="">
+      <span class="ident-name">Yaroslav Kostyk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#systems"><span class="n">/01</span> Systems</a>
+      <a href="#products"><span class="n">/02</span> Products</a>
+      <a href="#testing"><span class="n">/03</span> Evaluation</a>
+      <a href="#contact"><span class="n">/05</span> Contact</a>
+    </nav>
+    <div class="mode" role="group" aria-label="Page version">
+      <button type="button" class="mode-btn" data-mode="human" aria-pressed="true">Human</button>
+      <button type="button" class="mode-btn" data-mode="machine" aria-pressed="false"><span aria-hidden="true">&gt;_ </span>Machine</button>
     </div>
-  </header>
-
-  <h1 class="name" aria-label="Yaroslav Kostyk"><span aria-hidden="true">Yaroslav</span><span aria-hidden="true">Kostyk</span></h1>
-
-  <div class="band">
-    <div class="who"><a class="avail" href="#contact"><i aria-hidden="true"></i>Open to remote work</a>
-    <p class="lead"><span>AI Automation Developer, Czech Republic.</span><span class="lead-swap"><span class="static-lead">I build agents that do real work end to end.</span><span class="swap-sr sr">I build agents that do real work end to end.</span><span class="swap-lead" aria-hidden="true">I build agents that handle <span class="word-slot"><span class="word active">email.</span><span class="word">tasks.</span><span class="word">code.</span><span class="word">documents.</span></span></span></span><span><b class="counter" data-target="15">15</b> of them run on my own server right now.</span></p></div>
-    <a class="pill pill-cta" href="https://t.me/noffybtw" target="_blank" rel="noopener">Hire me</a>
   </div>
-</section>
+</header>
 
-<div class="peek">
-  <a href="#work"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>Selected work</a>
+<main id="main">
+<div id="human">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-frame">
+      <canvas class="field" id="field" aria-hidden="true"></canvas>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <aside class="idcard" aria-label="Availability">
+        <img class="avatar" src="/assets/avatar.svg" width="48" height="48" alt="">
+        <div class="idcard-text">
+          <p class="idcard-name">Yaroslav Kostyk</p>
+          <p class="idcard-status"><span class="live" aria-hidden="true"></span>Open to full-time remote work</p>
+        </div>
+        <p class="idcard-clock mono"><span class="clock" data-clock></span>CET</p>
+      </aside>
+
+      <div class="hero-copy">
+        <p class="eyebrow mono" data-decode>/00 · Yaroslav Kostyk · AI Automation Developer · Czech Republic</p>
+        <h1 id="hero-title">From noise to running systems.</h1>
+        <p class="hero-sub">I turn messy manual work into AI agents that run every day. 14 of them run my own work on my server right now.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact">Hire me</a>
+          <a class="tlink mono" href="#systems">See the systems <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <p class="hero-tag mono">14 agents · 33 agent jobs · 44 system jobs</p>
+    </div>
+  </section>
+
+  <!-- /01 Systems -->
+  <section class="sec" id="systems" aria-labelledby="systems-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="sec-num mono"><span class="tag" data-decode>/01</span> Systems</p>
+        <h2 id="systems-title">Agents that run every day</h2>
+      </div>
+
+      <div class="duo">
+        <article class="panel rv" id="nick" aria-labelledby="nick-title">
+          <div class="stage">
+            <picture>
+              <source type="image/avif" srcset="/assets/assistant-300.avif 300w, /assets/assistant-600.avif 600w" sizes="260px">
+              <img class="phone" src="/assets/assistant-300.webp" srcset="/assets/assistant-300.webp 300w, /assets/assistant-600.webp 600w" sizes="260px" width="300" height="649" loading="lazy" decoding="async" alt="Telegram chat with the nick! coordinator: it lists the tasks for today and proposes which ones to research and send back as one file.">
+            </picture>
+            <p class="stage-cap mono">Real chat with the coordinator</p>
+          </div>
+          <div class="panel-body">
+            <p class="kind mono">Own product · in daily use · 2026</p>
+            <h3 id="nick-title">nick! <span class="sub-t">personal multi-agent system</span></h3>
+            <p class="lead">14 AI agents in Telegram run my day-to-day work: mail, tasks, code, leads, documents and video.</p>
+            <dl class="pbr">
+              <div><dt class="mono">Problem</dt><dd>One person runs mail, job search, leads, finances, code and video work, without a team.</dd></div>
+              <div><dt class="mono">Built</dt><dd>A coordinator agent hands tasks to 13 specialist agents over Telegram. Long jobs survive restarts and wake the agent that owns them when they finish or fail. When one Claude account hits its usage limit, the work moves to another account. Local hybrid memory search (embeddings + BM25) with a daily index check.</dd></div>
+              <div><dt class="mono">Checked</dt><dd>64 regression cases across 10 agents, scored by a rule-based checker. Token cost is reported per model.</dd></div>
+              <div><dt class="mono">Result</dt><dd>14 agents, 33 scheduled agent jobs and 44 system jobs run every day.</dd></div>
+            </dl>
+            <ul class="tiles">
+              <li class="tile"><span class="tile-n mono" data-count="14">14</span><span class="tile-l mono">agents</span></li>
+              <li class="tile"><span class="tile-n mono" data-count="33">33</span><span class="tile-l mono">agent jobs</span></li>
+              <li class="tile"><span class="tile-n mono" data-count="44">44</span><span class="tile-l mono">system jobs</span></li>
+            </ul>
+            <p class="stack mono">Python · Node.js · OpenClaw · Claude Code · MCP · Telethon · Playwright · SQLite · systemd · cron</p>
+          </div>
+        </article>
+
+        <article class="panel rv" id="documents" aria-labelledby="docs-title">
+          <div class="stage">
+            <picture>
+              <source type="image/avif" srcset="/assets/docs-220.avif 220w, /assets/docs-440.avif 440w" sizes="260px">
+              <img class="phone" src="/assets/docs-220.webp" srcset="/assets/docs-220.webp 220w, /assets/docs-440.webp 440w" sizes="260px" width="220" height="476" loading="lazy" decoding="async" alt="Telegram chat with the documents agent: requests for a contract, an act and a confirmation, and the files it sends back.">
+            </picture>
+            <p class="stage-cap mono">Chat with the documents agent</p>
+          </div>
+          <div class="panel-body">
+            <p class="kind mono">Part-time contract · recruitment agency, Ukraine → Netherlands · since 09/2026</p>
+            <h3 id="docs-title">Document automation</h3>
+            <p class="lead">Contracts and confirmation files from templates in 2-3 minutes instead of about an hour.</p>
+            <dl class="pbr">
+              <div><dt class="mono">Problem</dt><dd>Contracts, acts and confirmation files were typed by hand, about an hour each.</dd></div>
+              <div><dt class="mono">Built</dt><dd>A Python pipeline from DOCX templates to PDF: live EUR exchange rate, amounts written out in words in Ukrainian, contract numbering and a JSON journal. Files go to an e-signature service over its REST API, and a watcher collects the signed copies. Requests come in through a Telegram agent.</dd></div>
+              <div><dt class="mono">Result</dt><dd>160+ documents since 09/2026 (99 contracts and 64 confirmation files), 61 signed copies collected; 2-3 minutes per document.</dd></div>
+            </dl>
+            <ul class="tiles">
+              <li class="tile"><span class="tile-n mono" data-count="160" data-suffix="+">160+</span><span class="tile-l mono">documents</span></li>
+              <li class="tile"><span class="tile-n mono" data-count="61">61</span><span class="tile-l mono">signed copies</span></li>
+              <li class="tile"><span class="tile-n mono">2-3<small> min</small></span><span class="tile-l mono">each, was ~1 hour</span></li>
+            </ul>
+            <p class="stack mono">Python · python-docx · PyMuPDF · REST API · Telegram · cron</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- /02 Products -->
+  <section class="sec" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="sec-num mono"><span class="tag" data-decode>/02</span> Products</p>
+        <h2 id="products-title">Things people install and use</h2>
+      </div>
+
+      <article class="panel panel-wide rv" id="subtitle-translator" aria-labelledby="st-title">
+        <div class="panel-body">
+          <p class="kind mono">Own product · Chrome Web Store · 2026</p>
+          <h3 id="st-title">Subtitle Translator <span class="sub-t">Chrome extension</span></h3>
+          <p class="lead">Hover a word in video subtitles and see its translation, made by AI right on your device.</p>
+          <dl class="pbr">
+            <div><dt class="mono">Problem</dt><dd>Learning a language from videos means pausing every few seconds to look a word up.</dd></div>
+            <div><dt class="mono">Built</dt><dd>A Manifest V3 extension. Hover a word for an on-device translation (Chrome's built-in Translator API). Idioms and slang are explained by Gemini Nano through the Prompt API; DeepL is optional for whole phrases. Saved words become flashcards with spaced repetition and export to Anki or CSV.</dd></div>
+            <div><dt class="mono">Checked</dt><dd>60 test files (Selenium end-to-end and JavaScript unit tests). Version 1.20.0.</dd></div>
+          </dl>
+          <ul class="tiles">
+            <li class="tile"><span class="tile-n mono" data-count="177">177</span><span class="tile-l mono">users</span></li>
+            <li class="tile"><span class="tile-n mono" data-count="4.8" data-dec="1">4.8</span><span class="tile-l mono">rating, 13 ratings</span></li>
+            <li class="tile"><span class="tile-n mono" data-count="2">2</span><span class="tile-l mono">Habr articles</span></li>
+          </ul>
+          <ul class="proof mono">
+            <li><a href="https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf" target="_blank" rel="noopener">Chrome Web Store <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://habr.com/ru/articles/1087092/" target="_blank" rel="noopener" hreflang="ru">Habr: how it works (RU) <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://habr.com/ru/articles/1092872/" target="_blank" rel="noopener" hreflang="ru">Habr: a Chrome translator bug (RU) <span aria-hidden="true">↗</span></a></li>
+          </ul>
+          <p class="stack mono">JavaScript · Chrome Extensions MV3 · Chrome built-in AI · Selenium · Python build tools</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <picture>
+              <source type="image/avif" srcset="/assets/sub-hover-500.avif 500w, /assets/sub-hover-1000.avif 1000w" sizes="(min-width: 1000px) 560px, 92vw">
+              <img src="/assets/sub-hover-500.webp" srcset="/assets/sub-hover-500.webp 500w, /assets/sub-hover-1000.webp 1000w" sizes="(min-width: 1000px) 560px, 92vw" width="1000" height="367" loading="lazy" decoding="async" alt="A video with English subtitles; hovering the word 'stubborn' shows its translation in a small card.">
+            </picture>
+            <figcaption class="mono">Hover a word: translation on the device</figcaption>
+          </figure>
+          <figure class="shot">
+            <picture>
+              <source type="image/avif" srcset="/assets/sub-explain-500.avif 500w, /assets/sub-explain-1000.avif 1000w" sizes="(min-width: 1000px) 560px, 92vw">
+              <img src="/assets/sub-explain-500.webp" srcset="/assets/sub-explain-500.webp 500w, /assets/sub-explain-1000.webp 1000w" sizes="(min-width: 1000px) 560px, 92vw" width="1000" height="367" loading="lazy" decoding="async" alt="Subtitle line ending in 'a piece of cake', with a card that explains the idiom.">
+            </picture>
+            <figcaption class="mono">Idioms and slang explained by Gemini Nano</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="trio">
+        <article class="card rv" id="booking" aria-labelledby="booking-title">
+          <div class="card-stage type-stage">
+            <p class="big mono">21</p>
+            <p class="big-l mono">scripted manager conversations, passed offline on a virtual clock</p>
+          </div>
+          <p class="kind mono">Python agent · 11/2026 · public code</p>
+          <h3 id="booking-title">Table-booking agent</h3>
+          <p>A Telegram agent that books a restaurant table by chatting with a real manager. It writes as the guest, sends and understands voice notes, and asks its owner for missing facts in a separate console bot.</p>
+          <p class="stack mono">Python · Telethon · OpenAI API · Pydantic · edge-tts · Playwright · pytest</p>
+          <p class="card-proof mono"><a href="https://github.com/noffybtw/table-booking-agent" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a></p>
+        </article>
+
+        <article class="card rv" id="igwatch" aria-labelledby="igw-title">
+          <div class="card-stage">
+            <picture>
+              <source type="image/avif" srcset="/assets/igw-events-220.avif 220w, /assets/igw-events-440.avif 440w" sizes="200px">
+              <img class="phone" src="/assets/igw-events-220.webp" srcset="/assets/igw-events-220.webp 220w, /assets/igw-events-440.webp 440w" sizes="200px" width="220" height="476" loading="lazy" decoding="async" alt="IGWatch in Telegram: a list of follow and unfollow events for one account, with dates.">
+            </picture>
+          </div>
+          <p class="kind mono">Own tool · Telegram</p>
+          <h3 id="igw-title">IGWatch</h3>
+          <p>Who followed and who unfollowed an Instagram account, as a Telegram report. A diff engine turns two snapshots into events and a push. Read-only by design: it never likes, follows or marks stories as seen.</p>
+          <p class="stack mono">Python 3.12 · aiogram · Docker · SQLite · instagrapi</p>
+        </article>
+
+        <article class="card rv" id="logram" aria-labelledby="logram-title">
+          <div class="card-stage">
+            <picture>
+              <source type="image/avif" srcset="/assets/logram-220.avif 220w, /assets/logram-440.avif 440w" sizes="200px">
+              <img class="phone" src="/assets/logram-220.webp" srcset="/assets/logram-220.webp 220w, /assets/logram-440.webp 440w" sizes="200px" width="220" height="476" loading="lazy" decoding="async" alt="Logram in Telegram: search results across chats, a chat exported to one HTML file and voice notes turned into text.">
+            </picture>
+          </div>
+          <p class="kind mono">Own tool · Telegram</p>
+          <h3 id="logram-title">Logram</h3>
+          <p>Search old Telegram chats, export a whole chat to one HTML file, turn voice notes into text locally with Whisper, with no paid plan.</p>
+          <p class="stack mono">Python · Telethon · faster-whisper · systemd</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- /03 Evaluation -->
+  <section class="sec" id="testing" aria-labelledby="testing-title">
+    <div class="wrap eval">
+      <div class="sec-head rv">
+        <p class="sec-num mono"><span class="tag" data-decode>/03</span> Evaluation</p>
+        <h2 id="testing-title">How I check agents</h2>
+        <p class="sec-lead">Regression cases score every agent before a change. What could not be checked is said out loud.</p>
+      </div>
+      <div class="log rv">
+        <p class="log-top mono" aria-hidden="true"><span>eval</span><span>before a change</span></p>
+        <ul class="log-list mono">
+          <li><span class="k">regression</span><span class="v">64 cases across 10 agents</span></li>
+          <li><span class="k">checker</span><span class="v">rule-based: scores every answer for length, hedging and evidence of checks</span></li>
+          <li><span class="k">speech</span><span class="v">speech-to-text: 10 clips × 3 runs before any change ships</span></li>
+          <li><span class="k">cost</span><span class="v">token use and cost reported per model</span></li>
+          <li><span class="k">extension</span><span class="v">60 test files: Selenium end-to-end and JavaScript unit tests</span></li>
+        </ul>
+      </div>
+      <div class="linktiles">
+        <a class="ltile rv" href="https://github.com/noffybtw/lying-tests-mutation-check" target="_blank" rel="noopener">
+          <span class="ltile-k mono">Public example 1</span>
+          <span class="ltile-t">Tests that lie&nbsp;<span aria-hidden="true">↗</span></span>
+          <span class="ltile-d">A mutation check proves the new tests catch the bugs.</span>
+        </a>
+        <a class="ltile rv" href="https://github.com/noffybtw/table-booking-agent" target="_blank" rel="noopener">
+          <span class="ltile-k mono">Public example 2</span>
+          <span class="ltile-t">21 scripted conversations&nbsp;<span aria-hidden="true">↗</span></span>
+          <span class="ltile-d">The table-booking agent runs them offline before it talks to a real person.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <ul class="mq mono">
+        <li>Python</li><li>Node.js</li><li>Claude Code</li><li>MCP</li><li>OpenAI API</li><li>Gemini Nano</li><li>Telethon</li><li>aiogram</li><li>Playwright</li><li>Selenium</li><li>SQLite</li><li>systemd</li><li>cron</li><li>Docker</li><li>Chrome Extensions MV3</li><li>ComfyUI</li><li>ffmpeg</li><li>pytest</li><li>Vitest</li>
+      </ul>
+      <ul class="mq mono" aria-hidden="true">
+        <li>Python</li><li>Node.js</li><li>Claude Code</li><li>MCP</li><li>OpenAI API</li><li>Gemini Nano</li><li>Telethon</li><li>aiogram</li><li>Playwright</li><li>Selenium</li><li>SQLite</li><li>systemd</li><li>cron</li><li>Docker</li><li>Chrome Extensions MV3</li><li>ComfyUI</li><li>ffmpeg</li><li>pytest</li><li>Vitest</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- /04 Also built -->
+  <section class="sec" id="more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="sec-num mono"><span class="tag" data-decode>/04</span> Also built</p>
+        <h2 id="more-title">Smaller systems, same habits</h2>
+      </div>
+      <ul class="rows">
+        <li class="row rv" id="video">
+          <p class="row-k mono">Own pipeline · 2026</p>
+          <div class="row-main">
+            <h3>Video pipeline</h3>
+            <p>From a script to a finished YouTube video with 15-20 minutes of my time. Scenes, voice-over with timing, an image for every scene in ComfyUI (Flux, LTX-Video) on my own GPU, MP4 assembled with music in ffmpeg. 25+ finished videos for 3 YouTube channels.</p>
+          </div>
+          <div class="row-proof">
+            <picture>
+              <source type="image/avif" srcset="/assets/vid-board-305.avif 305w, /assets/vid-board-610.avif 610w" sizes="200px">
+              <img class="thumb" src="/assets/vid-board-305.webp" srcset="/assets/vid-board-305.webp 305w, /assets/vid-board-610.webp 610w" sizes="200px" width="305" height="190" loading="lazy" decoding="async" alt="Storyboard of a video: six scene images with timings and the voice-over waveform.">
+            </picture>
+          </div>
+        </li>
+        <li class="row rv" id="community">
+          <p class="row-k mono">Co-founder · 2025</p>
+          <div class="row-main">
+            <h3>Discord community</h3>
+            <p>A community of about 200 members with its own bot, news feed and branding. The bot handles support tickets, roles and a leaderboard; a parser feeds the news.</p>
+          </div>
+          <div class="row-proof">
+            <picture>
+              <source type="image/avif" srcset="/assets/dc-tickets-220.avif 220w, /assets/dc-tickets-440.avif 440w" sizes="200px">
+              <img class="thumb thumb-phone" src="/assets/dc-tickets-220.webp" srcset="/assets/dc-tickets-220.webp 220w, /assets/dc-tickets-440.webp 440w" sizes="200px" width="220" height="476" loading="lazy" decoding="async" alt="Discord tickets channel: the community bot opens support tickets and a moderator answers.">
+            </picture>
+          </div>
+        </li>
+        <li class="row rv" id="etf">
+          <p class="row-k mono">Web · test task · 10/2026</p>
+          <div class="row-main">
+            <h3>ETF landing page</h3>
+            <p>A lead-gen landing page in Czech that shows retail investors which European twin of a popular US ETF they can actually buy.</p>
+          </div>
+          <p class="row-proof row-links mono">
+            <a href="https://clientelo-etf.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/noffybtw/clientelo-etf" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="row rv" id="studio">
+          <p class="row-k mono">Own pipeline · 2026</p>
+          <div class="row-main">
+            <h3>Agent-run web studio</h3>
+            <p>Agents find small businesses, keep the client table, draft first letters and build demo sites; I check everything before it goes out.</p>
+          </div>
+          <p class="row-proof row-stack mono">Claude Code · HTML · CSS · JavaScript</p>
+        </li>
+        <li class="row rv" id="tests-that-lie">
+          <p class="row-k mono">JavaScript · testing · 11/2026</p>
+          <div class="row-main">
+            <h3>Tests that lie</h3>
+            <p>Two green tests that miss two real bugs, rewritten so that each bug makes them fail. With either bug, the old tests still pass 2 of 2; the new tests fail.</p>
+          </div>
+          <p class="row-proof row-links mono">
+            <a href="https://github.com/noffybtw/lying-tests-mutation-check" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- /05 About and contact -->
+  <section class="sec" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="sec-num mono"><span class="tag" data-decode>/05</span> About</p>
+        <h2 id="about-title">One developer, a team of agents</h2>
+      </div>
+
+      <div class="about">
+        <div class="about-side rv">
+          <img class="avatar avatar-lg" src="/assets/avatar.svg" width="112" height="112" alt="Monogram YK">
+          <p class="about-bio">AI Automation Developer in the Czech Republic. I build AI agents that do real work: 14 of them run every day on my own Linux server. Since 09/2026 I automate documents for a recruitment agency, part-time. I own the architecture, the acceptance tests and the cost limits; Claude Code agents write the code under my review.</p>
+          <p class="about-av mono"><span class="live" aria-hidden="true"></span>Open to full-time remote work · available now</p>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-row rv">
+            <h3 class="sheet-k mono">How I work</h3>
+            <ol class="rules">
+              <li><span class="idx mono">01</span><div><strong>Cheap by default.</strong> If a task can run as a plain script on a schedule, it runs as a script. The model is called only where understanding is needed.</div></li>
+              <li><span class="idx mono">02</span><div><strong>Checked, not claimed.</strong> Every "done" is backed by a command output, a file or a screenshot. What could not be checked is said out loud.</div></li>
+              <li><span class="idx mono">03</span><div><strong>AI-native, under my review.</strong> I own the architecture, the acceptance tests and the cost limits. Claude Code agents write the code; I review it before it ships.</div></li>
+            </ol>
+          </div>
+          <div class="sheet-row rv">
+            <h3 class="sheet-k mono">Process</h3>
+            <ol class="steps">
+              <li><span class="idx mono">01</span><div><strong>Map the work:</strong> what is done by hand today, where the time goes, what has to stay with a person.</div></li>
+              <li><span class="idx mono">02</span><div><strong>Build the smallest agent</strong> that does it end to end, with test cases written before it touches real data.</div></li>
+              <li><span class="idx mono">03</span><div><strong>Run it every day:</strong> measure cost and failures; long jobs report back when they finish or break.</div></li>
+            </ol>
+          </div>
+          <div class="sheet-row rv">
+            <h3 class="sheet-k mono">Experience</h3>
+            <ol class="xp">
+              <li><span class="when mono">2026 - now</span><div><strong>AI Automation Developer</strong><span>Own products and the projects on this page · remote</span></div></li>
+              <li><span class="when mono">09/2026 - now</span><div><strong>Documents and process automation</strong><span>Recruitment agency (Ukraine → Netherlands) · part-time, remote</span></div></li>
+              <li><span class="when mono">2025</span><div><strong>Co-founder</strong><span>Discord community, about 200 members</span></div></li>
+              <li><span class="when mono">11/2024 - 01/2026</span><div><strong>Electromechanic</strong><span>Assembly and testing of electromechanical units · Czech Republic</span></div></li>
+            </ol>
+          </div>
+          <div class="sheet-row rv">
+            <h3 class="sheet-k mono">Skills</h3>
+            <dl class="skills">
+              <div><dt class="mono">Languages</dt><dd>Python, JavaScript, Bash, SQL</dd></div>
+              <div><dt class="mono">AI and agents</dt><dd>Claude Code, OpenAI API, Gemini Nano (Chrome built-in AI), MCP, tool use, prompt engineering, embeddings and hybrid search, Whisper speech-to-text, multi-agent orchestration, regression evals, cost tracking</dd></div>
+              <div><dt class="mono">Automation</dt><dd>Telethon, Telegram Bot API (aiogram), Discord (py-cord), Playwright, Selenium, web scraping, Google Sheets API, Notion API, Gmail, REST APIs, webhooks</dd></div>
+              <div><dt class="mono">Backend and data</dt><dd>asyncio, aiohttp, httpx, Pydantic, SQLite</dd></div>
+              <div><dt class="mono">Front-end</dt><dd>HTML, CSS, JavaScript, Chrome Extensions (MV3)</dd></div>
+              <div><dt class="mono">Infrastructure</dt><dd>Linux VPS, systemd, cron, Git, GitHub, Docker, Netlify, Vercel</dd></div>
+              <div><dt class="mono">Testing</dt><dd>pytest, Vitest, Node test runner, Selenium end-to-end, mutation checks</dd></div>
+            </dl>
+          </div>
+          <div class="sheet-row rv">
+            <h3 class="sheet-k mono">Languages</h3>
+            <p>Ukrainian and Russian (native) · English B2 · Czech B1+</p>
+          </div>
+          <div class="sheet-row rv">
+            <h3 class="sheet-k mono">Education</h3>
+            <p>Lyceum No. 98, Ukraine</p>
+          </div>
+          <div class="sheet-row rv">
+            <h3 class="sheet-k mono">Certificates</h3>
+            <div>
+            <ul class="certs">
+              <li><span>Building with the Claude API</span><a class="mono" href="https://verify.skilljar.com/c/j3q6e3t993bj" target="_blank" rel="noopener" aria-label="Verify: Building with the Claude API">Verify <span aria-hidden="true">↗</span></a></li>
+              <li><span>Claude Code in Action</span><a class="mono" href="https://verify.skilljar.com/c/3nb77b7k2ymx" target="_blank" rel="noopener" aria-label="Verify: Claude Code in Action">Verify <span aria-hidden="true">↗</span></a></li>
+              <li><span>Introduction to Model Context Protocol</span><a class="mono" href="https://verify.skilljar.com/c/223n4396ve37" target="_blank" rel="noopener" aria-label="Verify: Introduction to Model Context Protocol">Verify <span aria-hidden="true">↗</span></a></li>
+              <li><span>Introduction to agent skills</span><a class="mono" href="https://verify.skilljar.com/c/ommhpnmihexv" target="_blank" rel="noopener" aria-label="Verify: Introduction to agent skills">Verify <span aria-hidden="true">↗</span></a></li>
+              <li><span>Introduction to subagents</span><a class="mono" href="https://verify.skilljar.com/c/t85m5go648e4" target="_blank" rel="noopener" aria-label="Verify: Introduction to subagents">Verify <span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="certs-note mono">Anthropic Academy · 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact rv" id="contact">
+        <div class="contact-main">
+        <p class="sec-num mono"><span class="tag" data-decode>/05</span> Contact</p>
+        <h2 class="contact-title">Send me a role.</h2>
+        <p class="contact-line">Open to full-time remote work in AI automation and AI agents. Czech Republic, CET.</p>
+        <div class="email">
+          <a class="email-addr" href="mailto:yarick2021k@gmail.com" id="email-addr">yarick2021k@gmail.com</a>
+          <button type="button" class="btn btn-ghost mono" id="copy-email" data-copy="yarick2021k@gmail.com">Copy email</button>
+        </div>
+        <ul class="contact-links mono">
+          <li><a href="https://t.me/noffybtw" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/noffybtw" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://habr.com/ru/articles/1087092/" target="_blank" rel="noopener" hreflang="ru">Habr <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        </div>
+        <aside class="avail" aria-label="Availability">
+          <dl>
+            <div><dt class="mono">Status</dt><dd><span class="live" aria-hidden="true"></span>Open to full-time remote work · available now</dd></div>
+            <div><dt class="mono">Based</dt><dd>Czech Republic, CET <span class="clock-inline mono" data-clock></span></dd></div>
+            <div><dt class="mono">Languages</dt><dd>English B2 · Czech B1+ · Ukrainian and Russian (native)</dd></div>
+            <div><dt class="mono">For AI tools</dt><dd><a href="#machine">Machine version of this page</a> · <a href="/profile.md">profile.md</a></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+    <canvas class="band" id="band" aria-hidden="true"></canvas>
+  </section>
 </div>
 
-<nav class="mnav" id="mnav" aria-label="Menu">
-  <button type="button" data-close>Close</button>
-  <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
-</nav>
-
-<!-- WORK -->
-<section class="sec" id="work">
-  <div class="wrap">
-    <p class="pills reveal"><span class="sr">Agents that keep running without me.</span>
-      <span class="row" aria-hidden="true"><span class="pl pl--paper">agents</span><span class="pl pl--mute">that</span><span class="pl pl--paper">keep</span></span>
-      <span class="row" aria-hidden="true"><span class="pl pl--accent">running</span><span class="pl pl--mute">without</span><span class="pl pl--paper">me</span></span>
-    </p>
-    <div class="sechead reveal"><h2 class="h2">Selected work <span>Eight projects from 2025-2026: the task, what I built and the result.</span></h2></div>
-
-    <div class="grid">
-
-      <article class="case case--lg" style="--c:#3e4a8f">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-assistant">
-          <span class="stage s-assistant">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/assistant-300.avif 300w, assets/assistant-600.avif 600w" sizes="(max-width:760px) 44vw, 300px">
-              <source type="image/webp" srcset="assets/assistant-300.webp 300w, assets/assistant-600.webp 600w" sizes="(max-width:760px) 44vw, 300px">
-              <img src="assets/assistant-300.webp" width="300" height="649" loading="lazy" decoding="async" alt="Telegram chat with the nick! assistant: a task list and a voice note">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#fff"><img src="assets/nick-av-96.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="isl-t"><b>nick!</b><em>now</em><span>Sent the breakdown of the 7 tasks as a file.</span></span></span></span></span></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">nick! Personal AI Assistant, show details</span>
-        </button>
-        <div class="cap"><h3>nick! · Personal AI Assistant</h3><p>Multi-agent system in Telegram</p><p class="res"><span><b>15</b> agents · 30+ scheduled jobs</span></p></div>
-        <div class="more" id="d-assistant"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Run my day-to-day work without a team: email, tasks, code, research and documents.</dd></div>
-            <div><dt>What I built</dt><dd>15 agents in Telegram on my own Linux server, each with its own role: coordinator, coder, web, video, sales, research, finance, documents. When one Claude account hits its usage limit, the work moves to another of 3 accounts, and failed jobs run again after the reset. Memory is hybrid search (embeddings + BM25) in SQLite with a local EmbeddingGemma model.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-assistant">In daily use: <strong>15 agents and 30+ scheduled jobs</strong>, from mail and lead watchers to digests, job search, bank sync and remote control of my Windows PC. A daily check keeps the memory index healthy, and test cases check the agents&#8217; answers.</dd></div>
-          </dl>
-          <ul class="stack"><li>openclaw</li><li>claude code</li><li>python</li><li>mcp</li><li>telegram bot api</li><li>rest apis</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case case--lg" style="--c:#2e3d63">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-subtitle">
-          <span class="stage s-sub">
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/sub-hover-500.avif 500w, assets/sub-hover-1000.avif 1000w" sizes="(max-width:760px) 78vw, 500px">
-              <source type="image/webp" srcset="assets/sub-hover-500.webp 500w, assets/sub-hover-1000.webp 1000w" sizes="(max-width:760px) 78vw, 500px">
-              <img src="assets/sub-hover-500.webp" width="500" height="184" loading="lazy" decoding="async" alt="Hovering a word in a video subtitle shows its translation">
-            </picture></span>
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/sub-explain-500.avif 500w, assets/sub-explain-1000.avif 1000w" sizes="(max-width:760px) 78vw, 500px">
-              <source type="image/webp" srcset="assets/sub-explain-500.webp 500w, assets/sub-explain-1000.webp 1000w" sizes="(max-width:760px) 78vw, 500px">
-              <img src="assets/sub-explain-500.webp" width="500" height="184" loading="lazy" decoding="async" alt="The extension explaining a subtitle phrase">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Subtitle Translator, show details</span>
-        </button>
-        <div class="cap"><h3>Subtitle Translator</h3><p>Chrome extension for learning languages</p><p class="res"><span><b>100+</b> users · 2 articles on Habr</span></p></div>
-        <div class="more" id="d-subtitle"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Learning a language from videos means pausing every few seconds to look a word up.</dd></div>
-            <div><dt>What I built</dt><dd>Hover a word in the subtitles and its translation appears, made by AI right on the device. Saved words become flashcards and export to Anki.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-subtitle">Published in the Chrome Web Store: <strong>100+ users</strong>. I wrote 2 articles about it on Habr.</dd></div>
-          </dl>
-          <p class="lnks"><a class="lnk" href="https://chromewebstore.google.com/detail/subtitle-translator-learn/floomboamhlmkalghefpabefhciknllf" target="_blank" rel="noopener">View in the Chrome Web Store</a><a class="lnk" href="https://habr.com/ru/articles/1087092/" target="_blank" rel="noopener" hreflang="ru">Article on Habr</a><a class="lnk" href="https://habr.com/ru/articles/1092872/" target="_blank" rel="noopener" hreflang="ru">Second article on Habr</a></p>
-          <ul class="stack"><li>javascript</li><li>chrome extensions</li><li>on-device ai</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#2c5752">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-docs">
-          <span class="stage s-docs">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/docs-220.avif 220w, assets/docs-440.avif 440w" sizes="(max-width:760px) 50vw, 220px">
-              <source type="image/webp" srcset="assets/docs-220.webp 220w, assets/docs-440.webp 440w" sizes="(max-width:760px) 50vw, 220px">
-              <img src="assets/docs-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="Telegram chat with the documents agent: a contract, an act and a confirmation made from templates">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#1f9a85"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="isl-t"><b>Docs</b><em>now</em><span>Contract, act and confirmation are ready to sign.</span></span></span></span></span></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Documents agent, show details</span>
-        </button>
-        <div class="cap"><h3>Documents agent</h3><p>Recruitment agency, part-time since 09/2026</p><p class="res"><span><b>2-3 min</b> per document instead of about 1 hour</span></p></div>
-        <div class="more" id="d-docs"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>A recruitment agency (Ukraine - Netherlands) made every contract, act and confirmation by hand: about an hour per document.</dd></div>
-            <div><dt>What I built</dt><dd>An AI agent that makes contracts, acts and confirmation files from templates.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-docs"><strong>100+ documents</strong> since 09/2026, 2-3 minutes per document instead of about an hour by hand.</dd></div>
-          </dl>
-          <ul class="stack"><li>ai agents</li><li>workflow automation</li><li>document templates</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#24475a">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-video">
-          <span class="stage s-vid">
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/vid-board-305.avif 305w, assets/vid-board-610.avif 610w" sizes="(max-width:760px) 72vw, 305px">
-              <source type="image/webp" srcset="assets/vid-board-305.webp 305w, assets/vid-board-610.webp 610w" sizes="(max-width:760px) 72vw, 305px">
-              <img src="assets/vid-board-305.webp" width="305" height="190" loading="lazy" decoding="async" alt="Storyboard of a generated video: an image for every scene and the voice-over track">
-            </picture></span>
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/vid-player-305.avif 305w, assets/vid-player-610.avif 610w" sizes="(max-width:760px) 72vw, 305px">
-              <source type="image/webp" srcset="assets/vid-player-305.webp 305w, assets/vid-player-610.webp 610w" sizes="(max-width:760px) 72vw, 305px">
-              <img src="assets/vid-player-305.webp" width="305" height="190" loading="lazy" decoding="async" alt="The finished MP4 with music playing">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Video pipeline, show details</span>
-        </button>
-        <div class="cap"><h3>Video pipeline</h3><p>From a script to an MP4 for YouTube</p><p class="res"><span><b>25+</b> finished videos for 3 channels</span></p></div>
-        <div class="more" id="d-video"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Turn a script into a finished YouTube video with as little of my own time as possible.</dd></div>
-            <div><dt>What I built</dt><dd>A pipeline that splits the script into scenes, records a voice-over with timing, makes an image for every scene in ComfyUI (Flux, LTX-Video) on my own GPU and puts it all into an MP4 with music.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-video"><strong>25+ finished videos</strong> for 3 YouTube channels, about 15-20 minutes of my time per video.</dd></div>
-          </dl>
-          <ul class="stack"><li>python</li><li>comfyui</li><li>flux</li><li>ltx-video</li><li>ffmpeg</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#433d7c">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-discord">
-          <span class="stage s-dc">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/dc-tickets-220.avif 220w, assets/dc-tickets-440.avif 440w" sizes="(max-width:760px) 46vw, 220px">
-              <source type="image/webp" srcset="assets/dc-tickets-220.webp 220w, assets/dc-tickets-440.webp 440w" sizes="(max-width:760px) 46vw, 220px">
-              <img src="assets/dc-tickets-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="Discord channel with the community bot: a support ticket answered and closed">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#3ec7b0"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01"/></svg></span><span class="isl-t"><b>Community bot</b><em>now</em><span>Ticket #142 opened: can&#8217;t see the news channel</span></span></span></span></span></span>
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/dc-roles-220.avif 220w, assets/dc-roles-440.avif 440w" sizes="(max-width:760px) 46vw, 220px">
-              <source type="image/webp" srcset="assets/dc-roles-220.webp 220w, assets/dc-roles-440.webp 440w" sizes="(max-width:760px) 46vw, 220px">
-              <img src="assets/dc-roles-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="Discord channel with role buttons and the weekly leaderboard">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Discord community, show details</span>
-        </button>
-        <div class="cap"><h3>Discord community</h3><p>Co-founder, 2025</p><p class="res"><span>about <b>200</b> members</span></p></div>
-        <div class="more" id="d-discord"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Give a new community its own tools: support, roles and news in one place.</dd></div>
-            <div><dt>What I built</dt><dd>Our own bot with tickets, roles and a leaderboard, a news parser and the branding. I also helped members in the Discord and Telegram chats.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-discord">A community of <strong>about 200 members</strong> that I co-founded in 2025.</dd></div>
-          </dl>
-          <ul class="stack"><li>discord bots</li><li>discord api</li><li>parsers</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#7e4c4f">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-studio">
-          <span class="stage s-ws">
-            <span class="tag">concept</span>
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/ws-flame-305.avif 305w, assets/ws-flame-610.avif 610w" sizes="(max-width:760px) 72vw, 305px">
-              <source type="image/webp" srcset="assets/ws-flame-305.webp 305w, assets/ws-flame-610.webp 610w" sizes="(max-width:760px) 72vw, 305px">
-              <img src="assets/ws-flame-305.webp" width="305" height="191" loading="lazy" decoding="async" alt="Concept demo website for a kebab restaurant">
-            </picture></span>
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/ws-flame2-305.avif 305w, assets/ws-flame2-610.avif 610w" sizes="(max-width:760px) 72vw, 305px">
-              <source type="image/webp" srcset="assets/ws-flame2-305.webp 305w, assets/ws-flame2-610.webp 610w" sizes="(max-width:760px) 72vw, 305px">
-              <img src="assets/ws-flame2-305.webp" width="305" height="191" loading="lazy" decoding="async" alt="Concept demo website for a kebab restaurant, menu section">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Web Studio, show details</span>
-        </button>
-        <div class="cap"><h3>Web Studio</h3><p>Agent-run production line</p></div>
-        <div class="more" id="d-studio"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Small businesses in my region need websites, and finding, writing to and building for each one is too much for one person.</dd></div>
-            <div><dt>What I built</dt><dd>A small studio where the production line is agents I trained and supervise. One finds the companies worth writing to, the other keeps the client table, writes the drafts and prepares the site.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-studio">The agents collect local businesses into a CRM, draft the first letters and build <strong>demo sites</strong>. I check their work before anything goes out.</dd></div>
-          </dl>
-          <ul class="stack"><li>claude code</li><li>html</li><li>css</li><li>javascript</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#5f3a8a">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-igwatch">
-          <span class="stage s-igw">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/igw-overview-220.avif 220w, assets/igw-overview-440.avif 440w" sizes="(max-width:760px) 46vw, 220px">
-              <source type="image/webp" srcset="assets/igw-overview-220.webp 220w, assets/igw-overview-440.webp 440w" sizes="(max-width:760px) 46vw, 220px">
-              <img src="assets/igw-overview-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="IGWatch overview screen with follower counts and a growth chart">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#6c4bd8"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><span class="isl-t"><b>IGWatch</b><em>now</em><span>New report: who followed and who unfollowed since yesterday</span></span></span></span></span></span>
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/igw-events-220.avif 220w, assets/igw-events-440.avif 440w" sizes="(max-width:760px) 46vw, 220px">
-              <source type="image/webp" srcset="assets/igw-events-220.webp 220w, assets/igw-events-440.webp 440w" sizes="(max-width:760px) 46vw, 220px">
-              <img src="assets/igw-events-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="IGWatch events screen listing follows and unfollows">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">IGWatch, show details</span>
-        </button>
-        <div class="cap"><h3>IGWatch</h3><p>Follower analytics in Telegram</p></div>
-        <div class="more" id="d-igwatch"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Instagram does not show who unfollowed you or when.</dd></div>
-            <div><dt>What I built</dt><dd>Tracks one Instagram account: who followed, who unfollowed, who stayed mutual, with full history. A diff engine turns two snapshots into events and a push.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-igwatch">Every report shows <strong>who followed and who unfollowed</strong>. Read only by design: it never likes, follows or marks stories as seen.</dd></div>
-          </dl>
-          <ul class="stack"><li>python 3.12</li><li>aiogram</li><li>docker</li><li>sqlite</li><li>instagrapi</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#3d5a69">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-logram">
-          <span class="stage s-logram">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/logram-220.avif 220w, assets/logram-440.avif 440w" sizes="(max-width:760px) 50vw, 220px">
-              <source type="image/webp" srcset="assets/logram-220.webp 220w, assets/logram-440.webp 440w" sizes="(max-width:760px) 50vw, 220px">
-              <img src="assets/logram-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="Logram chat view: search across chats, a chat export and voice transcripts">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#3d8ff0"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1"/><path d="M5.5 9v8.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/></svg></span><span class="isl-t"><b>Logram</b><em>now</em><span>Round video transcribed: “Found the place, see you at the entrance”</span></span></span></span></span></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Logram, show details</span>
-        </button>
-        <div class="cap"><h3>Logram</h3><p>Personal Telegram utility</p></div>
-        <div class="more" id="d-logram"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Voice notes, round videos and long chats are hard to search and read later.</dd></div>
-            <div><dt>What I built</dt><dd>Fast access to earlier chat history, a full chat export into a single HTML file and local speech to text with Whisper.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-logram"><strong>Voice notes and round videos</strong> turn into text locally, with no paid plan.</dd></div>
-          </dl>
-          <ul class="stack"><li>python</li><li>telethon</li><li>whisper</li><li>systemd</li></ul>
-        </div></div>
-      </article>
-
+<section id="machine" aria-labelledby="machine-title" hidden>
+  <div class="wrap machine-wrap">
+    <p class="sec-num mono"><span class="tag">&gt;_</span> Machine</p>
+    <h2 id="machine-title" tabindex="-1">profile.md</h2>
+    <p class="machine-line">Plain-text version of this page for AI assistants and recruiting tools.</p>
+    <div class="machine-actions">
+      <button type="button" class="btn" id="copy-md">Copy for AI</button>
+      <a class="btn btn-ghost mono" href="/profile.md" download="yaroslav-kostyk-profile.md">Download .md</a>
     </div>
-  </div>
-</section>
-
-<!-- HOW I WORK -->
-<section class="sec" id="approach">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">How I work <span>Three rules that decide almost every technical call I make.</span></h2></div>
-    <div class="rules">
-      <div class="rule reveal"><i>01</i><h3>Cheap by default</h3><p>If a task can run as a plain script on a schedule, it runs as a script. The model is expensive, and it gets called only where understanding is actually required.</p></div>
-      <div class="rule reveal"><i>02</i><h3>Checked, not claimed</h3><p>Every "done" is backed by a command output, a file or a screenshot. If something could not be verified, that is said out loud instead of being rounded up.</p></div>
-      <div class="rule reveal"><i>03</i><h3>Self-taught, built the hard way</h3><p>HTML, CSS, JavaScript, Python and my own Linux server, all learned on my own. What I take into my hands, I get running.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="sec" id="process">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">Process <span>Agents hand work to each other by a written protocol.</span></h2></div>
-    <div class="proc">
-      <figure class="pc reveal">
-        <div class="pc-img"><picture>
-          <source type="image/avif" srcset="assets/proc-tasks-423.avif 423w, assets/proc-tasks-780.avif 780w" sizes="(max-width:760px) 90vw, 423px">
-          <source type="image/webp" srcset="assets/proc-tasks-423.webp 423w, assets/proc-tasks-780.webp 780w" sizes="(max-width:760px) 90vw, 423px">
-          <img src="assets/proc-tasks-423.webp" width="423" height="521" loading="lazy" decoding="async" alt="Close-up of the assistant chat: a numbered task list with a suggested order">
-        </picture></div>
-        <figcaption>Each agent has its own role: coordinator, coder, web, video, sales, research, finance, documents.</figcaption>
-      </figure>
-      <figure class="pc reveal">
-        <div class="pc-img"><picture>
-          <source type="image/avif" srcset="assets/proc-events-423.avif 423w, assets/proc-events-780.avif 780w" sizes="(max-width:760px) 90vw, 423px">
-          <source type="image/webp" srcset="assets/proc-events-423.webp 423w, assets/proc-events-780.webp 780w" sizes="(max-width:760px) 90vw, 423px">
-          <img src="assets/proc-events-423.webp" width="423" height="521" loading="lazy" decoding="async" alt="Close-up of IGWatch: a list of follower events">
-        </picture>
-        <span class="touch" aria-hidden="true"><i></i><b>Yaroslav</b></span></div>
-        <figcaption>A diff engine turns two snapshots into events and a push.</figcaption>
-      </figure>
-      <figure class="pc reveal">
-        <div class="pc-img"><picture>
-          <source type="image/avif" srcset="assets/proc-voice-423.avif 423w, assets/proc-voice-780.avif 780w" sizes="(max-width:760px) 90vw, 423px">
-          <source type="image/webp" srcset="assets/proc-voice-423.webp 423w, assets/proc-voice-780.webp 780w" sizes="(max-width:760px) 90vw, 423px">
-          <img src="assets/proc-voice-423.webp" width="423" height="521" loading="lazy" decoding="async" alt="Close-up of Logram: a voice note with its transcript">
-        </picture></div>
-        <figcaption>Local speech to text for voice notes and round videos, without any paid plan.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="sec" id="about">
-  <div class="wrap about">
-    <div>
-      <div class="reveal"><h2 class="h2">About</h2></div>
-      <dl class="facts reveal">
-        <div><dt>Role</dt><dd>AI Automation Developer</dd></div>
-        <div><dt>Work</dt><dd>Full-time, remote, available now</dd></div>
-        <div><dt>Based in</dt><dd>Czech Republic</dd></div>
-        <div><dt>Languages</dt><dd>Ukrainian and Russian (native) · English B2 · Czech B1+</dd></div>
-        <div><dt>Education</dt><dd>Lyceum No. 98, Ukraine · code self-taught</dd></div>
-      </dl>
-    </div>
-    <div class="photo reveal"><picture>
-      <source type="image/avif" srcset="assets/about-420.avif 420w, assets/about-840.avif 840w" sizes="(max-width:760px) 90vw, 420px">
-      <source type="image/webp" srcset="assets/about-420.webp 420w, assets/about-840.webp 840w" sizes="(max-width:760px) 90vw, 420px">
-      <img src="assets/about-420.webp" width="420" height="525" loading="lazy" decoding="async" alt="Night on Charles Bridge in Prague, a figure in a hoodie with hands at the face">
-    </picture></div>
-  </div>
-</section>
-
-<!-- EXPERIENCE (CV 18.11, section 02) -->
-<section class="sec" id="experience">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">Experience <span>Jobs and my own projects, newest first.</span></h2></div>
-    <ol class="xp">
-      <li class="reveal"><time>2026 - now</time><b>AI Automation Developer</b><span>Own projects, remote</span><em>independent</em></li>
-      <li class="reveal"><time>09/2026 - now</time><b>Documents and Process Automation</b><span>Recruitment agency, Ukraine - Netherlands, remote</span><em>part-time</em></li>
-      <li class="reveal"><time>11/2024 - 01/2026</time><b>Electromechanic</b><span>Assembly and testing of electromechanical units, Czechia</span><em></em></li>
-    </ol>
-  </div>
-</section>
-
-<!-- SKILLS (CV 18.11, section 04) -->
-<section class="sec" id="skills">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">Skills <span>Python first, JavaScript for the web.</span></h2></div>
-    <dl class="sk">
-      <div class="reveal"><dt>AI and agents</dt><dd>LLM, AI agents, Claude API, OpenAI API, Claude Code, agent skills, subagents, MCP, tool use, prompt engineering, embeddings, RAG, semantic search, Whisper</dd></div>
-      <div class="reveal"><dt>Code</dt><dd>Python, Node.js, JavaScript, React, HTML, CSS</dd></div>
-      <div class="reveal"><dt>Automation</dt><dd>Workflow automation, lead generation, API integrations, Telegram bots, Discord bots, Telethon, Playwright, parsers, Chrome extensions, webhooks</dd></div>
-      <div class="reveal"><dt>Infrastructure and data</dt><dd>Linux VPS, cron, Git, PostgreSQL, SQLite, ffmpeg, ComfyUI</dd></div>
-      <div class="reveal"><dt>Integrations</dt><dd>REST API, Telegram Bot API, Notion API, Gmail API, Google Sheets API, Discord API, bank APIs</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- CERTIFICATES: to add a course, copy the last <li> and put its verify.skilljar.com link into href -->
-<section class="sec" id="certs">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">Certificates <span>Completed courses on Claude and AI agents.</span></h2></div>
-    <ol class="certs">
-      <li class="reveal"><b>Building with the Claude API</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/j3q6e3t993bj" target="_blank" rel="noopener" aria-label="Verify certificate: Building with the Claude API">Verify <i aria-hidden="true">↗</i></a></li>
-      <li class="reveal"><b>Claude Code in Action</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/3nb77b7k2ymx" target="_blank" rel="noopener" aria-label="Verify certificate: Claude Code in Action">Verify <i aria-hidden="true">↗</i></a></li>
-      <li class="reveal"><b>Introduction to agent skills</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/ommhpnmihexv" target="_blank" rel="noopener" aria-label="Verify certificate: Introduction to agent skills">Verify <i aria-hidden="true">↗</i></a></li>
-      <li class="reveal"><b>Introduction to subagents</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/t85m5go648e4" target="_blank" rel="noopener" aria-label="Verify certificate: Introduction to subagents">Verify <i aria-hidden="true">↗</i></a></li>
-      <li class="reveal"><b>Introduction to Model Context Protocol</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/223n4396ve37" target="_blank" rel="noopener" aria-label="Verify certificate: Introduction to Model Context Protocol">Verify <i aria-hidden="true">↗</i></a></li>
-    </ol>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="wrap" id="contact">
-  <div class="contact reveal">
-    <div class="hz" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h2>Available now for <span>full-time</span> remote work in AI automation and AI agents.</h2>
-    <div class="btns">
-      <a class="btn btn--main pill-cta" href="https://t.me/noffybtw" target="_blank" rel="noopener">Telegram
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a class="btn" href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/noffybtw" target="_blank" rel="noopener">GitHub</a>
-    </div>
+    <pre class="md" id="md-out"></pre>
   </div>
 </section>
 </main>
 
-<div class="wrap">
-  <p class="sig" aria-hidden="true"><span>Yaroslav</span> <span>Kostyk</span></p>
-  <footer><b>© 2026</b><span>Built with my own agents</span></footer>
-</div>
+<footer class="site-footer">
+  <div class="wrap foot mono">
+    <span>© 2026 Yaroslav Kostyk</span>
+    <span>Built with my own agents</span>
+    <a href="https://github.com/noffybtw/portfolio" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</footer>
 
-<nav class="spill" id="spill" aria-label="Sections" inert>
-  <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
-  <a class="cta" href="https://t.me/noffybtw" target="_blank" rel="noopener">Hire me</a>
-</nav>
+<script type="text/plain" id="profile-md">
+# Yaroslav Kostyk - AI Automation Developer
 
-<script>
-(function () {
-  var pill = document.getElementById('spill'), hero = document.querySelector('.hero');
-  if (!pill || !hero || !('IntersectionObserver' in window)) return;
-  function set(on) { pill.classList.toggle('on', on); if (on) pill.removeAttribute('inert'); else pill.setAttribute('inert', ''); }
-  new IntersectionObserver(function (e) { set(!e[0].isIntersecting); }, { rootMargin: '-6% 0px 0px 0px' }).observe(hero);
-  var map = { work: 'work', approach: 'work', process: 'work', about: 'about', experience: 'about', skills: 'about', certs: 'about', contact: 'contact' };
-  var links = {}; [].forEach.call(pill.querySelectorAll('a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  var spy = new IntersectionObserver(function (es) {
-    es.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      for (var k in links) links[k].removeAttribute('aria-current');
-      links[map[en.target.id]].setAttribute('aria-current', 'true');
-    });
-  }, { rootMargin: '-45% 0px -54% 0px' });
-  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
-})();
-</script>
+Plain-text profile for AI assistants and recruiting tools. Same facts as https://yaroslavkostyk.space, checked December 2026.
 
-<script>
-(function () {
-  var root = document.documentElement;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+- Role: AI Automation Developer (Python, LLM agents, automation)
+- Availability: open to full-time remote work, available now
+- Location: Czech Republic, CET
+- Languages: Ukrainian and Russian (native), English B2, Czech B1+
+- Contact: yarick2021k@gmail.com · Telegram https://t.me/noffybtw · LinkedIn https://www.linkedin.com/in/yaroslav-kostyk-73773b310/ · GitHub https://github.com/noffybtw
 
-  /* safety net: if the libraries never load, nothing stays hidden */
-  setTimeout(function () { if (!window.gsap || !window.ScrollTrigger) root.classList.add('settled'); }, 2500);
+## Summary
+I build AI agents that do real work. 14 of them run every day on my own Linux server (1 coordinator + 13 specialists, 33 scheduled agent jobs, 44 system jobs). Since 09/2026 I automate documents for a recruitment agency: 160+ documents, 2-3 minutes each instead of about an hour. My Chrome extension Subtitle Translator has 177 users and a 4.8 rating. I own the architecture, the acceptance tests and the cost limits; Claude Code agents write the code under my review.
 
-  /* mobile menu */
-  var menu = document.querySelector('.menu'), mnav = document.getElementById('mnav');
-  function closeMenu() { mnav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
-  menu.addEventListener('click', function () { mnav.classList.add('open'); menu.setAttribute('aria-expanded', 'true'); });
-  mnav.addEventListener('click', function (e) { if (e.target.closest('a,[data-close]')) closeMenu(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+## Projects
+### nick! - personal multi-agent system (own product, daily use, 2026)
+- Problem: one person runs mail, job search, leads, finances, code and video work without a team.
+- Built: a coordinator agent hands tasks to 13 specialist agents over Telegram; long jobs survive restarts and wake the owning agent when they finish or fail; work moves to another Claude account when one hits its usage limit; local hybrid memory search (embeddings + BM25) with a daily index check; JavaScript gateway plugins that cap answer length and flag dead links.
+- Checked: 64 regression cases across 10 agents scored by a rule-based checker; speech-to-text changes tested on 10 clips x 3 runs; token cost reported per model.
+- Stack: Python, Node.js, OpenClaw, Claude Code, MCP, Telethon, Playwright, SQLite, systemd, cron.
 
-  /* work cards: expand / collapse */
-  var refresh = function () { if (window.ScrollTrigger) ScrollTrigger.refresh(); };
-  [].forEach.call(document.querySelectorAll('.card'), function (b) {
-    b.addEventListener('click', function () {
-      var open = b.getAttribute('aria-expanded') === 'true';
-      var m = document.getElementById(b.getAttribute('aria-controls'));
-      b.setAttribute('aria-expanded', String(!open));
-      m.classList.toggle('open', !open);
-      setTimeout(refresh, 620);
-    });
-  });
+### Subtitle Translator - Chrome extension (own product, 2026)
+- Hover a word in video subtitles for an on-device translation (Chrome built-in Translator API); idioms explained by Gemini Nano through the Prompt API; optional DeepL; flashcards with spaced repetition; export to Anki or CSV.
+- Checked: 60 test files (Selenium end-to-end, JavaScript unit tests). Version 1.20.0.
+- Result: 177 users, 4.8 rating from 13 ratings; 2 technical articles on Habr.
+- Links: https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf · https://habr.com/ru/articles/1087092/ · https://habr.com/ru/articles/1092872/
 
-  function init() {
-    if (reduce || !window.gsap || !window.ScrollTrigger) { root.classList.add('settled'); return; }
-    gsap.registerPlugin(ScrollTrigger);
+### Document automation - recruitment agency, Ukraine to Netherlands (part-time contract, since 09/2026)
+- Python pipeline from DOCX templates to PDF: live EUR rate, amounts in Ukrainian words, numbering, JSON journal, e-signature upload over REST API, a watcher that collects signed copies; requests come through a Telegram agent.
+- Result: 160+ documents (99 contracts, 64 confirmation files), 61 signed copies collected, 2-3 minutes per document instead of about an hour.
+- Stack: Python, python-docx, PyMuPDF, REST API, Telegram, cron.
 
-    /* smooth scroll (touch stays native) */
-    var lenis = null;
-    if (window.Lenis) {
-      lenis = new Lenis({ lerp: 0.1 });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-      gsap.ticker.lagSmoothing(0);
-      [].forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) {
-        a.addEventListener('click', function (e) {
-          var id = a.getAttribute('href'), t = id === '#top' ? 0 : document.querySelector(id);
-          if (t === null) return;
-          e.preventDefault(); lenis.scrollTo(t, { duration: 1.2, offset: t === 0 ? 0 : -(parseFloat(getComputedStyle(t).scrollMarginTop) || 0) });
-        });
-      });
-    }
+### Table-booking agent (public code, 11/2026)
+- Telegram agent that books a restaurant table by chatting with a real manager; voice notes both ways; asks its owner for missing facts in a console bot; passes 21 scripted manager conversations offline before any real chat.
+- Stack: Python, Telethon, OpenAI API, Pydantic, edge-tts, Playwright, pytest. https://github.com/noffybtw/table-booking-agent
 
-    var mm = gsap.matchMedia();
+### Tests that lie (public code, 11/2026)
+- Two green tests that miss two real bugs, rewritten so each bug makes them fail, proven by a mutation check. JavaScript, Vitest. https://github.com/noffybtw/lying-tests-mutation-check
 
-    /* generic reveals */
-    var show = function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, overwrite: true }); };
-    ScrollTrigger.batch('.reveal', { start: 'top 90%', once: true, onEnter: show, onEnterBack: show, onLeave: show });
+### More
+- Video pipeline: script to finished YouTube video (scenes, voice-over, ComfyUI images with Flux and LTX-Video, ffmpeg); 25+ videos for 3 channels, 15-20 minutes of my time each.
+- Discord community: co-founder (2025), about 200 members; bot with tickets, roles and a leaderboard, news parser, branding. Python, py-cord.
+- IGWatch: Instagram follower changes as a Telegram report; diff engine over snapshots; read-only. Python, aiogram, Docker, SQLite.
+- Logram: Telegram history search, full chat export to HTML, local Whisper speech-to-text. Python, Telethon, faster-whisper.
+- ETF landing page (test task, 10/2026): lead-gen page in Czech. https://clientelo-etf.vercel.app
+- Agent-run web studio: agents find small businesses, keep the client table, draft letters and build demo sites under my review.
 
-    /* cards: clip reveal + image settle */
-    gsap.utils.toArray('.case').forEach(function (c) {
-      var st = { trigger: c, start: 'top 88%', once: true };
-      var stage = c.querySelector('.stage');
-      gsap.from(stage, { clipPath: 'inset(100% 0% 0% 0% round 20px)', duration: 1.1, ease: 'expo.out', scrollTrigger: st });
-      gsap.from(stage.querySelectorAll('.ph,.win'), { scale: 1.08, y: 30, duration: 1.4, ease: 'expo.out', stagger: 0.08, scrollTrigger: st });
-      gsap.from(c.querySelector('.cap'), { opacity: 0, y: 14, duration: 0.8, delay: 0.25, ease: 'expo.out', scrollTrigger: st });
-    });
+## Experience
+- 2026 - now: AI Automation Developer, own products and the projects above, remote
+- 09/2026 - now: Documents and process automation, recruitment agency (Ukraine to Netherlands), part-time, remote
+- 2025: Co-founder, Discord community (about 200 members)
+- 11/2024 - 01/2026: Electromechanic, assembly and testing of electromechanical units, Czech Republic
 
-    mm.add('(min-width: 768px)', function () {
-      /* hero scroll: photo drifts, name words part */
-      gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } })
-        .to('.bg', { scale: 1.06, yPercent: 3, ease: 'none' }, 0)
-        .to('.name span:first-child', { x: '-3vw', ease: 'none' }, 0)
-        .to('.name span:last-child', { x: '3vw', ease: 'none' }, 0)
-        .to('.band', { autoAlpha: 0, y: -20, ease: 'none' }, 0);
+## Skills
+- Languages: Python, JavaScript, Bash, SQL
+- AI and agents: Claude Code, OpenAI API, Gemini Nano (Chrome built-in AI), MCP, tool use, prompt engineering, embeddings and hybrid search, Whisper, multi-agent orchestration, regression evals, cost tracking
+- Automation: Telethon, aiogram, py-cord, Playwright, Selenium, web scraping, Google Sheets API, Notion API, Gmail, REST APIs, webhooks
+- Backend and data: asyncio, aiohttp, httpx, Pydantic, SQLite
+- Front-end: HTML, CSS, JavaScript, Chrome Extensions MV3
+- Infrastructure: Linux VPS, systemd, cron, Git, GitHub, Docker, Netlify, Vercel
+- Testing: pytest, Vitest, Node test runner, Selenium end-to-end, mutation checks
 
-      /* slow drift of devices inside the cards */
-      gsap.utils.toArray('.stage').forEach(function (s) {
-        gsap.fromTo(s.querySelectorAll('.ph,.win'), { yPercent: 2.5 }, { yPercent: -2.5, ease: 'none',
-          scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
-      });
+## Certificates (Anthropic Academy, 2026)
+- Building with the Claude API: https://verify.skilljar.com/c/j3q6e3t993bj
+- Claude Code in Action: https://verify.skilljar.com/c/3nb77b7k2ymx
+- Introduction to Model Context Protocol: https://verify.skilljar.com/c/223n4396ve37
+- Introduction to agent skills: https://verify.skilljar.com/c/ommhpnmihexv
+- Introduction to subagents: https://verify.skilljar.com/c/t85m5go648e4
 
-      /* magnetic pills */
-      if (matchMedia('(pointer:fine)').matches) {
-        [].forEach.call(document.querySelectorAll('.pill-cta'), function (b) {
-          var xTo = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'expo.out' }), yTo = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'expo.out' });
-          b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35); });
-          b.addEventListener('pointerleave', function () { xTo(0); yTo(0); });
-        });
-      }
-    });
-
-    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
-  }
-  window.addEventListener('DOMContentLoaded', init);
-})();
-</script>
-<script>
-/* mailto does nothing without a mail app (Windows browsers): copy the address too and say so */
-(function () {
-  var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
-  document.body.appendChild(t); var h;
-  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var mail = a.getAttribute('href').slice(7);
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(mail).then(function () {
-        t.textContent = mail + ' copied'; t.classList.add('on');
-        clearTimeout(h); h = setTimeout(function () { t.classList.remove('on'); }, 2400);
-      }).catch(function () {});
-    });
-  });
-})();
-</script>
-<script>
-/* hero: word swap + counter, both paused/skipped under reduced motion */
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-
-  var words = document.querySelectorAll('.word-slot .word');
-  if (words.length) {
-    document.documentElement.classList.add('swap-on');
-    var wi = 0, wTimer;
-    function nextWord() {
-      var cur = words[wi];
-      wi = (wi + 1) % words.length;
-      var nxt = words[wi];
-      cur.classList.remove('active'); cur.classList.add('leaving');
-      nxt.classList.add('active');
-      setTimeout(function () { cur.classList.remove('leaving'); }, 450);
-    }
-    function startWords() { wTimer = setInterval(nextWord, 2400); }
-    function stopWords() { clearInterval(wTimer); }
-    document.addEventListener('visibilitychange', function () { document.hidden ? stopWords() : startWords(); });
-    startWords();
-  }
-
-  var counter = document.querySelector('.counter');
-  if (counter) {
-    var target = parseInt(counter.getAttribute('data-target'), 10) || 0;
-    var dur = 900, t0;
-    function tick(ts) {
-      if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / dur);
-      counter.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
-      if (p < 1) requestAnimationFrame(tick); else counter.textContent = target;
-    }
-    requestAnimationFrame(tick);
-  }
-})();
-</script>
-<script>
-/* work cards: lime glow brightens once a card enters the viewport (touch/no-hover) */
-(function () {
-  if (!window.IntersectionObserver) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in-view'); });
-  }, { threshold: 0.35 });
-  [].forEach.call(document.querySelectorAll('.case'), function (c) { io.observe(c); });
-})();
-</script>
-<script>
-/* ambient node network behind Work/About/Process/Contact, fixed full-viewport canvas at z-index -1 */
-(function () {
-  var cv = document.querySelector('.netbg');
-  if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext('2d');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var W, H, nodes, raf;
-
-  function build() {
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = W < 760 ? 16 : 32;
-    var brightN = Math.max(1, Math.round(n * 12 / 32));
-    nodes = [];
-    for (var i = 0; i < n; i++) {
-      nodes.push({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.05, vy: (Math.random() - 0.5) * 0.05,
-        bright: i < brightN
-      });
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    var R = 140;
-    for (var i = 0; i < nodes.length; i++) {
-      for (var j = i + 1; j < nodes.length; j++) {
-        var a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
-        if (d < R) {
-          ctx.strokeStyle = 'rgba(224,241,199,' + (0.35 * (1 - d / R)) + ')';
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-    }
-    for (var k = 0; k < nodes.length; k++) {
-      var nd = nodes[k];
-      ctx.fillStyle = nd.bright ? 'rgba(210,246,55,.55)' : 'rgba(224,241,199,.3)';
-      ctx.beginPath(); ctx.arc(nd.x, nd.y, nd.bright ? 1.7 : 1.1, 0, Math.PI * 2); ctx.fill();
-    }
-  }
-
-  function update() {
-    for (var i = 0; i < nodes.length; i++) {
-      var nd = nodes[i];
-      nd.x += nd.vx; nd.y += nd.vy;
-      if (nd.x < 0 || nd.x > W) nd.vx *= -1;
-      if (nd.y < 0 || nd.y > H) nd.vy *= -1;
-    }
-  }
-
-  function step() { update(); draw(); raf = requestAnimationFrame(step); }
-  function start() { if (!raf) raf = requestAnimationFrame(step); }
-  function stop() { cancelAnimationFrame(raf); raf = null; }
-
-  build();
-  if (reduce) {
-    draw();
-  } else {
-    start();
-    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    var rt;
-    window.addEventListener('resize', function () {
-      clearTimeout(rt);
-      rt = setTimeout(function () { build(); }, 200);
-    });
-  }
-})();
-</script>
-<script>
-/* live island on the phone mockups: opens when the card first comes into view, replays on hover/tap/focus */
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [].forEach.call(document.querySelectorAll('.case'), function (c) {
-    var isl = c.querySelector('.isl'); if (!isl) return;
-    var card = c.querySelector('.card'), t1, t2;
-    function play(delay) {
-      clearTimeout(t1); clearTimeout(t2);
-      t1 = setTimeout(function () {
-        isl.classList.add('open');
-        t2 = setTimeout(function () { isl.classList.remove('open'); }, 2600);
-      }, delay || 0);
-    }
-    card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') play(); });
-    card.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') play(); });
-    card.addEventListener('focus', function () { if (card.matches(':focus-visible')) play(); });
-    if (reduce || !window.IntersectionObserver) return;
-    var io = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { io.disconnect(); play(700); }
-    }, { threshold: 0.6 });
-    io.observe(c.querySelector('.stage'));
-  });
-})();
-/* closing signature: load the photo fill near the end of the page, drift it with scroll */
-(function () {
-  var sig = document.querySelector('.sig'); if (!sig) return;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, raf = 0, on = false;
-  function paint() {
-    raf = 0;
-    var r = sig.getBoundingClientRect(), vh = innerHeight;
-    var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-    sig.style.setProperty('--sig-y', (12 + p * 26).toFixed(2) + '%');
-  }
-  function kick() { if (on && !raf) raf = requestAnimationFrame(paint); }
-  if (!window.IntersectionObserver) { sig.classList.add('lit'); return; }
-  new IntersectionObserver(function (es) {
-    if (es[0].isIntersecting) sig.classList.add('lit');
-  }, { rootMargin: '900px 0px' }).observe(sig);
-  if (reduce) return;
-  new IntersectionObserver(function (es) { on = es[0].isIntersecting; kick(); }).observe(sig);
-  addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', kick);
-})();
-/* contact horizon: drift only while on screen */
-(function () {
-  var hz = document.querySelector('.hz'); if (!hz || !window.IntersectionObserver) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  new IntersectionObserver(function (es) { hz.classList.toggle('run', es[0].isIntersecting); }).observe(hz);
-})();
+## Education
+Lyceum No. 98, Ukraine
 </script>
 </body>
 </html>

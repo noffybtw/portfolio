@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found - Yaroslav Kostyk</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/css/style.css?v=1">
+<style>
+  .nf{min-height:100vh;min-height:100svh;padding:12px;display:flex}
+  .nf-frame{position:relative;flex:1;border-radius:24px;overflow:hidden;background:#07080b;box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:flex-end;isolation:isolate}
+  .nf canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-2}
+  .nf-shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(85% 80% at 0% 100%,rgba(5,5,7,.95) 0%,rgba(5,5,7,.8) 40%,rgba(5,5,7,0) 78%)}
+  .nf-copy{padding:56px}
+  .nf h1{max-width:12ch}
+  .nf p{margin-top:24px;color:var(--tx2);font-size:19px;max-width:36ch}
+  .nf .btn{margin-top:32px}
+  @media (max-width:760px){.nf{padding:8px}.nf-copy{padding:28px 22px}}
+</style>
+</head>
+<body>
+<main class="nf">
+  <div class="nf-frame">
+    <canvas id="nf-field" aria-hidden="true"></canvas>
+    <div class="nf-shade" aria-hidden="true"></div>
+    <div class="nf-copy">
+      <p class="eyebrow mono">/404 · Page not found</p>
+      <h1>Only noise at this address.</h1>
+      <p>The page you asked for is not here. The rest of the site runs as usual.</p>
+      <a class="btn" href="/">Back to the home page</a>
+    </div>
+  </div>
+</main>
+<script src="/js/hero.js?v=1" defer></script>
+<script src="/js/404.js?v=1" defer></script>
+</body>
+</html>
