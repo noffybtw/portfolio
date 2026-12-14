@@ -135,7 +135,7 @@
     function f(t) {
       if (!t0) t0 = t;
       var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(to * e) + (p === 1 ? suf : '');
+      el.textContent = Math.round(to * e).toLocaleString('en-US') + (p === 1 ? suf : '');
       if (p < 1) requestAnimationFrame(f);
     }
     requestAnimationFrame(f);
