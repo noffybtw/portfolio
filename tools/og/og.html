@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Anton"; src: url("../../site/fonts/anton-latin.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../site/fonts/schibsted-grotesk-normal-400-900-latin.woff2") format("woff2"); font-weight: 400 900; }
+html, body { margin: 0; width: 1200px; height: 630px; background: #0a0b0c; overflow: hidden; }
+body { position: relative; font-family: "Schibsted Grotesk", sans-serif; color: #eff1ec; }
+.light { position: absolute; left: 820px; top: 300px; width: 900px; height: 900px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(210,246,55,.09), rgba(210,246,55,.03) 45%, transparent); }
+.vig { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.55)); }
+.ghost { position: absolute; left: -40px; white-space: nowrap; font-family: "Anton"; text-transform: uppercase; font-size: 150px; line-height: .84; color: transparent; -webkit-text-stroke: 1px #2a2f33; }
+.g1 { top: 84px; } .g2 { top: 378px; left: -160px; }
+h1 { position: absolute; left: 64px; top: 210px; margin: 0; font-family: "Anton"; font-weight: 400; text-transform: uppercase; font-size: 150px; line-height: .84; letter-spacing: -.005em; white-space: nowrap; }
+canvas { position: absolute; left: 600px; top: 80px; width: 440px; height: 440px; }
+.top { position: absolute; left: 64px; top: 52px; display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.top img { width: 44px; height: 44px; border-radius: 50%; }
+.top .role { color: #b7bcb6; font-weight: 500; }
+.num { position: absolute; left: 64px; bottom: 50px; display: flex; align-items: baseline; gap: 18px; }
+.num b { font-size: 76px; font-weight: 700; letter-spacing: -.045em; line-height: .9; }
+.num span { font-size: 24px; color: #b7bcb6; font-weight: 500; }
+.url { position: absolute; right: 64px; bottom: 56px; font-size: 20px; font-weight: 500; color: #b7bcb6; display: flex; align-items: center; gap: 10px; }
+.url i { width: 10px; height: 10px; border-radius: 50%; background: #d2f637; display: block; }
+</style>
+</head>
+<body>
+<div class="light"></div>
+<div class="ghost g1">Agents that work agents that work</div>
+<div class="ghost g2">Agents that work agents that work</div>
+<h1>Agents that work.</h1>
+<canvas class="node"></canvas>
+<div class="vig"></div>
+<div class="top"><img src="../../site/assets/avatar.svg" alt=""><span>Yaroslav Kostyk</span><span class="role">· AI Automation Developer</span></div>
+<div class="num"><b>14</b><span>AI agents in daily use</span></div>
+<div class="url"><i></i>yaroslavkostyk.space</div>
+<script src="../../site/js/hero.js"></script>
+</body>
+</html>
