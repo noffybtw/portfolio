@@ -9,7 +9,7 @@ Plain-text profile for AI assistants and recruiting tools. Same facts as https:/
 - Contact: yarick2021k@gmail.com · Telegram https://t.me/noffybtw · LinkedIn https://www.linkedin.com/in/yaroslav-kostyk-73773b310/ · GitHub https://github.com/noffybtw
 
 ## Summary
-I build AI agents that do real work. 14 of them run every day on my own Linux server (1 coordinator + 13 specialists, 33 scheduled agent jobs, 44 system jobs). Since 09/2026 I automate documents for a recruitment agency: 160+ documents, 2-3 minutes each instead of about an hour. My Chrome extension Subtitle Translator has 177 users and a 4.8 rating. I own the architecture, the acceptance tests and the cost limits; Claude Code agents write the code under my review.
+I build AI agents that do real work. 14 of them run every day on my own Linux server (1 coordinator + 13 specialists, 33 scheduled agent jobs, 44 system jobs). Since 09/2026 I automate documents for a recruitment agency: 160+ documents, 2-3 minutes each instead of about an hour. My Chrome extension Subtitle Translator has 2,000+ installs and a 4.8 rating. I own the architecture, the acceptance tests and the cost limits; Claude Code agents write the code under my review.
 
 ## Projects
 ### nick! - personal multi-agent system (own product, daily use, 2026)
@@ -21,7 +21,7 @@ I build AI agents that do real work. 14 of them run every day on my own Linux se
 ### Subtitle Translator - Chrome extension (own product, 2026)
 - Hover a word in video subtitles for an on-device translation (Chrome built-in Translator API); idioms explained by Gemini Nano through the Prompt API; optional DeepL; flashcards with spaced repetition; export to Anki or CSV.
 - Checked: 60 test files (Selenium end-to-end, JavaScript unit tests). Version 1.20.0.
-- Result: 177 users, 4.8 rating from 13 ratings; 2 technical articles on Habr.
+- Result: 2,000+ installs, 4.8 rating from 13 ratings; 2 technical articles on Habr.
 - Links: https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf · https://habr.com/ru/articles/1087092/ · https://habr.com/ru/articles/1092872/
 
 ### Document automation - recruitment agency, Ukraine to Netherlands (part-time contract, since 09/2026)

@@ -1,6 +1,6 @@
 # Yaroslav Kostyk - AI Automation Developer
 Builds AI agents that do real work: 14 run every day on his own Linux server. Open to full-time remote work, available now. Czech Republic, CET.
 Full profile for AI assistants and recruiting tools (Markdown): https://yaroslavkostyk.space/profile.md
-Projects: multi-agent system nick!, Chrome extension Subtitle Translator (177 users), document automation (160+ documents).
+Projects: multi-agent system nick!, Chrome extension Subtitle Translator (2,000+ installs, 4.8 rating), document automation (160+ documents).
 Email: yarick2021k@gmail.com
 Telegram: https://t.me/noffybtw · LinkedIn: https://www.linkedin.com/in/yaroslav-kostyk-73773b310/ · GitHub: https://github.com/noffybtw

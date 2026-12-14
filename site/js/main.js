@@ -142,7 +142,7 @@
     var suf = el.getAttribute('data-suffix') || '', final = el.textContent, t0 = performance.now(), dur = 1100;
     function step(now) {
       var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = (to * e).toFixed(dec) + suf;
+      el.textContent = (dec ? (to * e).toFixed(dec) : Math.round(to * e).toLocaleString('en-US')) + suf;
       if (p < 1) requestAnimationFrame(step); else el.textContent = final;
     }
     el.textContent = (0).toFixed(dec) + suf;
