@@ -219,7 +219,7 @@
     var step = function (t) {
       if (!t0) t0 = t;
       var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(2, -10 * p);
-      el.textContent = Math.round(to * (p === 1 ? 1 : e)) + suf;
+      el.textContent = Math.round(to * (p === 1 ? 1 : e)).toLocaleString('en-US') + suf;
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
