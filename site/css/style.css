@@ -292,7 +292,7 @@ html.js .rv.in{opacity:1;transform:none}
   .hero-frame{border-radius:24px;min-height:calc(100svh - 16px);min-height:max(640px,calc(100svh - 16px))}
   .idcard{top:76px;left:10px;right:10px;min-width:0;grid-template-columns:auto 1fr auto;padding:8px 12px 8px 8px;gap:10px;border-radius:14px}
   .idcard .avatar{width:32px;height:32px}
-  .idcard-name{font-size:13.5px}
+  .idcard-name{display:none}
   .idcard-status{font-size:12.5px}
   .idcard-clock{align-self:center;padding-top:0}
   .hero-copy{left:22px;right:22px;bottom:28px;max-width:none}
