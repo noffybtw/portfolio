@@ -363,6 +363,8 @@ html.js .rv.in{opacity:1;transform:none}
 }
 @media (max-width:374px){
   .ident{font-size:13.5px;gap:7px}
+  .tile{padding:14px 10px 12px}
+  .tile-n{font-size:22px}
   .ident .avatar{width:24px;height:24px}
   .mode-btn{padding:0 9px;font-size:10.5px;letter-spacing:.04em}
   h1{font-size:44px}
