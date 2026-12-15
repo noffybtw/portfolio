@@ -102,7 +102,7 @@
   /* terminal typing: about 3.9 s in total */
   var term = $('#term'), att = $('.att');
   function typeTerminal() {
-    var lines = $$('.tl', term), i = 0, CH = 14, OUT = 250, GAP = 90;
+    var lines = $$('.tl', term), i = 0, CH = 8, OUT = 160, GAP = 60;
     lines.forEach(function (l) {
       var c = $('.cmd', l);
       if (c) { var t = c.textContent; c.dataset.t = t; c.innerHTML = '<span class="typed"></span><span class="rest"></span>'; $('.rest', c).textContent = t; }
@@ -125,7 +125,7 @@
       term.classList.remove('is-typing');
       setTimeout(function () { att.classList.remove('is-wait'); }, 120);
     }
-    setTimeout(next, 250);
+    setTimeout(next, 150);
   }
   if (term && !reduce && !root.classList.contains('is-machine')) typeTerminal();
 
