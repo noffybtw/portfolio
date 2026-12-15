@@ -127,6 +127,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .proof-list li + li { border-left: 1px solid var(--line); }
 .num { font-weight: 700; font-size: clamp(48px, 5.4vw, 88px); line-height: .95; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .proof-l { font-size: 15px; color: var(--fg2); max-width: 22ch; }
+.proof-list li { container-type: inline-size; }
+.proof-list .num { font-size: min(clamp(48px, 5.4vw, 88px), 26cqi); }
 
 /* ---------- sections ---------- */
 .sec { padding: var(--sec) var(--pad) 0; max-width: 1560px; margin: 0 auto; }
@@ -373,6 +375,7 @@ html.js .hero-foot > :last-child { animation-delay: .52s; }
   .proof-list li + li { padding-left: 16px; }
   .proof-list li:nth-child(3) { padding-left: 0; }
   .num { font-size: 52px; }
+  .proof-list .num { font-size: min(52px, 26cqi); }
   .proof-l { font-size: 14px; }
   .sec-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; }
   .eyebrow { padding-top: 0; }
