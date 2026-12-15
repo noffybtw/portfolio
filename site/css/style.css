@@ -356,10 +356,10 @@ html.js .hero-foot > :last-child { animation-delay: .52s; }
   .mode-prompt { font-size: 11px; }
   .float-contact { display: inline-flex; }
   .hero { padding-top: calc(var(--hdr) + 12px); padding-bottom: 28px; }
-  .hero-type { font-size: min(17.4vw, 96px); line-height: .86; }
+  .hero-type { font-size: min(25vw, 132px); line-height: .84; }
   .br { display: block; }
   .ghost-a .ghost-track { margin-left: -30vw; }
-  .node { width: min(58vw, 330px); left: 69%; top: 40%; }
+  .node { width: min(50vw, 300px); left: 50%; top: 50%; }
   .hero-foot { grid-template-columns: 1fr; gap: 20px; padding-top: 20px; }
   .hero-id { gap: 12px; }
   .hero-id .avatar-56 { width: 44px; height: 44px; }
@@ -404,6 +404,9 @@ html.js .hero-foot > :last-child { animation-delay: .52s; }
   .contact-row { flex-direction: column; gap: 16px; }
   .site-footer { grid-template-columns: 1fr; place-items: normal start; gap: 0; padding-bottom: 96px; }
   .site-footer p:last-child { place-self: auto start; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero-type { font-size: min(20vw, 132px); }
 }
 @media (max-width: 380px) {
   .id-name { font-size: 13px; }
