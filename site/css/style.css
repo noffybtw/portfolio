@@ -120,6 +120,7 @@ h3{font-weight:500;letter-spacing:-.025em}
 .tile{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .tile-n{font-weight:500;font-size:clamp(30px,3vw,44px);line-height:1;letter-spacing:-.04em;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tile-n small{font-size:.42em;letter-spacing:0;color:var(--tx2)}
+.tiles-lead{grid-template-columns:1.7fr 1fr 1fr}
 .tile-l{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);line-height:1.35}
 
 .panel-wide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
@@ -318,6 +319,8 @@ html.js .rv.in{opacity:1;transform:none}
   .tile-n{font-size:clamp(22px,6.8vw,32px)}
   .tile-n small{font-size:.4em}
   .tile-l{font-size:10.5px;letter-spacing:.04em}
+  .tiles-lead{grid-template-columns:1fr 1fr}
+  .tiles-lead .tile:first-child{grid-column:1/-1}
   .panel-wide .shots{padding:24px 18px}
   .trio{grid-template-columns:1fr;gap:16px}
   .card{border-radius:20px}
