@@ -102,7 +102,7 @@
   /* terminal typing: about 3.9 s in total */
   var term = $('#term'), att = $('.att');
   function typeTerminal() {
-    var lines = $$('.tl', term), i = 0, CH = 8, OUT = 160, GAP = 60;
+    var lines = $$('.tl', term), i = 0, CH = 6, OUT = 120, GAP = 50;
     lines.forEach(function (l) {
       var c = $('.cmd', l);
       if (c) { var t = c.textContent; c.dataset.t = t; c.innerHTML = '<span class="typed"></span><span class="rest"></span>'; $('.rest', c).textContent = t; }
@@ -114,18 +114,19 @@
       var l = lines[i++], c = $('.cmd', l);
       l.classList.add('on');
       if (!c) { setTimeout(next, l.classList.contains('out') ? GAP : 0); return; }
-      var t = c.dataset.t, n = 0, typed = $('.typed', c), rest = $('.rest', c);
+      var t = c.dataset.t, t0 = performance.now(), typed = $('.typed', c), rest = $('.rest', c);
       (function tick() {
-        n++;
+        // by elapsed time, not by timer ticks: a slow frame types more letters at once instead of stretching the line
+        var n = Math.min(t.length, 1 + Math.floor((performance.now() - t0) / CH));
         typed.textContent = t.slice(0, n); rest.textContent = t.slice(n);
-        if (n < t.length) setTimeout(tick, CH); else setTimeout(next, OUT);
+        if (n < t.length) requestAnimationFrame(tick); else setTimeout(next, OUT);
       })();
     }
     function done() {
       term.classList.remove('is-typing');
       setTimeout(function () { att.classList.remove('is-wait'); }, 120);
     }
-    setTimeout(next, 150);
+    setTimeout(next, 100);
   }
   if (term && !reduce && !root.classList.contains('is-machine')) typeTerminal();
 
