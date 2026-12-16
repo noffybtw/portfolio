@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Anton";src:url(../../site/fonts/anton-latin.woff2) format("woff2")}
+@font-face{font-family:"Anton";src:url(../../site/fonts/anton-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA}
+@font-face{font-family:"Onest";font-weight:400 500;src:url(../../site/fonts/onest-latin.woff2) format("woff2")}
+@font-face{font-family:"Onest";font-weight:400 500;src:url(../../site/fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;background:#030c12;color:#fff;font-family:"Onest";position:relative}
+.ph{position:absolute;left:500px;top:0;width:1008px;height:630px;background:url(../../site/assets/hero-d-1440.webp) 0 0/1008px 630px}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,#030c12 0,#030c12 520px,rgba(3,12,18,.55) 640px,rgba(3,12,18,0) 760px),linear-gradient(180deg,rgba(3,12,18,0) 60%,rgba(3,12,18,.7) 100%)}
+.l{position:absolute;left:64px;top:60px;bottom:60px;width:560px;display:flex;flex-direction:column}
+.role{font-weight:500;font-size:24px;letter-spacing:-.01em}
+.role span{color:#aab5bb;font-weight:400}
+.name{margin-top:auto;font:400 150px/.86 "Anton";text-transform:uppercase;letter-spacing:.005em}
+.num{display:flex;align-items:center;gap:18px;margin-top:34px}
+.num b{font:400 84px/.9 "Anton";color:#d2f637}
+.num span{font-weight:500;font-size:24px;line-height:1.25;max-width:12em}
+.url{position:absolute;right:48px;bottom:44px;font-weight:500;font-size:18px;color:#fff;background:rgba(3,12,18,.7);padding:10px 18px;border-radius:999px}
+</style></head><body>
+<div class="ph"></div><div class="fade"></div>
+<div class="l"><p class="role">{{role}} <span>· {{focus}}</span></p>
+<p class="name">{{first}}<br>{{last}}</p>
+<p class="num"><b>14</b><span>{{label}}</span></p></div>
+<p class="url">yaroslavkostyk.space</p>
+</body></html>

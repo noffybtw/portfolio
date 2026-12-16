@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% block jsonld %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":base ~ "/#website","url":base ~ url,"name":name,"inLanguage":lang,"publisher":{"@id":base ~ "/#person"}},
+ {"@type":"Person","@id":base ~ "/#person","name":name,"url":base ~ url,"jobTitle":role,"email":"mailto:" ~ C.identity.email,
+  "knowsLanguage":["uk","ru","en","cs"],"sameAs":[C.identity.links.linkedin,C.identity.links.github,C.identity.links.telegram]}]}|tojson_compact|safe }}</script>
+{% endblock %}
+{% block preload %}
+<link rel="preload" as="image" type="image/avif" href="/assets/hero-m-800.avif" imagesrcset="/assets/hero-m-800.avif 800w, /assets/hero-m-1200.avif 1200w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="/assets/hero-d-1440.avif" imagesrcset="/assets/hero-d-1440.avif 1440w, /assets/hero-d-2400.avif 2400w" imagesizes="100vw" media="(min-width:761px)" fetchpriority="high">
+{% endblock %}
+{% block scripts %}<script src="{{ js_home }}" defer></script>{% endblock %}
+
+{% block top %}{% endblock %}
+{% block main %}
+{% set I = C.identity %}
+<section class="hero" id="top">
+  <picture class="bg">
+    <source media="(max-width:760px)" type="image/avif" srcset="/assets/hero-m-800.avif 800w, /assets/hero-m-1200.avif 1200w" sizes="100vw">
+    <source media="(max-width:760px)" type="image/webp" srcset="/assets/hero-m-800.webp 800w, /assets/hero-m-1200.webp 1200w" sizes="100vw">
+    <source type="image/avif" srcset="/assets/hero-d-1440.avif 1440w, /assets/hero-d-2400.avif 2400w" sizes="100vw">
+    <source type="image/webp" srcset="/assets/hero-d-1440.webp 1440w, /assets/hero-d-2400.webp 2400w" sizes="100vw">
+    <img src="/assets/hero-d-1440.webp" width="1440" height="900" alt="{{ ui('alt_hero', lang) }}" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  {{ H.header(True) }}
+
+  <h1 class="name" aria-label="{{ name }}"><span aria-hidden="true">{{ first }}</span><span aria-hidden="true">{{ last }}</span></h1>
+
+  <div class="band">
+    <div class="who">
+      <a class="avail" href="#contact"><i aria-hidden="true"></i>{{ t(I.status, lang) }}</a>
+      <p class="lead">
+        <span class="l1">{{ role }} · {{ t(I.focus, lang) }}</span>
+        <span class="lead-swap"><span class="swap-lead" aria-hidden="true">{{ ui('swap_pre', lang) }} <span class="word-slot">{% for w in ui('swap_words', lang).split('|') %}<span class="word{% if loop.first %} active{% endif %}">{{ w }}</span>{% endfor %}</span></span></span>
+        <span class="l3">{{ t(C.hero.lead, lang)|replace("14", '<b class="counter" data-target="14">14</b>'|safe) }}</span>
+      </p>
+    </div>
+    <div class="hero-cta">
+      <a class="pill pill--ghost" href="#work">{{ t(C.hero.cta_work, lang) }}</a>
+      <a class="pill pill-cta" href="#contact">{{ t(C.hero.cta_contact, lang) }}</a>
+    </div>
+  </div>
+</section>
+
+<div class="peek">
+  <a href="#work"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>{{ t(C.hero.cta_work, lang) }}</a>
+  <span class="peek-r"><span class="peek-loc">{{ t(I.based, lang) }}</span>{{ H.mtoggle() }}</span>
+</div>
+
+{# statement + numbers #}
+<section class="sec sec--first" id="numbers" aria-labelledby="h-numbers">
+  <div class="wrap">
+    {% set words = t(C.hero.statement_alt, lang).rstrip('.').split(' ') %}
+    <p class="pills reveal"><span class="sr">{{ t(C.hero.statement_alt, lang) }}</span>
+      {% set half = (words|length + 1) // 2 %}
+      <span class="row" aria-hidden="true">{% for w in words[:half] %}<span class="pl {{ ['pl--paper','pl--mute','pl--paper'][loop.index0 % 3] }}">{{ w|lower }}</span>{% endfor %}</span>
+      <span class="row" aria-hidden="true">{% for w in words[half:] %}<span class="pl {{ ['pl--accent','pl--mute','pl--paper'][loop.index0 % 3] }}">{{ w|lower }}</span>{% endfor %}</span>
+    </p>
+    <h2 class="h2 sechead mask" id="h-numbers">{{ ui('stats_title', lang) }}</h2>
+    <ul class="stats">
+      {% for s in stats %}
+      <li class="stat reveal">{{ M.countnum(s) }}<span class="stat-l">{{ s.label }}</span><span class="stat-s">{{ ui('source', lang) }}: {{ s.source }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# featured: pinned horizontal strip on desktop, stacked on phones #}
+<section class="sec feat" id="featured" aria-labelledby="h-feat">
+  <div class="wrap"><h2 class="h2 sechead mask" id="h-feat">{{ ui('featured', lang) }}</h2></div>
+  <div class="feat-pin">
+    <div class="feat-track">
+      {% for p in featured %}
+      <article class="fp">
+        <a class="fp-media" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{{ M.stage(p, lang, sizes_phone="(max-width:760px) 50vw, 300px", sizes_win="(max-width:760px) 86vw, 640px", big=True) }}</a>
+        <div class="fp-text">
+          <p class="fp-n">0{{ loop.index }} / 0{{ featured|length }}</p>
+          <h3 class="fp-title"><a href="{{ p.url }}">{{ p.name }}</a></h3>
+          <p class="fp-kind">{{ p.kind }}</p>
+          <p class="fp-one">{{ p.one_line }}</p>
+          {% if p.results %}<ul class="fp-res">{% for r in p.results[:2] %}<li>{{ M.countnum(r) }}<span>{{ r.label }}</span></li>{% endfor %}</ul>{% endif %}
+          <a class="lnk" href="{{ p.url }}">{{ ui('open_case', lang) }} {{ M.arrow() }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# all work with filters #}
+<section class="sec" id="work" aria-labelledby="h-work">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 class="h2 mask" id="h-work">{{ ui('work_title', lang) }} <span>{{ ui('work_lead', lang) }}</span></h2>
+    </div>
+    <div class="chips" role="group" aria-label="{{ ui('filter_label', lang) }}">
+      {% for f in filters %}<button class="chip" type="button" data-tag="{{ f.id }}" aria-pressed="{{ 'true' if f.id == 'all' else 'false' }}">{{ f.label }} <span class="chip-n">{{ f.count }}</span></button>{% endfor %}
+    </div>
+    <p class="sr" id="work-live" aria-live="polite" data-one="{{ ui('projects_count_one', lang) }}" data-few="{{ ui('projects_count_few', lang) }}" data-many="{{ ui('projects_count', lang) }}" data-lang="{{ lang }}"></p>
+    <ul class="grid" id="grid">
+      {% for p in projects %}
+      <li class="case{% if p.featured %} case--lg{% endif %}" data-tags="{{ p.tags|join(' ') }}" style="--vt:c-{{ p.slug }}">
+        <a class="card" href="{{ p.url }}">
+          {{ M.stage(p, lang, sizes_phone="(max-width:760px) 44vw, 240px", sizes_win="(max-width:760px) 80vw, 480px") }}
+          <span class="arrow" aria-hidden="true">{{ M.arrow() }}</span>
+          <div class="cap">
+            <div class="cap-top"><h3 class="vt-title" style="view-transition-name:t-{{ p.slug }}">{{ p.name }}</h3>{{ M.badges(p, lang) }}</div>
+            <p class="cap-kind">{{ p.kind }}</p>
+            <p class="cap-one">{{ p.one_line }}</p>
+            {% if p.results %}<p class="res"><b>{{ p.results[0].value }}</b> {{ p.results[0].label }}</p>{% endif %}
+            <p class="tags">{% for l in p.tag_labels %}<span>{{ l }}</span>{% endfor %}</p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# how I test agents + the real terminal #}
+<section class="sec" id="testing" aria-labelledby="h-testing">
+  <div class="wrap">
+    <div class="sechead"><h2 class="h2 mask" id="h-testing">{{ t(C.testing.title, lang) }} <span>{{ t(C.testing.lead, lang) }}</span></h2></div>
+    <div class="testing">
+      <ol class="tests">
+        {% for x in test_items %}
+        <li class="reveal"><a href="{{ x.url }}"><i>{{ '%02d'|format(loop.index) }}</i><b>{{ x.title }}</b><span>{{ x.text }}</span><em>{{ x.pname }} {{ M.arrow() }}</em></a></li>
+        {% endfor %}
+      </ol>
+      <figure class="term reveal">
+        <figcaption><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>{{ ui('terminal_title', lang) }}</figcaption>
+        <div class="term-body">
+          {% for l in C.terminal %}
+          <p class="tl"><span class="ps" aria-hidden="true">$</span> <code class="tc">{{ l.cmd }}</code></p>
+          <p class="to"><code>{{ l.out }}</code></p>
+          {% endfor %}
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+{# how I work + process #}
+<section class="sec" id="approach" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="sechead"><h2 class="h2 mask" id="h-how">{{ ui('how_title', lang) }}</h2></div>
+    <div class="rules">
+      {% for r in C.how_i_work %}
+      <div class="rule reveal"><i>{{ r.n }}</i><h3>{{ t(r.title, lang) }}</h3><p>{{ t(r.text, lang) }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process" aria-labelledby="h-proc">
+  <div class="wrap">
+    <div class="sechead"><h2 class="h2 mask" id="h-proc">{{ ui('process_title', lang) }}</h2></div>
+    <div class="flow flow--proc" data-flow>
+      <svg class="flow-svg" aria-hidden="true"><path class="flow-base"/><path class="flow-line"/><circle class="flow-sig" r="5"/></svg>
+      <ol class="nodes" style="--cols:{{ C.process|length }}">
+        {% for s in C.process %}
+        <li class="node" style="--row:1;--col:{{ loop.index }}"><i>{{ s.n }}</i><b>{{ t(s.title, lang) }}</b><span>{{ t(s.text, lang) }}</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{# about #}
+<section class="sec" id="about" aria-labelledby="h-about">
+  <div class="wrap about">
+    <div>
+      <h2 class="h2 mask" id="h-about">{{ ui('about_title', lang) }}</h2>
+      <p class="summary reveal">{{ t(I.summary, lang) }}</p>
+      <dl class="facts reveal">
+        <div><dt>{{ ui('role_title', lang) }}</dt><dd>{{ role }}</dd></div>
+        <div><dt>{{ ui('status_title', lang) }}</dt><dd>{{ t(I.status, lang) }}</dd></div>
+        <div><dt>{{ ui('based_title', lang) }}</dt><dd>{{ t(I.based, lang) }}</dd></div>
+        <div><dt>{{ ui('languages_title', lang) }}</dt><dd>{{ t(I.languages, lang) }}</dd></div>
+        <div><dt>{{ ui('education_title', lang) }}</dt><dd>{{ t(I.education, lang)|replace(", Kyiv", "")|replace(", Kyjev", "") }}</dd></div>
+      </dl>
+    </div>
+    <div class="photo reveal"><picture>
+      <source type="image/avif" srcset="/assets/about-420.avif 420w, /assets/about-840.avif 840w" sizes="(max-width:760px) 90vw, 420px">
+      <source type="image/webp" srcset="/assets/about-420.webp 420w, /assets/about-840.webp 840w" sizes="(max-width:760px) 90vw, 420px">
+      <img src="/assets/about-420.webp" width="420" height="525" loading="lazy" decoding="async" alt="{{ ui('alt_about', lang) }}">
+    </picture></div>
+  </div>
+</section>
+
+<section class="sec" id="experience" aria-labelledby="h-xp">
+  <div class="wrap">
+    <div class="sechead"><h2 class="h2 mask" id="h-xp">{{ ui('experience_title', lang) }}</h2></div>
+    <ol class="xp">
+      {% for x in C.experience %}
+      <li class="reveal"><span class="xp-when">{{ t(x.when, lang) }}</span><b>{{ t(x.what, lang) }}</b><span>{{ t(x.where, lang) }}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="skills" aria-labelledby="h-sk">
+  <div class="wrap">
+    <div class="sechead"><h2 class="h2 mask" id="h-sk">{{ ui('skills_title', lang) }}</h2></div>
+    <dl class="sk">
+      {% for g in C.skills %}
+      <div class="reveal"><dt>{{ t(g.group, lang) }}</dt><dd>{{ g['items']|join(', ') }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="certs" aria-labelledby="h-certs">
+  <div class="wrap">
+    <div class="sechead"><h2 class="h2 mask" id="h-certs">{{ ui('certs_title', lang) }} <span>{{ t(C.certs.issuer, lang) }}</span></h2></div>
+    <ol class="certs">
+      {% for c in C.certs['items'] %}
+      <li class="reveal"><b>{{ c.name }}</b><span>{{ t(C.certs.issuer, lang) }}</span><a class="ver" href="{{ c.url }}" target="_blank" rel="noopener">{{ ui('verify', lang) }}<span class="sr">: {{ c.name }} ({{ ui('opens_new_tab', lang) }})</span> <i aria-hidden="true">↗</i></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faqw">
+    <h2 class="h2 mask" id="h-faq">{{ ui('faq_title', lang) }}</h2>
+    <div class="faq">
+      {% for f in C.faq %}
+      <div class="qa reveal">
+        <h3><button type="button" aria-expanded="false" aria-controls="qa-{{ loop.index }}" id="qb-{{ loop.index }}">{{ t(f.q, lang) }}<i aria-hidden="true"></i></button></h3>
+        <div class="qa-a" id="qa-{{ loop.index }}" role="region" aria-labelledby="qb-{{ loop.index }}"><div><p>{{ t(f.a, lang) }}</p></div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="contact" aria-labelledby="h-contact">
+  <div class="contact reveal">
+    <div class="hz" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 id="h-contact">{{ ui('contact_title', lang) }}</h2>
+    <p class="contact-l">{{ ui('contact_line', lang) }}</p>
+    <div class="mail">
+      <a class="mail-a" href="mailto:{{ I.email }}" id="mail">{{ I.email }}</a>
+      <button class="btn btn--main copy" type="button" data-copy="{{ I.email }}" data-label="{{ ui('copy_email', lang) }}" data-done="{{ ui('copied', lang) }}">{{ ui('copy_email', lang) }}</button>
+    </div>
+    <div class="btns">
+      <a class="btn" href="{{ I.links.telegram }}" target="_blank" rel="noopener">Telegram {{ M.ext() }}<span class="sr"> ({{ ui('opens_new_tab', lang) }})</span></a>
+      <a class="btn" href="{{ I.links.linkedin }}" target="_blank" rel="noopener">LinkedIn {{ M.ext() }}<span class="sr"> ({{ ui('opens_new_tab', lang) }})</span></a>
+      <a class="btn" href="{{ I.links.github }}" target="_blank" rel="noopener">GitHub {{ M.ext() }}<span class="sr"> ({{ ui('opens_new_tab', lang) }})</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

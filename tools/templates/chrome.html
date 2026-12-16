@@ -1,0 +1,13 @@
+{% macro header(over=False) %}
+<header class="top{% if not over %} top--page{% endif %}">
+  <a class="id" href="{{ home }}"><b>{{ name }}</b><span>{{ role }}</span></a>
+  <nav class="nav" aria-label="{{ ui('main_nav', lang) }}"><a href="{{ hp }}#work">{{ ui('nav_work', lang) }}</a><a href="{{ hp }}#testing">{{ ui('nav_testing', lang) }}</a><a href="{{ hp }}#about">{{ ui('nav_about', lang) }}</a><a href="{{ hp }}#contact">{{ ui('nav_contact', lang) }}</a></nav>
+  <div class="ctl">
+    {{ langsw() }}
+    <a class="pill pill-cta hdr-cta" href="{{ hp }}#contact">{{ t(C.hero.cta_contact, lang) }}</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mnav">{{ ui('menu', lang) }}</button>
+  </div>
+</header>
+{% endmacro %}
+{% macro langsw() %}<span class="lang" role="group" aria-label="{{ ui('lang_switch_label', lang) }}"><a href="{{ alt.en }}" hreflang="en" lang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>{{ ui('lang_en', lang) }}</a><a href="{{ alt.cs }}" hreflang="cs" lang="cs"{% if lang == 'cs' %} aria-current="true"{% endif %}>{{ ui('lang_cs', lang) }}</a></span>{% endmacro %}
+{% macro mtoggle() %}<button class="mtoggle" type="button" aria-pressed="false" data-on="{{ ui('pause_motion', lang) }}" data-off="{{ ui('play_motion', lang) }}"><i aria-hidden="true"></i><span>{{ ui('pause_motion', lang) }}</span></button>{% endmacro %}

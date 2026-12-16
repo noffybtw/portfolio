@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tests that lie - case study · Yaroslav Kostyk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Two green tests that missed two real bugs, rewritten so that each bug makes them fail.">
+<meta property="og:title" content="Tests that lie - case study · Yaroslav Kostyk">
+<meta property="og:description" content="Two green tests that missed two real bugs, rewritten so that each bug makes them fail.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yaroslav Kostyk">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://yaroslavkostyk.space/work/tests-that-lie/">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030c12">
+<link rel="canonical" href="https://yaroslavkostyk.space/work/tests-that-lie/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/work/tests-that-lie/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/work/tests-that-lie/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/work/tests-that-lie/">
+<link rel="alternate" type="text/markdown" href="/profile.md">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yaroslav Kostyk","item":"https://yaroslavkostyk.space/"},{"@type":"ListItem","position":2,"name":"All work","item":"https://yaroslavkostyk.space/#work"},{"@type":"ListItem","position":3,"name":"Tests that lie","item":"https://yaroslavkostyk.space/work/tests-that-lie/"}]}</script>
+<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=f97c1a66">
+<link rel="stylesheet" href="/vendor/lenis.css?v=e2d7eba5"><script>(function(d){d.classList.add('js');try{if(localStorage.getItem('motion')==='off')d.classList.add('motion-off')}catch(e){}})(document.documentElement)</script>
+<script src="/vendor/gsap.min.js?v=bf3fd8ec" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=5445d0e9" defer></script>
+<script src="/vendor/lenis.min.js?v=e4bb975a" defer></script>
+<script src="/js/main.js?v=dd4b0aae" defer></script>
+</head>
+<body class="p-case">
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="netbg" aria-hidden="true"></canvas>
+<header class="top top--page">
+  <a class="id" href="/"><b>Yaroslav Kostyk</b><span>AI Automation Developer</span></a>
+  <nav class="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#testing">How I test</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+  <div class="ctl">
+    <span class="lang" role="group" aria-label="Language"><a href="/work/tests-that-lie/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/cs/work/tests-that-lie/" hreflang="cs" lang="cs">CZ</a></span>
+    <a class="pill pill-cta hdr-cta" href="/#contact">Write to me</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="cs-page" style="--c:#2f3b57">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a><button class="mtoggle" type="button" aria-pressed="false" data-on="Pause motion" data-off="Play motion"><i aria-hidden="true"></i><span>Pause motion</span></button></nav>
+
+    <header class="cs-head">
+      <p class="cs-meta">JavaScript · 11/2026</p>
+      <h1 class="cs-title" style="view-transition-name:t-tests-that-lie">Tests that lie</h1>
+      <div class="cs-sub">
+        <p class="cs-kind">Mutation check · public code</p>
+        <p class="cs-tags"><span>Testing</span><span class="badges"><span class="badge badge--code">Public code</span></span></p>
+      </div>
+      <p class="cs-one">Two green tests that missed two real bugs, rewritten so that each bug makes them fail.</p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <div class="cs-hero stage s-hero s-tile" style="--c:#2f3b57">
+<span class="tile" aria-hidden="true">
+<span class="tile-flow"><span class="tf"><i></i><b>Old tests</b></span><span class="tf"><i></i><b>New tests</b></span><span class="tf"><i></i><b>Mutation script</b></span><span class="tf"><i></i><b>Verdict</b></span></span>
+</span>
+      <span class="light" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="wrap cs-body">
+    <section class="cs-sec cs-two" aria-label="Problem">
+<div class="reveal"><h2 class="cs-h mask">Problem</h2><p class="cs-p">Both tests passed while two real bugs were in the code.</p></div><div class="reveal"><h2 class="cs-h mask">What I built</h2><p class="cs-p">Full expected objects compared with toStrictEqual, a read-back from an in-memory store, and a mutation script that puts each bug back and runs both test suites.</p></div>    </section>
+
+    <section class="cs-sec" aria-labelledby="h-arch">
+      <h2 class="cs-h cs-h--big mask" id="h-arch">How it is built</h2>
+      <div class="flow" data-flow>
+        <svg class="flow-svg" aria-hidden="true"><path class="flow-base"/><path class="flow-line"/><circle class="flow-sig" r="5"/></svg>
+        <ol class="nodes" style="--cols:4">
+<li class="node" style="--row:1;--col:1"><i>01</i><b>Old tests</b><span>2 of 2 pass with either bug in place</span></li><li class="node" style="--row:1;--col:2"><i>02</i><b>New tests</b><span>Full expected objects with toStrictEqual and a read-back from an in-memory store</span></li><li class="node" style="--row:1;--col:3"><i>03</i><b>Mutation script</b><span>Puts each bug back and runs both test suites</span></li><li class="node" style="--row:1;--col:4"><i>04</i><b>Verdict</b><span>The new tests fail on each bug</span></li>        </ol>
+      </div>
+    </section>
+
+    <section class="cs-sec" aria-labelledby="h-dec">
+      <h2 class="cs-h cs-h--big mask" id="h-dec">My decisions</h2>
+      <ol class="decs">
+<li class="reveal"><i>01</i><h3>Compare whole objects</h3><p>The new tests compare full expected objects with toStrictEqual.</p></li><li class="reveal"><i>02</i><h3>Read back what was saved</h3><p>The tests read the result back from an in-memory store.</p></li>      </ol>
+    </section>
+  </div>
+
+  <section class="checks" aria-labelledby="h-chk">
+    <div class="wrap">
+      <div class="checks-in">
+        <h2 class="checks-h mask" id="h-chk">How I checked it</h2>
+        <ol class="chk">
+<li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><h3>Mutation check</h3><p>A script puts each bug back and runs both suites: with either bug, the old tests still pass 2 of 2 and the new tests fail.</p></div></li>        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap cs-body">
+    <section class="cs-sec" aria-labelledby="h-res">
+      <h2 class="cs-h cs-h--big mask" id="h-res">Result</h2>
+      <ul class="results"><li class="reveal"><b class="num num--long">2 of 2</b><span>old tests still pass with a bug in place</span></li></ul>
+    </section>
+
+    <section class="cs-sec cs-meta3" aria-label="Stack">
+<div class="reveal"><h2 class="cs-h">Stack</h2><ul class="stack"><li>JavaScript</li><li>Node.js</li><li>Vitest</li></ul></div><div class="reveal"><h2 class="cs-h">Proof</h2><ul class="proof"><li><a href="https://github.com/noffybtw/lying-tests-mutation-check" target="_blank" rel="noopener">Code on GitHub <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr"> (opens in a new tab)</span></a></li></ul></div>    </section>
+
+  </div>
+
+  <nav class="wrap pn" aria-label="All work">
+    <a class="pn-a pn-prev" href="/work/table-booking-agent/" rel="prev"><span class="pv" aria-hidden="true" style="--c:#26463d">
+<span class="tile" aria-hidden="true">
+<span class="tile-flow"><span class="tf"><i></i><b>Manager&#39;s message</b></span><span class="tf"><i></i><b>The agent</b></span><span class="tf"><i></i><b>Missing fact?</b></span><span class="tf"><i></i><b>Reply</b></span></span>
+</span></span><span class="pn-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous project</span><b>Table-booking agent</b><span class="pn-k">Telegram voice and text agent · public code</span></a>
+    <a class="pn-all" href="/#work">All work</a>
+    <a class="pn-a pn-next" href="/work/antifraud-study/" rel="next"><span class="pv" aria-hidden="true" style="--c:#363b63">
+<span class="tile" aria-hidden="true">
+<span class="tile-flow"><span class="tf"><i></i><b>Clean browser profile</b></span><span class="tf"><i></i><b>Visit</b></span><span class="tf"><i></i><b>Verdict decoding</b></span><span class="tf"><i></i><b>CSV log</b></span><span class="tf"><i></i><b>Report</b></span></span>
+</span></span><span class="pn-l">Next project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><b>Antifraud traffic study</b><span class="pn-k">Technical test task</span></a>
+  </nav>
+</article>
+</main>
+
+<div class="wrap">
+  <p class="sig" aria-hidden="true"><span>Yaroslav</span> <span>Kostyk</span></p>
+  <footer class="foot">
+    <p><b>© 2026 Yaroslav Kostyk</b> · Built with my own agents</p>
+    <p class="foot-r"><a class="ul" href="https://github.com/noffybtw/portfolio" target="_blank" rel="noopener">Source on GitHub<span class="sr"> (opens in a new tab)</span></a>
+    <button class="mtoggle" type="button" aria-pressed="false" data-on="Pause motion" data-off="Play motion"><i aria-hidden="true"></i><span>Pause motion</span></button></p>
+  </footer>
+</div>
+
+<nav class="spill" id="spill" aria-label="Main" inert>
+  <a class="sp-l" href="/#work">Work</a><a class="sp-l" href="/#testing">How I test</a><a class="sp-l" href="/#about">About</a><a class="sp-l" href="/#contact">Contact</a>
+  <button class="sp-menu menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+  <span class="lang" role="group" aria-label="Language"><a href="/work/tests-that-lie/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/cs/work/tests-that-lie/" hreflang="cs" lang="cs">CZ</a></span>
+  <a class="cta" href="/#contact">Write to me</a>
+</nav>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mnav-top"><span class="mnav-id">Yaroslav Kostyk</span><button type="button" data-close>Close</button></div>
+  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#testing">How I test</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+  <div class="mnav-b"><span class="lang" role="group" aria-label="Language"><a href="/work/tests-that-lie/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/cs/work/tests-that-lie/" hreflang="cs" lang="cs">CZ</a></span><a class="btn btn--main" href="/#contact">Write to me</a></div>
+</div>
+</body>
+</html>

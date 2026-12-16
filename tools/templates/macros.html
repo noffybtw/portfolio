@@ -1,0 +1,60 @@
+{% macro pic(img, alt, sizes, lazy=True, cls="") -%}
+<picture{% if cls %} class="{{ cls }}"{% endif %}>
+{% if img.avif %}<source type="image/avif" srcset="{{ img.avif }}" sizes="{{ sizes }}">{% endif %}
+{% if img.webp %}<source type="image/webp" srcset="{{ img.webp }}" sizes="{{ sizes }}">{% endif %}
+<img src="{{ img.src }}" width="{{ img.w }}" height="{{ img.h }}" alt="{{ alt }}"{% if lazy %} loading="lazy"{% endif %} decoding="async"></picture>
+{%- endmacro %}
+
+{% macro video(m, lang, controls=False, cls="", button=True) -%}
+{% if m.loop and not controls %}
+<span class="vwrap{% if cls %} {{ cls }}{% endif %}"><video class="loopv" muted playsinline loop preload="none" poster="{{ m.poster }}" width="{{ m.w }}" height="{{ m.h }}" aria-label="{{ m.alt }}"><source src="{{ m.src }}" type="video/mp4"></video>{% if button %}<button class="vbtn" type="button" aria-pressed="false" data-play="{{ ui('play', lang) }}" data-pause="{{ ui('pause', lang) }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg><span class="sr">{{ ui('play', lang) }}</span></button>{% endif %}</span>
+{% else %}
+<video class="fullv{% if cls %} {{ cls }}{% endif %}" controls playsinline preload="none" poster="{{ m.poster }}" width="{{ m.w }}" height="{{ m.h }}" aria-label="{{ m.alt }}"><source src="{{ m.src }}" type="video/mp4"></video>
+{% endif %}
+{%- endmacro %}
+
+{% macro island(p, lang) -%}
+<span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:{{ '#fff' if p.avatar else p.isl_av }}">{% if p.avatar %}<img src="{{ p.avatar.img.src }}" width="96" height="96" alt="" loading="lazy" decoding="async">{% elif p.isl_icon %}<svg viewBox="0 0 24 24">{{ p.isl_icon|safe }}</svg>{% else %}<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{% endif %}</span><span class="isl-t"><b>{{ p.name }}</b><em>{{ ui('now', lang) }}</em><span>{{ p.kind }}</span></span></span></span></span>
+{%- endmacro %}
+
+{# tile for projects without media: the project's own flow as a small diagram, or its key number #}
+{% macro tile(p, lang) -%}
+<span class="tile" aria-hidden="true">
+{% if p.flow %}
+<span class="tile-flow">{% for f in p.flow %}<span class="tf"><i></i><b>{{ f.title }}</b></span>{% endfor %}</span>
+{% elif p.results %}
+<span class="tile-num"><b>{{ p.results[0].value }}</b><span>{{ p.results[0].label }}</span></span>
+{% endif %}
+{% if p.nda %}<span class="tile-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>{{ ui('nda_badge', lang) }}</span>{% endif %}
+</span>
+{%- endmacro %}
+
+{# device mockups inside a stage: phones for tall screenshots, a window for wide ones, a tile when there is no media #}
+{% macro stage(p, lang, sizes_phone="(max-width:760px) 46vw, 300px", sizes_win="(max-width:760px) 80vw, 640px", lazy=True, big=False) -%}
+{% set th = p.look.thumb if p.media else "tile" %}
+<span class="stage s-{{ th }}{% if big %} stage--big{% endif %}" style="--c:{{ p.look.c }}">
+{% if th == "tile" %}
+{{ tile(p, lang) }}
+{% elif th == "window" %}
+{% set m = p.media[p.look.get("ti", 0)] %}
+<span class="win">{% if m.kind == "video" %}{{ video(m, lang, cls="win-v", button=False) }}{% else %}{{ pic(m.img, m.alt, sizes_win, lazy) }}{% endif %}</span>
+{% else %}
+{% set shown = p.media[:2] if th == "phones" else p.media[:1] %}
+{% for m in shown %}
+<span class="ph">{% if m.kind == "video" %}{{ video(m, lang, cls="ph-v", button=False) }}{% else %}{{ pic(m.img, m.alt, sizes_phone, lazy) }}{% endif %}{% if loop.first and p.look.get("island") %}{{ island(p, lang) }}{% endif %}</span>
+{% endfor %}
+{% endif %}
+<span class="light" aria-hidden="true"></span>
+</span>
+{%- endmacro %}
+
+{% macro badges(p, lang) -%}
+{% if p.nda or p.code %}<span class="badges">{% if p.nda %}<span class="badge badge--nda">{{ ui('nda_badge', lang) }}</span>{% endif %}{% if p.code %}<span class="badge badge--code">{{ ui('public_code', lang) }}</span>{% endif %}</span>{% endif %}
+{%- endmacro %}
+
+{% macro countnum(r) -%}
+{% if r.count %}<b class="num{% if r.value|length > 5 %} num--long{% endif %}" data-to="{{ r.count.to }}" data-dec="{{ r.count.dec }}" data-decsep="{{ r.count.decsep }}" data-group="{{ r.count.group }}" data-pre="{{ r.count.pre }}" data-suf="{{ r.count.suf }}" data-final="{{ r.value }}">{{ r.value }}</b>{% else %}<b class="num{% if r.value|length > 5 %} num--long{% endif %}">{{ r.value }}</b>{% endif %}
+{%- endmacro %}
+
+{% macro arrow() %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{% endmacro %}
+{% macro ext() %}<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>{% endmacro %}

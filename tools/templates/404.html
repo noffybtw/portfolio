@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="nf wrap">
+  <p class="nf-code" aria-hidden="true">404</p>
+  <h1 class="nf-h">{{ ui('notfound_title', 'en') }}</h1>
+  <p class="nf-p">{{ ui('notfound_text', 'en') }}</p>
+  <p class="nf-p nf-cs" lang="cs">{{ ui('notfound_title', 'cs') }}. {{ ui('notfound_text', 'cs') }}</p>
+  <p class="nf-b"><a class="btn btn--main" href="/">{{ ui('notfound_home', 'en') }}</a><a class="btn" href="/cs/" lang="cs">{{ ui('notfound_home', 'cs') }}</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% import "macros.html" as M %}
+{% import "chrome.html" as H with context %}
+{% set I = C.identity %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+{% if kind == "home" and lang == "en" %}<meta name="google-site-verification" content="{{ C.seo.google_site_verification }}">
+{% endif %}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{{ description }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="{{ 'article' if kind == 'case' else 'website' }}">
+<meta property="og:site_name" content="{{ name }}">
+<meta property="og:locale" content="{{ 'cs_CZ' if lang == 'cs' else 'en_US' }}">
+<meta property="og:url" content="{{ base }}{{ url }}">
+<meta property="og:image" content="{{ og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030c12">
+{% if kind != "404" %}
+<link rel="canonical" href="{{ base }}{{ url }}">
+<link rel="alternate" hreflang="en" href="{{ base }}{{ alt.en }}">
+<link rel="alternate" hreflang="cs" href="{{ base }}{{ alt.cs }}">
+<link rel="alternate" hreflang="x-default" href="{{ base }}{{ alt.en }}">
+{% else %}
+<meta name="robots" content="noindex">
+{% endif %}
+<link rel="alternate" type="text/markdown" href="/profile.md">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% block jsonld %}{% endblock %}
+<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+{% block preload %}{% endblock %}
+<link rel="stylesheet" href="{{ css }}">
+{% if kind != "404" %}<link rel="stylesheet" href="{{ lenis_css }}">{% endif %}
+<script>(function(d){d.classList.add('js');try{if(localStorage.getItem('motion')==='off')d.classList.add('motion-off')}catch(e){}})(document.documentElement)</script>
+{% if kind != "404" %}
+<script src="{{ gsap }}" defer></script>
+<script src="{{ st }}" defer></script>
+<script src="{{ lenis }}" defer></script>
+{% endif %}
+<script src="{{ js_main }}" defer></script>
+{% block scripts %}{% endblock %}
+</head>
+<body class="p-{{ kind }}">
+<a class="skip" href="#main">{{ ui('skip', lang) }}</a>
+<canvas class="netbg" aria-hidden="true"></canvas>
+{% block top %}{{ H.header() }}{% endblock %}
+
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+
+<div class="wrap">
+  <p class="sig" aria-hidden="true"><span>{{ first }}</span> <span>{{ last }}</span></p>
+  <footer class="foot">
+    <p><b>© 2026 {{ name }}</b> · {{ ui('footer_built', lang) }}</p>
+    <p class="foot-r"><a class="ul" href="{{ I.links.source }}" target="_blank" rel="noopener">{{ ui('footer_source', lang) }}<span class="sr"> ({{ ui('opens_new_tab', lang) }})</span></a>
+    {{ H.mtoggle() }}</p>
+  </footer>
+</div>
+
+{% if kind != "404" %}
+<nav class="spill" id="spill" aria-label="{{ ui('main_nav', lang) }}" inert>
+  <a class="sp-l" href="{{ hp }}#work">{{ ui('nav_work', lang) }}</a><a class="sp-l" href="{{ hp }}#testing">{{ ui('nav_testing', lang) }}</a><a class="sp-l" href="{{ hp }}#about">{{ ui('nav_about', lang) }}</a><a class="sp-l" href="{{ hp }}#contact">{{ ui('nav_contact', lang) }}</a>
+  <button class="sp-menu menu" type="button" aria-expanded="false" aria-controls="mnav">{{ ui('menu', lang) }}</button>
+  {{ H.langsw() }}
+  <a class="cta" href="{{ hp }}#contact">{{ t(C.hero.cta_contact, lang) }}</a>
+</nav>
+{% endif %}
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="{{ ui('menu', lang) }}" hidden>
+  <div class="mnav-top"><span class="mnav-id">{{ name }}</span><button type="button" data-close>{{ ui('close', lang) }}</button></div>
+  <nav aria-label="{{ ui('main_nav', lang) }}"><a href="{{ hp }}#work">{{ ui('nav_work', lang) }}</a><a href="{{ hp }}#testing">{{ ui('nav_testing', lang) }}</a><a href="{{ hp }}#about">{{ ui('nav_about', lang) }}</a><a href="{{ hp }}#contact">{{ ui('nav_contact', lang) }}</a></nav>
+  <div class="mnav-b">{{ H.langsw() }}<a class="btn btn--main" href="{{ hp }}#contact">{{ t(C.hero.cta_contact, lang) }}</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block jsonld %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":name,"item":base ~ home},
+ {"@type":"ListItem","position":2,"name":ui('all_work', lang),"item":base ~ home ~ "#work"},
+ {"@type":"ListItem","position":3,"name":p.name,"item":base ~ url}]}|tojson_compact|safe }}</script>
+{% endblock %}
+
+{% macro preview(q) -%}
+<span class="pv" aria-hidden="true" style="--c:{{ q.look.c }}">
+{% if q.hero and q.hero.kind == "image" %}<img src="{{ q.hero.img.small }}" alt="" loading="lazy" decoding="async" width="{{ q.hero.w }}" height="{{ q.hero.h }}" class="pv-{{ q.hero.orient }}">
+{% elif q.hero %}<img src="{{ q.hero.poster_webp or q.hero.poster }}" alt="" loading="lazy" decoding="async" width="{{ q.hero.w }}" height="{{ q.hero.h }}" class="pv-{{ q.hero.orient }}">
+{% else %}{{ M.tile(q, lang) }}{% endif %}
+</span>
+{%- endmacro %}
+
+{% block main %}
+<article class="cs-page" style="--c:{{ p.look.c }}">
+  <div class="wrap">
+    <nav class="crumb" aria-label="{{ ui('breadcrumb', lang) }}"><a href="{{ home }}#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>{{ ui('all_work', lang) }}</a>{{ H.mtoggle() }}</nav>
+
+    <header class="cs-head">
+      <p class="cs-meta">{{ p.meta }}</p>
+      <h1 class="cs-title" style="view-transition-name:t-{{ p.slug }}">{{ p.name }}</h1>
+      <div class="cs-sub">
+        <p class="cs-kind">{{ p.kind }}</p>
+        <p class="cs-tags">{% for l in p.tag_labels %}<span>{{ l }}</span>{% endfor %}{{ M.badges(p, lang) }}</p>
+      </div>
+      <p class="cs-one">{{ p.one_line }}</p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <div class="cs-hero stage s-hero{% if not p.hero %} s-tile{% endif %}" style="--c:{{ p.look.c }}">
+      {% set m = p.hero %}
+      {% if not m %}{{ M.tile(p, lang) }}
+      {% elif m.kind == "video" %}<span class="win win--hero">{{ M.video(m, lang) }}</span>
+      {% elif m.orient == "tall" %}<span class="ph ph--hero">{{ M.pic(m.img, m.alt, "(max-width:760px) 62vw, 300px", lazy=False) }}{% if p.look.get("island") %}{{ M.island(p, lang) }}{% endif %}</span>
+      {% else %}<span class="win win--hero">{{ M.pic(m.img, m.alt, "(max-width:760px) 90vw, 900px", lazy=False) }}</span>{% endif %}
+      <span class="light" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="wrap cs-body">
+    {% if p.problem or p.built %}
+    <section class="cs-sec cs-two" aria-label="{{ ui('sec_problem', lang) if p.problem else ui('sec_built', lang) }}">
+      {% if p.problem %}<div class="reveal"><h2 class="cs-h mask">{{ ui('sec_problem', lang) }}</h2><p class="cs-p">{{ p.problem }}</p></div>{% endif %}
+      {% if p.built %}<div class="reveal"><h2 class="cs-h mask">{{ ui('sec_built', lang) }}</h2><p class="cs-p">{{ p.built }}</p></div>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if p.flow %}
+    <section class="cs-sec" aria-labelledby="h-arch">
+      <h2 class="cs-h cs-h--big mask" id="h-arch">{{ ui('sec_architecture', lang) }}</h2>
+      <div class="flow" data-flow>
+        <svg class="flow-svg" aria-hidden="true"><path class="flow-base"/><path class="flow-line"/><circle class="flow-sig" r="5"/></svg>
+        <ol class="nodes" style="--cols:{{ p.flow_cols }}">
+          {% for f in p.flow %}<li class="node" style="--row:{{ f.row }};--col:{{ f.col }}"><i>{{ f.n }}</i><b>{{ f.title }}</b><span>{{ f.note }}</span></li>{% endfor %}
+        </ol>
+      </div>
+      {% if p.side %}<ul class="side">{% for s in p.side %}<li class="reveal">{{ s }}</li>{% endfor %}</ul>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if p.decisions %}
+    <section class="cs-sec" aria-labelledby="h-dec">
+      <h2 class="cs-h cs-h--big mask" id="h-dec">{{ ui('sec_decisions', lang) }}</h2>
+      <ol class="decs">
+        {% for d in p.decisions %}<li class="reveal"><i>{{ '%02d'|format(loop.index) }}</i><h3>{{ d.title }}</h3><p>{{ d.text }}</p></li>{% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+  </div>
+
+  {% if p.checks %}
+  <section class="checks" aria-labelledby="h-chk">
+    <div class="wrap">
+      <div class="checks-in">
+        <h2 class="checks-h mask" id="h-chk">{{ ui('sec_checks', lang) }}</h2>
+        <ol class="chk">
+          {% for c in p.checks %}<li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><h3>{{ c.title }}</h3><p>{{ c.text }}</p></div></li>{% endfor %}
+        </ol>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="wrap cs-body">
+    {% if p.results %}
+    <section class="cs-sec" aria-labelledby="h-res">
+      <h2 class="cs-h cs-h--big mask" id="h-res">{{ ui('sec_results', lang) }}</h2>
+      <ul class="results">{% for r in p.results %}<li class="reveal">{{ M.countnum(r) }}<span>{{ r.label }}</span></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if p.stack or p.links or p.private_note %}
+    <section class="cs-sec cs-meta3" aria-label="{{ ui('sec_stack', lang) }}">
+      {% if p.stack %}<div class="reveal"><h2 class="cs-h">{{ ui('sec_stack', lang) }}</h2><ul class="stack">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul></div>{% endif %}
+      {% if p.links %}<div class="reveal"><h2 class="cs-h">{{ ui('sec_proof', lang) }}</h2><ul class="proof">{% for l in p.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener"{% if l.ru %} hreflang="ru"{% endif %}>{{ l.label }} {{ M.ext() }}<span class="sr"> ({{ ui('opens_new_tab', lang) }})</span></a></li>{% endfor %}</ul></div>{% endif %}
+      {% if p.private_note %}<p class="pnote reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>{{ p.private_note }}</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if p.gallery %}
+    <section class="cs-sec" aria-labelledby="h-media">
+      <h2 class="cs-h cs-h--big mask" id="h-media">{{ ui('sec_media', lang) }}</h2>
+      <ul class="gallery">
+        {% for m in p.gallery %}
+        <li class="g-item g-{{ m.kind }} g-{{ m.orient }}">
+          <figure class="rise">
+            {% if m.kind == "video" %}<span class="win">{{ M.video(m, lang) }}</span>
+            {% elif m.orient == "tall" %}<span class="ph">{{ M.pic(m.img, m.alt, "(max-width:760px) 70vw, 300px") }}</span>
+            {% else %}<span class="win">{{ M.pic(m.img, m.alt, "(max-width:760px) 90vw, 680px") }}</span>{% endif %}
+            <figcaption>{{ m.alt }}</figcaption>
+          </figure>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  <nav class="wrap pn" aria-label="{{ ui('all_work', lang) }}">
+    <a class="pn-a pn-prev" href="{{ prev.url }}" rel="prev">{{ preview(prev) }}<span class="pn-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>{{ ui('prev', lang) }}</span><b>{{ prev.name }}</b><span class="pn-k">{{ prev.kind }}</span></a>
+    <a class="pn-all" href="{{ home }}#work">{{ ui('all_work', lang) }}</a>
+    <a class="pn-a pn-next" href="{{ next.url }}" rel="next">{{ preview(next) }}<span class="pn-l">{{ ui('next', lang) }}{{ M.arrow() }}</span><b>{{ next.name }}</b><span class="pn-k">{{ next.kind }}</span></a>
+  </nav>
+</article>
+{% endblock %}
