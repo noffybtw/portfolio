@@ -2,15 +2,21 @@
 
 Per page and width: HTTP status, console errors, failed requests, horizontal overflow, broken local links and srcs
 (HEAD each once), images without alt, images without width/height, duplicate ids, number of <h1>.
+A page that does not load (timeout, network error) gets one more try on a fresh page; failing twice is a problem
+and the run goes on. CHECK_NAV_MS = navigation timeout (default 30000), CHECK_SHARD=i/n = every n-th page from i.
 Last line: PAGES OK n/n or PAGES PROBLEMS <list>. Exit 1 on problems."""
-import re, sys, urllib.request, urllib.error
+import os, re, sys, urllib.request, urllib.error
 from urllib.parse import urljoin, urlparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Error as PWError
 
 base = sys.argv[1].rstrip("/")
 widths = [int(w) for w in (sys.argv[2] if len(sys.argv) > 2 else "1440,360").split(",")]
 sm = urllib.request.urlopen(base + "/sitemap.xml").read().decode()
 paths = sorted(set(urlparse(u).path for u in re.findall(r"<loc>([^<]+)</loc>", sm))) + ["/404.html"]
+if os.environ.get("CHECK_SHARD"):  # "i/n": every n-th page from i, to run n copies side by side
+    si, sn = map(int, os.environ["CHECK_SHARD"].split("/"))
+    paths = paths[si::sn]
+NAV_MS = int(os.environ.get("CHECK_NAV_MS", "30000"))
 head_cache = {}
 
 
@@ -50,15 +56,27 @@ with sync_playwright() as p:
     for w in widths:
         m = w < 700
         ctx = b.new_context(viewport={"width": w, "height": 844 if m else 900}, is_mobile=m, has_touch=m)
+        ctx.set_default_navigation_timeout(NAV_MS)
         for path in paths:
             total += 1
-            pg = ctx.new_page()
-            errs, failed = [], []
-            pg.on("console", lambda x: errs.append(x.text) if x.type == "error" else None)
-            pg.on("pageerror", lambda e: errs.append(str(e)))
-            pg.on("requestfailed", lambda r: failed.append(r.url + " " + (r.failure or "")))
-            pg.on("response", lambda r: failed.append(f"{r.url} {r.status}") if r.status >= 400 and not r.url.endswith("/404.html") else None)
-            resp = pg.goto(base + path, wait_until="networkidle")
+            load_err = ""
+            for attempt in (1, 2):
+                pg = ctx.new_page()
+                errs, failed = [], []
+                pg.on("console", lambda x: errs.append(x.text) if x.type == "error" else None)
+                pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.on("requestfailed", lambda r: failed.append(r.url + " " + (r.failure or "")))
+                pg.on("response", lambda r: failed.append(f"{r.url} {r.status}") if r.status >= 400 and not r.url.endswith("/404.html") else None)
+                try:
+                    resp = pg.goto(base + path, wait_until="networkidle")
+                    break
+                except PWError as e:
+                    load_err = str(e).splitlines()[0]
+                    pg.close()
+            else:
+                print(f"{w:>5} {path:<38} not loaded twice  <- {load_err}")
+                problems.append(f"{w}{path}: not loaded twice: {load_err}")
+                continue
             status = resp.status if resp else 0
             # scroll through so lazy media and observers run
             H = pg.evaluate("document.documentElement.scrollHeight")
@@ -92,6 +110,7 @@ with sync_playwright() as p:
             if r["dup"]: issues.append(f"dup-ids {r['dup'][:5]}")
             if r["h1"] != 1: issues.append(f"h1={r['h1']}")
             line = f"{w:>5} {path:<38} {status} err={len(errs)} fail={len(failed)} overflow={'yes' if r['sw'] > r['iw'] else 'no'} broken={len(broken)} noalt={len(r['noalt'])} nosize={len(r['nosize'])} dup={len(r['dup'])} h1={r['h1']}"
+            if attempt == 2: line += f" retry after: {load_err}"
             print(line + ("  <- " + "; ".join(issues) if issues else ""))
             if issues: problems.append(f"{w}{path}: " + "; ".join(issues))
             else: ok += 1
