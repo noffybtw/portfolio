@@ -4,40 +4,33 @@
 <meta charset="utf-8">
 <title>og</title>
 <style>
-@font-face{font-family:"Host Grotesk";src:url("../../site/fonts/host-grotesk-normal-300-800-latin.woff2") format("woff2");font-weight:300 800}
+@font-face{font-family:"Bricolage Grotesque";src:url("../../site/fonts/bricolage-grotesque-variable-latin.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"Bricolage Grotesque";src:url("../../site/fonts/bricolage-grotesque-variable-latin-ext.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;unicode-range:U+0100-02BA}
 @font-face{font-family:"Spline Sans Mono";src:url("../../site/fonts/spline-sans-mono-normal-300-700-latin.woff2") format("woff2");font-weight:300 700}
-html,body{margin:0;background:#050507}
-.og{width:1200px;height:630px;padding:14px;box-sizing:border-box}
-.frame{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#07080b;box-shadow:inset 0 0 0 1px #1c1f27;isolation:isolate}
-canvas{position:absolute;left:0;top:0;image-rendering:pixelated;z-index:-2}
-.shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(85% 85% at 0% 100%,rgba(5,5,7,.95) 0%,rgba(5,5,7,.82) 40%,rgba(5,5,7,0) 78%)}
-.top{position:absolute;left:44px;top:40px;display:flex;align-items:center;gap:14px;font:500 22px "Host Grotesk";color:#f1f2f6;letter-spacing:-.01em}
-.top img{width:44px;height:44px;border-radius:50%}
-.copy{position:absolute;left:48px;bottom:48px}
-.eyebrow{font:400 17px "Spline Sans Mono";letter-spacing:.06em;text-transform:uppercase;color:#b4b8c4}
-h1{margin:18px 0 0;font:500 92px/.95 "Host Grotesk";letter-spacing:-.04em;color:#f1f2f6}
-.num{margin-top:30px;display:flex;align-items:baseline;gap:18px;font:500 21px "Spline Sans Mono";text-transform:uppercase;letter-spacing:.05em;color:#f1f2f6}
-.num b{font-weight:500;font-size:64px;letter-spacing:-.04em;color:#8d99ff;line-height:1}
-.url{font:400 16px "Spline Sans Mono";letter-spacing:.06em;color:#b4b8c4;padding:8px 14px;border-radius:999px;background:rgba(5,5,7,.8);border:1px solid #1c1f27}
+@font-face{font-family:"Spline Sans Mono";src:url("../../site/fonts/spline-sans-mono-normal-300-700-latin-ext.woff2") format("woff2");font-weight:300 700;unicode-range:U+0100-02BA}
+html,body{margin:0;background:#06070a}
+.hero{position:relative;width:1200px;height:630px;overflow:hidden;isolation:isolate;background:#06070a}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+.top{position:absolute;left:64px;top:54px;display:flex;align-items:center;gap:16px;font:400 18px "Spline Sans Mono";color:#b7bbc7}
+.top img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 1px #2b2f3b}
+.top b{font:600 24px "Bricolage Grotesque";font-stretch:90%;letter-spacing:-.02em;color:#f2f3f7}
+.copy{position:absolute;left:64px;bottom:60px;right:64px}
+h1{margin:0;font:650 118px/.9 "Bricolage Grotesque";font-stretch:80%;letter-spacing:-.048em;color:#f2f3f7}
+h1 span{display:block;color:#8f94a3;font-size:64px;letter-spacing:-.035em;margin-top:14px}
+.num{margin-top:40px;display:flex;align-items:baseline;gap:20px;font:400 22px "Spline Sans Mono";color:#f2f3f7;padding-top:26px;border-top:1px solid #1d2029}
+.num b{font:650 76px/1 "Bricolage Grotesque";font-stretch:80%;letter-spacing:-.04em;color:#8d99ff}
+.url{margin-left:auto;font-size:17px;color:#8f94a3}
 </style>
 </head>
 <body>
-<div class="og">
-  <div class="frame" id="frame">
-    <canvas id="og-field"></canvas>
-    <div class="shade"></div>
-    <div class="top"><img src="../../site/assets/avatar.svg" alt=""><span class="url">yaroslavkostyk.space</span></div>
-    <div class="copy">
-      <p class="eyebrow">AI Automation Developer · Czech Republic</p>
-      <h1>Yaroslav Kostyk</h1>
-      <p class="num"><b>14</b>AI agents in daily use</p>
-    </div>
+<div class="hero" id="hero">
+  <canvas id="field"></canvas>
+  <div class="top"><img src="../../site/assets/avatar-144.webp" alt=""><b id="t-name"></b></div>
+  <div class="copy">
+    <h1 id="t-big"></h1>
+    <p class="num"><b>14</b><span id="t-num"></span><span class="url">yaroslavkostyk.space</span></p>
   </div>
 </div>
-<script src="../../site/js/hero.js"></script>
-<script>
-  window.SignalField.renderStill(document.getElementById('og-field'), { cell: 5, time: 14, host: document.getElementById('frame'), bandShift: 0.02 });
-  window.ogReady = true;
-</script>
+<script src="../../site/js/field.js"></script>
 </body>
 </html>

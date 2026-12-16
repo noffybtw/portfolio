@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% import "macros.html" as M with context %}
+{% block main %}
+{% set ms = p.media | rejectattr('role', 'defined') | list %}
+<article class="case" data-slug="{{ p.slug }}">
+  <div class="wrap">
+    <nav class="crumb mono" aria-label="{{ ui.all_work }}">
+      <a href="{{ page_url(lang) }}#work"><span aria-hidden="true">←</span> {{ ui.all_work }}</a>
+      <span class="crumb-i" aria-hidden="true">{{ '%02d' % (idx + 1) }} / {{ '%02d' % (projects | length) }}</span>
+    </nav>
+    <header class="case-hd">
+      <p class="case-k mono">{{ ui.case_label }}</p>
+      <h1 class="two case-h"><span class="ln"><span class="li" style="view-transition-name:vt-{{ p.slug }}">{{ T(p.name, lang) }}</span></span> <span class="ln ln-mute"><span class="li">{{ T(p.kind, lang) }}</span></span></h1>
+      <div class="case-meta mono">
+        <span>{{ T(p.meta, lang) }}</span>
+        <span class="row-tags">{% for t in p.tags %}<span class="tg">{{ tag_label(t, lang) }}</span>{% endfor %}{{ M.badges(p, ui) }}</span>
+      </div>
+      <p class="case-one">{{ T(p.one_line, lang) }}</p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <div class="case-hero{% if ms %} ch-{{ media_kind(ms[0]) }}{% else %} ch-tile{% endif %}">
+      {% if ms %}
+        {% set m = ms[0] %}
+        {% if m.kind == 'video' %}{{ M.video(m, lang, ui) }}
+        {% else %}<div class="ch-stage">{{ M.still(m, lang, sizes=('340px' if media_kind(m) == 'phone' else '(max-width: 700px) 92vw, 1200px'), lazy=False) }}</div>
+        {% endif %}
+      {% else %}
+        {{ M.tile(p, lang, ui, big=True) }}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="wrap case-body">
+    {% if T(p.problem, lang) or T(p.built, lang) %}
+    <div class="pb">
+      {% if T(p.problem, lang) %}
+      <section class="cs-sec" aria-labelledby="s-problem">
+        {{ M.label(secs.problem, ui.sec_problem) }}
+        <h2 class="vh" id="s-problem">{{ ui.sec_problem }}</h2>
+        <p class="pb-p pb-big">{{ T(p.problem, lang) }}</p>
+      </section>
+      {% endif %}
+      {% if T(p.built, lang) %}
+      <section class="cs-sec" aria-labelledby="s-built">
+        {{ M.label(secs.built, ui.sec_built) }}
+        <h2 class="vh" id="s-built">{{ ui.sec_built }}</h2>
+        <p class="pb-p">{{ T(p.built, lang) }}</p>
+      </section>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if p.flow %}
+    <section class="cs-sec flow-sec" aria-labelledby="s-flow">
+      {{ M.label(secs.flow, ui.sec_architecture) }}
+      <h2 class="cs-h" id="s-flow">{{ ui.sec_architecture }}</h2>
+      <div class="flow" data-flow style="--n:{{ p.flow | length }}">
+        <svg class="flow-svg" aria-hidden="true"><path class="flow-base"></path><path class="flow-draw"></path><circle class="flow-dot" r="5"></circle></svg>
+        <ol class="flow-l">
+          {% for n in p.flow %}
+          {% set r = (loop.index0 // 3) %}
+          {% set c = (loop.index0 % 3) if r % 2 == 0 else (2 - loop.index0 % 3) %}
+          <li class="node" style="--r:{{ r + 1 }};--c:{{ c + 1 }}">
+            <span class="node-n mono">{{ '%02d' % loop.index }}</span>
+            <span class="node-t">{{ T(n.title, lang) }}</span>
+            <span class="node-p">{{ T(n.note, lang) }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% if p.side %}
+      <ul class="side">
+        {% for s in p.side %}<li><span class="side-m mono" aria-hidden="true">+</span>{{ T(s, lang) }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if p.decisions %}
+    <section class="cs-sec" aria-labelledby="s-dec">
+      {{ M.label(secs.decisions, ui.sec_decisions) }}
+      <h2 class="cs-h" id="s-dec">{{ ui.sec_decisions }}</h2>
+      <ol class="decs">
+        {% for d in p.decisions %}
+        <li class="dec rv"><span class="dec-n mono">{{ '%02d' % loop.index }}</span><h3 class="dec-h">{{ T(d.title, lang) }}</h3><p class="dec-p">{{ T(d.text, lang) }}</p></li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% if p.checks %}
+    <section class="cs-sec checks-sec" aria-labelledby="s-checks">
+      {{ M.label(secs.checks, ui.sec_checks) }}
+      <h2 class="cs-h cs-h-big" id="s-checks">{{ ui.sec_checks }}</h2>
+      <div class="checks" data-checks>
+        <div class="checks-bar mono" aria-hidden="true"><span class="term-dots"><i></i><i></i><i></i></span><span>{{ ui.sec_checks }}</span></div>
+        <ol class="checks-l mono">
+          {% for c in p.checks %}
+          <li class="ck"><span class="ck-m" aria-hidden="true">✓</span><span class="ck-b"><span class="ck-h">{{ T(c.title, lang) }}</span><span class="ck-p">{{ T(c.text, lang) }}</span></span></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if p.results %}
+    <section class="cs-sec" aria-labelledby="s-res">
+      {{ M.label(secs.results, ui.sec_results) }}
+      <h2 class="vh" id="s-res">{{ ui.sec_results }}</h2>
+      <ul class="res res-{{ p.results | length }}">
+        {% for r in p.results %}
+        <li class="rv"><span class="res-v" data-count>{{ val(r, lang) }}</span><span class="res-l">{{ T(r.label, lang) }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if p.stack or p.links or (p.private_note is defined and T(p.private_note, lang)) %}
+    <section class="cs-sec sp" aria-labelledby="s-stack">
+      {{ M.label(secs.stack, ui.sec_stack) }}
+      <h2 class="vh" id="s-stack">{{ ui.sec_stack }}</h2>
+      <div class="sp-g">
+        <ul class="chips-s chips-l">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul>
+        {% if p.links %}
+        <div class="proof">
+          <h3 class="sub-h mono">{{ ui.sec_proof }}</h3>
+          <ul class="proof-l">{% for l in p.links %}<li>{{ M.ext(l.url, T(l.label, lang), ui, 'proof-a') }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+      </div>
+      {% if p.private_note is defined and T(p.private_note, lang) %}<p class="note">{{ T(p.private_note, lang) }}</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if ms | length > 1 %}
+    <section class="cs-sec" aria-labelledby="s-media">
+      {{ M.label(secs.media, ui.sec_media) }}
+      <h2 class="cs-h" id="s-media">{{ ui.sec_media }}</h2>
+      <div class="gal">
+        {% for m in ms[1:] %}
+        <div class="gal-i gal-{{ media_kind(m) }}" style="--w:{{ (m.w * 0.6) | int }}px">{{ M.media(m, lang, ui, sizes=('300px' if media_kind(m) == 'phone' else '(max-width: 700px) 92vw, 640px')) }}<p class="gal-c">{{ T(m.alt, lang) }}</p></div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <nav class="pn" aria-label="{{ ui.all_work }}">
+    <div class="wrap pn-g">
+      {% for q, lab, cls in [(prv, ui.prev, 'pn-prev'), (nxt, ui.next, 'pn-next')] %}
+      <a class="pn-a {{ cls }}" href="{{ page_url(lang, q.slug) }}">
+        <span class="pn-l mono">{{ '←' if cls == 'pn-prev' else '' }} {{ lab }} {{ '→' if cls == 'pn-next' else '' }}</span>
+        <span class="two pn-h"><span class="ln"><span class="li">{{ T(q.name, lang) }}</span></span> <span class="ln ln-mute"><span class="li">{{ T(q.kind, lang) }}</span></span></span>
+        <span class="pn-th" aria-hidden="true">{{ M.thumb(q, lang, ui, '240px') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="wrap pn-all"><a class="btn btn-g" href="{{ page_url(lang) }}#work">{{ ui.back }}</a></div>
+  </nav>
+</article>
+{% endblock %}

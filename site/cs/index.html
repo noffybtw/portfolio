@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="cs" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaroslav Kostyk - AI Automation Developer</title>
+<meta name="description" content="AI Automation Developer. Stavím LLM agenty pro skutečnou práci: 14 jich běží každý den na mém vlastním serveru. Rozšíření pro Chrome s více než 2 000 instalacemi, automatizace dokumentů s více než 160 dokumenty.">
+<meta name="theme-color" content="#06070a">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yaroslavkostyk.space/cs/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/">
+<link rel="alternate" type="text/markdown" href="/profile.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jaroslav Kostyk - AI Automation Developer">
+<meta property="og:description" content="AI Automation Developer. Stavím LLM agenty pro skutečnou práci: 14 jich běží každý den na mém vlastním serveru. Rozšíření pro Chrome s více než 2 000 instalacemi, automatizace dokumentů s více než 160 dokumenty.">
+<meta property="og:url" content="https://yaroslavkostyk.space/cs/">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-cs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jaroslav Kostyk - AI Automation Developer">
+<meta name="twitter:description" content="AI Automation Developer. Stavím LLM agenty pro skutečnou práci: 14 jich běží každý den na mém vlastním serveru. Rozšíření pro Chrome s více než 2 000 instalacemi, automatizace dokumentů s více než 160 dokumenty.">
+<meta name="twitter:image" content="https://yaroslavkostyk.space/assets/og-cs.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bricolage-grotesque-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/host-grotesk-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=d1247c7b87">
+<script>document.documentElement.className='js';try{if(localStorage.getItem('motion')==='off')document.documentElement.classList.add('still')}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yaroslavkostyk.space/#website","url":"https://yaroslavkostyk.space/cs/","name":"Jaroslav Kostyk","inLanguage":"cs"},{"@type":"Person","@id":"https://yaroslavkostyk.space/#person","name":"Jaroslav Kostyk","url":"https://yaroslavkostyk.space/","jobTitle":"AI Automation Developer","email":"mailto:yarick2021k@gmail.com","knowsLanguage":["uk","ru","en","cs"],"sameAs":["https://www.linkedin.com/in/yaroslav-kostyk-73773b310/","https://github.com/noffybtw","https://t.me/noffybtw"]}]}</script>
+<script src="/js/main.js?v=69574a4920" defer></script>
+<script src="/js/field.js?v=96186079ee" defer></script>
+</head>
+<body class="p-home">
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="hdr-id" href="/cs/" aria-label="Jaroslav Kostyk · Úvod">
+      <picture><source type="image/avif" srcset="/assets/avatar-72.avif"><img src="/assets/avatar-72.webp" width="36" height="36" alt="" class="av"></picture>
+      <span class="hdr-name">Jaroslav Kostyk</span>
+    </a>
+    <nav class="hdr-nav" aria-label="Menu">
+      <a href="/cs/#work">Práce</a>
+      <a href="/cs/#testing">Jak testuji</a>
+      <a href="/cs/#about">O mně</a>
+      <a href="/cs/#contact">Kontakt</a>
+    </nav>
+    <div class="hdr-ctl">
+      <div class="lang mono" role="group" aria-label="Jazyk">
+        <a href="/" hreflang="en" lang="en">EN</a><span class="sep" aria-hidden="true">|</span><span aria-current="true" lang="cs">CZ</span>
+      </div>
+      <a class="btn btn-s hdr-cta" href="/cs/#contact">Napište mi</a>
+      <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="sheet" data-close="Zavřít">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <nav class="sheet-nav" aria-label="Menu">
+    <a href="/cs/#work">Práce</a>
+    <a href="/cs/#testing">Jak testuji</a>
+    <a href="/cs/#about">O mně</a>
+    <a href="/cs/#contact">Kontakt</a>
+  </nav>
+  <div class="sheet-foot mono">
+    <a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a>
+    <span>Česko · SEČ</span>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <canvas id="field" class="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="hero-k mono"><span>AI Automation Developer</span><span class="dot-sep" aria-hidden="true">·</span><span>LLM agenti, Python, evaluace</span></p>
+    <h1 class="two hero-h" id="hero-h"><span class="ln"><span class="li">Agenti, kteří</span></span> <span class="ln ln-mute"><span class="li">opravdu pracují.</span></span></h1>
+    <div class="hero-row">
+      <div class="hero-copy">
+        <p class="lead">Navrhuji LLM agenty a automatizace, testuji je a hlídám jejich náklady. 14 z nich běží každý den na mém vlastním serveru.</p>
+        <div class="ctas">
+          <a class="btn btn-p" data-magnet href="#work">Ukázky práce <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-g" href="#contact">Napište mi</a>
+        </div>
+      </div>
+      <aside class="idcard" aria-label="Status">
+        <picture><source type="image/avif" srcset="/assets/avatar-144.avif"><img class="av" src="/assets/avatar-144.webp" width="72" height="72" alt=""></picture>
+        <div class="idcard-t">
+          <p class="idcard-name">Jaroslav Kostyk</p>
+          <p class="idcard-role mono">AI Automation Developer</p>
+          <p class="idcard-status"><span class="live" aria-hidden="true"></span>Hledám práci na plný úvazek na dálku · mohu nastoupit hned</p>
+          <p class="idcard-clock mono"><span>Česko · SEČ</span> <time class="clock" data-clock aria-label="Místní čas">--:--</time></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <ul class="mq-set mono">
+<li>Claude Code</li><li>OpenAI API</li><li>Gemini</li><li>MCP</li><li>tool use</li><li>prompt engineering</li><li>Whisper</li><li>multi-agent orchestration</li><li>regression eval cases</li><li>rule-based scoring</li><li>human-in-the-loop</li><li>cost tracking</li><li>Python</li><li>JavaScript</li><li>Bash</li><li>PowerShell</li><li>SQL</li><li>asyncio</li>      </ul>
+      <ul class="mq-set mono">
+<li>Claude Code</li><li>OpenAI API</li><li>Gemini</li><li>MCP</li><li>tool use</li><li>prompt engineering</li><li>Whisper</li><li>multi-agent orchestration</li><li>regression eval cases</li><li>rule-based scoring</li><li>human-in-the-loop</li><li>cost tracking</li><li>Python</li><li>JavaScript</li><li>Bash</li><li>PowerShell</li><li>SQL</li><li>asyncio</li>      </ul>
+    </div>
+  </div>
+  <button class="motion-btn hero-motion mono" type="button" aria-pressed="false" data-on="Vypnout animace" data-off="Zapnout animace">Vypnout animace</button>
+</section>
+
+<section class="stats" aria-labelledby="stats-h">
+  <div class="wrap">
+    <h2 class="label mono" id="stats-h" data-decode><span class="label-t">V číslech</span></h2>
+    <ul class="stat-grid">
+      <li class="stat rv">
+        <span class="stat-v" data-count>14</span>
+        <span class="stat-l">AI agentů v každodenním provozu na mém vlastním Linux serveru</span>
+        <span class="stat-s mono">zdroj: openclaw.json</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>160+</span>
+        <span class="stat-l">vytvořených dokumentů pro personální agenturu od 09/2026</span>
+        <span class="stat-s mono">zdroj: deník dokumentů</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>2 000+</span>
+        <span class="stat-l">instalací mého rozšíření pro Chrome</span>
+        <span class="stat-s mono">zdroj: Chrome Web Store</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>4,8</span>
+        <span class="stat-l">průměrné hodnocení rozšíření ze 13 hodnocení</span>
+        <span class="stat-s mono">zdroj: Chrome Web Store</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>64</span>
+        <span class="stat-l">regresních případů pro 10 agentů</span>
+        <span class="stat-s mono">zdroj: sada evalů</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>33 + 44</span>
+        <span class="stat-l">plánovaných úloh agentů + systémových úloh</span>
+        <span class="stat-s mono">zdroj: openclaw cron · crontab</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec work" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <p class="label mono" data-decode><span class="label-n">/01</span> <span class="label-t">Práce</span></p>
+
+    <div class="sec-head">
+      <h2 class="two sec-h"><span class="ln"><span class="li">Práce</span></span></h2>
+
+      <p class="sec-lead">Každý projekt je skutečný. Otevřete ho a uvidíte, jak je postavený, jaká rozhodnutí za ním stojí a jak byl ověřen.</p>
+    </div>
+    <div class="chapters">
+      <article class="chap rv">
+        <a class="chap-media" href="/cs/work/nick/" tabindex="-1" aria-hidden="true">
+          <div class="chap-stage"><div class="th th-phone" style="--ar:600/1298"><picture><source type="image/avif" srcset="/assets/assistant-300.avif 300w, /assets/assistant-600.avif 600w" sizes="280px"><source type="image/webp" srcset="/assets/assistant-300.webp 300w, /assets/assistant-600.webp 600w" sizes="280px"><img src="/assets/assistant-600.webp" width="600" height="1298" alt="" loading="lazy" decoding="async"></picture></div></div>
+        </a>
+        <div class="chap-t">
+          <p class="chap-k mono"><span>Vybrané · 01/03</span><span>Vlastní produkt · v každodenním provozu · 2026</span></p>
+          <h3 class="two chap-h"><a href="/cs/work/nick/"><span class="ln"><span class="li">nick!</span></span> <span class="ln ln-mute"><span class="li">Multiagentní systém pro každodenní provoz</span></span></a></h3>
+          <p class="chap-one">14 AI agentů na mém vlastním Linux serveru přes Telegram obstarává moji každodenní práci: kód, weby, leady, dokumenty, video a finance.</p>
+          <ul class="chap-res">
+            <li><span class="cr-v" data-count>14</span><span class="cr-l">AI agentů v každodenním provozu</span></li>
+            <li><span class="cr-v" data-count>33</span><span class="cr-l">plánovaných úloh agentů</span></li>
+            <li><span class="cr-v" data-count>44</span><span class="cr-l">systémových úloh</span></li>
+          </ul>
+          <a class="btn btn-p" data-magnet href="/cs/work/nick/">Otevřít studii <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="chap rv">
+        <a class="chap-media" href="/cs/work/subtitle-translator/" tabindex="-1" aria-hidden="true">
+          <div class="th th-vid" style="--ar:960/540"><video muted playsinline loop preload="none" poster="/media/st-loop-960.jpg" width="960" height="540" data-auto><source src="/media/st-loop-960.mp4" type="video/mp4"></video></div>
+        </a>
+        <div class="chap-t">
+          <p class="chap-k mono"><span>Vybrané · 02/03</span><span>Vlastní produkt · 09/2026 - dosud</span></p>
+          <h3 class="two chap-h"><a href="/cs/work/subtitle-translator/"><span class="ln"><span class="li">Subtitle Translator</span></span> <span class="ln ln-mute"><span class="li">Rozšíření pro Chrome · Chrome Web Store</span></span></a></h3>
+          <p class="chap-one">Najeďte myší na slovo v titulcích videa a překlad vznikne přímo ve vašem zařízení.</p>
+          <ul class="chap-res">
+            <li><span class="cr-v" data-count>2 000+</span><span class="cr-l">instalací</span></li>
+            <li><span class="cr-v" data-count>4,8</span><span class="cr-l">průměr ze 13 hodnocení</span></li>
+            <li><span class="cr-v" data-count>60</span><span class="cr-l">testovacích souborů</span></li>
+          </ul>
+          <a class="btn btn-p" data-magnet href="/cs/work/subtitle-translator/">Otevřít studii <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="chap rv">
+        <a class="chap-media" href="/cs/work/documents/" tabindex="-1" aria-hidden="true">
+          <div class="chap-stage"><div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/docs-220.avif 220w, /assets/docs-440.avif 440w" sizes="280px"><source type="image/webp" srcset="/assets/docs-220.webp 220w, /assets/docs-440.webp 440w" sizes="280px"><img src="/assets/docs-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div></div>
+        </a>
+        <div class="chap-t">
+          <p class="chap-k mono"><span>Vybrané · 03/03</span><span>Spolupráce na částečný úvazek · 09/2026 - dosud</span></p>
+          <h3 class="two chap-h"><a href="/cs/work/documents/"><span class="ln"><span class="li">Automatizace dokumentů</span></span> <span class="ln ln-mute"><span class="li">Personální agentura · Ukrajina → Nizozemsko</span></span></a></h3>
+          <p class="chap-one">Smlouvy a potvrzení za 2-3 minuty místo zhruba hodiny; k elektronickému podpisu odcházejí automaticky.</p>
+          <ul class="chap-res">
+            <li><span class="cr-v" data-count>160+</span><span class="cr-l">dokumentů od 09/2026</span></li>
+            <li><span class="cr-v" data-count>99</span><span class="cr-l">smluv</span></li>
+            <li><span class="cr-v" data-count>64</span><span class="cr-l">potvrzení</span></li>
+          </ul>
+          <a class="btn btn-p" data-magnet href="/cs/work/documents/">Otevřít studii <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="idx" id="index">
+      <div class="idx-head">
+        <h3 class="idx-h mono">Všechny projekty <span class="idx-total">13</span></h3>
+        <div class="chips" role="group" aria-label="Filtr projektů">
+          <button class="chip mono" type="button" data-tag="all" aria-pressed="true">Vše <span class="chip-c">13</span></button>
+          <button class="chip mono" type="button" data-tag="agents" aria-pressed="false">AI agenti <span class="chip-c">6</span></button>
+          <button class="chip mono" type="button" data-tag="products" aria-pressed="false">Vlastní produkty <span class="chip-c">5</span></button>
+          <button class="chip mono" type="button" data-tag="client" aria-pressed="false">Zakázky a testovací zadání <span class="chip-c">4</span></button>
+          <button class="chip mono" type="button" data-tag="testing" aria-pressed="false">Testování <span class="chip-c">4</span></button>
+          <button class="chip mono" type="button" data-tag="bots" aria-pressed="false">Boti a nástroje <span class="chip-c">4</span></button>
+          <button class="chip mono" type="button" data-tag="web" aria-pressed="false">Web <span class="chip-c">2</span></button>
+        </div>
+        <p class="vh" id="idx-live" aria-live="polite" data-one="projekt" data-few="projekty" data-many="projektů"></p>
+      </div>
+      <ol class="rows" id="rows">
+        <li class="row" data-tags="agents products" data-slug="nick">
+          <a class="row-a" href="/cs/work/nick/">
+            <span class="row-n mono">01</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-nick">nick!</span>
+              <span class="row-one">14 AI agentů na mém vlastním Linux serveru přes Telegram obstarává moji každodenní práci: kód, weby, leady, dokumenty, video a finance.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Multiagentní systém pro každodenní provoz</span>
+              <span class="row-tags"><span class="tg">AI agenti</span><span class="tg">Vlastní produkty</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:600/1298"><picture><source type="image/avif" srcset="/assets/assistant-300.avif 300w, /assets/assistant-600.avif 600w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/assistant-300.webp 300w, /assets/assistant-600.webp 600w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/assistant-600.webp" width="600" height="1298" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="products" data-slug="subtitle-translator">
+          <a class="row-a" href="/cs/work/subtitle-translator/">
+            <span class="row-n mono">02</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-subtitle-translator">Subtitle Translator</span>
+              <span class="row-one">Najeďte myší na slovo v titulcích videa a překlad vznikne přímo ve vašem zařízení.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Rozšíření pro Chrome · Chrome Web Store</span>
+              <span class="row-tags"><span class="tg">Vlastní produkty</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-vid" style="--ar:960/540"><video muted playsinline loop preload="none" poster="/media/st-loop-960.jpg" width="960" height="540" aria-hidden="true" data-auto data-thumb><source src="/media/st-loop-960.mp4" type="video/mp4"></video></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="client agents" data-slug="documents">
+          <a class="row-a" href="/cs/work/documents/">
+            <span class="row-n mono">03</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-documents">Automatizace dokumentů</span>
+              <span class="row-one">Smlouvy a potvrzení za 2-3 minuty místo zhruba hodiny; k elektronickému podpisu odcházejí automaticky.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Personální agentura · Ukrajina → Nizozemsko</span>
+              <span class="row-tags"><span class="tg">Zakázky a testovací zadání</span><span class="tg">AI agenti</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/docs-220.avif 220w, /assets/docs-440.avif 440w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/docs-220.webp 220w, /assets/docs-440.webp 440w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/docs-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="client agents testing" data-slug="telegram-assistant">
+          <a class="row-a" href="/cs/work/telegram-assistant/">
+            <span class="row-n mono">04</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-telegram-assistant">Telegram AI asistent</span>
+              <span class="row-one">Asistent pro příchozí zprávy v Telegram Business. Detaily jsou pod NDA, způsob testování ne.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Soukromý klient, přes AI agenturu · pod NDA</span>
+              <span class="row-tags"><span class="tg">Zakázky a testovací zadání</span><span class="tg">AI agenti</span><span class="tg">Testování</span><span class="badge mono">Pod NDA</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <div class="tile-type">
+<span class="tile-nda mono">NDA</span><span class="tile-num">52</span><span class="tile-lab mono">akceptačních scénářů</span>
+  </div>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="agents testing bots" data-slug="table-booking-agent">
+          <a class="row-a" href="/cs/work/table-booking-agent/">
+            <span class="row-n mono">05</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-table-booking-agent">Agent pro rezervaci stolu</span>
+              <span class="row-one">Agent v Telegramu, který rezervuje stůl v restauraci: se skutečným manažerem mluví hlasem i textem.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Hlasový a textový agent v Telegramu · veřejný kód</span>
+              <span class="row-tags"><span class="tg">AI agenti</span><span class="tg">Testování</span><span class="tg">Boti a nástroje</span><span class="badge badge-code mono">Veřejný kód</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Zpráva manažera</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Agent</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Chybí údaj?</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Odpověď</span></li>
+  </ol>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="testing" data-slug="tests-that-lie">
+          <a class="row-a" href="/cs/work/tests-that-lie/">
+            <span class="row-n mono">06</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-tests-that-lie">Testy, které lžou</span>
+              <span class="row-one">Dva zelené testy přehlédly dvě skutečné chyby. Přepsal jsem je tak, aby na každé chybě selhaly.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Mutační kontrola · veřejný kód</span>
+              <span class="row-tags"><span class="tg">Testování</span><span class="badge badge-code mono">Veřejný kód</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Staré testy</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Nové testy</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Mutační skript</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Verdikt</span></li>
+  </ol>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="client testing" data-slug="antifraud-study">
+          <a class="row-a" href="/cs/work/antifraud-study/">
+            <span class="row-n mono">07</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-antifraud-study">Antifraudová studie provozu</span>
+              <span class="row-one">Řízená studie, jak antifraudová služba klasifikuje návštěvy reklamní zóny firmy.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Technické testovací zadání</span>
+              <span class="row-tags"><span class="tg">Zakázky a testovací zadání</span><span class="tg">Testování</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Čistý profil prohlížeče</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Návštěva</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Dekódování verdiktu</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">CSV log</span></li>
+    <li><span class="tf-n mono">05</span><span class="tf-t">Report</span></li>
+  </ol>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="products agents" data-slug="video-pipeline">
+          <a class="row-a" href="/cs/work/video-pipeline/">
+            <span class="row-n mono">08</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-video-pipeline">Video pipeline</span>
+              <span class="row-one">Od scénáře k hotovému videu na YouTube za 15-20 minut mého času.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Od scénáře k hotovému videu na YouTube</span>
+              <span class="row-tags"><span class="tg">Vlastní produkty</span><span class="tg">AI agenti</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-image" style="--ar:610/381"><picture><source type="image/avif" srcset="/assets/vid-board-305.avif 305w, /assets/vid-board-610.avif 610w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/vid-board-305.webp 305w, /assets/vid-board-610.webp 610w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/vid-board-610.webp" width="610" height="381" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="bots" data-slug="discord-community">
+          <a class="row-a" href="/cs/work/discord-community/">
+            <span class="row-n mono">09</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-discord-community">Komunita na Discordu</span>
+              <span class="row-one">Komunita s asi 200 členy, vlastním botem, zpravodajským kanálem a brandingem.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Spoluzakladatel · bot, zpravodajský kanál, branding</span>
+              <span class="row-tags"><span class="tg">Boti a nástroje</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/dc-roles-220.avif 220w, /assets/dc-roles-440.avif 440w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/dc-roles-220.webp 220w, /assets/dc-roles-440.webp 440w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/dc-roles-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="bots products" data-slug="igwatch">
+          <a class="row-a" href="/cs/work/igwatch/">
+            <span class="row-n mono">10</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-igwatch">IGWatch</span>
+              <span class="row-one">Kdo začal a kdo přestal sledovat účet na Instagramu, jako report v Telegramu.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Bot s reporty v Telegramu</span>
+              <span class="row-tags"><span class="tg">Boti a nástroje</span><span class="tg">Vlastní produkty</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/igw-events-220.avif 220w, /assets/igw-events-440.avif 440w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/igw-events-220.webp 220w, /assets/igw-events-440.webp 440w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/igw-events-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="bots products" data-slug="logram">
+          <a class="row-a" href="/cs/work/logram/">
+            <span class="row-n mono">11</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-logram">Logram</span>
+              <span class="row-one">Vyhledávání ve starých chatech v Telegramu, export celého chatu do jednoho souboru HTML a lokální převod hlasových zpráv na text.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Vyhledávání, export a přepisy v Telegramu</span>
+              <span class="row-tags"><span class="tg">Boti a nástroje</span><span class="tg">Vlastní produkty</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/logram-220.avif 220w, /assets/logram-440.avif 440w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/logram-220.webp 220w, /assets/logram-440.webp 440w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/logram-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="web client" data-slug="etf-landing">
+          <a class="row-a" href="/cs/work/etf-landing/">
+            <span class="row-n mono">12</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-etf-landing">Landing page o ETF</span>
+              <span class="row-one">Landing page v češtině pro sběr leadů: drobným investorům ukáže, kterou evropskou obdobu populárního amerického ETF si mohou skutečně koupit.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Landing page v češtině pro sběr leadů · testovací zadání</span>
+              <span class="row-tags"><span class="tg">Web</span><span class="tg">Zakázky a testovací zadání</span><span class="badge badge-code mono">Veřejný kód</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-vid" style="--ar:1280/800"><video muted playsinline loop preload="none" poster="/media/etf-scroll-1280.jpg" width="1280" height="800" aria-hidden="true" data-auto data-thumb><source src="/media/etf-scroll-1280.mp4" type="video/mp4"></video></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="agents web" data-slug="web-studio">
+          <a class="row-a" href="/cs/work/web-studio/">
+            <span class="row-n mono">13</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-web-studio">Webové studio řízené agenty</span>
+              <span class="row-one">Agenti najdou malé firmy, vedou tabulku klientů, připraví první oslovení a postaví ukázkové weby; vše zkontroluji, než to odejde.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Leady, oslovení a ukázkové weby od agentů</span>
+              <span class="row-tags"><span class="tg">AI agenti</span><span class="tg">Web</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Hledání leadů</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Tabulka klientů</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">První oslovení</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Ukázkový web</span></li>
+    <li><span class="tf-n mono">05</span><span class="tf-t">Moje kontrola</span></li>
+  </ol>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ol>
+      <div class="pv" id="pv" aria-hidden="true">
+        <div class="pv-i" data-slug="nick">  <div class="th th-phone" style="--ar:600/1298"><picture><source type="image/avif" srcset="/assets/assistant-300.avif 300w, /assets/assistant-600.avif 600w" sizes="360px"><source type="image/webp" srcset="/assets/assistant-300.webp 300w, /assets/assistant-600.webp 600w" sizes="360px"><img src="/assets/assistant-600.webp" width="600" height="1298" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="subtitle-translator">  <div class="th th-vid" style="--ar:960/540"><video muted playsinline loop preload="none" poster="/media/st-loop-960.jpg" width="960" height="540" aria-hidden="true" data-auto data-thumb><source src="/media/st-loop-960.mp4" type="video/mp4"></video></div>
+</div>
+        <div class="pv-i" data-slug="documents">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/docs-220.avif 220w, /assets/docs-440.avif 440w" sizes="360px"><source type="image/webp" srcset="/assets/docs-220.webp 220w, /assets/docs-440.webp 440w" sizes="360px"><img src="/assets/docs-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="telegram-assistant">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <div class="tile-type">
+<span class="tile-nda mono">NDA</span><span class="tile-num">52</span><span class="tile-lab mono">akceptačních scénářů</span>
+  </div>
+</div>
+</div>
+</div>
+        <div class="pv-i" data-slug="table-booking-agent">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Zpráva manažera</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Agent</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Chybí údaj?</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Odpověď</span></li>
+  </ol>
+</div>
+</div>
+</div>
+        <div class="pv-i" data-slug="tests-that-lie">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Staré testy</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Nové testy</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Mutační skript</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Verdikt</span></li>
+  </ol>
+</div>
+</div>
+</div>
+        <div class="pv-i" data-slug="antifraud-study">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Čistý profil prohlížeče</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Návštěva</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Dekódování verdiktu</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">CSV log</span></li>
+    <li><span class="tf-n mono">05</span><span class="tf-t">Report</span></li>
+  </ol>
+</div>
+</div>
+</div>
+        <div class="pv-i" data-slug="video-pipeline">  <div class="th th-image" style="--ar:610/381"><picture><source type="image/avif" srcset="/assets/vid-board-305.avif 305w, /assets/vid-board-610.avif 610w" sizes="360px"><source type="image/webp" srcset="/assets/vid-board-305.webp 305w, /assets/vid-board-610.webp 610w" sizes="360px"><img src="/assets/vid-board-610.webp" width="610" height="381" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="discord-community">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/dc-roles-220.avif 220w, /assets/dc-roles-440.avif 440w" sizes="360px"><source type="image/webp" srcset="/assets/dc-roles-220.webp 220w, /assets/dc-roles-440.webp 440w" sizes="360px"><img src="/assets/dc-roles-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="igwatch">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/igw-events-220.avif 220w, /assets/igw-events-440.avif 440w" sizes="360px"><source type="image/webp" srcset="/assets/igw-events-220.webp 220w, /assets/igw-events-440.webp 440w" sizes="360px"><img src="/assets/igw-events-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="logram">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/logram-220.avif 220w, /assets/logram-440.avif 440w" sizes="360px"><source type="image/webp" srcset="/assets/logram-220.webp 220w, /assets/logram-440.webp 440w" sizes="360px"><img src="/assets/logram-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="etf-landing">  <div class="th th-vid" style="--ar:1280/800"><video muted playsinline loop preload="none" poster="/media/etf-scroll-1280.jpg" width="1280" height="800" aria-hidden="true" data-auto data-thumb><source src="/media/etf-scroll-1280.mp4" type="video/mp4"></video></div>
+</div>
+        <div class="pv-i" data-slug="web-studio">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Hledání leadů</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Tabulka klientů</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">První oslovení</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Ukázkový web</span></li>
+    <li><span class="tf-n mono">05</span><span class="tf-t">Moje kontrola</span></li>
+  </ol>
+</div>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec testing" id="testing" aria-labelledby="testing-h">
+  <div class="wrap">
+    <p class="label mono" data-decode><span class="label-n">/02</span> <span class="label-t">Jak testuji agenty</span></p>
+
+    <div class="sec-head">
+      <h2 class="two sec-h" id="testing-h"><span class="ln"><span class="li">Jak testuji agenty</span></span></h2>
+      <p class="sec-lead">Agent je hotový, až když projde kontrolou. Toto jsou kontroly za projekty na tomto webu.</p>
+    </div>
+    <div class="tst">
+      <div class="route" id="route">
+        <span class="route-line" aria-hidden="true"><span class="route-fill"></span><span class="route-dot"></span></span>
+        <ol class="route-list">
+          <li class="ri">
+            <a class="ri-a" href="/cs/work/nick/">
+              <span class="ri-n mono">01</span>
+              <span class="ri-b">
+                <span class="ri-h">Regresní případy</span>
+                <span class="ri-p">64 případů pro 10 agentů. Kontrolní skript podle pravidel hodnotí každou odpověď: délku, vyhýbavé formulace a doložené kontroly.</span>
+                <span class="ri-l mono">nick! <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/cs/work/nick/">
+              <span class="ri-n mono">02</span>
+              <span class="ri-b">
+                <span class="ri-h">Převod řeči na text</span>
+                <span class="ri-p">10 nahrávek, 3 běhy na každou, než se nasadí jakákoli změna přepisu.</span>
+                <span class="ri-l mono">nick! <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/cs/work/table-booking-agent/">
+              <span class="ri-n mono">03</span>
+              <span class="ri-b">
+                <span class="ri-h">Offline konverzace</span>
+                <span class="ri-p">Agent pro rezervaci stolu projde 21 připravených konverzací s manažerem se simulovaným časem, než promluví se skutečným člověkem.</span>
+                <span class="ri-l mono">Agent pro rezervaci stolu <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/cs/work/tests-that-lie/">
+              <span class="ri-n mono">04</span>
+              <span class="ri-b">
+                <span class="ri-h">Testy, které chytí chyby</span>
+                <span class="ri-p">Mutační skript vrátí do kódu každou chybu: nové testy musí selhat, staré dál projdou 2 ze 2.</span>
+                <span class="ri-l mono">Testy, které lžou <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/cs/work/telegram-assistant/">
+              <span class="ri-n mono">05</span>
+              <span class="ri-b">
+                <span class="ri-h">Akceptace a stínový režim</span>
+                <span class="ri-p">pytest a hypothesis, akceptační tabulka s 52 scénáři a běh ve stínovém režimu na testovacím serveru před skutečnými chaty.</span>
+                <span class="ri-l mono">Telegram AI asistent <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/cs/work/antifraud-study/">
+              <span class="ri-n mono">06</span>
+              <span class="ri-b">
+                <span class="ri-h">Náklady</span>
+                <span class="ri-p">Náklady na tokeny podle modelu, skripty bez volání modelu pro kontroly a zálohy a rozpočtový stop-loss v antifraudové studii.</span>
+                <span class="ri-l mono">Antifraudová studie provozu <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/cs/work/nick/">
+              <span class="ri-n mono">07</span>
+              <span class="ri-b">
+                <span class="ri-h">Člověk v procesu</span>
+                <span class="ri-p">Každý krok navenek, například zpráva nebo platba, čeká na můj souhlas.</span>
+                <span class="ri-l mono">nick! <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </div>
+      <figure class="term" id="term">
+        <figcaption class="term-bar mono"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Skutečné příkazy na mém serveru a co vypíšou</span></figcaption>
+        <pre class="term-body mono"><code><span class="t-l t-cmd"><span class="t-ps" aria-hidden="true">$ </span><span class="t-tx">jq &#39;.agents.list | length&#39; ~/.openclaw/openclaw.json</span></span>
+<span class="t-l t-out"><span class="t-tx">14</span></span>
+<span class="t-l t-cmd"><span class="t-ps" aria-hidden="true">$ </span><span class="t-tx">openclaw cron list --json | jq &#39;.jobs | length&#39;</span></span>
+<span class="t-l t-out"><span class="t-tx">33</span></span>
+<span class="t-l t-cmd"><span class="t-ps" aria-hidden="true">$ </span><span class="t-tx">crontab -l | grep -cE &#39;^[0-9*@]&#39;</span></span>
+<span class="t-l t-out"><span class="t-tx">44</span></span>
+<span class="t-l t-cmd"><span class="t-ps" aria-hidden="true">$ </span><span class="t-tx">jq -s &#39;map(length) | add&#39; eval/cases*.json</span></span>
+<span class="t-l t-out"><span class="t-tx">64</span></span>
+<span class="t-cur" aria-hidden="true"></span></code></pre>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="label mono" data-decode><span class="label-n">/03</span> <span class="label-t">Jak pracuji</span></p>
+
+    <h2 class="two sec-h" id="how-h"><span class="ln"><span class="li">Jak pracuji</span></span></h2>
+    <ol class="rules">
+      <li class="rule rv">
+        <span class="rule-n mono">01</span>
+        <h3 class="rule-h">Nejdřív levné řešení</h3>
+        <p class="rule-p">Když úloha může běžet jako obyčejný skript podle plánu, běží jako skript. Model volám jen tam, kde je potřeba porozumění.</p>
+      </li>
+      <li class="rule rv">
+        <span class="rule-n mono">02</span>
+        <h3 class="rule-h">Ověřeno, ne jen řečeno</h3>
+        <p class="rule-p">Každé „hotovo“ je doložené výstupem příkazu, souborem nebo snímkem obrazovky. Co ověřit nešlo, řeknu otevřeně.</p>
+      </li>
+      <li class="rule rv">
+        <span class="rule-n mono">03</span>
+        <h3 class="rule-h">S AI, pod mou kontrolou</h3>
+        <p class="rule-p">Navrhuji architekturu a akceptační testy a hlídám náklady. Kód píšou agenti Claude Code; před nasazením ho zkontroluji.</p>
+      </li>
+    </ol>
+    <h3 class="proc-h mono">Postup</h3>
+    <ol class="proc">
+      <li class="pstep rv">
+        <span class="pstep-n mono">01</span>
+        <span class="pstep-h">Zmapovat práci</span>
+        <span class="pstep-p">Co se dnes dělá ručně, kde se ztrácí čas a co musí zůstat na člověku.</span>
+      </li>
+      <li class="pstep rv">
+        <span class="pstep-n mono">02</span>
+        <span class="pstep-h">Postavit nejmenšího agenta</span>
+        <span class="pstep-p">Od začátku do konce, s testovacími případy napsanými dřív, než se dotkne skutečných dat.</span>
+      </li>
+      <li class="pstep rv">
+        <span class="pstep-n mono">03</span>
+        <span class="pstep-h">Provozovat ho každý den</span>
+        <span class="pstep-p">Měřit náklady a chyby; dlouhé úlohy se ozvou, když skončí nebo selžou.</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec about" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <p class="label mono" data-decode><span class="label-n">/04</span> <span class="label-t">O mně</span></p>
+
+    <div class="about-g">
+      <div class="about-ph rv">
+        <picture>
+          <source type="image/avif" srcset="/assets/about-420.avif 420w, /assets/about-840.avif 840w" sizes="(max-width: 700px) 88vw, 420px">
+          <source type="image/webp" srcset="/assets/about-420.webp 420w, /assets/about-840.webp 840w" sizes="(max-width: 700px) 88vw, 420px">
+          <img src="/assets/about-840.webp" width="840" height="1050" alt="Jaroslav Kostyk v noci na mostě" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="about-t">
+        <h2 class="two sec-h" id="about-h"><span class="ln"><span class="li">Jaroslav Kostyk</span></span> <span class="ln ln-mute"><span class="li">AI Automation Developer</span></span></h2>
+        <p class="about-sum">Stavím LLM agenty a automatizace pro skutečnou každodenní práci: systém 14 agentů na vlastním Linux serveru, pipeline na dokumenty, která pro personální agenturu vytvořila přes 160 smluv a potvrzení, a rozšíření pro Chrome s více než 2 000 instalacemi a hodnocením 4,8. Navrhuji architekturu a akceptační testy a hlídám náklady; kód píšou agenti Claude Code pod mou kontrolou.</p>
+        <div class="facts">
+          <div class="fact"><h3 class="fact-h mono">Status</h3><p>Hledám práci na plný úvazek na dálku · mohu nastoupit hned</p><p class="mute">Česko · SEČ</p></div>
+          <div class="fact"><h3 class="fact-h mono">Jazyky</h3><p>Ukrajinština a ruština (rodilé) · angličtina B2 · čeština B1+</p></div>
+          <div class="fact"><h3 class="fact-h mono">Vzdělání</h3><p>Lyceum č. 98 · střední škola, informatika · 2024</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-cols">
+      <div class="exp">
+        <h3 class="sub-h mono">Zkušenosti</h3>
+        <ol class="exp-l">
+          <li><span class="exp-w mono">09/2024 - dosud</span><span class="exp-t">Freelance a zakázkové projekty</span><span class="exp-d">Projekty na této stránce · na dálku</span></li>
+          <li><span class="exp-w mono">09/2026 - dosud</span><span class="exp-t">Automatizace dokumentů</span><span class="exp-d">Personální agentura, Ukrajina → Nizozemsko · spolupráce na částečný úvazek</span></li>
+          <li><span class="exp-w mono">09/2026 - 11/2026</span><span class="exp-t">Telegram AI asistent</span><span class="exp-d">Soukromý klient přes AI agenturu · pod NDA</span></li>
+          <li><span class="exp-w mono">2025</span><span class="exp-t">Spoluzakladatel</span><span class="exp-d">Komunita na Discordu, asi 200 členů</span></li>
+          <li><span class="exp-w mono">11/2024 - 01/2026</span><span class="exp-t">Elektromechanik</span><span class="exp-d">Montáž a testování elektromechanických celků podle technické dokumentace · Česko</span></li>
+        </ol>
+      </div>
+      <div class="skills">
+        <h3 class="sub-h mono">Dovednosti</h3>
+        <div class="sk-g"><h4 class="sk-h">AI a agenti</h4><ul class="chips-s"><li>Claude Code</li><li>OpenAI API</li><li>Gemini</li><li>MCP</li><li>tool use</li><li>prompt engineering</li><li>Whisper</li><li>multi-agent orchestration</li><li>regression eval cases</li><li>rule-based scoring</li><li>human-in-the-loop</li><li>cost tracking</li></ul></div>
+        <div class="sk-g"><h4 class="sk-h">Jazyky a backend</h4><ul class="chips-s"><li>Python</li><li>JavaScript</li><li>Bash</li><li>PowerShell</li><li>SQL</li><li>asyncio</li><li>aiohttp</li><li>httpx</li><li>Pydantic</li><li>SQLAlchemy</li><li>Alembic</li><li>SQLite</li></ul></div>
+        <div class="sk-g"><h4 class="sk-h">Automatizace</h4><ul class="chips-s"><li>Telethon</li><li>aiogram</li><li>py-cord</li><li>Playwright</li><li>Selenium</li><li>web scraping</li><li>Google Sheets API</li><li>Notion API</li><li>Gmail</li><li>REST APIs</li></ul></div>
+        <div class="sk-g"><h4 class="sk-h">Frontend, infrastruktura, testování</h4><ul class="chips-s"><li>HTML</li><li>CSS</li><li>Chrome Extensions MV3</li><li>Electron</li><li>Linux VPS</li><li>systemd</li><li>cron</li><li>Git</li><li>Docker</li><li>pytest</li><li>hypothesis</li><li>Node test runner</li></ul></div>
+      </div>
+    </div>
+    <div class="certs">
+      <h3 class="sub-h mono">Certifikáty <span class="mute">· Anthropic Academy · 10/2026</span></h3>
+      <ul class="cert-l">
+        <li><span class="cert-n">Building with the Claude API</span><a class="cert-v mono" href="https://verify.skilljar.com/c/j3q6e3t993bj" target="_blank" rel="noopener">Ověřit <span class="arr" aria-hidden="true">↗</span><span class="vh"> (otevře se v nové kartě)</span></a>
+</li>
+        <li><span class="cert-n">Claude Code in Action</span><a class="cert-v mono" href="https://verify.skilljar.com/c/3nb77b7k2ymx" target="_blank" rel="noopener">Ověřit <span class="arr" aria-hidden="true">↗</span><span class="vh"> (otevře se v nové kartě)</span></a>
+</li>
+        <li><span class="cert-n">Introduction to Model Context Protocol</span><a class="cert-v mono" href="https://verify.skilljar.com/c/223n4396ve37" target="_blank" rel="noopener">Ověřit <span class="arr" aria-hidden="true">↗</span><span class="vh"> (otevře se v nové kartě)</span></a>
+</li>
+        <li><span class="cert-n">Introduction to agent skills</span><a class="cert-v mono" href="https://verify.skilljar.com/c/ommhpnmihexv" target="_blank" rel="noopener">Ověřit <span class="arr" aria-hidden="true">↗</span><span class="vh"> (otevře se v nové kartě)</span></a>
+</li>
+        <li><span class="cert-n">Introduction to subagents</span><a class="cert-v mono" href="https://verify.skilljar.com/c/t85m5go648e4" target="_blank" rel="noopener">Ověřit <span class="arr" aria-hidden="true">↗</span><span class="vh"> (otevře se v nové kartě)</span></a>
+</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-g">
+    <div>
+      <p class="label mono" data-decode><span class="label-n">/05</span> <span class="label-t">Otázky</span></p>
+
+      <h2 class="two sec-h" id="faq-h"><span class="ln"><span class="li">Časté otázky recruiterů</span></span></h2>
+    </div>
+    <div class="faq-l">
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-1" id="qb-1"><span>Máte komerční zkušenosti?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-1" role="region" aria-labelledby="qb-1"><p>Ano. Od 09/2026 automatizuji dokumenty pro personální agenturu na částečný úvazek: zatím přes 160 dokumentů. V 09-11/2026 jsem přes AI agenturu postavil Telegram AI asistenta pro soukromého klienta. Moje vlastní produkty běží každý den: systém 14 agentů a rozšíření pro Chrome s více než 2 000 instalacemi.</p></div>
+      </div>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-2" id="qb-2"><span>Jak používáte AI při psaní kódu?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-2" role="region" aria-labelledby="qb-2"><p>Navrhuji architekturu, píšu akceptační testy a nastavuji limity nákladů. Kód píšou agenti Claude Code a já ho před nasazením zkontroluji. Bez testu nebo výstupu příkazu nic nepovažuji za hotové.</p></div>
+      </div>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-3" id="qb-3"><span>Jak ověřujete, že agent funguje?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-3" role="region" aria-labelledby="qb-3"><p>Regresní případy hodnocené kontrolním skriptem podle pravidel, připravené konverzace offline, mutační kontroly testů, stínový režim před skutečnými uživateli a přehled nákladů podle modelu. Sekce „Jak testuji agenty“ ukazuje, kde se co používá.</p></div>
+      </div>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-4" id="qb-4"><span>Mohu vidět váš kód?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-4" role="region" aria-labelledby="qb-4"><p>Ano. Veřejné repozitáře: agent pro rezervaci stolu, mutační kontrola „Testy, které lžou“ a landing page o ETF. Rozšíření je živě v Chrome Web Store a na Habru o něm vyšly dva články.</p></div>
+      </div>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-5" id="qb-5"><span>Na čem vaši agenti běží?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-5" role="region" aria-labelledby="qb-5"><p>Na mém vlastním Linux serveru: OpenClaw s modely Claude Code, skripty v Pythonu a Node.js, úlohy systemd a cron.</p></div>
+      </div>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-6" id="qb-6"><span>Kde jste a kdy můžete nastoupit?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-6" role="region" aria-labelledby="qb-6"><p>Česko, SEČ. Plný úvazek na dálku, mohu nastoupit hned.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 class="two contact-h" id="contact-h"><span class="ln"><span class="li">Ozvěte se</span></span></h2>
+    <p class="contact-line">Hledám práci na plný úvazek na dálku v oblasti AI automatizace a AI agentů. Česko, SEČ.</p>
+    <div class="mail">
+      <span class="mail-l mono">E-mail</span>
+      <a class="mail-a" href="mailto:yarick2021k@gmail.com" id="mail">yarick2021k@gmail.com</a>
+      <button class="btn btn-g copy" type="button" data-copy="yarick2021k@gmail.com" data-done="Zkopírováno">Kopírovat e-mail</button>
+    </div>
+    <ul class="soc mono">
+      <li><a class="" href="https://t.me/noffybtw" target="_blank" rel="noopener">Telegram <span class="arr" aria-hidden="true">↗</span><span class="vh"> (otevře se v nové kartě)</span></a>
+</li>
+      <li><a class="" href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span><span class="vh"> (otevře se v nové kartě)</span></a>
+</li>
+      <li><a class="" href="https://github.com/noffybtw" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span><span class="vh"> (otevře se v nové kartě)</span></a>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in mono">
+    <span>© 2026 Jaroslav Kostyk</span>
+    <span>Web postavili moji agenti</span>
+    <a href="https://github.com/noffybtw/portfolio" target="_blank" rel="noopener">Kód na GitHubu <span class="arr" aria-hidden="true">↗</span><span class="vh"> (otevře se v nové kartě)</span></a>
+    <a href="/profile.md">Profil jako text</a>
+    <button class="motion-btn" type="button" aria-pressed="false" data-on="Vypnout animace" data-off="Zapnout animace">Vypnout animace</button>
+  </div>
+</footer>
+</body>
+</html>

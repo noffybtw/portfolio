@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="{{ lang }}" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+{% if verify %}
+<meta name="google-site-verification" content="{{ C.seo.google_site_verification }}">
+{% endif %}
+<meta name="theme-color" content="#06070a">
+<meta name="color-scheme" content="dark">
+{% if page != '404' %}
+<link rel="canonical" href="{{ BASE }}{{ url }}">
+<link rel="alternate" hreflang="en" href="{{ BASE }}{{ url if lang == 'en' else alt_url }}">
+<link rel="alternate" hreflang="cs" href="{{ BASE }}{{ url if lang == 'cs' else alt_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ BASE }}{{ url if lang == 'en' else alt_url }}">
+{% endif %}
+<link rel="alternate" type="text/markdown" href="/profile.md">
+<meta property="og:type" content="{{ 'website' if page == 'home' else 'article' }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ BASE }}{{ url }}">
+<meta property="og:image" content="{{ BASE }}/assets/og-{{ lang }}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ 'en_US' if lang == 'en' else 'cs_CZ' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title }}">
+<meta name="twitter:description" content="{{ desc }}">
+<meta name="twitter:image" content="{{ BASE }}/assets/og-{{ lang }}.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bricolage-grotesque-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/host-grotesk-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ A.css }}">
+<script>document.documentElement.className='js';try{if(localStorage.getItem('motion')==='off')document.documentElement.classList.add('still')}catch(e){}</script>
+{% if ld %}
+<script type="application/ld+json">{{ ld | safe }}</script>
+{% endif %}
+<script src="{{ A.js }}" defer></script>
+{% block head %}{% endblock %}
+</head>
+<body class="p-{{ page }}">
+<a class="skip" href="#main">{{ ui.skip }}</a>
+{% set home = page_url(lang) %}
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="hdr-id" href="{{ home }}" aria-label="{{ name }} · {{ ui.home }}">
+      <picture><source type="image/avif" srcset="/assets/avatar-72.avif"><img src="/assets/avatar-72.webp" width="36" height="36" alt="" class="av"></picture>
+      <span class="hdr-name">{{ name }}</span>
+    </a>
+    <nav class="hdr-nav" aria-label="{{ ui.menu }}">
+      <a href="{{ home }}#work">{{ ui.nav_work }}</a>
+      <a href="{{ home }}#testing">{{ ui.nav_testing }}</a>
+      <a href="{{ home }}#about">{{ ui.nav_about }}</a>
+      <a href="{{ home }}#contact">{{ ui.nav_contact }}</a>
+    </nav>
+    <div class="hdr-ctl">
+      <div class="lang mono" role="group" aria-label="{{ ui.lang_switch_label }}">
+        {% if lang == 'en' %}
+        <span aria-current="true" lang="en">{{ ui.lang_en }}</span><span class="sep" aria-hidden="true">|</span><a href="{{ alt_url }}" hreflang="cs" lang="cs">{{ ui.lang_cs }}</a>
+        {% else %}
+        <a href="{{ alt_url }}" hreflang="en" lang="en">{{ ui.lang_en }}</a><span class="sep" aria-hidden="true">|</span><span aria-current="true" lang="cs">{{ ui.lang_cs }}</span>
+        {% endif %}
+      </div>
+      <a class="btn btn-s hdr-cta" href="{{ home }}#contact">{{ T(C.hero.cta_contact, lang) }}</a>
+      <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="sheet" data-close="{{ ui.close }}">{{ ui.menu }}</button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <nav class="sheet-nav" aria-label="{{ ui.menu }}">
+    <a href="{{ home }}#work">{{ ui.nav_work }}</a>
+    <a href="{{ home }}#testing">{{ ui.nav_testing }}</a>
+    <a href="{{ home }}#about">{{ ui.nav_about }}</a>
+    <a href="{{ home }}#contact">{{ ui.nav_contact }}</a>
+  </nav>
+  <div class="sheet-foot mono">
+    <a href="mailto:{{ C.identity.email }}">{{ C.identity.email }}</a>
+    <span>{{ T(C.identity.based, lang) }}</span>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in mono">
+    <span>© 2026 {{ name }}</span>
+    <span>{{ ui.footer_built }}</span>
+    <a href="{{ C.identity.links.source }}" target="_blank" rel="noopener">{{ ui.footer_source }} <span class="arr" aria-hidden="true">↗</span><span class="vh"> ({{ ui.opens_new_tab }})</span></a>
+    <a href="/profile.md">{{ ui.profile_link }}</a>
+    <button class="motion-btn" type="button" aria-pressed="false" data-on="{{ ui.pause_motion }}" data-off="{{ ui.play_motion }}">{{ ui.pause_motion }}</button>
+  </div>
+</footer>
+{% block tail %}{% endblock %}
+</body>
+</html>

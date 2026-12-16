@@ -1,0 +1,2917 @@
+{
+ "version": "2026-12-16",
+ "languages": [
+  "en",
+  "cs"
+ ],
+ "urls": {
+  "en": "/",
+  "cs": "/cs/",
+  "case_en": "/work/{slug}/",
+  "case_cs": "/cs/work/{slug}/"
+ },
+ "identity": {
+  "name": {
+   "en": "Yaroslav Kostyk",
+   "cs": "Jaroslav Kostyk"
+  },
+  "first": {
+   "en": "Yaroslav",
+   "cs": "Jaroslav"
+  },
+  "last": {
+   "en": "Kostyk",
+   "cs": "Kostyk"
+  },
+  "role": {
+   "en": "AI Automation Developer",
+   "cs": "AI Automation Developer"
+  },
+  "focus": {
+   "en": "LLM agents, Python, evaluation",
+   "cs": "LLM agenti, Python, evaluace"
+  },
+  "status": {
+   "en": "Open to full-time remote work · available now",
+   "cs": "Hledám práci na plný úvazek na dálku · mohu nastoupit hned"
+  },
+  "based": {
+   "en": "Czech Republic · CET",
+   "cs": "Česko · SEČ"
+  },
+  "languages": {
+   "en": "Ukrainian and Russian (native) · English B2 · Czech B1+",
+   "cs": "Ukrajinština a ruština (rodilé) · angličtina B2 · čeština B1+"
+  },
+  "education": {
+   "en": "Lyceum No. 98, Kyiv · secondary school, computer science · 2024",
+   "cs": "Lyceum č. 98, Kyjev · střední škola, informatika · 2024"
+  },
+  "email": "yarick2021k@gmail.com",
+  "links": {
+   "telegram": "https://t.me/noffybtw",
+   "linkedin": "https://www.linkedin.com/in/yaroslav-kostyk-73773b310/",
+   "github": "https://github.com/noffybtw",
+   "habr1": "https://habr.com/ru/articles/1087092/",
+   "habr2": "https://habr.com/ru/articles/1092872/",
+   "store": "https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf",
+   "source": "https://github.com/noffybtw/portfolio"
+  },
+  "summary": {
+   "en": "I build LLM agents and automations that do real work every day: a 14-agent system on my own Linux server, a document pipeline that has produced 160+ contracts and confirmation files for a recruitment agency, and a Chrome extension with 2,000+ installs and a 4.8 rating. I own the architecture, the acceptance tests and the cost limits; code is written with Claude Code agents under my review.",
+   "cs": "Stavím LLM agenty a automatizace pro skutečnou každodenní práci: systém 14 agentů na vlastním Linux serveru, pipeline na dokumenty, která pro personální agenturu vytvořila přes 160 smluv a potvrzení, a rozšíření pro Chrome s více než 2 000 instalacemi a hodnocením 4,8. Navrhuji architekturu a akceptační testy a hlídám náklady; kód píšou agenti Claude Code pod mou kontrolou."
+  }
+ },
+ "hero": {
+  "statement": {
+   "en": "Agents that do real work.",
+   "cs": "Agenti, kteří opravdu pracují."
+  },
+  "statement_alt": {
+   "en": "Agents that keep running without me.",
+   "cs": "Agenti, kteří běží i beze mě."
+  },
+  "lead": {
+   "en": "I design LLM agents and automations, test them and keep their cost in check. 14 of them run every day on my own server.",
+   "cs": "Navrhuji LLM agenty a automatizace, testuji je a hlídám jejich náklady. 14 z nich běží každý den na mém vlastním serveru."
+  },
+  "cta_work": {
+   "en": "See the work",
+   "cs": "Ukázky práce"
+  },
+  "cta_contact": {
+   "en": "Write to me",
+   "cs": "Napište mi"
+  },
+  "scroll": {
+   "en": "Scroll",
+   "cs": "Dolů"
+  }
+ },
+ "stats": [
+  {
+   "value": "14",
+   "value_cs": "14",
+   "label": {
+    "en": "AI agents in daily use on my own Linux server",
+    "cs": "AI agentů v každodenním provozu na mém vlastním Linux serveru"
+   },
+   "source": {
+    "en": "openclaw.json",
+    "cs": "openclaw.json"
+   }
+  },
+  {
+   "value": "160+",
+   "value_cs": "160+",
+   "label": {
+    "en": "documents generated for a recruitment agency since 09/2026",
+    "cs": "vytvořených dokumentů pro personální agenturu od 09/2026"
+   },
+   "source": {
+    "en": "document journal",
+    "cs": "deník dokumentů"
+   }
+  },
+  {
+   "value": "2,000+",
+   "value_cs": "2 000+",
+   "label": {
+    "en": "installs of my Chrome extension",
+    "cs": "instalací mého rozšíření pro Chrome"
+   },
+   "source": {
+    "en": "Chrome Web Store",
+    "cs": "Chrome Web Store"
+   }
+  },
+  {
+   "value": "4.8",
+   "value_cs": "4,8",
+   "label": {
+    "en": "extension rating, from 13 ratings",
+    "cs": "průměrné hodnocení rozšíření ze 13 hodnocení"
+   },
+   "source": {
+    "en": "Chrome Web Store",
+    "cs": "Chrome Web Store"
+   }
+  },
+  {
+   "value": "64",
+   "value_cs": "64",
+   "label": {
+    "en": "regression cases across 10 agents",
+    "cs": "regresních případů pro 10 agentů"
+   },
+   "source": {
+    "en": "eval suite",
+    "cs": "sada evalů"
+   }
+  },
+  {
+   "value": "33 + 44",
+   "value_cs": "33 + 44",
+   "label": {
+    "en": "scheduled agent jobs + system jobs",
+    "cs": "plánovaných úloh agentů + systémových úloh"
+   },
+   "source": {
+    "en": "openclaw cron · crontab",
+    "cs": "openclaw cron · crontab"
+   }
+  }
+ ],
+ "terminal": [
+  {
+   "cmd": "jq '.agents.list | length' ~/.openclaw/openclaw.json",
+   "out": "14"
+  },
+  {
+   "cmd": "openclaw cron list --json | jq '.jobs | length'",
+   "out": "33"
+  },
+  {
+   "cmd": "crontab -l | grep -cE '^[0-9*@]'",
+   "out": "44"
+  },
+  {
+   "cmd": "jq -s 'map(length) | add' eval/cases*.json",
+   "out": "64"
+  }
+ ],
+ "filters": [
+  {
+   "id": "all",
+   "label": {
+    "en": "All",
+    "cs": "Vše"
+   }
+  },
+  {
+   "id": "agents",
+   "label": {
+    "en": "AI agents",
+    "cs": "AI agenti"
+   }
+  },
+  {
+   "id": "products",
+   "label": {
+    "en": "Own products",
+    "cs": "Vlastní produkty"
+   }
+  },
+  {
+   "id": "client",
+   "label": {
+    "en": "Contracts and test tasks",
+    "cs": "Zakázky a testovací zadání"
+   }
+  },
+  {
+   "id": "testing",
+   "label": {
+    "en": "Testing",
+    "cs": "Testování"
+   }
+  },
+  {
+   "id": "bots",
+   "label": {
+    "en": "Bots and tools",
+    "cs": "Boti a nástroje"
+   }
+  },
+  {
+   "id": "web",
+   "label": {
+    "en": "Web",
+    "cs": "Web"
+   }
+  }
+ ],
+ "projects": [
+  {
+   "slug": "nick",
+   "featured": true,
+   "tags": [
+    "agents",
+    "products"
+   ],
+   "name": {
+    "en": "nick!",
+    "cs": "nick!"
+   },
+   "kind": {
+    "en": "Multi-agent operations system",
+    "cs": "Multiagentní systém pro každodenní provoz"
+   },
+   "meta": {
+    "en": "Own product · in daily use · 2026",
+    "cs": "Vlastní produkt · v každodenním provozu · 2026"
+   },
+   "one_line": {
+    "en": "14 AI agents on my own Linux server run my day-to-day work over Telegram: code, sites, leads, documents, video and finance.",
+    "cs": "14 AI agentů na mém vlastním Linux serveru přes Telegram obstarává moji každodenní práci: kód, weby, leady, dokumenty, video a finance."
+   },
+   "problem": {
+    "en": "One person runs mail, job search, leads, finances, code and video work, without a team.",
+    "cs": "Jeden člověk bez týmu zvládá poštu, hledání práce, leady, finance, kód i video."
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Telegram",
+      "cs": "Telegram"
+     },
+     "note": {
+      "en": "A message or a voice note comes in",
+      "cs": "Přijde textová nebo hlasová zpráva"
+     }
+    },
+    {
+     "title": {
+      "en": "Coordinator agent",
+      "cs": "Koordinační agent"
+     },
+     "note": {
+      "en": "Decides which specialist owns the task",
+      "cs": "Rozhodne, kterému specialistovi úkol patří"
+     }
+    },
+    {
+     "title": {
+      "en": "13 specialist agents",
+      "cs": "13 specializovaných agentů"
+     },
+     "note": {
+      "en": "Code, sites, leads, documents, video, finance",
+      "cs": "Kód, weby, leady, dokumenty, video, finance"
+     }
+    },
+    {
+     "title": {
+      "en": "Long jobs",
+      "cs": "Dlouhé úlohy"
+     },
+     "note": {
+      "en": "systemd user services that survive restarts",
+      "cs": "Uživatelské služby systemd, které přežijí restart"
+     }
+    },
+    {
+     "title": {
+      "en": "Wake-up",
+      "cs": "Probuzení"
+     },
+     "note": {
+      "en": "The owning agent gets the result or the failure",
+      "cs": "Agent, kterému úloha patří, dostane výsledek nebo chybu"
+     }
+    },
+    {
+     "title": {
+      "en": "My approval",
+      "cs": "Můj souhlas"
+     },
+     "note": {
+      "en": "Every outward action, such as a message or a payment, waits for me",
+      "cs": "Každý krok navenek, například zpráva nebo platba, čeká na mě"
+     }
+    }
+   ],
+   "side": [
+    {
+     "en": "33 scheduled agent jobs and 44 system jobs run on cron",
+     "cs": "33 plánovaných úloh agentů a 44 systémových úloh běží přes cron"
+    },
+    {
+     "en": "When one Claude account hits its usage limit, work moves to another account",
+     "cs": "Když jeden účet Claude vyčerpá limit, práce přejde na jiný účet"
+    },
+    {
+     "en": "Local hybrid memory search (embeddings + BM25) with a daily index check",
+     "cs": "Lokální hybridní vyhledávání v paměti (embeddingy + BM25) s denní kontrolou indexu"
+    },
+    {
+     "en": "Small gateway plugins in JavaScript cap answer length and flag dead links",
+     "cs": "Malé pluginy pro gateway v JavaScriptu omezují délku odpovědí a hlásí nefunkční odkazy"
+    }
+   ],
+   "decisions": [
+    {
+     "title": {
+      "en": "Scripts before models",
+      "cs": "Nejdřív skripty, pak modely"
+     },
+     "text": {
+      "en": "Checks, data collection and backups are cron scripts with no model calls. The model is called only where a task needs understanding.",
+      "cs": "Kontroly, sběr dat a zálohy jsou cron skripty bez volání modelu. Model volám jen tam, kde úloha vyžaduje porozumění."
+     }
+    },
+    {
+     "title": {
+      "en": "Nothing goes out without me",
+      "cs": "Nic neodejde beze mě"
+     },
+     "text": {
+      "en": "Every outward action, such as a message or a payment, waits for my approval.",
+      "cs": "Každý krok navenek, například zpráva nebo platba, čeká na můj souhlas."
+     }
+    },
+    {
+     "title": {
+      "en": "Jobs outlive the chat",
+      "cs": "Úlohy přežijí chat"
+     },
+     "text": {
+      "en": "Long jobs run as systemd user services. They survive restarts and wake the agent that owns them when they finish or fail.",
+      "cs": "Dlouhé úlohy běží jako uživatelské služby systemd. Přežijí restart a po dokončení nebo chybě probudí agenta, kterému patří."
+     }
+    },
+    {
+     "title": {
+      "en": "Limits are part of the design",
+      "cs": "Limity jsou součástí návrhu"
+     },
+     "text": {
+      "en": "Claude accounts fail over on usage limits, so a limit pauses one account, not the whole system.",
+      "cs": "Při vyčerpání limitu se účty Claude přepnou samy, takže limit zastaví jeden účet, ne celý systém."
+     }
+    }
+   ],
+   "checks": [
+    {
+     "title": {
+      "en": "Regression cases",
+      "cs": "Regresní případy"
+     },
+     "text": {
+      "en": "64 cases across 10 agents, scored by a rule-based checker for length, hedging and evidence of checks.",
+      "cs": "64 případů pro 10 agentů. Hodnotí je kontrolní skript podle pravidel: délka, vyhýbavé formulace a doložené kontroly."
+     }
+    },
+    {
+     "title": {
+      "en": "Speech-to-text",
+      "cs": "Převod řeči na text"
+     },
+     "text": {
+      "en": "Any change to transcription is tested first on 10 clips, 3 runs each.",
+      "cs": "Každou změnu přepisu nejdřív otestuji na 10 nahrávkách, 3 běhy na každou."
+     }
+    },
+    {
+     "title": {
+      "en": "Cost",
+      "cs": "Náklady"
+     },
+     "text": {
+      "en": "A token cost report per model.",
+      "cs": "Přehled nákladů na tokeny podle modelu."
+     }
+    }
+   ],
+   "results": [
+    {
+     "value": "14",
+     "label": {
+      "en": "AI agents in daily use",
+      "cs": "AI agentů v každodenním provozu"
+     }
+    },
+    {
+     "value": "33",
+     "label": {
+      "en": "scheduled agent jobs",
+      "cs": "plánovaných úloh agentů"
+     }
+    },
+    {
+     "value": "44",
+     "label": {
+      "en": "system jobs",
+      "cs": "systémových úloh"
+     }
+    },
+    {
+     "value": "246",
+     "label": {
+      "en": "Python scripts",
+      "cs": "skriptů v Pythonu"
+     }
+    }
+   ],
+   "stack": [
+    "Python",
+    "Node.js",
+    "OpenClaw",
+    "Claude Code",
+    "MCP",
+    "Telethon",
+    "Playwright",
+    "SQLite",
+    "systemd",
+    "cron"
+   ],
+   "links": [],
+   "private_note": {
+    "en": "The system runs my own accounts, so its code is not public. The screenshots show real chats.",
+    "cs": "Systém spravuje moje vlastní účty, proto jeho kód není veřejný. Snímky ukazují skutečné chaty."
+   },
+   "media": [
+    {
+     "kind": "image",
+     "src": "assets/assistant-600.webp",
+     "w": 600,
+     "h": 1298,
+     "alt": {
+      "en": "Chat with the coordinator agent nick! in Telegram: a voice note turns into a list of tasks",
+      "cs": "Chat s koordinačním agentem nick! v Telegramu: z hlasové zprávy vznikne seznam úkolů"
+     }
+    },
+    {
+     "kind": "image",
+     "src": "assets/proc-tasks-780.webp",
+     "w": 780,
+     "h": 960,
+     "alt": {
+      "en": "A voice note asks for the Todoist list; the agent answers with today's 7 tasks and a suggestion",
+      "cs": "Hlasová zpráva žádá seznam z Todoistu; agent pošle 7 dnešních úkolů a návrh"
+     }
+    },
+    {
+     "kind": "image",
+     "src": "assets/nick-av-96.webp",
+     "w": 96,
+     "h": 96,
+     "alt": {
+      "en": "Avatar of the coordinator agent nick!",
+      "cs": "Avatar koordinačního agenta nick!"
+     },
+     "role": "avatar"
+    }
+   ],
+   "built": {
+    "en": "A coordinator agent routes tasks over Telegram to 13 specialist agents: code, sites, leads, documents, video and finance. 33 scheduled agent jobs and 44 system jobs run on cron. Long jobs run as systemd user services, survive restarts and wake the owning agent when they finish or fail; Claude accounts fail over on usage limits.",
+    "cs": "Koordinační agent přes Telegram předává úkoly 13 specializovaným agentům: kód, weby, leady, dokumenty, video a finance. 33 plánovaných úloh agentů a 44 systémových úloh běží přes cron. Dlouhé úlohy běží jako uživatelské služby systemd, přežijí restart a po dokončení nebo chybě probudí svého agenta; při vyčerpání limitu se účty Claude přepnou samy."
+   }
+  },
+  {
+   "slug": "subtitle-translator",
+   "featured": true,
+   "tags": [
+    "products"
+   ],
+   "name": {
+    "en": "Subtitle Translator",
+    "cs": "Subtitle Translator"
+   },
+   "kind": {
+    "en": "Chrome extension · Chrome Web Store",
+    "cs": "Rozšíření pro Chrome · Chrome Web Store"
+   },
+   "store_title": "Subtitle Translator - Translate Video Subtitles on Hover",
+   "meta": {
+    "en": "Own product · 09/2026 - now",
+    "cs": "Vlastní produkt · 09/2026 - dosud"
+   },
+   "one_line": {
+    "en": "Hover a word in video subtitles and get a translation made right on your device.",
+    "cs": "Najeďte myší na slovo v titulcích videa a překlad vznikne přímo ve vašem zařízení."
+   },
+   "problem": {
+    "en": "Learning a language from videos means pausing every few seconds to look a word up.",
+    "cs": "Kdo se učí jazyk z videí, musí každých pár sekund zastavit a hledat slovo."
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Video subtitles",
+      "cs": "Titulky videa"
+     },
+     "note": {
+      "en": "HTML5 video text tracks or subtitles drawn in the page",
+      "cs": "Textové stopy HTML5 videa nebo titulky vykreslené na stránce"
+     }
+    },
+    {
+     "title": {
+      "en": "Hover a word",
+      "cs": "Najetí na slovo"
+     },
+     "note": {
+      "en": "The word and its sentence are picked up",
+      "cs": "Rozšíření zachytí slovo i celou větu"
+     }
+    },
+    {
+     "title": {
+      "en": "On-device translation",
+      "cs": "Překlad v zařízení"
+     },
+     "note": {
+      "en": "Chrome's built-in Translator API, free and offline once the model is downloaded",
+      "cs": "Vestavěné Translator API v Chromu, zdarma a po stažení modelu i offline"
+     }
+    },
+    {
+     "title": {
+      "en": "Explanations",
+      "cs": "Vysvětlení"
+     },
+     "note": {
+      "en": "Idioms and slang explained by Gemini Nano through the Prompt API",
+      "cs": "Idiomy a slang vysvětlí Gemini Nano přes Prompt API"
+     }
+    },
+    {
+     "title": {
+      "en": "Optional DeepL",
+      "cs": "Volitelně DeepL"
+     },
+     "note": {
+      "en": "Whole phrases, with the user's own key",
+      "cs": "Celé fráze, s vlastním klíčem uživatele"
+     }
+    },
+    {
+     "title": {
+      "en": "Flashcards",
+      "cs": "Kartičky"
+     },
+     "note": {
+      "en": "Spaced repetition, quiz mode, export to Anki, CSV, Excel or PDF",
+      "cs": "Opakování v intervalech, kvíz, export do Anki, CSV, Excelu nebo PDF"
+     }
+    }
+   ],
+   "side": [
+    {
+     "en": "Build: one userscript source, 89 anchored patches, a byte-exact check",
+     "cs": "Sestavení: jeden zdrojový userscript, 89 ukotvených patchů, kontrola shody na bajt"
+    },
+    {
+     "en": "Interface in 8 languages, translation into 39; the store page is listed in 17 languages",
+     "cs": "Rozhraní v 8 jazycích, překlad do 39; stránka v obchodě je v 17 jazycích"
+    },
+    {
+     "en": "Dual subtitles (Alt+S), hotkeys, text to speech, light and dark theme",
+     "cs": "Dvojité titulky (Alt+S), klávesové zkratky, předčítání textu, světlý a tmavý motiv"
+    }
+   ],
+   "decisions": [
+    {
+     "title": {
+      "en": "No backend",
+      "cs": "Bez backendu"
+     },
+     "text": {
+      "en": "Translation runs on the device with Chrome's built-in AI, so there is no server: it is free and works offline once the model is downloaded.",
+      "cs": "Překlad běží v zařízení díky vestavěné AI v Chromu, takže není potřeba žádný server: je zdarma a po stažení modelu funguje i offline."
+     }
+    },
+    {
+     "title": {
+      "en": "One source, checked to the byte",
+      "cs": "Jeden zdroj, kontrola na bajt"
+     },
+     "text": {
+      "en": "The extension is built from one userscript source through 89 anchored patches, and a byte-exact check confirms the result.",
+      "cs": "Rozšíření se sestavuje z jednoho zdrojového userscriptu pomocí 89 ukotvených patchů a výsledek potvrdí kontrola shody na bajt."
+     }
+    },
+    {
+     "title": {
+      "en": "Paid translation only by choice",
+      "cs": "Placený překlad jen na přání"
+     },
+     "text": {
+      "en": "DeepL is optional and runs on the user's own key.",
+      "cs": "DeepL je volitelný a běží na vlastním klíči uživatele."
+     }
+    }
+   ],
+   "checks": [
+    {
+     "title": {
+      "en": "60 test files",
+      "cs": "60 testovacích souborů"
+     },
+     "text": {
+      "en": "Selenium end-to-end tests and JavaScript unit tests.",
+      "cs": "End-to-end testy v Seleniu a unit testy v JavaScriptu."
+     }
+    },
+    {
+     "title": {
+      "en": "Byte-exact build",
+      "cs": "Sestavení na bajt"
+     },
+     "text": {
+      "en": "Every build is compared with the expected output byte by byte.",
+      "cs": "Každé sestavení se porovná s očekávaným výstupem bajt po bajtu."
+     }
+    },
+    {
+     "title": {
+      "en": "Users",
+      "cs": "Uživatelé"
+     },
+     "text": {
+      "en": "Rated 4.8 from 13 ratings in the Chrome Web Store.",
+      "cs": "Hodnocení 4,8 ze 13 hodnocení v Chrome Web Store."
+     }
+    }
+   ],
+   "results": [
+    {
+     "value": "2,000+",
+     "value_cs": "2 000+",
+     "label": {
+      "en": "installs",
+      "cs": "instalací"
+     }
+    },
+    {
+     "value": "4.8",
+     "value_cs": "4,8",
+     "label": {
+      "en": "rating, from 13 ratings",
+      "cs": "průměr ze 13 hodnocení"
+     }
+    },
+    {
+     "value": "60",
+     "label": {
+      "en": "test files",
+      "cs": "testovacích souborů"
+     }
+    },
+    {
+     "value": "2",
+     "label": {
+      "en": "technical articles on Habr",
+      "cs": "technické články na Habru"
+     }
+    }
+   ],
+   "stack": [
+    "JavaScript",
+    "Chrome Extensions MV3",
+    "Chrome built-in AI",
+    "Translator API",
+    "Prompt API",
+    "Selenium"
+   ],
+   "links": [
+    {
+     "kind": "store",
+     "label": {
+      "en": "Chrome Web Store",
+      "cs": "Chrome Web Store"
+     },
+     "url": "https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf"
+    },
+    {
+     "kind": "article",
+     "label": {
+      "en": "Habr: how the extension works (in Russian)",
+      "cs": "Habr: jak rozšíření funguje (rusky)"
+     },
+     "url": "https://habr.com/ru/articles/1087092/"
+    },
+    {
+     "kind": "article",
+     "label": {
+      "en": "Habr: a bug in Chrome's built-in translator, taken apart (in Russian)",
+      "cs": "Habr: rozbor chyby ve vestavěném překladači Chromu (rusky)"
+     },
+     "url": "https://habr.com/ru/articles/1092872/"
+    }
+   ],
+   "media": [
+    {
+     "kind": "video",
+     "src": "media/st-loop-960.mp4",
+     "poster": "media/st-loop-960.jpg",
+     "w": 960,
+     "h": 540,
+     "alt": {
+      "en": "The extension on a video: hovering a subtitle word shows its translation",
+      "cs": "Rozšíření na videu: po najetí na slovo v titulcích se zobrazí překlad"
+     },
+     "loop": true
+    },
+    {
+     "kind": "video",
+     "src": "media/st-demo-1280.mp4",
+     "poster": "media/st-demo-1280.jpg",
+     "w": 1280,
+     "h": 720,
+     "alt": {
+      "en": "36-second demo: hover translation, dual subtitles, saved words and flashcards",
+      "cs": "36sekundové demo: překlad po najetí myší, dvojité titulky, uložená slova a kartičky"
+     },
+     "loop": false
+    },
+    {
+     "kind": "image",
+     "src": "media/st-shot-hover-1280.webp",
+     "w": 1280,
+     "h": 800,
+     "alt": {
+      "en": "Hover a word for an instant translation",
+      "cs": "Okamžitý překlad po najetí na slovo"
+     }
+    },
+    {
+     "kind": "image",
+     "src": "media/st-shot-explain-1280.webp",
+     "w": 1280,
+     "h": 800,
+     "alt": {
+      "en": "An AI explanation of an idiom",
+      "cs": "AI vysvětlení idiomu"
+     }
+    },
+    {
+     "kind": "image",
+     "src": "media/st-shot-dual-1280.webp",
+     "w": 1280,
+     "h": 800,
+     "alt": {
+      "en": "Dual subtitles",
+      "cs": "Dvojité titulky"
+     }
+    },
+    {
+     "kind": "image",
+     "src": "media/st-shot-cards-1280.webp",
+     "w": 1280,
+     "h": 800,
+     "alt": {
+      "en": "Saved words as flashcards",
+      "cs": "Uložená slova jako kartičky"
+     }
+    }
+   ],
+   "built": {
+    "en": "Hover a word in video subtitles for an on-device translation with the Chrome Translator API. Idioms and slang are explained by Gemini Nano; DeepL is optional with the user's own key. Saved words become flashcards with spaced repetition and export to Anki.",
+    "cs": "Po najetí myší na slovo v titulcích videa se zobrazí překlad přímo v zařízení přes Chrome Translator API. Idiomy a slang vysvětlí Gemini Nano; DeepL je volitelný, s vlastním klíčem uživatele. Z uložených slov vzniknou kartičky s opakováním v intervalech a exportem do Anki."
+   }
+  },
+  {
+   "slug": "documents",
+   "featured": true,
+   "tags": [
+    "client",
+    "agents"
+   ],
+   "name": {
+    "en": "Document automation",
+    "cs": "Automatizace dokumentů"
+   },
+   "kind": {
+    "en": "Recruitment agency · Ukraine → Netherlands",
+    "cs": "Personální agentura · Ukrajina → Nizozemsko"
+   },
+   "meta": {
+    "en": "Part-time contract · 09/2026 - now",
+    "cs": "Spolupráce na částečný úvazek · 09/2026 - dosud"
+   },
+   "one_line": {
+    "en": "Contracts and confirmation files in 2-3 minutes instead of about an hour, sent for e-signature automatically.",
+    "cs": "Smlouvy a potvrzení za 2-3 minuty místo zhruba hodiny; k elektronickému podpisu odcházejí automaticky."
+   },
+   "problem": {
+    "en": "Contracts, acts and confirmation files were typed by hand, about an hour each.",
+    "cs": "Smlouvy, akty a potvrzení se psaly ručně, zhruba hodinu na dokument."
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Request in Telegram",
+      "cs": "Požadavek v Telegramu"
+     },
+     "note": {
+      "en": "An agent takes the request and the data",
+      "cs": "Agent přijme požadavek a údaje"
+     }
+    },
+    {
+     "title": {
+      "en": "DOCX template",
+      "cs": "Šablona DOCX"
+     },
+     "note": {
+      "en": "Made from the agency's own contract",
+      "cs": "Vytvořená ze smlouvy agentury"
+     }
+    },
+    {
+     "title": {
+      "en": "Python fills it",
+      "cs": "Python ji vyplní"
+     },
+     "note": {
+      "en": "Live EUR rate, the amount in words in Ukrainian, the contract number",
+      "cs": "Aktuální kurz EUR, částka slovy ukrajinsky, číslo smlouvy"
+     }
+    },
+    {
+     "title": {
+      "en": "PDF",
+      "cs": "PDF"
+     },
+     "note": {
+      "en": "Rendered from the filled template",
+      "cs": "Vytvořené z vyplněné šablony"
+     }
+    },
+    {
+     "title": {
+      "en": "E-signature",
+      "cs": "Elektronický podpis"
+     },
+     "note": {
+      "en": "Sent to an e-signature service over its REST API",
+      "cs": "Odeslání službě pro elektronický podpis přes její REST API"
+     }
+    },
+    {
+     "title": {
+      "en": "Signed copies",
+      "cs": "Podepsané kopie"
+     },
+     "note": {
+      "en": "A watcher collects them; every document has a line in a JSON journal",
+      "cs": "Stahuje je hlídací skript; každý dokument má řádek v JSON deníku"
+     }
+    }
+   ],
+   "side": [],
+   "decisions": [
+    {
+     "title": {
+      "en": "The model never writes legal text",
+      "cs": "Model nikdy nepíše právní text"
+     },
+     "text": {
+      "en": "The model handles the conversation and the data. The legal text comes only from the template.",
+      "cs": "Model vede konverzaci a zpracuje data. Právní text pochází jen ze šablony."
+     }
+    },
+    {
+     "title": {
+      "en": "Templates from the real contract",
+      "cs": "Šablony ze skutečné smlouvy"
+     },
+     "text": {
+      "en": "Every template is made from the agency's own contract.",
+      "cs": "Každá šablona vychází ze smlouvy agentury."
+     }
+    },
+    {
+     "title": {
+      "en": "Numbered and logged",
+      "cs": "Číslováno a zapsáno"
+     },
+     "text": {
+      "en": "Every document gets a contract number and a line in a JSON journal.",
+      "cs": "Každý dokument dostane číslo smlouvy a řádek v JSON deníku."
+     }
+    }
+   ],
+   "checks": [
+    {
+     "title": {
+      "en": "Counted, not estimated",
+      "cs": "Spočítáno, ne odhadnuto"
+     },
+     "text": {
+      "en": "The numbers come from the journal, counted by unique document number: 99 contracts and 64 confirmation files.",
+      "cs": "Čísla pocházejí z deníku a počítají se podle unikátního čísla dokumentu: 99 smluv a 64 potvrzení."
+     }
+    },
+    {
+     "title": {
+      "en": "Signed copies",
+      "cs": "Podepsané kopie"
+     },
+     "text": {
+      "en": "61 signed copies collected by the watcher in 09-12/2026.",
+      "cs": "61 podepsaných kopií, které hlídací skript stáhl za 09-12/2026."
+     }
+    },
+    {
+     "title": {
+      "en": "Time",
+      "cs": "Čas"
+     },
+     "text": {
+      "en": "2-3 minutes per document, where typing by hand took about an hour.",
+      "cs": "2-3 minuty na dokument; ručně to trvalo zhruba hodinu."
+     }
+    }
+   ],
+   "results": [
+    {
+     "value": "160+",
+     "label": {
+      "en": "documents since 09/2026",
+      "cs": "dokumentů od 09/2026"
+     }
+    },
+    {
+     "value": "99",
+     "label": {
+      "en": "contracts",
+      "cs": "smluv"
+     }
+    },
+    {
+     "value": "64",
+     "label": {
+      "en": "confirmation files",
+      "cs": "potvrzení"
+     }
+    },
+    {
+     "value": "61",
+     "label": {
+      "en": "signed copies collected",
+      "cs": "stažených podepsaných kopií"
+     }
+    },
+    {
+     "value": "2-3 min",
+     "label": {
+      "en": "per document, was about 1 hour",
+      "cs": "na dokument, dříve zhruba 1 hodina"
+     }
+    }
+   ],
+   "stack": [
+    "Python",
+    "python-docx",
+    "PyMuPDF",
+    "REST API",
+    "Telegram",
+    "cron"
+   ],
+   "links": [],
+   "private_note": {
+    "en": "Client work: the agency is not named and its documents stay private. The screenshot shows the chat with the documents agent.",
+    "cs": "Práce pro klienta: agenturu nejmenuji a její dokumenty zůstávají neveřejné. Snímek ukazuje chat s agentem pro dokumenty."
+   },
+   "media": [
+    {
+     "kind": "image",
+     "src": "assets/docs-440.webp",
+     "w": 440,
+     "h": 952,
+     "alt": {
+      "en": "Chat with the documents agent: a contract and a confirmation file come back ready",
+      "cs": "Chat s agentem pro dokumenty: smlouva a potvrzení přijdou hotové"
+     }
+    }
+   ],
+   "built": {
+    "en": "A Telegram agent takes the request. Python fills DOCX templates made from the agency's own contract, adds the live EUR rate and the amount in words, renders the PDF and sends it for e-signature over a REST API. A watcher collects the signed copies.",
+    "cs": "Požadavek přijme agent v Telegramu. Python vyplní šablony DOCX ze smlouvy agentury, doplní aktuální kurz EUR a částku slovy, vytvoří PDF a přes REST API ho pošle k elektronickému podpisu. Podepsané kopie stahuje hlídací skript."
+   }
+  },
+  {
+   "slug": "telegram-assistant",
+   "featured": false,
+   "nda": true,
+   "tags": [
+    "client",
+    "agents",
+    "testing"
+   ],
+   "name": {
+    "en": "Telegram AI assistant",
+    "cs": "Telegram AI asistent"
+   },
+   "kind": {
+    "en": "Private client, via an AI agency · under NDA",
+    "cs": "Soukromý klient, přes AI agenturu · pod NDA"
+   },
+   "meta": {
+    "en": "Contract · 09/2026 - 11/2026",
+    "cs": "Zakázka · 09/2026 - 11/2026"
+   },
+   "one_line": {
+    "en": "An inbound assistant for Telegram Business. The details are under NDA; the way it was tested is not.",
+    "cs": "Asistent pro příchozí zprávy v Telegram Business. Detaily jsou pod NDA, způsob testování ne."
+   },
+   "problem": {
+    "en": "",
+    "cs": ""
+   },
+   "flow": [],
+   "side": [],
+   "decisions": [
+    {
+     "title": {
+      "en": "A person stays in the loop",
+      "cs": "Člověk zůstává v procesu"
+     },
+     "text": {
+      "en": "The assistant never writes first, and it hands a card to the staff when a person is needed.",
+      "cs": "Asistent nikdy nepíše první, a když je potřeba člověk, předá kartu personálu."
+     }
+    }
+   ],
+   "checks": [
+    {
+     "title": {
+      "en": "Tests",
+      "cs": "Testy"
+     },
+     "text": {
+      "en": "A pytest and hypothesis test suite.",
+      "cs": "Sada testů v pytest a hypothesis."
+     }
+    },
+    {
+     "title": {
+      "en": "Acceptance",
+      "cs": "Akceptace"
+     },
+     "text": {
+      "en": "A 52-scenario acceptance table.",
+      "cs": "Akceptační tabulka s 52 scénáři."
+     }
+    },
+    {
+     "title": {
+      "en": "Shadow mode",
+      "cs": "Stínový režim"
+     },
+     "text": {
+      "en": "It ran in shadow mode on a test server before real chats.",
+      "cs": "Před skutečnými chaty běžel ve stínovém režimu na testovacím serveru."
+     }
+    },
+    {
+     "title": {
+      "en": "Hand-over",
+      "cs": "Předání"
+     },
+     "text": {
+      "en": "The client accepted the fix round.",
+      "cs": "Opravné kolo klient převzal."
+     }
+    }
+   ],
+   "results": [
+    {
+     "value": "52",
+     "label": {
+      "en": "acceptance scenarios",
+      "cs": "akceptačních scénářů"
+     }
+    }
+   ],
+   "stack": [
+    "Python",
+    "aiogram",
+    "SQLAlchemy",
+    "OpenAI API"
+   ],
+   "links": [],
+   "private_note": {
+    "en": "Under NDA: no client name, code or screenshots on this site.",
+    "cs": "Pod NDA: na tomto webu není jméno klienta, kód ani snímky obrazovky."
+   },
+   "media": [],
+   "built": {
+    "en": "An inbound agent for Telegram Business that answers clients and hands over to the staff when a person is needed.",
+    "cs": "Agent pro příchozí zprávy v Telegram Business: odpovídá klientům, a když je potřeba člověk, předá konverzaci personálu."
+   }
+  },
+  {
+   "slug": "table-booking-agent",
+   "featured": false,
+   "tags": [
+    "agents",
+    "testing",
+    "bots"
+   ],
+   "name": {
+    "en": "Table-booking agent",
+    "cs": "Agent pro rezervaci stolu"
+   },
+   "kind": {
+    "en": "Telegram voice and text agent · public code",
+    "cs": "Hlasový a textový agent v Telegramu · veřejný kód"
+   },
+   "meta": {
+    "en": "Python · 11/2026",
+    "cs": "Python · 11/2026"
+   },
+   "one_line": {
+    "en": "A Telegram agent that books a restaurant table by talking to a real manager, by voice and text.",
+    "cs": "Agent v Telegramu, který rezervuje stůl v restauraci: se skutečným manažerem mluví hlasem i textem."
+   },
+   "problem": {
+    "en": "Booking a table means a back-and-forth with a manager: questions, voice notes and missing details.",
+    "cs": "Rezervace stolu znamená dlouhou domluvu s manažerem: otázky, hlasové zprávy a chybějící údaje."
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Manager's message",
+      "cs": "Zpráva manažera"
+     },
+     "note": {
+      "en": "Text or a voice note in Telegram",
+      "cs": "Text nebo hlasová zpráva v Telegramu"
+     }
+    },
+    {
+     "title": {
+      "en": "The agent",
+      "cs": "Agent"
+     },
+     "note": {
+      "en": "Writes as the guest and understands voice notes",
+      "cs": "Píše za hosta a rozumí hlasovým zprávám"
+     }
+    },
+    {
+     "title": {
+      "en": "Missing fact?",
+      "cs": "Chybí údaj?"
+     },
+     "note": {
+      "en": "Asks its owner in a separate console bot",
+      "cs": "Zeptá se majitele v samostatném ovládacím botu"
+     }
+    },
+    {
+     "title": {
+      "en": "Reply",
+      "cs": "Odpověď"
+     },
+     "note": {
+      "en": "Text or a voice note (edge-tts)",
+      "cs": "Text nebo hlasová zpráva (edge-tts)"
+     }
+    }
+   ],
+   "side": [],
+   "decisions": [
+    {
+     "title": {
+      "en": "Ask, do not guess",
+      "cs": "Ptát se, ne hádat"
+     },
+     "text": {
+      "en": "When a fact is missing, the agent asks its owner in a separate console bot.",
+      "cs": "Když chybí údaj, agent se zeptá svého majitele v samostatném ovládacím botu."
+     }
+    },
+    {
+     "title": {
+      "en": "Live mode is opt-in",
+      "cs": "Ostrý režim jen na povolení"
+     },
+     "text": {
+      "en": "Live mode needs an explicit confirmation and runs only inside set hours.",
+      "cs": "Ostrý režim vyžaduje výslovné potvrzení a běží jen v nastavených hodinách."
+     }
+    }
+   ],
+   "checks": [
+    {
+     "title": {
+      "en": "Offline first",
+      "cs": "Nejdřív offline"
+     },
+     "text": {
+      "en": "Before any real chat it passes 21 scripted manager conversations offline on a virtual clock.",
+      "cs": "Před prvním skutečným chatem projde offline 21 připravených konverzací s manažerem se simulovaným časem."
+     }
+    },
+    {
+     "title": {
+      "en": "Tests",
+      "cs": "Testy"
+     },
+     "text": {
+      "en": "pytest.",
+      "cs": "pytest."
+     }
+    }
+   ],
+   "results": [
+    {
+     "value": "21",
+     "label": {
+      "en": "scripted manager conversations passed offline",
+      "cs": "připravených konverzací s manažerem prošlo offline"
+     }
+    }
+   ],
+   "stack": [
+    "Python",
+    "Telethon",
+    "OpenAI API",
+    "Pydantic",
+    "edge-tts",
+    "Playwright",
+    "pytest"
+   ],
+   "links": [
+    {
+     "kind": "code",
+     "label": {
+      "en": "Code on GitHub",
+      "cs": "Kód na GitHubu"
+     },
+     "url": "https://github.com/noffybtw/table-booking-agent"
+    }
+   ],
+   "media": [],
+   "built": {
+    "en": "It writes as the guest, sends and understands voice notes, and asks its owner for missing facts in a separate console bot. Live mode needs an explicit confirmation and runs only inside set hours.",
+    "cs": "Píše za hosta, posílá hlasové zprávy a rozumí jim. Na chybějící údaje se ptá svého majitele v samostatném ovládacím botu. Ostrý režim vyžaduje výslovné potvrzení a běží jen v nastavených hodinách."
+   }
+  },
+  {
+   "slug": "tests-that-lie",
+   "featured": false,
+   "tags": [
+    "testing"
+   ],
+   "name": {
+    "en": "Tests that lie",
+    "cs": "Testy, které lžou"
+   },
+   "kind": {
+    "en": "Mutation check · public code",
+    "cs": "Mutační kontrola · veřejný kód"
+   },
+   "meta": {
+    "en": "JavaScript · 11/2026",
+    "cs": "JavaScript · 11/2026"
+   },
+   "one_line": {
+    "en": "Two green tests that missed two real bugs, rewritten so that each bug makes them fail.",
+    "cs": "Dva zelené testy přehlédly dvě skutečné chyby. Přepsal jsem je tak, aby na každé chybě selhaly."
+   },
+   "problem": {
+    "en": "Both tests passed while two real bugs were in the code.",
+    "cs": "Oba testy procházely, i když byly v kódu dvě skutečné chyby."
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Old tests",
+      "cs": "Staré testy"
+     },
+     "note": {
+      "en": "2 of 2 pass with either bug in place",
+      "cs": "S kteroukoli chybou v kódu projdou 2 ze 2"
+     }
+    },
+    {
+     "title": {
+      "en": "New tests",
+      "cs": "Nové testy"
+     },
+     "note": {
+      "en": "Full expected objects with toStrictEqual and a read-back from an in-memory store",
+      "cs": "Celé očekávané objekty přes toStrictEqual a zpětné načtení z úložiště v paměti"
+     }
+    },
+    {
+     "title": {
+      "en": "Mutation script",
+      "cs": "Mutační skript"
+     },
+     "note": {
+      "en": "Puts each bug back and runs both test suites",
+      "cs": "Vrátí do kódu každou chybu a spustí obě sady testů"
+     }
+    },
+    {
+     "title": {
+      "en": "Verdict",
+      "cs": "Verdikt"
+     },
+     "note": {
+      "en": "The new tests fail on each bug",
+      "cs": "Nové testy na každé chybě selžou"
+     }
+    }
+   ],
+   "side": [],
+   "decisions": [
+    {
+     "title": {
+      "en": "Compare whole objects",
+      "cs": "Porovnávat celé objekty"
+     },
+     "text": {
+      "en": "The new tests compare full expected objects with toStrictEqual.",
+      "cs": "Nové testy porovnávají celé očekávané objekty přes toStrictEqual."
+     }
+    },
+    {
+     "title": {
+      "en": "Read back what was saved",
+      "cs": "Načíst zpět, co se uložilo"
+     },
+     "text": {
+      "en": "The tests read the result back from an in-memory store.",
+      "cs": "Testy načtou výsledek zpět z úložiště v paměti."
+     }
+    }
+   ],
+   "checks": [
+    {
+     "title": {
+      "en": "Mutation check",
+      "cs": "Mutační kontrola"
+     },
+     "text": {
+      "en": "A script puts each bug back and runs both suites: with either bug, the old tests still pass 2 of 2 and the new tests fail.",
+      "cs": "Skript vrátí do kódu každou chybu a spustí obě sady: s kteroukoli chybou staré testy dál projdou 2 ze 2 a nové selžou."
+     }
+    }
+   ],
+   "results": [
+    {
+     "value": "2 of 2",
+     "label": {
+      "en": "old tests still pass with a bug in place",
+      "cs": "staré testy projdou i s chybou v kódu"
+     }
+    }
+   ],
+   "stack": [
+    "JavaScript",
+    "Node.js",
+    "Vitest"
+   ],
+   "links": [
+    {
+     "kind": "code",
+     "label": {
+      "en": "Code on GitHub",
+      "cs": "Kód na GitHubu"
+     },
+     "url": "https://github.com/noffybtw/lying-tests-mutation-check"
+    }
+   ],
+   "media": [],
+   "built": {
+    "en": "Full expected objects compared with toStrictEqual, a read-back from an in-memory store, and a mutation script that puts each bug back and runs both test suites.",
+    "cs": "Celé očekávané objekty porovnané přes toStrictEqual, zpětné načtení z úložiště v paměti a mutační skript, který vrátí do kódu každou chybu a spustí obě sady testů."
+   }
+  },
+  {
+   "slug": "antifraud-study",
+   "featured": false,
+   "tags": [
+    "client",
+    "testing"
+   ],
+   "name": {
+    "en": "Antifraud traffic study",
+    "cs": "Antifraudová studie provozu"
+   },
+   "kind": {
+    "en": "Technical test task",
+    "cs": "Technické testovací zadání"
+   },
+   "meta": {
+    "en": "Python · 11/2026",
+    "cs": "Python · 11/2026"
+   },
+   "one_line": {
+    "en": "A controlled study of how an antifraud service classifies visits to the company's own ad zone.",
+    "cs": "Řízená studie, jak antifraudová služba klasifikuje návštěvy reklamní zóny firmy."
+   },
+   "problem": {
+    "en": "Find out what changes the verdict an antifraud service gives to a visit.",
+    "cs": "Zjistit, co mění verdikt, který antifraudová služba dá návštěvě."
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Clean browser profile",
+      "cs": "Čistý profil prohlížeče"
+     },
+     "note": {
+      "en": "A new profile for every visit",
+      "cs": "Nový profil pro každou návštěvu"
+     }
+    },
+    {
+     "title": {
+      "en": "Visit",
+      "cs": "Návštěva"
+     },
+     "note": {
+      "en": "To the company's own ad zone",
+      "cs": "Reklamní zóny firmy"
+     }
+    },
+    {
+     "title": {
+      "en": "Verdict decoding",
+      "cs": "Dekódování verdiktu"
+     },
+     "note": {
+      "en": "HMAC-SHA256",
+      "cs": "HMAC-SHA256"
+     }
+    },
+    {
+     "title": {
+      "en": "CSV log",
+      "cs": "CSV log"
+     },
+     "note": {
+      "en": "Every visit and its verdict",
+      "cs": "Každá návštěva a její verdikt"
+     }
+    },
+    {
+     "title": {
+      "en": "Report",
+      "cs": "Report"
+     },
+     "note": {
+      "en": "What changes the verdict",
+      "cs": "Co mění verdikt"
+     }
+    }
+   ],
+   "side": [],
+   "decisions": [
+    {
+     "title": {
+      "en": "A budget stop-loss",
+      "cs": "Rozpočtový stop-loss"
+     },
+     "text": {
+      "en": "The runner stops itself when the budget is spent.",
+      "cs": "Skript se sám zastaví, když se vyčerpá rozpočet."
+     }
+    },
+    {
+     "title": {
+      "en": "Clean state for every visit",
+      "cs": "Čistý stav pro každou návštěvu"
+     },
+     "text": {
+      "en": "Each visit starts with a clean browser profile.",
+      "cs": "Každá návštěva začíná s čistým profilem prohlížeče."
+     }
+    }
+   ],
+   "checks": [
+    {
+     "title": {
+      "en": "Tests",
+      "cs": "Testy"
+     },
+     "text": {
+      "en": "4 test suites with mocks.",
+      "cs": "4 sady testů s mocky."
+     }
+    },
+    {
+     "title": {
+      "en": "Cost",
+      "cs": "Náklady"
+     },
+     "text": {
+      "en": "A budget stop-loss in the runner.",
+      "cs": "Rozpočtový stop-loss ve skriptu."
+     }
+    }
+   ],
+   "results": [
+    {
+     "value": "483",
+     "label": {
+      "en": "visits classified",
+      "cs": "klasifikovaných návštěv"
+     }
+    },
+    {
+     "value": "4",
+     "label": {
+      "en": "test suites with mocks",
+      "cs": "sady testů s mocky"
+     }
+    }
+   ],
+   "stack": [
+    "Python"
+   ],
+   "links": [],
+   "private_note": {
+    "en": "Test task for a company: code on request.",
+    "cs": "Testovací zadání pro firmu: kód na vyžádání."
+   },
+   "media": [],
+   "built": {
+    "en": "A Python runner for a controlled study: a clean browser profile for every visit, verdict decoding (HMAC-SHA256), CSV logs, a budget stop-loss and 4 test suites with mocks. 483 visits classified, with a report on what changes the verdict.",
+    "cs": "Skript v Pythonu pro řízenou studii: čistý profil prohlížeče pro každou návštěvu, dekódování verdiktu (HMAC-SHA256), CSV logy, rozpočtový stop-loss a 4 sady testů s mocky. 483 klasifikovaných návštěv a report o tom, co mění verdikt."
+   }
+  },
+  {
+   "slug": "video-pipeline",
+   "featured": false,
+   "tags": [
+    "products",
+    "agents"
+   ],
+   "name": {
+    "en": "Video pipeline",
+    "cs": "Video pipeline"
+   },
+   "kind": {
+    "en": "Script to a finished YouTube video",
+    "cs": "Od scénáře k hotovému videu na YouTube"
+   },
+   "meta": {
+    "en": "Own pipeline · 2026",
+    "cs": "Vlastní pipeline · 2026"
+   },
+   "one_line": {
+    "en": "From a script to a finished YouTube video with 15-20 minutes of my time.",
+    "cs": "Od scénáře k hotovému videu na YouTube za 15-20 minut mého času."
+   },
+   "problem": {
+    "en": "A video by hand takes scene planning, a voice-over, an image for every scene and editing.",
+    "cs": "Ruční výroba videa znamená plán scén, namluvení, obrázek pro každou scénu a střih."
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Script",
+      "cs": "Scénář"
+     },
+     "note": {
+      "en": "Split into scenes",
+      "cs": "Rozdělený na scény"
+     }
+    },
+    {
+     "title": {
+      "en": "Voice-over",
+      "cs": "Namluvení"
+     },
+     "note": {
+      "en": "Recorded with timing",
+      "cs": "Nahrané s časováním"
+     }
+    },
+    {
+     "title": {
+      "en": "Images",
+      "cs": "Obrázky"
+     },
+     "note": {
+      "en": "One for every scene in ComfyUI (Flux, LTX-Video) on my own GPU",
+      "cs": "Jeden pro každou scénu, v ComfyUI (Flux, LTX-Video) na mé vlastní GPU"
+     }
+    },
+    {
+     "title": {
+      "en": "Assembly",
+      "cs": "Sestavení"
+     },
+     "note": {
+      "en": "ffmpeg: MP4 with music",
+      "cs": "ffmpeg: MP4 s hudbou"
+     }
+    },
+    {
+     "title": {
+      "en": "YouTube",
+      "cs": "YouTube"
+     },
+     "note": {
+      "en": "25+ finished videos for 3 channels",
+      "cs": "25+ hotových videí pro 3 kanály"
+     }
+    }
+   ],
+   "side": [],
+   "decisions": [
+    {
+     "title": {
+      "en": "Own GPU",
+      "cs": "Vlastní GPU"
+     },
+     "text": {
+      "en": "Images are made in ComfyUI on my own GPU.",
+      "cs": "Obrázky vznikají v ComfyUI na mé vlastní GPU."
+     }
+    },
+    {
+     "title": {
+      "en": "My time only where it matters",
+      "cs": "Můj čas jen tam, kde je potřeba"
+     },
+     "text": {
+      "en": "15-20 minutes of my time per video.",
+      "cs": "15-20 minut mého času na jedno video."
+     }
+    }
+   ],
+   "checks": [],
+   "results": [
+    {
+     "value": "25+",
+     "label": {
+      "en": "finished videos",
+      "cs": "hotových videí"
+     }
+    },
+    {
+     "value": "3",
+     "label": {
+      "en": "YouTube channels",
+      "cs": "kanály na YouTube"
+     }
+    },
+    {
+     "value": "15-20 min",
+     "label": {
+      "en": "of my time per video",
+      "cs": "mého času na video"
+     }
+    }
+   ],
+   "stack": [
+    "Python",
+    "ComfyUI",
+    "Flux",
+    "LTX-Video",
+    "ffmpeg"
+   ],
+   "links": [],
+   "media": [
+    {
+     "kind": "video",
+     "src": "media/video-loop-540.mp4",
+     "poster": "media/video-loop-540.jpg",
+     "w": 540,
+     "h": 960,
+     "alt": {
+      "en": "A few seconds of a finished vertical video made by the pipeline",
+      "cs": "Pár sekund hotového svislého videa z pipeline"
+     },
+     "loop": true
+    },
+    {
+     "kind": "image",
+     "src": "assets/vid-board-610.webp",
+     "w": 610,
+     "h": 381,
+     "alt": {
+      "en": "Storyboard: scenes on a timeline with the voice-over",
+      "cs": "Storyboard: scény na časové ose s namluveným komentářem"
+     }
+    },
+    {
+     "kind": "image",
+     "src": "assets/vid-player-610.webp",
+     "w": 610,
+     "h": 381,
+     "alt": {
+      "en": "The finished MP4 with music in the player",
+      "cs": "Hotové MP4 s hudbou v přehrávači"
+     }
+    }
+   ],
+   "built": {
+    "en": "It splits the script into scenes, records a voice-over with timing, makes an image for every scene in ComfyUI (Flux, LTX-Video) on my own GPU and assembles the MP4 with music in ffmpeg.",
+    "cs": "Rozdělí scénář na scény, nahraje namluvený komentář s časováním, v ComfyUI (Flux, LTX-Video) na mé vlastní GPU vytvoří obrázek pro každou scénu a v ffmpeg sestaví MP4 s hudbou."
+   }
+  },
+  {
+   "slug": "discord-community",
+   "featured": false,
+   "tags": [
+    "bots"
+   ],
+   "name": {
+    "en": "Discord community",
+    "cs": "Komunita na Discordu"
+   },
+   "kind": {
+    "en": "Co-founder · bot, news feed, branding",
+    "cs": "Spoluzakladatel · bot, zpravodajský kanál, branding"
+   },
+   "meta": {
+    "en": "Co-founder · 2025",
+    "cs": "Spoluzakladatel · 2025"
+   },
+   "one_line": {
+    "en": "A community of about 200 members with its own bot, news feed and branding.",
+    "cs": "Komunita s asi 200 členy, vlastním botem, zpravodajským kanálem a brandingem."
+   },
+   "problem": {
+    "en": "",
+    "cs": ""
+   },
+   "flow": [],
+   "side": [],
+   "decisions": [],
+   "checks": [],
+   "built": {
+    "en": "A bot with support tickets, roles and a leaderboard, a news parser and the branding. I also helped members in the Discord and Telegram chats.",
+    "cs": "Bot s tikety podpory, rolemi a žebříčkem, parser zpráv a branding. Členům jsem také pomáhal v chatech na Discordu a v Telegramu."
+   },
+   "results": [
+    {
+     "value": "~200",
+     "label": {
+      "en": "members",
+      "cs": "členů"
+     }
+    }
+   ],
+   "stack": [
+    "Python",
+    "py-cord",
+    "Discord API",
+    "parsers"
+   ],
+   "links": [],
+   "media": [
+    {
+     "kind": "image",
+     "src": "assets/dc-roles-440.webp",
+     "w": 440,
+     "h": 952,
+     "alt": {
+      "en": "The community bot: picking roles and the weekly leaderboard",
+      "cs": "Bot komunity: výběr rolí a týdenní žebříček"
+     }
+    },
+    {
+     "kind": "image",
+     "src": "assets/dc-tickets-440.webp",
+     "w": 440,
+     "h": 952,
+     "alt": {
+      "en": "Support tickets handled by the bot",
+      "cs": "Tikety podpory, které vyřizuje bot"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "igwatch",
+   "featured": false,
+   "tags": [
+    "bots",
+    "products"
+   ],
+   "name": {
+    "en": "IGWatch",
+    "cs": "IGWatch"
+   },
+   "kind": {
+    "en": "Telegram report bot",
+    "cs": "Bot s reporty v Telegramu"
+   },
+   "meta": {
+    "en": "Own tool · Telegram",
+    "cs": "Vlastní nástroj · Telegram"
+   },
+   "one_line": {
+    "en": "Who followed and who unfollowed an Instagram account, as a Telegram report.",
+    "cs": "Kdo začal a kdo přestal sledovat účet na Instagramu, jako report v Telegramu."
+   },
+   "problem": {
+    "en": "",
+    "cs": ""
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Snapshot",
+      "cs": "Snímek"
+     },
+     "note": {
+      "en": "One account, with full history",
+      "cs": "Jeden účet s celou historií"
+     }
+    },
+    {
+     "title": {
+      "en": "Diff engine",
+      "cs": "Porovnání"
+     },
+     "note": {
+      "en": "Two snapshots become events",
+      "cs": "Ze dvou snímků vzniknou události"
+     }
+    },
+    {
+     "title": {
+      "en": "Telegram",
+      "cs": "Telegram"
+     },
+     "note": {
+      "en": "A push with the events",
+      "cs": "Upozornění s událostmi"
+     }
+    }
+   ],
+   "side": [],
+   "decisions": [
+    {
+     "title": {
+      "en": "Read-only by design",
+      "cs": "Záměrně jen ke čtení"
+     },
+     "text": {
+      "en": "It never likes, follows or marks stories as seen.",
+      "cs": "Nikdy nedává lajky, nesleduje účty a neoznačuje příběhy jako zhlédnuté."
+     }
+    }
+   ],
+   "checks": [],
+   "results": [],
+   "stack": [
+    "Python 3.12",
+    "aiogram",
+    "Docker",
+    "SQLite",
+    "instagrapi"
+   ],
+   "links": [],
+   "media": [
+    {
+     "kind": "image",
+     "src": "assets/igw-events-440.webp",
+     "w": 440,
+     "h": 952,
+     "alt": {
+      "en": "IGWatch events: who followed and who unfollowed",
+      "cs": "Události v IGWatch: kdo začal a kdo přestal sledovat"
+     }
+    },
+    {
+     "kind": "image",
+     "src": "assets/igw-overview-440.webp",
+     "w": 440,
+     "h": 952,
+     "alt": {
+      "en": "IGWatch overview for one account",
+      "cs": "Přehled IGWatch pro jeden účet"
+     }
+    }
+   ],
+   "built": {
+    "en": "Tracks one account with full history; a diff engine turns two snapshots into events and a push. Read-only by design: it never likes, follows or marks stories as seen.",
+    "cs": "Sleduje jeden účet s celou historií; z porovnání dvou snímků vzniknou události a upozornění. Záměrně jen ke čtení: nikdy nedává lajky, nesleduje účty a neoznačuje příběhy jako zhlédnuté."
+   }
+  },
+  {
+   "slug": "logram",
+   "featured": false,
+   "tags": [
+    "bots",
+    "products"
+   ],
+   "name": {
+    "en": "Logram",
+    "cs": "Logram"
+   },
+   "kind": {
+    "en": "Telegram search, export and transcripts",
+    "cs": "Vyhledávání, export a přepisy v Telegramu"
+   },
+   "meta": {
+    "en": "Own tool · Telegram",
+    "cs": "Vlastní nástroj · Telegram"
+   },
+   "one_line": {
+    "en": "Search old Telegram chats, export a whole chat to one HTML file and turn voice notes into text locally.",
+    "cs": "Vyhledávání ve starých chatech v Telegramu, export celého chatu do jednoho souboru HTML a lokální převod hlasových zpráv na text."
+   },
+   "problem": {
+    "en": "",
+    "cs": ""
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Chat history",
+      "cs": "Historie chatů"
+     },
+     "note": {
+      "en": "Fast search across old chats",
+      "cs": "Rychlé vyhledávání ve starých chatech"
+     }
+    },
+    {
+     "title": {
+      "en": "Export",
+      "cs": "Export"
+     },
+     "note": {
+      "en": "A whole chat in a single HTML file",
+      "cs": "Celý chat v jednom souboru HTML"
+     }
+    },
+    {
+     "title": {
+      "en": "Transcripts",
+      "cs": "Přepisy"
+     },
+     "note": {
+      "en": "Voice notes and round videos to text with Whisper, locally",
+      "cs": "Hlasové zprávy a videozprávy na text pomocí Whisper, lokálně"
+     }
+    }
+   ],
+   "side": [],
+   "decisions": [
+    {
+     "title": {
+      "en": "Local speech-to-text",
+      "cs": "Lokální převod řeči na text"
+     },
+     "text": {
+      "en": "Transcription runs locally with faster-whisper, with no paid plan.",
+      "cs": "Přepis běží lokálně přes faster-whisper, bez placeného tarifu."
+     }
+    }
+   ],
+   "checks": [],
+   "results": [],
+   "stack": [
+    "Python",
+    "Telethon",
+    "faster-whisper",
+    "systemd"
+   ],
+   "links": [],
+   "media": [
+    {
+     "kind": "image",
+     "src": "assets/logram-440.webp",
+     "w": 440,
+     "h": 952,
+     "alt": {
+      "en": "Logram: a chat exported to HTML and a voice note turned into text",
+      "cs": "Logram: chat exportovaný do HTML a hlasová zpráva převedená na text"
+     }
+    }
+   ],
+   "built": {
+    "en": "Fast search across chat history, a full chat export into a single HTML file, and local speech-to-text with Whisper for voice notes and round videos, with no paid plan.",
+    "cs": "Rychlé vyhledávání v historii chatů, export celého chatu do jednoho souboru HTML a lokální převod řeči na text pomocí Whisper pro hlasové zprávy a videozprávy, bez placeného tarifu."
+   }
+  },
+  {
+   "slug": "etf-landing",
+   "featured": false,
+   "tags": [
+    "web",
+    "client"
+   ],
+   "name": {
+    "en": "ETF landing page",
+    "cs": "Landing page o ETF"
+   },
+   "kind": {
+    "en": "Lead-gen landing page in Czech · test task",
+    "cs": "Landing page v češtině pro sběr leadů · testovací zadání"
+   },
+   "meta": {
+    "en": "Web · 10/2026",
+    "cs": "Web · 10/2026"
+   },
+   "one_line": {
+    "en": "A lead-gen landing page in Czech that shows retail investors which European twin of a popular US ETF they can actually buy.",
+    "cs": "Landing page v češtině pro sběr leadů: drobným investorům ukáže, kterou evropskou obdobu populárního amerického ETF si mohou skutečně koupit."
+   },
+   "problem": {
+    "en": "",
+    "cs": ""
+   },
+   "flow": [],
+   "side": [],
+   "decisions": [],
+   "checks": [
+    {
+     "title": {
+      "en": "Tests",
+      "cs": "Testy"
+     },
+     "text": {
+      "en": "Node test runner.",
+      "cs": "Node test runner."
+     }
+    }
+   ],
+   "results": [],
+   "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Node test runner",
+    "Vercel"
+   ],
+   "links": [
+    {
+     "kind": "live",
+     "label": {
+      "en": "Open the live page",
+      "cs": "Otevřít živou stránku"
+     },
+     "url": "https://clientelo-etf.vercel.app"
+    },
+    {
+     "kind": "code",
+     "label": {
+      "en": "Code on GitHub",
+      "cs": "Kód na GitHubu"
+     },
+     "url": "https://github.com/noffybtw/clientelo-etf"
+    }
+   ],
+   "media": [
+    {
+     "kind": "video",
+     "src": "media/etf-scroll-1280.mp4",
+     "poster": "media/etf-scroll-1280.jpg",
+     "w": 1280,
+     "h": 800,
+     "alt": {
+      "en": "Scrolling through the live landing page",
+      "cs": "Procházení živé landing page"
+     },
+     "loop": true
+    }
+   ],
+   "built": {
+    "en": "A landing page in Czech for retail investors: popular US ETFs next to their European UCITS twins, built to collect leads.",
+    "cs": "Landing page v češtině pro drobné investory: populární americká ETF vedle jejich evropských obdob UCITS, určená ke sběru leadů."
+   }
+  },
+  {
+   "slug": "web-studio",
+   "featured": false,
+   "tags": [
+    "agents",
+    "web"
+   ],
+   "name": {
+    "en": "Agent-run web studio",
+    "cs": "Webové studio řízené agenty"
+   },
+   "kind": {
+    "en": "Leads, letters and demo sites by agents",
+    "cs": "Leady, oslovení a ukázkové weby od agentů"
+   },
+   "meta": {
+    "en": "Own pipeline · 2026",
+    "cs": "Vlastní pipeline · 2026"
+   },
+   "one_line": {
+    "en": "Agents find small businesses, keep the client table, draft first letters and build demo sites; I check everything before it goes out.",
+    "cs": "Agenti najdou malé firmy, vedou tabulku klientů, připraví první oslovení a postaví ukázkové weby; vše zkontroluji, než to odejde."
+   },
+   "problem": {
+    "en": "",
+    "cs": ""
+   },
+   "flow": [
+    {
+     "title": {
+      "en": "Lead search",
+      "cs": "Hledání leadů"
+     },
+     "note": {
+      "en": "An agent finds small businesses",
+      "cs": "Agent najde malé firmy"
+     }
+    },
+    {
+     "title": {
+      "en": "Client table",
+      "cs": "Tabulka klientů"
+     },
+     "note": {
+      "en": "Google Sheets",
+      "cs": "Google Sheets"
+     }
+    },
+    {
+     "title": {
+      "en": "First letter",
+      "cs": "První oslovení"
+     },
+     "note": {
+      "en": "Drafted by a manager agent",
+      "cs": "Návrh připraví agent-manažer"
+     }
+    },
+    {
+     "title": {
+      "en": "Demo site",
+      "cs": "Ukázkový web"
+     },
+     "note": {
+      "en": "Built by a web agent",
+      "cs": "Postaví ho webový agent"
+     }
+    },
+    {
+     "title": {
+      "en": "My check",
+      "cs": "Moje kontrola"
+     },
+     "note": {
+      "en": "Nothing goes out before I check it",
+      "cs": "Nic neodejde, dokud to nezkontroluji"
+     }
+    }
+   ],
+   "side": [],
+   "decisions": [
+    {
+     "title": {
+      "en": "A person checks before sending",
+      "cs": "Před odesláním kontroluje člověk"
+     },
+     "text": {
+      "en": "Agents draft; I check everything before it goes out.",
+      "cs": "Agenti připraví návrhy; vše zkontroluji, než to odejde."
+     }
+    }
+   ],
+   "checks": [],
+   "results": [],
+   "stack": [
+    "Claude Code",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Google Sheets API"
+   ],
+   "links": [],
+   "media": [],
+   "built": {
+    "en": "Agents find small businesses and keep them in a client table, draft the first letter and build a demo site. I check everything before it goes out.",
+    "cs": "Agenti najdou malé firmy a vedou je v tabulce klientů, připraví první oslovení a postaví ukázkový web. Vše zkontroluji, než to odejde."
+   }
+  }
+ ],
+ "testing": {
+  "title": {
+   "en": "How I test agents",
+   "cs": "Jak testuji agenty"
+  },
+  "lead": {
+   "en": "An agent counts as done when a check passes. These are the checks behind the projects on this site.",
+   "cs": "Agent je hotový, až když projde kontrolou. Toto jsou kontroly za projekty na tomto webu."
+  },
+  "items": [
+   {
+    "title": {
+     "en": "Regression cases",
+     "cs": "Regresní případy"
+    },
+    "text": {
+     "en": "64 cases across 10 agents. A rule-based checker scores every answer for length, hedging and evidence of checks.",
+     "cs": "64 případů pro 10 agentů. Kontrolní skript podle pravidel hodnotí každou odpověď: délku, vyhýbavé formulace a doložené kontroly."
+    },
+    "project": "nick"
+   },
+   {
+    "title": {
+     "en": "Speech-to-text",
+     "cs": "Převod řeči na text"
+    },
+    "text": {
+     "en": "10 clips, 3 runs each, before any change to transcription ships.",
+     "cs": "10 nahrávek, 3 běhy na každou, než se nasadí jakákoli změna přepisu."
+    },
+    "project": "nick"
+   },
+   {
+    "title": {
+     "en": "Offline conversations",
+     "cs": "Offline konverzace"
+    },
+    "text": {
+     "en": "The booking agent passes 21 scripted manager conversations on a virtual clock before it talks to a real person.",
+     "cs": "Agent pro rezervaci stolu projde 21 připravených konverzací s manažerem se simulovaným časem, než promluví se skutečným člověkem."
+    },
+    "project": "table-booking-agent"
+   },
+   {
+    "title": {
+     "en": "Tests that catch bugs",
+     "cs": "Testy, které chytí chyby"
+    },
+    "text": {
+     "en": "A mutation script puts each bug back: the new tests must fail, the old ones still pass 2 of 2.",
+     "cs": "Mutační skript vrátí do kódu každou chybu: nové testy musí selhat, staré dál projdou 2 ze 2."
+    },
+    "project": "tests-that-lie"
+   },
+   {
+    "title": {
+     "en": "Acceptance and shadow mode",
+     "cs": "Akceptace a stínový režim"
+    },
+    "text": {
+     "en": "pytest and hypothesis, a 52-scenario acceptance table and a shadow run on a test server before real chats.",
+     "cs": "pytest a hypothesis, akceptační tabulka s 52 scénáři a běh ve stínovém režimu na testovacím serveru před skutečnými chaty."
+    },
+    "project": "telegram-assistant"
+   },
+   {
+    "title": {
+     "en": "Cost",
+     "cs": "Náklady"
+    },
+    "text": {
+     "en": "Token cost per model, scripts with no model calls for checks and backups, a budget stop-loss in the antifraud study.",
+     "cs": "Náklady na tokeny podle modelu, skripty bez volání modelu pro kontroly a zálohy a rozpočtový stop-loss v antifraudové studii."
+    },
+    "project": "antifraud-study"
+   },
+   {
+    "title": {
+     "en": "Human in the loop",
+     "cs": "Člověk v procesu"
+    },
+    "text": {
+     "en": "Every outward action, such as a message or a payment, waits for my approval.",
+     "cs": "Každý krok navenek, například zpráva nebo platba, čeká na můj souhlas."
+    },
+    "project": "nick"
+   }
+  ]
+ },
+ "how_i_work": [
+  {
+   "n": "01",
+   "title": {
+    "en": "Cheap by default",
+    "cs": "Nejdřív levné řešení"
+   },
+   "text": {
+    "en": "If a task can run as a plain script on a schedule, it runs as a script. The model is called only where understanding is needed.",
+    "cs": "Když úloha může běžet jako obyčejný skript podle plánu, běží jako skript. Model volám jen tam, kde je potřeba porozumění."
+   }
+  },
+  {
+   "n": "02",
+   "title": {
+    "en": "Checked, not claimed",
+    "cs": "Ověřeno, ne jen řečeno"
+   },
+   "text": {
+    "en": "Every \"done\" is backed by a command output, a file or a screenshot. What could not be checked is said out loud.",
+    "cs": "Každé „hotovo“ je doložené výstupem příkazu, souborem nebo snímkem obrazovky. Co ověřit nešlo, řeknu otevřeně."
+   }
+  },
+  {
+   "n": "03",
+   "title": {
+    "en": "AI-native, under my review",
+    "cs": "S AI, pod mou kontrolou"
+   },
+   "text": {
+    "en": "I own the architecture, the acceptance tests and the cost limits. Claude Code agents write the code; I review it before it ships.",
+    "cs": "Navrhuji architekturu a akceptační testy a hlídám náklady. Kód píšou agenti Claude Code; před nasazením ho zkontroluji."
+   }
+  }
+ ],
+ "process": [
+  {
+   "n": "01",
+   "title": {
+    "en": "Map the work",
+    "cs": "Zmapovat práci"
+   },
+   "text": {
+    "en": "What is done by hand today, where the time goes, what has to stay with a person.",
+    "cs": "Co se dnes dělá ručně, kde se ztrácí čas a co musí zůstat na člověku."
+   }
+  },
+  {
+   "n": "02",
+   "title": {
+    "en": "Build the smallest agent",
+    "cs": "Postavit nejmenšího agenta"
+   },
+   "text": {
+    "en": "End to end, with test cases written before it touches real data.",
+    "cs": "Od začátku do konce, s testovacími případy napsanými dřív, než se dotkne skutečných dat."
+   }
+  },
+  {
+   "n": "03",
+   "title": {
+    "en": "Run it every day",
+    "cs": "Provozovat ho každý den"
+   },
+   "text": {
+    "en": "Measure cost and failures; long jobs report back when they finish or break.",
+    "cs": "Měřit náklady a chyby; dlouhé úlohy se ozvou, když skončí nebo selžou."
+   }
+  }
+ ],
+ "experience": [
+  {
+   "when": {
+    "en": "09/2024 - now",
+    "cs": "09/2024 - dosud"
+   },
+   "what": {
+    "en": "Freelance and contract projects",
+    "cs": "Freelance a zakázkové projekty"
+   },
+   "where": {
+    "en": "The projects on this page · remote",
+    "cs": "Projekty na této stránce · na dálku"
+   }
+  },
+  {
+   "when": {
+    "en": "09/2026 - now",
+    "cs": "09/2026 - dosud"
+   },
+   "what": {
+    "en": "Document automation",
+    "cs": "Automatizace dokumentů"
+   },
+   "where": {
+    "en": "Recruitment agency, Ukraine → Netherlands · part-time contract",
+    "cs": "Personální agentura, Ukrajina → Nizozemsko · spolupráce na částečný úvazek"
+   }
+  },
+  {
+   "when": {
+    "en": "09/2026 - 11/2026",
+    "cs": "09/2026 - 11/2026"
+   },
+   "what": {
+    "en": "Telegram AI assistant",
+    "cs": "Telegram AI asistent"
+   },
+   "where": {
+    "en": "Private client via an AI agency · under NDA",
+    "cs": "Soukromý klient přes AI agenturu · pod NDA"
+   }
+  },
+  {
+   "when": {
+    "en": "2025",
+    "cs": "2025"
+   },
+   "what": {
+    "en": "Co-founder",
+    "cs": "Spoluzakladatel"
+   },
+   "where": {
+    "en": "Discord community, about 200 members",
+    "cs": "Komunita na Discordu, asi 200 členů"
+   }
+  },
+  {
+   "when": {
+    "en": "11/2024 - 01/2026",
+    "cs": "11/2024 - 01/2026"
+   },
+   "what": {
+    "en": "Electromechanic",
+    "cs": "Elektromechanik"
+   },
+   "where": {
+    "en": "Assembly and testing of electromechanical units from technical documentation · Czech Republic",
+    "cs": "Montáž a testování elektromechanických celků podle technické dokumentace · Česko"
+   }
+  }
+ ],
+ "skills": [
+  {
+   "group": {
+    "en": "AI and agents",
+    "cs": "AI a agenti"
+   },
+   "items": [
+    "Claude Code",
+    "OpenAI API",
+    "Gemini",
+    "MCP",
+    "tool use",
+    "prompt engineering",
+    "Whisper",
+    "multi-agent orchestration",
+    "regression eval cases",
+    "rule-based scoring",
+    "human-in-the-loop",
+    "cost tracking"
+   ]
+  },
+  {
+   "group": {
+    "en": "Languages and backend",
+    "cs": "Jazyky a backend"
+   },
+   "items": [
+    "Python",
+    "JavaScript",
+    "Bash",
+    "PowerShell",
+    "SQL",
+    "asyncio",
+    "aiohttp",
+    "httpx",
+    "Pydantic",
+    "SQLAlchemy",
+    "Alembic",
+    "SQLite"
+   ]
+  },
+  {
+   "group": {
+    "en": "Automation",
+    "cs": "Automatizace"
+   },
+   "items": [
+    "Telethon",
+    "aiogram",
+    "py-cord",
+    "Playwright",
+    "Selenium",
+    "web scraping",
+    "Google Sheets API",
+    "Notion API",
+    "Gmail",
+    "REST APIs"
+   ]
+  },
+  {
+   "group": {
+    "en": "Front-end, infrastructure, testing",
+    "cs": "Frontend, infrastruktura, testování"
+   },
+   "items": [
+    "HTML",
+    "CSS",
+    "Chrome Extensions MV3",
+    "Electron",
+    "Linux VPS",
+    "systemd",
+    "cron",
+    "Git",
+    "Docker",
+    "pytest",
+    "hypothesis",
+    "Node test runner"
+   ]
+  }
+ ],
+ "certs": {
+  "issuer": {
+   "en": "Anthropic Academy · 10/2026",
+   "cs": "Anthropic Academy · 10/2026"
+  },
+  "items": [
+   {
+    "name": "Building with the Claude API",
+    "url": "https://verify.skilljar.com/c/j3q6e3t993bj"
+   },
+   {
+    "name": "Claude Code in Action",
+    "url": "https://verify.skilljar.com/c/3nb77b7k2ymx"
+   },
+   {
+    "name": "Introduction to Model Context Protocol",
+    "url": "https://verify.skilljar.com/c/223n4396ve37"
+   },
+   {
+    "name": "Introduction to agent skills",
+    "url": "https://verify.skilljar.com/c/ommhpnmihexv"
+   },
+   {
+    "name": "Introduction to subagents",
+    "url": "https://verify.skilljar.com/c/t85m5go648e4"
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": {
+    "en": "Do you have commercial experience?",
+    "cs": "Máte komerční zkušenosti?"
+   },
+   "a": {
+    "en": "Yes. Since 09/2026 I automate documents for a recruitment agency, part-time: 160+ documents so far. In 09-11/2026 I built a Telegram AI assistant for a private client through an AI agency. My own products run every day: a 14-agent system and a Chrome extension with 2,000+ installs.",
+    "cs": "Ano. Od 09/2026 automatizuji dokumenty pro personální agenturu na částečný úvazek: zatím přes 160 dokumentů. V 09-11/2026 jsem přes AI agenturu postavil Telegram AI asistenta pro soukromého klienta. Moje vlastní produkty běží každý den: systém 14 agentů a rozšíření pro Chrome s více než 2 000 instalacemi."
+   }
+  },
+  {
+   "q": {
+    "en": "How do you use AI to write code?",
+    "cs": "Jak používáte AI při psaní kódu?"
+   },
+   "a": {
+    "en": "I design the architecture and write the acceptance tests and the cost limits. Claude Code agents write the code, and I review it before it ships. Nothing counts as done without a test or a command output.",
+    "cs": "Navrhuji architekturu, píšu akceptační testy a nastavuji limity nákladů. Kód píšou agenti Claude Code a já ho před nasazením zkontroluji. Bez testu nebo výstupu příkazu nic nepovažuji za hotové."
+   }
+  },
+  {
+   "q": {
+    "en": "How do you check that an agent works?",
+    "cs": "Jak ověřujete, že agent funguje?"
+   },
+   "a": {
+    "en": "Regression cases scored by a rule-based checker, offline scripted conversations, mutation checks for tests, shadow mode before real users, and a cost report per model. The section \"How I test agents\" shows where each one is used.",
+    "cs": "Regresní případy hodnocené kontrolním skriptem podle pravidel, připravené konverzace offline, mutační kontroly testů, stínový režim před skutečnými uživateli a přehled nákladů podle modelu. Sekce „Jak testuji agenty“ ukazuje, kde se co používá."
+   }
+  },
+  {
+   "q": {
+    "en": "Can I see your code?",
+    "cs": "Mohu vidět váš kód?"
+   },
+   "a": {
+    "en": "Yes. Public repositories: the table-booking agent, the \"tests that lie\" mutation check and the ETF landing page. The extension is live in the Chrome Web Store, with two articles about it on Habr.",
+    "cs": "Ano. Veřejné repozitáře: agent pro rezervaci stolu, mutační kontrola „Testy, které lžou“ a landing page o ETF. Rozšíření je živě v Chrome Web Store a na Habru o něm vyšly dva články."
+   }
+  },
+  {
+   "q": {
+    "en": "What do your agents run on?",
+    "cs": "Na čem vaši agenti běží?"
+   },
+   "a": {
+    "en": "My own Linux server: OpenClaw with Claude Code models, Python and Node.js scripts, systemd jobs and cron.",
+    "cs": "Na mém vlastním Linux serveru: OpenClaw s modely Claude Code, skripty v Pythonu a Node.js, úlohy systemd a cron."
+   }
+  },
+  {
+   "q": {
+    "en": "Where are you, and when can you start?",
+    "cs": "Kde jste a kdy můžete nastoupit?"
+   },
+   "a": {
+    "en": "Czech Republic, CET. Full-time remote, available now.",
+    "cs": "Česko, SEČ. Plný úvazek na dálku, mohu nastoupit hned."
+   }
+  }
+ ],
+ "ui": {
+  "skip": {
+   "en": "Skip to content",
+   "cs": "Přejít na obsah"
+  },
+  "nav_work": {
+   "en": "Work",
+   "cs": "Práce"
+  },
+  "nav_testing": {
+   "en": "How I test",
+   "cs": "Jak testuji"
+  },
+  "nav_about": {
+   "en": "About",
+   "cs": "O mně"
+  },
+  "nav_contact": {
+   "en": "Contact",
+   "cs": "Kontakt"
+  },
+  "lang_en": {
+   "en": "EN",
+   "cs": "EN"
+  },
+  "lang_cs": {
+   "en": "CZ",
+   "cs": "CZ"
+  },
+  "lang_switch_label": {
+   "en": "Language",
+   "cs": "Jazyk"
+  },
+  "work_title": {
+   "en": "Work",
+   "cs": "Práce"
+  },
+  "work_lead": {
+   "en": "Every project here is real. Open one to see how it is built, the decisions behind it and how it was checked.",
+   "cs": "Každý projekt je skutečný. Otevřete ho a uvidíte, jak je postavený, jaká rozhodnutí za ním stojí a jak byl ověřen."
+  },
+  "filter_label": {
+   "en": "Filter projects",
+   "cs": "Filtr projektů"
+  },
+  "projects_count": {
+   "en": "projects",
+   "cs": "projektů"
+  },
+  "open_case": {
+   "en": "Open the case",
+   "cs": "Otevřít studii"
+  },
+  "all_work": {
+   "en": "All work",
+   "cs": "Projekty"
+  },
+  "back": {
+   "en": "Back to all work",
+   "cs": "Zpět na projekty"
+  },
+  "next": {
+   "en": "Next project",
+   "cs": "Další projekt"
+  },
+  "prev": {
+   "en": "Previous project",
+   "cs": "Předchozí projekt"
+  },
+  "sec_problem": {
+   "en": "Problem",
+   "cs": "Problém"
+  },
+  "sec_built": {
+   "en": "What I built",
+   "cs": "Co jsem postavil"
+  },
+  "sec_architecture": {
+   "en": "How it is built",
+   "cs": "Architektura"
+  },
+  "sec_decisions": {
+   "en": "My decisions",
+   "cs": "Moje rozhodnutí"
+  },
+  "sec_checks": {
+   "en": "How I checked it",
+   "cs": "Jak jsem to ověřil"
+  },
+  "sec_results": {
+   "en": "Result",
+   "cs": "Výsledek"
+  },
+  "sec_stack": {
+   "en": "Stack",
+   "cs": "Stack"
+  },
+  "sec_proof": {
+   "en": "Proof",
+   "cs": "Důkazy"
+  },
+  "sec_media": {
+   "en": "Screens and video",
+   "cs": "Snímky a video"
+  },
+  "nda_badge": {
+   "en": "Under NDA",
+   "cs": "Pod NDA"
+  },
+  "public_code": {
+   "en": "Public code",
+   "cs": "Veřejný kód"
+  },
+  "featured": {
+   "en": "Featured",
+   "cs": "Vybrané"
+  },
+  "play": {
+   "en": "Play video",
+   "cs": "Přehrát video"
+  },
+  "pause": {
+   "en": "Pause video",
+   "cs": "Zastavit video"
+  },
+  "pause_motion": {
+   "en": "Pause motion",
+   "cs": "Vypnout animace"
+  },
+  "play_motion": {
+   "en": "Play motion",
+   "cs": "Zapnout animace"
+  },
+  "terminal_title": {
+   "en": "Real commands on my server, and what they print",
+   "cs": "Skutečné příkazy na mém serveru a co vypíšou"
+  },
+  "stats_title": {
+   "en": "In numbers",
+   "cs": "V číslech"
+  },
+  "how_title": {
+   "en": "How I work",
+   "cs": "Jak pracuji"
+  },
+  "process_title": {
+   "en": "Process",
+   "cs": "Postup"
+  },
+  "about_title": {
+   "en": "About",
+   "cs": "O mně"
+  },
+  "experience_title": {
+   "en": "Experience",
+   "cs": "Zkušenosti"
+  },
+  "skills_title": {
+   "en": "Skills",
+   "cs": "Dovednosti"
+  },
+  "certs_title": {
+   "en": "Certificates",
+   "cs": "Certifikáty"
+  },
+  "verify": {
+   "en": "Verify",
+   "cs": "Ověřit"
+  },
+  "faq_title": {
+   "en": "Questions recruiters ask",
+   "cs": "Časté otázky recruiterů"
+  },
+  "contact_title": {
+   "en": "Let's talk",
+   "cs": "Ozvěte se"
+  },
+  "contact_line": {
+   "en": "Open to full-time remote work in AI automation and AI agents. Czech Republic, CET.",
+   "cs": "Hledám práci na plný úvazek na dálku v oblasti AI automatizace a AI agentů. Česko, SEČ."
+  },
+  "copy_email": {
+   "en": "Copy email",
+   "cs": "Kopírovat e-mail"
+  },
+  "copied": {
+   "en": "Copied",
+   "cs": "Zkopírováno"
+  },
+  "footer_built": {
+   "en": "Built with my own agents",
+   "cs": "Web postavili moji agenti"
+  },
+  "footer_source": {
+   "en": "Source on GitHub",
+   "cs": "Kód na GitHubu"
+  },
+  "notfound_title": {
+   "en": "Page not found",
+   "cs": "Stránka nenalezena"
+  },
+  "notfound_text": {
+   "en": "This page does not exist. The work is one click away.",
+   "cs": "Tato stránka neexistuje. Moje práce je jen o klik dál."
+  },
+  "notfound_home": {
+   "en": "Go to the home page",
+   "cs": "Na úvodní stránku"
+  },
+  "languages_title": {
+   "en": "Languages",
+   "cs": "Jazyky"
+  },
+  "education_title": {
+   "en": "Education",
+   "cs": "Vzdělání"
+  },
+  "status_title": {
+   "en": "Status",
+   "cs": "Status"
+  },
+  "opens_new_tab": {
+   "en": "opens in a new tab",
+   "cs": "otevře se v nové kartě"
+  },
+  "menu": {
+   "en": "Menu",
+   "cs": "Menu"
+  },
+  "close": {
+   "en": "Close",
+   "cs": "Zavřít"
+  },
+  "project_one": {
+   "en": "project",
+   "cs": "projekt"
+  },
+  "projects_few": {
+   "en": "projects",
+   "cs": "projekty"
+  },
+  "index_title": {
+   "en": "All projects",
+   "cs": "Všechny projekty"
+  },
+  "source_label": {
+   "en": "source",
+   "cs": "zdroj"
+  },
+  "local_time": {
+   "en": "Local time",
+   "cs": "Místní čas"
+  },
+  "email_label": {
+   "en": "Email",
+   "cs": "E-mail"
+  },
+  "profile_link": {
+   "en": "Plain-text profile",
+   "cs": "Profil jako text"
+  },
+  "home": {
+   "en": "Home",
+   "cs": "Úvod"
+  },
+  "case_label": {
+   "en": "Case study",
+   "cs": "Případová studie"
+  },
+  "faq_label": {
+   "en": "FAQ",
+   "cs": "Otázky"
+  },
+  "about_photo_alt": {
+   "en": "Yaroslav Kostyk on a bridge at night",
+   "cs": "Jaroslav Kostyk v noci na mostě"
+  }
+ },
+ "seo": {
+  "title": {
+   "en": "Yaroslav Kostyk - AI Automation Developer",
+   "cs": "Jaroslav Kostyk - AI Automation Developer"
+  },
+  "description": {
+   "en": "AI Automation Developer. I build LLM agents that do real work: 14 run every day on my own server. Chrome extension with 2,000+ installs, document automation with 160+ documents.",
+   "cs": "AI Automation Developer. Stavím LLM agenty pro skutečnou práci: 14 jich běží každý den na mém vlastním serveru. Rozšíření pro Chrome s více než 2 000 instalacemi, automatizace dokumentů s více než 160 dokumenty."
+  },
+  "case_title_suffix": {
+   "en": " - case study · Yaroslav Kostyk",
+   "cs": " - případová studie · Jaroslav Kostyk"
+  },
+  "google_site_verification": "FYnZV4Pc5-LWBZXcgLJF8uyzJNF9k3SUbLmhLPjGYpo",
+  "base_url": "https://yaroslavkostyk.space"
+ }
+}

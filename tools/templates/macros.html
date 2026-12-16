@@ -1,0 +1,78 @@
+{# media and tiles shared by the home page and the case pages #}
+
+{% macro media_list(p) %}{{ p.media | rejectattr('role', 'defined') | list }}{% endmacro %}
+
+{% macro video(m, lang, ui, cls='') %}
+{% set po = poster_of(m) %}
+<figure class="vid {{ cls }}{% if m.loop %} is-loop{% endif %}" style="--ar:{{ m.w }}/{{ m.h }}">
+  {% if m.loop %}
+  <video muted playsinline loop preload="none" poster="/{{ m.poster }}" width="{{ m.w }}" height="{{ m.h }}" aria-label="{{ T(m.alt, lang) }}" data-auto><source src="/{{ m.src }}" type="video/mp4"></video>
+  <button class="vbtn mono" type="button" aria-pressed="false" data-play="{{ ui.play }}" data-pause="{{ ui.pause }}"><span class="vbtn-i" aria-hidden="true"></span><span class="vbtn-t">{{ ui.pause }}</span></button>
+  {% else %}
+  <video controls playsinline preload="none" poster="/{{ m.poster }}" width="{{ m.w }}" height="{{ m.h }}" aria-label="{{ T(m.alt, lang) }}"><source src="/{{ m.src }}" type="video/mp4"></video>
+  {% endif %}
+  <figcaption class="vh">{{ T(m.alt, lang) }}</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro still(m, lang, sizes='', lazy=True) %}
+{% set k = media_kind(m) %}
+<figure class="shot shot-{{ k }}" style="--ar:{{ m.w }}/{{ m.h }}">
+  {{ picture(m.src, m.w, m.h, T(m.alt, lang), sizes=sizes, lazy=lazy) | safe }}
+</figure>
+{% endmacro %}
+
+{% macro media(m, lang, ui, sizes='', lazy=True) %}
+{% if m.kind == 'video' %}{{ video(m, lang, ui) }}{% else %}{{ still(m, lang, sizes, lazy) }}{% endif %}
+{% endmacro %}
+
+{# designed tile for a project without media: its flow as a mini diagram, or a typographic card #}
+{% macro tile(p, lang, ui, big=False) %}
+<div class="tile{% if big %} tile-big{% endif %}" aria-hidden="true">
+  {% if p.flow %}
+  <ol class="tile-flow">
+    {% for n in p.flow %}
+    <li><span class="tf-n mono">{{ '%02d' % loop.index }}</span><span class="tf-t">{{ T(n.title, lang) }}</span></li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <div class="tile-type">
+    {% if p.nda %}<span class="tile-nda mono">NDA</span>{% endif %}
+    {% if p.results %}<span class="tile-num">{{ val(p.results[0], lang) }}</span><span class="tile-lab mono">{{ T(p.results[0].label, lang) }}</span>
+    {% else %}<span class="tile-num">{{ T(p.name, lang) }}</span>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{# thumbnail for cards and previews: first media item (video = poster + loop), else the tile #}
+{% macro thumb(p, lang, ui, sizes='(max-width: 700px) 92vw, 420px') %}
+{% set ms = p.media | rejectattr('role', 'defined') | list %}
+{% if ms %}
+  {% set m = ms[p.thumb_i] if ms | length > p.thumb_i else ms[0] %}
+  {% if m.kind == 'video' %}
+  <div class="th th-vid" style="--ar:{{ m.w }}/{{ m.h }}"><video muted playsinline loop preload="none" poster="/{{ m.poster }}" width="{{ m.w }}" height="{{ m.h }}" aria-hidden="true" data-auto data-thumb><source src="/{{ m.src }}" type="video/mp4"></video></div>
+  {% else %}
+  <div class="th th-{{ media_kind(m) }}" style="--ar:{{ m.w }}/{{ m.h }}">{{ picture(m.src, m.w, m.h, '', sizes=sizes) | safe }}</div>
+  {% endif %}
+{% else %}
+  <div class="th th-tile">{{ tile(p, lang, ui) }}</div>
+{% endif %}
+{% endmacro %}
+
+{% macro badges(p, ui) %}
+{% if p.nda %}<span class="badge mono">{{ ui.nda_badge }}</span>{% endif %}
+{% if p.links | selectattr('kind', 'equalto', 'code') | list %}<span class="badge badge-code mono">{{ ui.public_code }}</span>{% endif %}
+{% endmacro %}
+
+{% macro label(n, text, tag='p') %}
+<{{ tag }} class="label mono" data-decode><span class="label-n">/{{ n }}</span> <span class="label-t">{{ text }}</span></{{ tag }}>
+{% endmacro %}
+
+{% macro two(a, b, tag='h2', cls='') %}
+<{{ tag }} class="two {{ cls }}"><span class="ln"><span class="li">{{ a }}</span></span>{% if b %} <span class="ln ln-mute"><span class="li">{{ b }}</span></span>{% endif %}</{{ tag }}>
+{% endmacro %}
+
+{% macro ext(href, text, ui, cls='') %}
+<a class="{{ cls }}" href="{{ href }}" target="_blank" rel="noopener">{{ text }} <span class="arr" aria-hidden="true">↗</span><span class="vh"> ({{ ui.opens_new_tab }})</span></a>
+{% endmacro %}

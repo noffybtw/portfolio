@@ -1,561 +1,810 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.className+=' js';try{if(location.hash==='#machine'||(!location.hash&&localStorage.getItem('yk-mode')==='machine'))document.documentElement.className+=' is-machine'}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yaroslav Kostyk - AI Automation Developer</title>
-<meta name="description" content="AI Automation Developer. I build AI agents that do real work: 14 run every day on my own server. Chrome extension with 2,000+ installs, document automation with 160+ documents.">
-<link rel="canonical" href="https://yaroslavkostyk.space/">
-<meta name="theme-color" content="#050507">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="AI Automation Developer. I build LLM agents that do real work: 14 run every day on my own server. Chrome extension with 2,000+ installs, document automation with 160+ documents.">
 <meta name="google-site-verification" content="FYnZV4Pc5-LWBZXcgLJF8uyzJNF9k3SUbLmhLPjGYpo">
+<meta name="theme-color" content="#06070a">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yaroslavkostyk.space/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/">
+<link rel="alternate" type="text/markdown" href="/profile.md">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://yaroslavkostyk.space/">
 <meta property="og:title" content="Yaroslav Kostyk - AI Automation Developer">
-<meta property="og:description" content="AI Automation Developer. I build AI agents that do real work: 14 run every day on my own server. Chrome extension with 2,000+ installs, document automation with 160+ documents.">
-<meta property="og:image" content="https://yaroslavkostyk.space/assets/og.jpg">
+<meta property="og:description" content="AI Automation Developer. I build LLM agents that do real work: 14 run every day on my own server. Chrome extension with 2,000+ installs, document automation with 160+ documents.">
+<meta property="og:url" content="https://yaroslavkostyk.space/">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Yaroslav Kostyk, AI Automation Developer: 14 AI agents in daily use">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yaroslav Kostyk - AI Automation Developer">
-<meta name="twitter:description" content="AI Automation Developer. I build AI agents that do real work: 14 run every day on my own server. Chrome extension with 2,000+ installs, document automation with 160+ documents.">
-<meta name="twitter:image" content="https://yaroslavkostyk.space/assets/og.jpg">
+<meta name="twitter:description" content="AI Automation Developer. I build LLM agents that do real work: 14 run every day on my own server. Chrome extension with 2,000+ installs, document automation with 160+ documents.">
+<meta name="twitter:image" content="https://yaroslavkostyk.space/assets/og-en.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" type="text/markdown" href="/profile.md" title="Profile for AI assistants">
+<link rel="preload" href="/fonts/bricolage-grotesque-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/host-grotesk-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=4">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","@id":"https://yaroslavkostyk.space/#website","url":"https://yaroslavkostyk.space/","name":"Yaroslav Kostyk","inLanguage":"en","publisher":{"@id":"https://yaroslavkostyk.space/#person"}},
-{"@type":"Person","@id":"https://yaroslavkostyk.space/#person","name":"Yaroslav Kostyk","url":"https://yaroslavkostyk.space/","jobTitle":"AI Automation Developer","email":"mailto:yarick2021k@gmail.com","knowsLanguage":["uk","ru","en","cs"],"sameAs":["https://www.linkedin.com/in/yaroslav-kostyk-73773b310/","https://github.com/noffybtw","https://t.me/noffybtw"]}
-]}
-</script>
-<script src="/js/hero.js?v=1" defer></script>
-<script src="/js/main.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=d1247c7b87">
+<script>document.documentElement.className='js';try{if(localStorage.getItem('motion')==='off')document.documentElement.classList.add('still')}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yaroslavkostyk.space/#website","url":"https://yaroslavkostyk.space/","name":"Yaroslav Kostyk","inLanguage":"en"},{"@type":"Person","@id":"https://yaroslavkostyk.space/#person","name":"Yaroslav Kostyk","url":"https://yaroslavkostyk.space/","jobTitle":"AI Automation Developer","email":"mailto:yarick2021k@gmail.com","knowsLanguage":["uk","ru","en","cs"],"sameAs":["https://www.linkedin.com/in/yaroslav-kostyk-73773b310/","https://github.com/noffybtw","https://t.me/noffybtw"]}]}</script>
+<script src="/js/main.js?v=69574a4920" defer></script>
+<script src="/js/field.js?v=96186079ee" defer></script>
 </head>
-<body>
+<body class="p-home">
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="site-header" id="top">
-  <div class="bar">
-    <a class="ident" href="#top" aria-label="Yaroslav Kostyk, back to top">
-      <img class="avatar" src="/assets/avatar.svg" width="28" height="28" alt="">
-      <span class="ident-name">Yaroslav Kostyk</span>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="hdr-id" href="/" aria-label="Yaroslav Kostyk · Home">
+      <picture><source type="image/avif" srcset="/assets/avatar-72.avif"><img src="/assets/avatar-72.webp" width="36" height="36" alt="" class="av"></picture>
+      <span class="hdr-name">Yaroslav Kostyk</span>
     </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#systems"><span class="n">/01</span> Systems</a>
-      <a href="#products"><span class="n">/02</span> Products</a>
-      <a href="#testing"><span class="n">/03</span> Evaluation</a>
-      <a href="#contact"><span class="n">/05</span> Contact</a>
+    <nav class="hdr-nav" aria-label="Menu">
+      <a href="/#work">Work</a>
+      <a href="/#testing">How I test</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
     </nav>
-    <div class="mode" role="group" aria-label="Page version">
-      <button type="button" class="mode-btn" data-mode="human" aria-pressed="true">Human</button>
-      <button type="button" class="mode-btn" data-mode="machine" aria-pressed="false"><span aria-hidden="true">&gt;_ </span>Machine</button>
+    <div class="hdr-ctl">
+      <div class="lang mono" role="group" aria-label="Language">
+        <span aria-current="true" lang="en">EN</span><span class="sep" aria-hidden="true">|</span><a href="/cs/" hreflang="cs" lang="cs">CZ</a>
+      </div>
+      <a class="btn btn-s hdr-cta" href="/#contact">Write to me</a>
+      <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="sheet" data-close="Close">Menu</button>
     </div>
   </div>
 </header>
-
-<main id="main">
-<div id="human">
-
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-frame">
-      <canvas class="field" id="field" aria-hidden="true"></canvas>
-      <div class="hero-shade" aria-hidden="true"></div>
-
-      <aside class="idcard" aria-label="Availability">
-        <img class="avatar" src="/assets/avatar.svg" width="48" height="48" alt="">
-        <div class="idcard-text">
-          <p class="idcard-name">Yaroslav Kostyk</p>
-          <p class="idcard-status"><span class="live" aria-hidden="true"></span>Open to full-time remote work</p>
-        </div>
-        <p class="idcard-clock mono"><span class="clock" data-clock></span>CET</p>
-      </aside>
-
+<div class="sheet" id="sheet" hidden>
+  <nav class="sheet-nav" aria-label="Menu">
+    <a href="/#work">Work</a>
+    <a href="/#testing">How I test</a>
+    <a href="/#about">About</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+  <div class="sheet-foot mono">
+    <a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a>
+    <span>Czech Republic · CET</span>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <canvas id="field" class="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="hero-k mono"><span>AI Automation Developer</span><span class="dot-sep" aria-hidden="true">·</span><span>LLM agents, Python, evaluation</span></p>
+    <h1 class="two hero-h" id="hero-h"><span class="ln"><span class="li">Agents that do</span></span> <span class="ln ln-mute"><span class="li">real work.</span></span></h1>
+    <div class="hero-row">
       <div class="hero-copy">
-        <p class="eyebrow mono" data-decode>/00 · Yaroslav Kostyk · AI Automation Developer · Czech Republic</p>
-        <h1 id="hero-title">From noise to running systems.</h1>
-        <p class="hero-sub">I turn messy manual work into AI agents that run every day. 14 of them run my own work on my server right now.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#contact">Hire me</a>
-          <a class="tlink mono" href="#systems">See the systems <span aria-hidden="true">↓</span></a>
+        <p class="lead">I design LLM agents and automations, test them and keep their cost in check. 14 of them run every day on my own server.</p>
+        <div class="ctas">
+          <a class="btn btn-p" data-magnet href="#work">See the work <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-g" href="#contact">Write to me</a>
         </div>
       </div>
-
-      <p class="hero-tag mono">14 agents · 33 agent jobs · 44 system jobs</p>
-    </div>
-  </section>
-
-  <!-- /01 Systems -->
-  <section class="sec" id="systems" aria-labelledby="systems-title">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="sec-num mono"><span class="tag" data-decode>/01</span> Systems</p>
-        <h2 id="systems-title">Agents that run every day</h2>
-      </div>
-
-      <div class="duo">
-        <article class="panel rv" id="nick" aria-labelledby="nick-title">
-          <div class="stage">
-            <picture>
-              <source type="image/avif" srcset="/assets/assistant-300.avif 300w, /assets/assistant-600.avif 600w" sizes="260px">
-              <img class="phone" src="/assets/assistant-300.webp" srcset="/assets/assistant-300.webp 300w, /assets/assistant-600.webp 600w" sizes="260px" width="300" height="649" loading="lazy" decoding="async" alt="Telegram chat with the nick! coordinator: it lists the tasks for today and proposes which ones to research and send back as one file.">
-            </picture>
-            <p class="stage-cap mono">Real chat with the coordinator</p>
-          </div>
-          <div class="panel-body">
-            <p class="kind mono">Own product · in daily use · 2026</p>
-            <h3 id="nick-title">nick! <span class="sub-t">personal multi-agent system</span></h3>
-            <p class="lead">14 AI agents in Telegram run my day-to-day work: mail, tasks, code, leads, documents and video.</p>
-            <dl class="pbr">
-              <div><dt class="mono">Problem</dt><dd>One person runs mail, job search, leads, finances, code and video work, without a team.</dd></div>
-              <div><dt class="mono">Built</dt><dd>A coordinator agent hands tasks to 13 specialist agents over Telegram. Long jobs survive restarts and wake the agent that owns them when they finish or fail. When one Claude account hits its usage limit, the work moves to another account. Local hybrid memory search (embeddings + BM25) with a daily index check.</dd></div>
-              <div><dt class="mono">Checked</dt><dd>64 regression cases across 10 agents, scored by a rule-based checker. Token cost is reported per model.</dd></div>
-              <div><dt class="mono">Result</dt><dd>14 agents, 33 scheduled agent jobs and 44 system jobs run every day.</dd></div>
-            </dl>
-            <ul class="tiles">
-              <li class="tile"><span class="tile-n mono" data-count="14">14</span><span class="tile-l mono">agents</span></li>
-              <li class="tile"><span class="tile-n mono" data-count="33">33</span><span class="tile-l mono">agent jobs</span></li>
-              <li class="tile"><span class="tile-n mono" data-count="44">44</span><span class="tile-l mono">system jobs</span></li>
-            </ul>
-            <p class="stack mono">Python · Node.js · OpenClaw · Claude Code · MCP · Telethon · Playwright · SQLite · systemd · cron</p>
-          </div>
-        </article>
-
-        <article class="panel rv" id="documents" aria-labelledby="docs-title">
-          <div class="stage">
-            <picture>
-              <source type="image/avif" srcset="/assets/docs-220.avif 220w, /assets/docs-440.avif 440w" sizes="260px">
-              <img class="phone" src="/assets/docs-220.webp" srcset="/assets/docs-220.webp 220w, /assets/docs-440.webp 440w" sizes="260px" width="220" height="476" loading="lazy" decoding="async" alt="Telegram chat with the documents agent: requests for a contract, an act and a confirmation, and the files it sends back.">
-            </picture>
-            <p class="stage-cap mono">Chat with the documents agent</p>
-          </div>
-          <div class="panel-body">
-            <p class="kind mono">Part-time contract · recruitment agency, Ukraine → Netherlands · since 09/2026</p>
-            <h3 id="docs-title">Document automation</h3>
-            <p class="lead">Contracts and confirmation files from templates in 2-3 minutes instead of about an hour.</p>
-            <dl class="pbr">
-              <div><dt class="mono">Problem</dt><dd>Contracts, acts and confirmation files were typed by hand, about an hour each.</dd></div>
-              <div><dt class="mono">Built</dt><dd>A Python pipeline from DOCX templates to PDF: live EUR exchange rate, amounts written out in words in Ukrainian, contract numbering and a JSON journal. Files go to an e-signature service over its REST API, and a watcher collects the signed copies. Requests come in through a Telegram agent.</dd></div>
-              <div><dt class="mono">Result</dt><dd>160+ documents since 09/2026 (99 contracts and 64 confirmation files), 61 signed copies collected; 2-3 minutes per document.</dd></div>
-            </dl>
-            <ul class="tiles">
-              <li class="tile"><span class="tile-n mono" data-count="160" data-suffix="+">160+</span><span class="tile-l mono">documents</span></li>
-              <li class="tile"><span class="tile-n mono" data-count="61">61</span><span class="tile-l mono">signed copies</span></li>
-              <li class="tile"><span class="tile-n mono">2-3<small> min</small></span><span class="tile-l mono">each, was ~1 hour</span></li>
-            </ul>
-            <p class="stack mono">Python · python-docx · PyMuPDF · REST API · Telegram · cron</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- /02 Products -->
-  <section class="sec" id="products" aria-labelledby="products-title">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="sec-num mono"><span class="tag" data-decode>/02</span> Products</p>
-        <h2 id="products-title">Things people install and use</h2>
-      </div>
-
-      <article class="panel panel-wide rv" id="subtitle-translator" aria-labelledby="st-title">
-        <div class="panel-body">
-          <p class="kind mono">Own product · Chrome Web Store · 2026</p>
-          <h3 id="st-title">Subtitle Translator <span class="sub-t">Chrome extension</span></h3>
-          <p class="lead">Hover a word in video subtitles and see its translation, made by AI right on your device.</p>
-          <dl class="pbr">
-            <div><dt class="mono">Problem</dt><dd>Learning a language from videos means pausing every few seconds to look a word up.</dd></div>
-            <div><dt class="mono">Built</dt><dd>A Manifest V3 extension. Hover a word for an on-device translation (Chrome's built-in Translator API). Idioms and slang are explained by Gemini Nano through the Prompt API; DeepL is optional for whole phrases. Saved words become flashcards with spaced repetition and export to Anki or CSV.</dd></div>
-            <div><dt class="mono">Checked</dt><dd>60 test files (Selenium end-to-end and JavaScript unit tests). Version 1.20.0.</dd></div>
-          </dl>
-          <ul class="tiles tiles-lead">
-            <li class="tile"><span class="tile-n mono" data-count="2000" data-suffix="+">2,000+</span><span class="tile-l mono">installs</span></li>
-            <li class="tile"><span class="tile-n mono" data-count="4.8" data-dec="1">4.8</span><span class="tile-l mono">rating, 13 ratings</span></li>
-            <li class="tile"><span class="tile-n mono" data-count="2">2</span><span class="tile-l mono">Habr articles</span></li>
-          </ul>
-          <ul class="proof mono">
-            <li><a href="https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf" target="_blank" rel="noopener">Chrome Web Store <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://habr.com/ru/articles/1087092/" target="_blank" rel="noopener" hreflang="ru">Habr: how it works (RU) <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://habr.com/ru/articles/1092872/" target="_blank" rel="noopener" hreflang="ru">Habr: a Chrome translator bug (RU) <span aria-hidden="true">↗</span></a></li>
-          </ul>
-          <p class="stack mono">JavaScript · Chrome Extensions MV3 · Chrome built-in AI · Selenium · Python build tools</p>
+      <aside class="idcard" aria-label="Status">
+        <picture><source type="image/avif" srcset="/assets/avatar-144.avif"><img class="av" src="/assets/avatar-144.webp" width="72" height="72" alt=""></picture>
+        <div class="idcard-t">
+          <p class="idcard-name">Yaroslav Kostyk</p>
+          <p class="idcard-role mono">AI Automation Developer</p>
+          <p class="idcard-status"><span class="live" aria-hidden="true"></span>Open to full-time remote work · available now</p>
+          <p class="idcard-clock mono"><span>Czech Republic · CET</span> <time class="clock" data-clock aria-label="Local time">--:--</time></p>
         </div>
-        <div class="shots">
-          <figure class="shot">
-            <picture>
-              <source type="image/avif" srcset="/assets/sub-hover-500.avif 500w, /assets/sub-hover-1000.avif 1000w" sizes="(min-width: 1000px) 560px, 92vw">
-              <img src="/assets/sub-hover-500.webp" srcset="/assets/sub-hover-500.webp 500w, /assets/sub-hover-1000.webp 1000w" sizes="(min-width: 1000px) 560px, 92vw" width="1000" height="367" loading="lazy" decoding="async" alt="A video with English subtitles; hovering the word 'stubborn' shows its translation in a small card.">
-            </picture>
-            <figcaption class="mono">Hover a word: translation on the device</figcaption>
-          </figure>
-          <figure class="shot">
-            <picture>
-              <source type="image/avif" srcset="/assets/sub-explain-500.avif 500w, /assets/sub-explain-1000.avif 1000w" sizes="(min-width: 1000px) 560px, 92vw">
-              <img src="/assets/sub-explain-500.webp" srcset="/assets/sub-explain-500.webp 500w, /assets/sub-explain-1000.webp 1000w" sizes="(min-width: 1000px) 560px, 92vw" width="1000" height="367" loading="lazy" decoding="async" alt="Subtitle line ending in 'a piece of cake', with a card that explains the idiom.">
-            </picture>
-            <figcaption class="mono">Idioms and slang explained by Gemini Nano</figcaption>
-          </figure>
+      </aside>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <ul class="mq-set mono">
+<li>Claude Code</li><li>OpenAI API</li><li>Gemini</li><li>MCP</li><li>tool use</li><li>prompt engineering</li><li>Whisper</li><li>multi-agent orchestration</li><li>regression eval cases</li><li>rule-based scoring</li><li>human-in-the-loop</li><li>cost tracking</li><li>Python</li><li>JavaScript</li><li>Bash</li><li>PowerShell</li><li>SQL</li><li>asyncio</li>      </ul>
+      <ul class="mq-set mono">
+<li>Claude Code</li><li>OpenAI API</li><li>Gemini</li><li>MCP</li><li>tool use</li><li>prompt engineering</li><li>Whisper</li><li>multi-agent orchestration</li><li>regression eval cases</li><li>rule-based scoring</li><li>human-in-the-loop</li><li>cost tracking</li><li>Python</li><li>JavaScript</li><li>Bash</li><li>PowerShell</li><li>SQL</li><li>asyncio</li>      </ul>
+    </div>
+  </div>
+  <button class="motion-btn hero-motion mono" type="button" aria-pressed="false" data-on="Pause motion" data-off="Play motion">Pause motion</button>
+</section>
+
+<section class="stats" aria-labelledby="stats-h">
+  <div class="wrap">
+    <h2 class="label mono" id="stats-h" data-decode><span class="label-t">In numbers</span></h2>
+    <ul class="stat-grid">
+      <li class="stat rv">
+        <span class="stat-v" data-count>14</span>
+        <span class="stat-l">AI agents in daily use on my own Linux server</span>
+        <span class="stat-s mono">source: openclaw.json</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>160+</span>
+        <span class="stat-l">documents generated for a recruitment agency since 09/2026</span>
+        <span class="stat-s mono">source: document journal</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>2,000+</span>
+        <span class="stat-l">installs of my Chrome extension</span>
+        <span class="stat-s mono">source: Chrome Web Store</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>4.8</span>
+        <span class="stat-l">extension rating, from 13 ratings</span>
+        <span class="stat-s mono">source: Chrome Web Store</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>64</span>
+        <span class="stat-l">regression cases across 10 agents</span>
+        <span class="stat-s mono">source: eval suite</span>
+      </li>
+      <li class="stat rv">
+        <span class="stat-v" data-count>33 + 44</span>
+        <span class="stat-l">scheduled agent jobs + system jobs</span>
+        <span class="stat-s mono">source: openclaw cron · crontab</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec work" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <p class="label mono" data-decode><span class="label-n">/01</span> <span class="label-t">Work</span></p>
+
+    <div class="sec-head">
+      <h2 class="two sec-h"><span class="ln"><span class="li">Work</span></span></h2>
+
+      <p class="sec-lead">Every project here is real. Open one to see how it is built, the decisions behind it and how it was checked.</p>
+    </div>
+    <div class="chapters">
+      <article class="chap rv">
+        <a class="chap-media" href="/work/nick/" tabindex="-1" aria-hidden="true">
+          <div class="chap-stage"><div class="th th-phone" style="--ar:600/1298"><picture><source type="image/avif" srcset="/assets/assistant-300.avif 300w, /assets/assistant-600.avif 600w" sizes="280px"><source type="image/webp" srcset="/assets/assistant-300.webp 300w, /assets/assistant-600.webp 600w" sizes="280px"><img src="/assets/assistant-600.webp" width="600" height="1298" alt="" loading="lazy" decoding="async"></picture></div></div>
+        </a>
+        <div class="chap-t">
+          <p class="chap-k mono"><span>Featured · 01/03</span><span>Own product · in daily use · 2026</span></p>
+          <h3 class="two chap-h"><a href="/work/nick/"><span class="ln"><span class="li">nick!</span></span> <span class="ln ln-mute"><span class="li">Multi-agent operations system</span></span></a></h3>
+          <p class="chap-one">14 AI agents on my own Linux server run my day-to-day work over Telegram: code, sites, leads, documents, video and finance.</p>
+          <ul class="chap-res">
+            <li><span class="cr-v" data-count>14</span><span class="cr-l">AI agents in daily use</span></li>
+            <li><span class="cr-v" data-count>33</span><span class="cr-l">scheduled agent jobs</span></li>
+            <li><span class="cr-v" data-count>44</span><span class="cr-l">system jobs</span></li>
+          </ul>
+          <a class="btn btn-p" data-magnet href="/work/nick/">Open the case <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </article>
+      <article class="chap rv">
+        <a class="chap-media" href="/work/subtitle-translator/" tabindex="-1" aria-hidden="true">
+          <div class="th th-vid" style="--ar:960/540"><video muted playsinline loop preload="none" poster="/media/st-loop-960.jpg" width="960" height="540" data-auto><source src="/media/st-loop-960.mp4" type="video/mp4"></video></div>
+        </a>
+        <div class="chap-t">
+          <p class="chap-k mono"><span>Featured · 02/03</span><span>Own product · 09/2026 - now</span></p>
+          <h3 class="two chap-h"><a href="/work/subtitle-translator/"><span class="ln"><span class="li">Subtitle Translator</span></span> <span class="ln ln-mute"><span class="li">Chrome extension · Chrome Web Store</span></span></a></h3>
+          <p class="chap-one">Hover a word in video subtitles and get a translation made right on your device.</p>
+          <ul class="chap-res">
+            <li><span class="cr-v" data-count>2,000+</span><span class="cr-l">installs</span></li>
+            <li><span class="cr-v" data-count>4.8</span><span class="cr-l">rating, from 13 ratings</span></li>
+            <li><span class="cr-v" data-count>60</span><span class="cr-l">test files</span></li>
+          </ul>
+          <a class="btn btn-p" data-magnet href="/work/subtitle-translator/">Open the case <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="chap rv">
+        <a class="chap-media" href="/work/documents/" tabindex="-1" aria-hidden="true">
+          <div class="chap-stage"><div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/docs-220.avif 220w, /assets/docs-440.avif 440w" sizes="280px"><source type="image/webp" srcset="/assets/docs-220.webp 220w, /assets/docs-440.webp 440w" sizes="280px"><img src="/assets/docs-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div></div>
+        </a>
+        <div class="chap-t">
+          <p class="chap-k mono"><span>Featured · 03/03</span><span>Part-time contract · 09/2026 - now</span></p>
+          <h3 class="two chap-h"><a href="/work/documents/"><span class="ln"><span class="li">Document automation</span></span> <span class="ln ln-mute"><span class="li">Recruitment agency · Ukraine → Netherlands</span></span></a></h3>
+          <p class="chap-one">Contracts and confirmation files in 2-3 minutes instead of about an hour, sent for e-signature automatically.</p>
+          <ul class="chap-res">
+            <li><span class="cr-v" data-count>160+</span><span class="cr-l">documents since 09/2026</span></li>
+            <li><span class="cr-v" data-count>99</span><span class="cr-l">contracts</span></li>
+            <li><span class="cr-v" data-count>64</span><span class="cr-l">confirmation files</span></li>
+          </ul>
+          <a class="btn btn-p" data-magnet href="/work/documents/">Open the case <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
 
-      <div class="trio">
-        <article class="card rv" id="booking" aria-labelledby="booking-title">
-          <div class="card-stage type-stage">
-            <p class="big mono">21</p>
-            <p class="big-l mono">scripted manager conversations, passed offline on a virtual clock</p>
-          </div>
-          <p class="kind mono">Python agent · 11/2026 · public code</p>
-          <h3 id="booking-title">Table-booking agent</h3>
-          <p>A Telegram agent that books a restaurant table by chatting with a real manager. It writes as the guest, sends and understands voice notes, and asks its owner for missing facts in a separate console bot.</p>
-          <p class="stack mono">Python · Telethon · OpenAI API · Pydantic · edge-tts · Playwright · pytest</p>
-          <p class="card-proof mono"><a href="https://github.com/noffybtw/table-booking-agent" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a></p>
-        </article>
-
-        <article class="card rv" id="igwatch" aria-labelledby="igw-title">
-          <div class="card-stage">
-            <picture>
-              <source type="image/avif" srcset="/assets/igw-events-220.avif 220w, /assets/igw-events-440.avif 440w" sizes="200px">
-              <img class="phone" src="/assets/igw-events-220.webp" srcset="/assets/igw-events-220.webp 220w, /assets/igw-events-440.webp 440w" sizes="200px" width="220" height="476" loading="lazy" decoding="async" alt="IGWatch in Telegram: a list of follow and unfollow events for one account, with dates.">
-            </picture>
-          </div>
-          <p class="kind mono">Own tool · Telegram</p>
-          <h3 id="igw-title">IGWatch</h3>
-          <p>Who followed and who unfollowed an Instagram account, as a Telegram report. A diff engine turns two snapshots into events and a push. Read-only by design: it never likes, follows or marks stories as seen.</p>
-          <p class="stack mono">Python 3.12 · aiogram · Docker · SQLite · instagrapi</p>
-        </article>
-
-        <article class="card rv" id="logram" aria-labelledby="logram-title">
-          <div class="card-stage">
-            <picture>
-              <source type="image/avif" srcset="/assets/logram-220.avif 220w, /assets/logram-440.avif 440w" sizes="200px">
-              <img class="phone" src="/assets/logram-220.webp" srcset="/assets/logram-220.webp 220w, /assets/logram-440.webp 440w" sizes="200px" width="220" height="476" loading="lazy" decoding="async" alt="Logram in Telegram: search results across chats, a chat exported to one HTML file and voice notes turned into text.">
-            </picture>
-          </div>
-          <p class="kind mono">Own tool · Telegram</p>
-          <h3 id="logram-title">Logram</h3>
-          <p>Search old Telegram chats, export a whole chat to one HTML file, turn voice notes into text locally with Whisper, with no paid plan.</p>
-          <p class="stack mono">Python · Telethon · faster-whisper · systemd</p>
-        </article>
+    <div class="idx" id="index">
+      <div class="idx-head">
+        <h3 class="idx-h mono">All projects <span class="idx-total">13</span></h3>
+        <div class="chips" role="group" aria-label="Filter projects">
+          <button class="chip mono" type="button" data-tag="all" aria-pressed="true">All <span class="chip-c">13</span></button>
+          <button class="chip mono" type="button" data-tag="agents" aria-pressed="false">AI agents <span class="chip-c">6</span></button>
+          <button class="chip mono" type="button" data-tag="products" aria-pressed="false">Own products <span class="chip-c">5</span></button>
+          <button class="chip mono" type="button" data-tag="client" aria-pressed="false">Contracts and test tasks <span class="chip-c">4</span></button>
+          <button class="chip mono" type="button" data-tag="testing" aria-pressed="false">Testing <span class="chip-c">4</span></button>
+          <button class="chip mono" type="button" data-tag="bots" aria-pressed="false">Bots and tools <span class="chip-c">4</span></button>
+          <button class="chip mono" type="button" data-tag="web" aria-pressed="false">Web <span class="chip-c">2</span></button>
+        </div>
+        <p class="vh" id="idx-live" aria-live="polite" data-one="project" data-few="projects" data-many="projects"></p>
+      </div>
+      <ol class="rows" id="rows">
+        <li class="row" data-tags="agents products" data-slug="nick">
+          <a class="row-a" href="/work/nick/">
+            <span class="row-n mono">01</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-nick">nick!</span>
+              <span class="row-one">14 AI agents on my own Linux server run my day-to-day work over Telegram: code, sites, leads, documents, video and finance.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Multi-agent operations system</span>
+              <span class="row-tags"><span class="tg">AI agents</span><span class="tg">Own products</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:600/1298"><picture><source type="image/avif" srcset="/assets/assistant-300.avif 300w, /assets/assistant-600.avif 600w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/assistant-300.webp 300w, /assets/assistant-600.webp 600w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/assistant-600.webp" width="600" height="1298" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="products" data-slug="subtitle-translator">
+          <a class="row-a" href="/work/subtitle-translator/">
+            <span class="row-n mono">02</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-subtitle-translator">Subtitle Translator</span>
+              <span class="row-one">Hover a word in video subtitles and get a translation made right on your device.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Chrome extension · Chrome Web Store</span>
+              <span class="row-tags"><span class="tg">Own products</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-vid" style="--ar:960/540"><video muted playsinline loop preload="none" poster="/media/st-loop-960.jpg" width="960" height="540" aria-hidden="true" data-auto data-thumb><source src="/media/st-loop-960.mp4" type="video/mp4"></video></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="client agents" data-slug="documents">
+          <a class="row-a" href="/work/documents/">
+            <span class="row-n mono">03</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-documents">Document automation</span>
+              <span class="row-one">Contracts and confirmation files in 2-3 minutes instead of about an hour, sent for e-signature automatically.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Recruitment agency · Ukraine → Netherlands</span>
+              <span class="row-tags"><span class="tg">Contracts and test tasks</span><span class="tg">AI agents</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/docs-220.avif 220w, /assets/docs-440.avif 440w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/docs-220.webp 220w, /assets/docs-440.webp 440w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/docs-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="client agents testing" data-slug="telegram-assistant">
+          <a class="row-a" href="/work/telegram-assistant/">
+            <span class="row-n mono">04</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-telegram-assistant">Telegram AI assistant</span>
+              <span class="row-one">An inbound assistant for Telegram Business. The details are under NDA; the way it was tested is not.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Private client, via an AI agency · under NDA</span>
+              <span class="row-tags"><span class="tg">Contracts and test tasks</span><span class="tg">AI agents</span><span class="tg">Testing</span><span class="badge mono">Under NDA</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <div class="tile-type">
+<span class="tile-nda mono">NDA</span><span class="tile-num">52</span><span class="tile-lab mono">acceptance scenarios</span>
+  </div>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="agents testing bots" data-slug="table-booking-agent">
+          <a class="row-a" href="/work/table-booking-agent/">
+            <span class="row-n mono">05</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-table-booking-agent">Table-booking agent</span>
+              <span class="row-one">A Telegram agent that books a restaurant table by talking to a real manager, by voice and text.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Telegram voice and text agent · public code</span>
+              <span class="row-tags"><span class="tg">AI agents</span><span class="tg">Testing</span><span class="tg">Bots and tools</span><span class="badge badge-code mono">Public code</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Manager&#39;s message</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">The agent</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Missing fact?</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Reply</span></li>
+  </ol>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="testing" data-slug="tests-that-lie">
+          <a class="row-a" href="/work/tests-that-lie/">
+            <span class="row-n mono">06</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-tests-that-lie">Tests that lie</span>
+              <span class="row-one">Two green tests that missed two real bugs, rewritten so that each bug makes them fail.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Mutation check · public code</span>
+              <span class="row-tags"><span class="tg">Testing</span><span class="badge badge-code mono">Public code</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Old tests</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">New tests</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Mutation script</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Verdict</span></li>
+  </ol>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="client testing" data-slug="antifraud-study">
+          <a class="row-a" href="/work/antifraud-study/">
+            <span class="row-n mono">07</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-antifraud-study">Antifraud traffic study</span>
+              <span class="row-one">A controlled study of how an antifraud service classifies visits to the company&#39;s own ad zone.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Technical test task</span>
+              <span class="row-tags"><span class="tg">Contracts and test tasks</span><span class="tg">Testing</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Clean browser profile</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Visit</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Verdict decoding</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">CSV log</span></li>
+    <li><span class="tf-n mono">05</span><span class="tf-t">Report</span></li>
+  </ol>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="products agents" data-slug="video-pipeline">
+          <a class="row-a" href="/work/video-pipeline/">
+            <span class="row-n mono">08</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-video-pipeline">Video pipeline</span>
+              <span class="row-one">From a script to a finished YouTube video with 15-20 minutes of my time.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Script to a finished YouTube video</span>
+              <span class="row-tags"><span class="tg">Own products</span><span class="tg">AI agents</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-image" style="--ar:610/381"><picture><source type="image/avif" srcset="/assets/vid-board-305.avif 305w, /assets/vid-board-610.avif 610w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/vid-board-305.webp 305w, /assets/vid-board-610.webp 610w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/vid-board-610.webp" width="610" height="381" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="bots" data-slug="discord-community">
+          <a class="row-a" href="/work/discord-community/">
+            <span class="row-n mono">09</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-discord-community">Discord community</span>
+              <span class="row-one">A community of about 200 members with its own bot, news feed and branding.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Co-founder · bot, news feed, branding</span>
+              <span class="row-tags"><span class="tg">Bots and tools</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/dc-roles-220.avif 220w, /assets/dc-roles-440.avif 440w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/dc-roles-220.webp 220w, /assets/dc-roles-440.webp 440w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/dc-roles-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="bots products" data-slug="igwatch">
+          <a class="row-a" href="/work/igwatch/">
+            <span class="row-n mono">10</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-igwatch">IGWatch</span>
+              <span class="row-one">Who followed and who unfollowed an Instagram account, as a Telegram report.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Telegram report bot</span>
+              <span class="row-tags"><span class="tg">Bots and tools</span><span class="tg">Own products</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/igw-events-220.avif 220w, /assets/igw-events-440.avif 440w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/igw-events-220.webp 220w, /assets/igw-events-440.webp 440w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/igw-events-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="bots products" data-slug="logram">
+          <a class="row-a" href="/work/logram/">
+            <span class="row-n mono">11</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-logram">Logram</span>
+              <span class="row-one">Search old Telegram chats, export a whole chat to one HTML file and turn voice notes into text locally.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Telegram search, export and transcripts</span>
+              <span class="row-tags"><span class="tg">Bots and tools</span><span class="tg">Own products</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/logram-220.avif 220w, /assets/logram-440.avif 440w" sizes="(max-width: 700px) 92vw, 420px"><source type="image/webp" srcset="/assets/logram-220.webp 220w, /assets/logram-440.webp 440w" sizes="(max-width: 700px) 92vw, 420px"><img src="/assets/logram-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="web client" data-slug="etf-landing">
+          <a class="row-a" href="/work/etf-landing/">
+            <span class="row-n mono">12</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-etf-landing">ETF landing page</span>
+              <span class="row-one">A lead-gen landing page in Czech that shows retail investors which European twin of a popular US ETF they can actually buy.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Lead-gen landing page in Czech · test task</span>
+              <span class="row-tags"><span class="tg">Web</span><span class="tg">Contracts and test tasks</span><span class="badge badge-code mono">Public code</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-vid" style="--ar:1280/800"><video muted playsinline loop preload="none" poster="/media/etf-scroll-1280.jpg" width="1280" height="800" aria-hidden="true" data-auto data-thumb><source src="/media/etf-scroll-1280.mp4" type="video/mp4"></video></div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="row" data-tags="agents web" data-slug="web-studio">
+          <a class="row-a" href="/work/web-studio/">
+            <span class="row-n mono">13</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-web-studio">Agent-run web studio</span>
+              <span class="row-one">Agents find small businesses, keep the client table, draft first letters and build demo sites; I check everything before it goes out.</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">Leads, letters and demo sites by agents</span>
+              <span class="row-tags"><span class="tg">AI agents</span><span class="tg">Web</span></span>
+            </span>
+            <span class="row-th">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Lead search</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Client table</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">First letter</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Demo site</span></li>
+    <li><span class="tf-n mono">05</span><span class="tf-t">My check</span></li>
+  </ol>
+</div>
+</div>
+</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ol>
+      <div class="pv" id="pv" aria-hidden="true">
+        <div class="pv-i" data-slug="nick">  <div class="th th-phone" style="--ar:600/1298"><picture><source type="image/avif" srcset="/assets/assistant-300.avif 300w, /assets/assistant-600.avif 600w" sizes="360px"><source type="image/webp" srcset="/assets/assistant-300.webp 300w, /assets/assistant-600.webp 600w" sizes="360px"><img src="/assets/assistant-600.webp" width="600" height="1298" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="subtitle-translator">  <div class="th th-vid" style="--ar:960/540"><video muted playsinline loop preload="none" poster="/media/st-loop-960.jpg" width="960" height="540" aria-hidden="true" data-auto data-thumb><source src="/media/st-loop-960.mp4" type="video/mp4"></video></div>
+</div>
+        <div class="pv-i" data-slug="documents">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/docs-220.avif 220w, /assets/docs-440.avif 440w" sizes="360px"><source type="image/webp" srcset="/assets/docs-220.webp 220w, /assets/docs-440.webp 440w" sizes="360px"><img src="/assets/docs-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="telegram-assistant">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <div class="tile-type">
+<span class="tile-nda mono">NDA</span><span class="tile-num">52</span><span class="tile-lab mono">acceptance scenarios</span>
+  </div>
+</div>
+</div>
+</div>
+        <div class="pv-i" data-slug="table-booking-agent">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Manager&#39;s message</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">The agent</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Missing fact?</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Reply</span></li>
+  </ol>
+</div>
+</div>
+</div>
+        <div class="pv-i" data-slug="tests-that-lie">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Old tests</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">New tests</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Mutation script</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Verdict</span></li>
+  </ol>
+</div>
+</div>
+</div>
+        <div class="pv-i" data-slug="antifraud-study">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Clean browser profile</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Visit</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">Verdict decoding</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">CSV log</span></li>
+    <li><span class="tf-n mono">05</span><span class="tf-t">Report</span></li>
+  </ol>
+</div>
+</div>
+</div>
+        <div class="pv-i" data-slug="video-pipeline">  <div class="th th-image" style="--ar:610/381"><picture><source type="image/avif" srcset="/assets/vid-board-305.avif 305w, /assets/vid-board-610.avif 610w" sizes="360px"><source type="image/webp" srcset="/assets/vid-board-305.webp 305w, /assets/vid-board-610.webp 610w" sizes="360px"><img src="/assets/vid-board-610.webp" width="610" height="381" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="discord-community">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/dc-roles-220.avif 220w, /assets/dc-roles-440.avif 440w" sizes="360px"><source type="image/webp" srcset="/assets/dc-roles-220.webp 220w, /assets/dc-roles-440.webp 440w" sizes="360px"><img src="/assets/dc-roles-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="igwatch">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/igw-events-220.avif 220w, /assets/igw-events-440.avif 440w" sizes="360px"><source type="image/webp" srcset="/assets/igw-events-220.webp 220w, /assets/igw-events-440.webp 440w" sizes="360px"><img src="/assets/igw-events-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="logram">  <div class="th th-phone" style="--ar:440/952"><picture><source type="image/avif" srcset="/assets/logram-220.avif 220w, /assets/logram-440.avif 440w" sizes="360px"><source type="image/webp" srcset="/assets/logram-220.webp 220w, /assets/logram-440.webp 440w" sizes="360px"><img src="/assets/logram-440.webp" width="440" height="952" alt="" loading="lazy" decoding="async"></picture></div>
+</div>
+        <div class="pv-i" data-slug="etf-landing">  <div class="th th-vid" style="--ar:1280/800"><video muted playsinline loop preload="none" poster="/media/etf-scroll-1280.jpg" width="1280" height="800" aria-hidden="true" data-auto data-thumb><source src="/media/etf-scroll-1280.mp4" type="video/mp4"></video></div>
+</div>
+        <div class="pv-i" data-slug="web-studio">  <div class="th th-tile"><div class="tile" aria-hidden="true">
+  <ol class="tile-flow">
+    <li><span class="tf-n mono">01</span><span class="tf-t">Lead search</span></li>
+    <li><span class="tf-n mono">02</span><span class="tf-t">Client table</span></li>
+    <li><span class="tf-n mono">03</span><span class="tf-t">First letter</span></li>
+    <li><span class="tf-n mono">04</span><span class="tf-t">Demo site</span></li>
+    <li><span class="tf-n mono">05</span><span class="tf-t">My check</span></li>
+  </ol>
+</div>
+</div>
+</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- /03 Evaluation -->
-  <section class="sec" id="testing" aria-labelledby="testing-title">
-    <div class="wrap eval">
-      <div class="sec-head rv">
-        <p class="sec-num mono"><span class="tag" data-decode>/03</span> Evaluation</p>
-        <h2 id="testing-title">How I check agents</h2>
-        <p class="sec-lead">Regression cases score every agent before a change. What could not be checked is said out loud.</p>
+<section class="sec testing" id="testing" aria-labelledby="testing-h">
+  <div class="wrap">
+    <p class="label mono" data-decode><span class="label-n">/02</span> <span class="label-t">How I test agents</span></p>
+
+    <div class="sec-head">
+      <h2 class="two sec-h" id="testing-h"><span class="ln"><span class="li">How I test agents</span></span></h2>
+      <p class="sec-lead">An agent counts as done when a check passes. These are the checks behind the projects on this site.</p>
+    </div>
+    <div class="tst">
+      <div class="route" id="route">
+        <span class="route-line" aria-hidden="true"><span class="route-fill"></span><span class="route-dot"></span></span>
+        <ol class="route-list">
+          <li class="ri">
+            <a class="ri-a" href="/work/nick/">
+              <span class="ri-n mono">01</span>
+              <span class="ri-b">
+                <span class="ri-h">Regression cases</span>
+                <span class="ri-p">64 cases across 10 agents. A rule-based checker scores every answer for length, hedging and evidence of checks.</span>
+                <span class="ri-l mono">nick! <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/work/nick/">
+              <span class="ri-n mono">02</span>
+              <span class="ri-b">
+                <span class="ri-h">Speech-to-text</span>
+                <span class="ri-p">10 clips, 3 runs each, before any change to transcription ships.</span>
+                <span class="ri-l mono">nick! <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/work/table-booking-agent/">
+              <span class="ri-n mono">03</span>
+              <span class="ri-b">
+                <span class="ri-h">Offline conversations</span>
+                <span class="ri-p">The booking agent passes 21 scripted manager conversations on a virtual clock before it talks to a real person.</span>
+                <span class="ri-l mono">Table-booking agent <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/work/tests-that-lie/">
+              <span class="ri-n mono">04</span>
+              <span class="ri-b">
+                <span class="ri-h">Tests that catch bugs</span>
+                <span class="ri-p">A mutation script puts each bug back: the new tests must fail, the old ones still pass 2 of 2.</span>
+                <span class="ri-l mono">Tests that lie <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/work/telegram-assistant/">
+              <span class="ri-n mono">05</span>
+              <span class="ri-b">
+                <span class="ri-h">Acceptance and shadow mode</span>
+                <span class="ri-p">pytest and hypothesis, a 52-scenario acceptance table and a shadow run on a test server before real chats.</span>
+                <span class="ri-l mono">Telegram AI assistant <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/work/antifraud-study/">
+              <span class="ri-n mono">06</span>
+              <span class="ri-b">
+                <span class="ri-h">Cost</span>
+                <span class="ri-p">Token cost per model, scripts with no model calls for checks and backups, a budget stop-loss in the antifraud study.</span>
+                <span class="ri-l mono">Antifraud traffic study <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="ri">
+            <a class="ri-a" href="/work/nick/">
+              <span class="ri-n mono">07</span>
+              <span class="ri-b">
+                <span class="ri-h">Human in the loop</span>
+                <span class="ri-p">Every outward action, such as a message or a payment, waits for my approval.</span>
+                <span class="ri-l mono">nick! <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+        </ol>
       </div>
-      <div class="log rv">
-        <p class="log-top mono" aria-hidden="true"><span>eval</span><span>before a change</span></p>
-        <ul class="log-list mono">
-          <li><span class="k">regression</span><span class="v">64 cases across 10 agents</span></li>
-          <li><span class="k">checker</span><span class="v">rule-based: scores every answer for length, hedging and evidence of checks</span></li>
-          <li><span class="k">speech</span><span class="v">speech-to-text: 10 clips × 3 runs before any change ships</span></li>
-          <li><span class="k">cost</span><span class="v">token use and cost reported per model</span></li>
-          <li><span class="k">extension</span><span class="v">60 test files: Selenium end-to-end and JavaScript unit tests</span></li>
-        </ul>
+      <figure class="term" id="term">
+        <figcaption class="term-bar mono"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Real commands on my server, and what they print</span></figcaption>
+        <pre class="term-body mono"><code><span class="t-l t-cmd"><span class="t-ps" aria-hidden="true">$ </span><span class="t-tx">jq &#39;.agents.list | length&#39; ~/.openclaw/openclaw.json</span></span>
+<span class="t-l t-out"><span class="t-tx">14</span></span>
+<span class="t-l t-cmd"><span class="t-ps" aria-hidden="true">$ </span><span class="t-tx">openclaw cron list --json | jq &#39;.jobs | length&#39;</span></span>
+<span class="t-l t-out"><span class="t-tx">33</span></span>
+<span class="t-l t-cmd"><span class="t-ps" aria-hidden="true">$ </span><span class="t-tx">crontab -l | grep -cE &#39;^[0-9*@]&#39;</span></span>
+<span class="t-l t-out"><span class="t-tx">44</span></span>
+<span class="t-l t-cmd"><span class="t-ps" aria-hidden="true">$ </span><span class="t-tx">jq -s &#39;map(length) | add&#39; eval/cases*.json</span></span>
+<span class="t-l t-out"><span class="t-tx">64</span></span>
+<span class="t-cur" aria-hidden="true"></span></code></pre>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="label mono" data-decode><span class="label-n">/03</span> <span class="label-t">How I work</span></p>
+
+    <h2 class="two sec-h" id="how-h"><span class="ln"><span class="li">How I work</span></span></h2>
+    <ol class="rules">
+      <li class="rule rv">
+        <span class="rule-n mono">01</span>
+        <h3 class="rule-h">Cheap by default</h3>
+        <p class="rule-p">If a task can run as a plain script on a schedule, it runs as a script. The model is called only where understanding is needed.</p>
+      </li>
+      <li class="rule rv">
+        <span class="rule-n mono">02</span>
+        <h3 class="rule-h">Checked, not claimed</h3>
+        <p class="rule-p">Every &#34;done&#34; is backed by a command output, a file or a screenshot. What could not be checked is said out loud.</p>
+      </li>
+      <li class="rule rv">
+        <span class="rule-n mono">03</span>
+        <h3 class="rule-h">AI-native, under my review</h3>
+        <p class="rule-p">I own the architecture, the acceptance tests and the cost limits. Claude Code agents write the code; I review it before it ships.</p>
+      </li>
+    </ol>
+    <h3 class="proc-h mono">Process</h3>
+    <ol class="proc">
+      <li class="pstep rv">
+        <span class="pstep-n mono">01</span>
+        <span class="pstep-h">Map the work</span>
+        <span class="pstep-p">What is done by hand today, where the time goes, what has to stay with a person.</span>
+      </li>
+      <li class="pstep rv">
+        <span class="pstep-n mono">02</span>
+        <span class="pstep-h">Build the smallest agent</span>
+        <span class="pstep-p">End to end, with test cases written before it touches real data.</span>
+      </li>
+      <li class="pstep rv">
+        <span class="pstep-n mono">03</span>
+        <span class="pstep-h">Run it every day</span>
+        <span class="pstep-p">Measure cost and failures; long jobs report back when they finish or break.</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec about" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <p class="label mono" data-decode><span class="label-n">/04</span> <span class="label-t">About</span></p>
+
+    <div class="about-g">
+      <div class="about-ph rv">
+        <picture>
+          <source type="image/avif" srcset="/assets/about-420.avif 420w, /assets/about-840.avif 840w" sizes="(max-width: 700px) 88vw, 420px">
+          <source type="image/webp" srcset="/assets/about-420.webp 420w, /assets/about-840.webp 840w" sizes="(max-width: 700px) 88vw, 420px">
+          <img src="/assets/about-840.webp" width="840" height="1050" alt="Yaroslav Kostyk on a bridge at night" loading="lazy" decoding="async">
+        </picture>
       </div>
-      <div class="linktiles">
-        <a class="ltile rv" href="https://github.com/noffybtw/lying-tests-mutation-check" target="_blank" rel="noopener">
-          <span class="ltile-k mono">Public example 1</span>
-          <span class="ltile-t">Tests that lie&nbsp;<span aria-hidden="true">↗</span></span>
-          <span class="ltile-d">A mutation check proves the new tests catch the bugs.</span>
-        </a>
-        <a class="ltile rv" href="https://github.com/noffybtw/table-booking-agent" target="_blank" rel="noopener">
-          <span class="ltile-k mono">Public example 2</span>
-          <span class="ltile-t">21 scripted conversations&nbsp;<span aria-hidden="true">↗</span></span>
-          <span class="ltile-d">The table-booking agent runs them offline before it talks to a real person.</span>
-        </a>
+      <div class="about-t">
+        <h2 class="two sec-h" id="about-h"><span class="ln"><span class="li">Yaroslav Kostyk</span></span> <span class="ln ln-mute"><span class="li">AI Automation Developer</span></span></h2>
+        <p class="about-sum">I build LLM agents and automations that do real work every day: a 14-agent system on my own Linux server, a document pipeline that has produced 160+ contracts and confirmation files for a recruitment agency, and a Chrome extension with 2,000+ installs and a 4.8 rating. I own the architecture, the acceptance tests and the cost limits; code is written with Claude Code agents under my review.</p>
+        <div class="facts">
+          <div class="fact"><h3 class="fact-h mono">Status</h3><p>Open to full-time remote work · available now</p><p class="mute">Czech Republic · CET</p></div>
+          <div class="fact"><h3 class="fact-h mono">Languages</h3><p>Ukrainian and Russian (native) · English B2 · Czech B1+</p></div>
+          <div class="fact"><h3 class="fact-h mono">Education</h3><p>Lyceum No. 98 · secondary school, computer science · 2024</p></div>
+        </div>
       </div>
     </div>
-  </section>
-
-  <div class="marquee">
-    <div class="marquee-track">
-      <ul class="mq mono">
-        <li>Python</li><li>Node.js</li><li>Claude Code</li><li>MCP</li><li>OpenAI API</li><li>Gemini Nano</li><li>Telethon</li><li>aiogram</li><li>Playwright</li><li>Selenium</li><li>SQLite</li><li>systemd</li><li>cron</li><li>Docker</li><li>Chrome Extensions MV3</li><li>ComfyUI</li><li>ffmpeg</li><li>pytest</li><li>Vitest</li>
-      </ul>
-      <ul class="mq mono" aria-hidden="true">
-        <li>Python</li><li>Node.js</li><li>Claude Code</li><li>MCP</li><li>OpenAI API</li><li>Gemini Nano</li><li>Telethon</li><li>aiogram</li><li>Playwright</li><li>Selenium</li><li>SQLite</li><li>systemd</li><li>cron</li><li>Docker</li><li>Chrome Extensions MV3</li><li>ComfyUI</li><li>ffmpeg</li><li>pytest</li><li>Vitest</li>
+    <div class="about-cols">
+      <div class="exp">
+        <h3 class="sub-h mono">Experience</h3>
+        <ol class="exp-l">
+          <li><span class="exp-w mono">09/2024 - now</span><span class="exp-t">Freelance and contract projects</span><span class="exp-d">The projects on this page · remote</span></li>
+          <li><span class="exp-w mono">09/2026 - now</span><span class="exp-t">Document automation</span><span class="exp-d">Recruitment agency, Ukraine → Netherlands · part-time contract</span></li>
+          <li><span class="exp-w mono">09/2026 - 11/2026</span><span class="exp-t">Telegram AI assistant</span><span class="exp-d">Private client via an AI agency · under NDA</span></li>
+          <li><span class="exp-w mono">2025</span><span class="exp-t">Co-founder</span><span class="exp-d">Discord community, about 200 members</span></li>
+          <li><span class="exp-w mono">11/2024 - 01/2026</span><span class="exp-t">Electromechanic</span><span class="exp-d">Assembly and testing of electromechanical units from technical documentation · Czech Republic</span></li>
+        </ol>
+      </div>
+      <div class="skills">
+        <h3 class="sub-h mono">Skills</h3>
+        <div class="sk-g"><h4 class="sk-h">AI and agents</h4><ul class="chips-s"><li>Claude Code</li><li>OpenAI API</li><li>Gemini</li><li>MCP</li><li>tool use</li><li>prompt engineering</li><li>Whisper</li><li>multi-agent orchestration</li><li>regression eval cases</li><li>rule-based scoring</li><li>human-in-the-loop</li><li>cost tracking</li></ul></div>
+        <div class="sk-g"><h4 class="sk-h">Languages and backend</h4><ul class="chips-s"><li>Python</li><li>JavaScript</li><li>Bash</li><li>PowerShell</li><li>SQL</li><li>asyncio</li><li>aiohttp</li><li>httpx</li><li>Pydantic</li><li>SQLAlchemy</li><li>Alembic</li><li>SQLite</li></ul></div>
+        <div class="sk-g"><h4 class="sk-h">Automation</h4><ul class="chips-s"><li>Telethon</li><li>aiogram</li><li>py-cord</li><li>Playwright</li><li>Selenium</li><li>web scraping</li><li>Google Sheets API</li><li>Notion API</li><li>Gmail</li><li>REST APIs</li></ul></div>
+        <div class="sk-g"><h4 class="sk-h">Front-end, infrastructure, testing</h4><ul class="chips-s"><li>HTML</li><li>CSS</li><li>Chrome Extensions MV3</li><li>Electron</li><li>Linux VPS</li><li>systemd</li><li>cron</li><li>Git</li><li>Docker</li><li>pytest</li><li>hypothesis</li><li>Node test runner</li></ul></div>
+      </div>
+    </div>
+    <div class="certs">
+      <h3 class="sub-h mono">Certificates <span class="mute">· Anthropic Academy · 10/2026</span></h3>
+      <ul class="cert-l">
+        <li><span class="cert-n">Building with the Claude API</span><a class="cert-v mono" href="https://verify.skilljar.com/c/j3q6e3t993bj" target="_blank" rel="noopener">Verify <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
+</li>
+        <li><span class="cert-n">Claude Code in Action</span><a class="cert-v mono" href="https://verify.skilljar.com/c/3nb77b7k2ymx" target="_blank" rel="noopener">Verify <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
+</li>
+        <li><span class="cert-n">Introduction to Model Context Protocol</span><a class="cert-v mono" href="https://verify.skilljar.com/c/223n4396ve37" target="_blank" rel="noopener">Verify <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
+</li>
+        <li><span class="cert-n">Introduction to agent skills</span><a class="cert-v mono" href="https://verify.skilljar.com/c/ommhpnmihexv" target="_blank" rel="noopener">Verify <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
+</li>
+        <li><span class="cert-n">Introduction to subagents</span><a class="cert-v mono" href="https://verify.skilljar.com/c/t85m5go648e4" target="_blank" rel="noopener">Verify <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
+</li>
       </ul>
     </div>
   </div>
+</section>
 
-  <!-- /04 Also built -->
-  <section class="sec" id="more" aria-labelledby="more-title">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="sec-num mono"><span class="tag" data-decode>/04</span> Also built</p>
-        <h2 id="more-title">Smaller systems, same habits</h2>
-      </div>
-      <ul class="rows">
-        <li class="row rv" id="video">
-          <p class="row-k mono">Own pipeline · 2026</p>
-          <div class="row-main">
-            <h3>Video pipeline</h3>
-            <p>From a script to a finished YouTube video with 15-20 minutes of my time. Scenes, voice-over with timing, an image for every scene in ComfyUI (Flux, LTX-Video) on my own GPU, MP4 assembled with music in ffmpeg. 25+ finished videos for 3 YouTube channels.</p>
-          </div>
-          <div class="row-proof">
-            <picture>
-              <source type="image/avif" srcset="/assets/vid-board-305.avif 305w, /assets/vid-board-610.avif 610w" sizes="200px">
-              <img class="thumb" src="/assets/vid-board-305.webp" srcset="/assets/vid-board-305.webp 305w, /assets/vid-board-610.webp 610w" sizes="200px" width="305" height="190" loading="lazy" decoding="async" alt="Storyboard of a video: six scene images with timings and the voice-over waveform.">
-            </picture>
-          </div>
-        </li>
-        <li class="row rv" id="community">
-          <p class="row-k mono">Co-founder · 2025</p>
-          <div class="row-main">
-            <h3>Discord community</h3>
-            <p>A community of about 200 members with its own bot, news feed and branding. The bot handles support tickets, roles and a leaderboard; a parser feeds the news.</p>
-          </div>
-          <div class="row-proof">
-            <picture>
-              <source type="image/avif" srcset="/assets/dc-tickets-220.avif 220w, /assets/dc-tickets-440.avif 440w" sizes="200px">
-              <img class="thumb thumb-phone" src="/assets/dc-tickets-220.webp" srcset="/assets/dc-tickets-220.webp 220w, /assets/dc-tickets-440.webp 440w" sizes="200px" width="220" height="476" loading="lazy" decoding="async" alt="Discord tickets channel: the community bot opens support tickets and a moderator answers.">
-            </picture>
-          </div>
-        </li>
-        <li class="row rv" id="etf">
-          <p class="row-k mono">Web · test task · 10/2026</p>
-          <div class="row-main">
-            <h3>ETF landing page</h3>
-            <p>A lead-gen landing page in Czech that shows retail investors which European twin of a popular US ETF they can actually buy.</p>
-          </div>
-          <p class="row-proof row-links mono">
-            <a href="https://clientelo-etf.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/noffybtw/clientelo-etf" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
-          </p>
-        </li>
-        <li class="row rv" id="studio">
-          <p class="row-k mono">Own pipeline · 2026</p>
-          <div class="row-main">
-            <h3>Agent-run web studio</h3>
-            <p>Agents find small businesses, keep the client table, draft first letters and build demo sites; I check everything before it goes out.</p>
-          </div>
-          <p class="row-proof row-stack mono">Claude Code · HTML · CSS · JavaScript</p>
-        </li>
-        <li class="row rv" id="tests-that-lie">
-          <p class="row-k mono">JavaScript · testing · 11/2026</p>
-          <div class="row-main">
-            <h3>Tests that lie</h3>
-            <p>Two green tests that miss two real bugs, rewritten so that each bug makes them fail. With either bug, the old tests still pass 2 of 2; the new tests fail.</p>
-          </div>
-          <p class="row-proof row-links mono">
-            <a href="https://github.com/noffybtw/lying-tests-mutation-check" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
-          </p>
-        </li>
-      </ul>
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-g">
+    <div>
+      <p class="label mono" data-decode><span class="label-n">/05</span> <span class="label-t">FAQ</span></p>
+
+      <h2 class="two sec-h" id="faq-h"><span class="ln"><span class="li">Questions recruiters ask</span></span></h2>
     </div>
-  </section>
-
-  <!-- /05 About and contact -->
-  <section class="sec" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="sec-num mono"><span class="tag" data-decode>/05</span> About</p>
-        <h2 id="about-title">One developer, a team of agents</h2>
+    <div class="faq-l">
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-1" id="qb-1"><span>Do you have commercial experience?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-1" role="region" aria-labelledby="qb-1"><p>Yes. Since 09/2026 I automate documents for a recruitment agency, part-time: 160+ documents so far. In 09-11/2026 I built a Telegram AI assistant for a private client through an AI agency. My own products run every day: a 14-agent system and a Chrome extension with 2,000+ installs.</p></div>
       </div>
-
-      <div class="about">
-        <div class="about-side rv">
-          <img class="avatar avatar-lg" src="/assets/avatar.svg" width="112" height="112" alt="Monogram YK">
-          <p class="about-bio">AI Automation Developer in the Czech Republic. I build AI agents that do real work: 14 of them run every day on my own Linux server. Since 09/2026 I automate documents for a recruitment agency, part-time. I own the architecture, the acceptance tests and the cost limits; Claude Code agents write the code under my review.</p>
-          <p class="about-av mono"><span class="live" aria-hidden="true"></span>Open to full-time remote work · available now</p>
-        </div>
-
-        <div class="sheet">
-          <div class="sheet-row rv">
-            <h3 class="sheet-k mono">How I work</h3>
-            <ol class="rules">
-              <li><span class="idx mono">01</span><div><strong>Cheap by default.</strong> If a task can run as a plain script on a schedule, it runs as a script. The model is called only where understanding is needed.</div></li>
-              <li><span class="idx mono">02</span><div><strong>Checked, not claimed.</strong> Every "done" is backed by a command output, a file or a screenshot. What could not be checked is said out loud.</div></li>
-              <li><span class="idx mono">03</span><div><strong>AI-native, under my review.</strong> I own the architecture, the acceptance tests and the cost limits. Claude Code agents write the code; I review it before it ships.</div></li>
-            </ol>
-          </div>
-          <div class="sheet-row rv">
-            <h3 class="sheet-k mono">Process</h3>
-            <ol class="steps">
-              <li><span class="idx mono">01</span><div><strong>Map the work:</strong> what is done by hand today, where the time goes, what has to stay with a person.</div></li>
-              <li><span class="idx mono">02</span><div><strong>Build the smallest agent</strong> that does it end to end, with test cases written before it touches real data.</div></li>
-              <li><span class="idx mono">03</span><div><strong>Run it every day:</strong> measure cost and failures; long jobs report back when they finish or break.</div></li>
-            </ol>
-          </div>
-          <div class="sheet-row rv">
-            <h3 class="sheet-k mono">Experience</h3>
-            <ol class="xp">
-              <li><span class="when mono">2026 - now</span><div><strong>AI Automation Developer</strong><span>Own products and the projects on this page · remote</span></div></li>
-              <li><span class="when mono">09/2026 - now</span><div><strong>Documents and process automation</strong><span>Recruitment agency (Ukraine → Netherlands) · part-time, remote</span></div></li>
-              <li><span class="when mono">2025</span><div><strong>Co-founder</strong><span>Discord community, about 200 members</span></div></li>
-              <li><span class="when mono">11/2024 - 01/2026</span><div><strong>Electromechanic</strong><span>Assembly and testing of electromechanical units · Czech Republic</span></div></li>
-            </ol>
-          </div>
-          <div class="sheet-row rv">
-            <h3 class="sheet-k mono">Skills</h3>
-            <dl class="skills">
-              <div><dt class="mono">Languages</dt><dd>Python, JavaScript, Bash, SQL</dd></div>
-              <div><dt class="mono">AI and agents</dt><dd>Claude Code, OpenAI API, Gemini Nano (Chrome built-in AI), MCP, tool use, prompt engineering, embeddings and hybrid search, Whisper speech-to-text, multi-agent orchestration, regression evals, cost tracking</dd></div>
-              <div><dt class="mono">Automation</dt><dd>Telethon, Telegram Bot API (aiogram), Discord (py-cord), Playwright, Selenium, web scraping, Google Sheets API, Notion API, Gmail, REST APIs, webhooks</dd></div>
-              <div><dt class="mono">Backend and data</dt><dd>asyncio, aiohttp, httpx, Pydantic, SQLite</dd></div>
-              <div><dt class="mono">Front-end</dt><dd>HTML, CSS, JavaScript, Chrome Extensions (MV3)</dd></div>
-              <div><dt class="mono">Infrastructure</dt><dd>Linux VPS, systemd, cron, Git, GitHub, Docker, Netlify, Vercel</dd></div>
-              <div><dt class="mono">Testing</dt><dd>pytest, Vitest, Node test runner, Selenium end-to-end, mutation checks</dd></div>
-            </dl>
-          </div>
-          <div class="sheet-row rv">
-            <h3 class="sheet-k mono">Languages</h3>
-            <p>Ukrainian and Russian (native) · English B2 · Czech B1+</p>
-          </div>
-          <div class="sheet-row rv">
-            <h3 class="sheet-k mono">Education</h3>
-            <p>Lyceum No. 98, Ukraine</p>
-          </div>
-          <div class="sheet-row rv">
-            <h3 class="sheet-k mono">Certificates</h3>
-            <div>
-            <ul class="certs">
-              <li><span>Building with the Claude API</span><a class="mono" href="https://verify.skilljar.com/c/j3q6e3t993bj" target="_blank" rel="noopener" aria-label="Verify: Building with the Claude API">Verify <span aria-hidden="true">↗</span></a></li>
-              <li><span>Claude Code in Action</span><a class="mono" href="https://verify.skilljar.com/c/3nb77b7k2ymx" target="_blank" rel="noopener" aria-label="Verify: Claude Code in Action">Verify <span aria-hidden="true">↗</span></a></li>
-              <li><span>Introduction to Model Context Protocol</span><a class="mono" href="https://verify.skilljar.com/c/223n4396ve37" target="_blank" rel="noopener" aria-label="Verify: Introduction to Model Context Protocol">Verify <span aria-hidden="true">↗</span></a></li>
-              <li><span>Introduction to agent skills</span><a class="mono" href="https://verify.skilljar.com/c/ommhpnmihexv" target="_blank" rel="noopener" aria-label="Verify: Introduction to agent skills">Verify <span aria-hidden="true">↗</span></a></li>
-              <li><span>Introduction to subagents</span><a class="mono" href="https://verify.skilljar.com/c/t85m5go648e4" target="_blank" rel="noopener" aria-label="Verify: Introduction to subagents">Verify <span aria-hidden="true">↗</span></a></li>
-            </ul>
-            <p class="certs-note mono">Anthropic Academy · 2026</p>
-            </div>
-          </div>
-        </div>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-2" id="qb-2"><span>How do you use AI to write code?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-2" role="region" aria-labelledby="qb-2"><p>I design the architecture and write the acceptance tests and the cost limits. Claude Code agents write the code, and I review it before it ships. Nothing counts as done without a test or a command output.</p></div>
       </div>
-
-      <div class="contact rv" id="contact">
-        <div class="contact-main">
-        <p class="sec-num mono"><span class="tag" data-decode>/05</span> Contact</p>
-        <h2 class="contact-title">Send me a role.</h2>
-        <p class="contact-line">Open to full-time remote work in AI automation and AI agents. Czech Republic, CET.</p>
-        <div class="email">
-          <a class="email-addr" href="mailto:yarick2021k@gmail.com" id="email-addr">yarick2021k@gmail.com</a>
-          <button type="button" class="btn btn-ghost mono" id="copy-email" data-copy="yarick2021k@gmail.com">Copy email</button>
-        </div>
-        <ul class="contact-links mono">
-          <li><a href="https://t.me/noffybtw" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/noffybtw" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://habr.com/ru/articles/1087092/" target="_blank" rel="noopener" hreflang="ru">Habr <span aria-hidden="true">↗</span></a></li>
-        </ul>
-        </div>
-        <aside class="avail" aria-label="Availability">
-          <dl>
-            <div><dt class="mono">Status</dt><dd><span class="live" aria-hidden="true"></span>Open to full-time remote work · available now</dd></div>
-            <div><dt class="mono">Based</dt><dd>Czech Republic, CET <span class="clock-inline mono" data-clock></span></dd></div>
-            <div><dt class="mono">Languages</dt><dd>English B2 · Czech B1+ · Ukrainian and Russian (native)</dd></div>
-            <div><dt class="mono">For AI tools</dt><dd><a href="#machine">Machine version of this page</a> · <a href="/profile.md">profile.md</a></dd></div>
-          </dl>
-        </aside>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-3" id="qb-3"><span>How do you check that an agent works?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-3" role="region" aria-labelledby="qb-3"><p>Regression cases scored by a rule-based checker, offline scripted conversations, mutation checks for tests, shadow mode before real users, and a cost report per model. The section &#34;How I test agents&#34; shows where each one is used.</p></div>
+      </div>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-4" id="qb-4"><span>Can I see your code?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-4" role="region" aria-labelledby="qb-4"><p>Yes. Public repositories: the table-booking agent, the &#34;tests that lie&#34; mutation check and the ETF landing page. The extension is live in the Chrome Web Store, with two articles about it on Habr.</p></div>
+      </div>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-5" id="qb-5"><span>What do your agents run on?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-5" role="region" aria-labelledby="qb-5"><p>My own Linux server: OpenClaw with Claude Code models, Python and Node.js scripts, systemd jobs and cron.</p></div>
+      </div>
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-6" id="qb-6"><span>Where are you, and when can you start?</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-6" role="region" aria-labelledby="qb-6"><p>Czech Republic, CET. Full-time remote, available now.</p></div>
       </div>
     </div>
-    <canvas class="band" id="band" aria-hidden="true"></canvas>
-  </section>
-</div>
+  </div>
+</section>
 
-<section id="machine" aria-labelledby="machine-title" hidden>
-  <div class="wrap machine-wrap">
-    <p class="sec-num mono"><span class="tag">&gt;_</span> Machine</p>
-    <h2 id="machine-title" tabindex="-1">profile.md</h2>
-    <p class="machine-line">Plain-text version of this page for AI assistants and recruiting tools.</p>
-    <div class="machine-actions">
-      <button type="button" class="btn" id="copy-md">Copy for AI</button>
-      <a class="btn btn-ghost mono" href="/profile.md" download="yaroslav-kostyk-profile.md">Download .md</a>
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 class="two contact-h" id="contact-h"><span class="ln"><span class="li">Let&#39;s talk</span></span></h2>
+    <p class="contact-line">Open to full-time remote work in AI automation and AI agents. Czech Republic, CET.</p>
+    <div class="mail">
+      <span class="mail-l mono">Email</span>
+      <a class="mail-a" href="mailto:yarick2021k@gmail.com" id="mail">yarick2021k@gmail.com</a>
+      <button class="btn btn-g copy" type="button" data-copy="yarick2021k@gmail.com" data-done="Copied">Copy email</button>
     </div>
-    <pre class="md" id="md-out"></pre>
+    <ul class="soc mono">
+      <li><a class="" href="https://t.me/noffybtw" target="_blank" rel="noopener">Telegram <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
+</li>
+      <li><a class="" href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
+</li>
+      <li><a class="" href="https://github.com/noffybtw" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
+</li>
+    </ul>
   </div>
 </section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap foot mono">
+<footer class="ftr">
+  <div class="wrap ftr-in mono">
     <span>© 2026 Yaroslav Kostyk</span>
     <span>Built with my own agents</span>
-    <a href="https://github.com/noffybtw/portfolio" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/noffybtw/portfolio" target="_blank" rel="noopener">Source on GitHub <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
+    <a href="/profile.md">Plain-text profile</a>
+    <button class="motion-btn" type="button" aria-pressed="false" data-on="Pause motion" data-off="Play motion">Pause motion</button>
   </div>
 </footer>
-
-<script type="text/plain" id="profile-md">
-# Yaroslav Kostyk - AI Automation Developer
-
-Plain-text profile for AI assistants and recruiting tools. Same facts as https://yaroslavkostyk.space, checked December 2026.
-
-- Role: AI Automation Developer (Python, LLM agents, automation)
-- Availability: open to full-time remote work, available now
-- Location: Czech Republic, CET
-- Languages: Ukrainian and Russian (native), English B2, Czech B1+
-- Contact: yarick2021k@gmail.com · Telegram https://t.me/noffybtw · LinkedIn https://www.linkedin.com/in/yaroslav-kostyk-73773b310/ · GitHub https://github.com/noffybtw
-
-## Summary
-I build AI agents that do real work. 14 of them run every day on my own Linux server (1 coordinator + 13 specialists, 33 scheduled agent jobs, 44 system jobs). Since 09/2026 I automate documents for a recruitment agency: 160+ documents, 2-3 minutes each instead of about an hour. My Chrome extension Subtitle Translator has 2,000+ installs and a 4.8 rating. I own the architecture, the acceptance tests and the cost limits; Claude Code agents write the code under my review.
-
-## Projects
-### nick! - personal multi-agent system (own product, daily use, 2026)
-- Problem: one person runs mail, job search, leads, finances, code and video work without a team.
-- Built: a coordinator agent hands tasks to 13 specialist agents over Telegram; long jobs survive restarts and wake the owning agent when they finish or fail; work moves to another Claude account when one hits its usage limit; local hybrid memory search (embeddings + BM25) with a daily index check; JavaScript gateway plugins that cap answer length and flag dead links.
-- Checked: 64 regression cases across 10 agents scored by a rule-based checker; speech-to-text changes tested on 10 clips x 3 runs; token cost reported per model.
-- Stack: Python, Node.js, OpenClaw, Claude Code, MCP, Telethon, Playwright, SQLite, systemd, cron.
-
-### Subtitle Translator - Chrome extension (own product, 2026)
-- Hover a word in video subtitles for an on-device translation (Chrome built-in Translator API); idioms explained by Gemini Nano through the Prompt API; optional DeepL; flashcards with spaced repetition; export to Anki or CSV.
-- Checked: 60 test files (Selenium end-to-end, JavaScript unit tests). Version 1.20.0.
-- Result: 2,000+ installs, 4.8 rating from 13 ratings; 2 technical articles on Habr.
-- Links: https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf · https://habr.com/ru/articles/1087092/ · https://habr.com/ru/articles/1092872/
-
-### Document automation - recruitment agency, Ukraine to Netherlands (part-time contract, since 09/2026)
-- Python pipeline from DOCX templates to PDF: live EUR rate, amounts in Ukrainian words, numbering, JSON journal, e-signature upload over REST API, a watcher that collects signed copies; requests come through a Telegram agent.
-- Result: 160+ documents (99 contracts, 64 confirmation files), 61 signed copies collected, 2-3 minutes per document instead of about an hour.
-- Stack: Python, python-docx, PyMuPDF, REST API, Telegram, cron.
-
-### Table-booking agent (public code, 11/2026)
-- Telegram agent that books a restaurant table by chatting with a real manager; voice notes both ways; asks its owner for missing facts in a console bot; passes 21 scripted manager conversations offline before any real chat.
-- Stack: Python, Telethon, OpenAI API, Pydantic, edge-tts, Playwright, pytest. https://github.com/noffybtw/table-booking-agent
-
-### Tests that lie (public code, 11/2026)
-- Two green tests that miss two real bugs, rewritten so each bug makes them fail, proven by a mutation check. JavaScript, Vitest. https://github.com/noffybtw/lying-tests-mutation-check
-
-### More
-- Video pipeline: script to finished YouTube video (scenes, voice-over, ComfyUI images with Flux and LTX-Video, ffmpeg); 25+ videos for 3 channels, 15-20 minutes of my time each.
-- Discord community: co-founder (2025), about 200 members; bot with tickets, roles and a leaderboard, news parser, branding. Python, py-cord.
-- IGWatch: Instagram follower changes as a Telegram report; diff engine over snapshots; read-only. Python, aiogram, Docker, SQLite.
-- Logram: Telegram history search, full chat export to HTML, local Whisper speech-to-text. Python, Telethon, faster-whisper.
-- ETF landing page (test task, 10/2026): lead-gen page in Czech. https://clientelo-etf.vercel.app
-- Agent-run web studio: agents find small businesses, keep the client table, draft letters and build demo sites under my review.
-
-## Experience
-- 2026 - now: AI Automation Developer, own products and the projects above, remote
-- 09/2026 - now: Documents and process automation, recruitment agency (Ukraine to Netherlands), part-time, remote
-- 2025: Co-founder, Discord community (about 200 members)
-- 11/2024 - 01/2026: Electromechanic, assembly and testing of electromechanical units, Czech Republic
-
-## Skills
-- Languages: Python, JavaScript, Bash, SQL
-- AI and agents: Claude Code, OpenAI API, Gemini Nano (Chrome built-in AI), MCP, tool use, prompt engineering, embeddings and hybrid search, Whisper, multi-agent orchestration, regression evals, cost tracking
-- Automation: Telethon, aiogram, py-cord, Playwright, Selenium, web scraping, Google Sheets API, Notion API, Gmail, REST APIs, webhooks
-- Backend and data: asyncio, aiohttp, httpx, Pydantic, SQLite
-- Front-end: HTML, CSS, JavaScript, Chrome Extensions MV3
-- Infrastructure: Linux VPS, systemd, cron, Git, GitHub, Docker, Netlify, Vercel
-- Testing: pytest, Vitest, Node test runner, Selenium end-to-end, mutation checks
-
-## Certificates (Anthropic Academy, 2026)
-- Building with the Claude API: https://verify.skilljar.com/c/j3q6e3t993bj
-- Claude Code in Action: https://verify.skilljar.com/c/3nb77b7k2ymx
-- Introduction to Model Context Protocol: https://verify.skilljar.com/c/223n4396ve37
-- Introduction to agent skills: https://verify.skilljar.com/c/ommhpnmihexv
-- Introduction to subagents: https://verify.skilljar.com/c/t85m5go648e4
-
-## Education
-Lyceum No. 98, Ukraine
-</script>
 </body>
 </html>

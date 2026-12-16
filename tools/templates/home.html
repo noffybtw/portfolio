@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+{% import "macros.html" as M with context %}
+{% block head %}
+<script src="{{ A.field }}" defer></script>
+{% endblock %}
+{% block main %}
+{% set I = C.identity %}
+{% set st = split_half(T(C.hero.statement, lang)) %}
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <canvas id="field" class="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="hero-k mono"><span>{{ T(I.role, lang) }}</span><span class="dot-sep" aria-hidden="true">·</span><span>{{ T(I.focus, lang) }}</span></p>
+    <h1 class="two hero-h" id="hero-h"><span class="ln"><span class="li">{{ st[0] }}</span></span> <span class="ln ln-mute"><span class="li">{{ st[1] }}</span></span></h1>
+    <div class="hero-row">
+      <div class="hero-copy">
+        <p class="lead">{{ T(C.hero.lead, lang) }}</p>
+        <div class="ctas">
+          <a class="btn btn-p" data-magnet href="#work">{{ T(C.hero.cta_work, lang) }} <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-g" href="#contact">{{ T(C.hero.cta_contact, lang) }}</a>
+        </div>
+      </div>
+      <aside class="idcard" aria-label="{{ ui.status_title }}">
+        <picture><source type="image/avif" srcset="/assets/avatar-144.avif"><img class="av" src="/assets/avatar-144.webp" width="72" height="72" alt=""></picture>
+        <div class="idcard-t">
+          <p class="idcard-name">{{ T(I.name, lang) }}</p>
+          <p class="idcard-role mono">{{ T(I.role, lang) }}</p>
+          <p class="idcard-status"><span class="live" aria-hidden="true"></span>{{ T(I.status, lang) }}</p>
+          <p class="idcard-clock mono"><span>{{ T(I.based, lang) }}</span> <time class="clock" data-clock aria-label="{{ ui.local_time }}">--:--</time></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      {% for _ in range(2) %}
+      <ul class="mq-set mono">
+        {% for s in C.skills[0]["items"] %}<li>{{ s }}</li>{% endfor %}
+        {% for s in C.skills[1]["items"][:6] %}<li>{{ s }}</li>{% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+  </div>
+  <button class="motion-btn hero-motion mono" type="button" aria-pressed="false" data-on="{{ ui.pause_motion }}" data-off="{{ ui.play_motion }}">{{ ui.pause_motion }}</button>
+</section>
+
+<section class="stats" aria-labelledby="stats-h">
+  <div class="wrap">
+    <h2 class="label mono" id="stats-h" data-decode><span class="label-t">{{ ui.stats_title }}</span></h2>
+    <ul class="stat-grid">
+      {% for s in C.stats %}
+      <li class="stat rv">
+        <span class="stat-v" data-count>{{ val(s, lang) }}</span>
+        <span class="stat-l">{{ T(s.label, lang) }}</span>
+        <span class="stat-s mono">{{ ui.source_label }}: {{ T(s.source, lang) }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec work" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    {{ M.label('01', ui.work_title) }}
+    <div class="sec-head">
+      {{ M.two(ui.work_title, '', 'h2', 'sec-h') | replace('<h2 class="two sec-h">', '<h2 class="two sec-h" id="work-h">') | safe }}
+      <p class="sec-lead">{{ ui.work_lead }}</p>
+    </div>
+    <div class="chapters">
+      {% for p in projects if p.featured %}
+      {% set ms = p.media | rejectattr('role', 'defined') | list %}
+      {% set href = page_url(lang, p.slug) %}
+      <article class="chap rv">
+        <a class="chap-media" href="{{ href }}" tabindex="-1" aria-hidden="true">
+          {% set m = ms[0] %}
+          {% if m.kind == 'video' %}
+          <div class="th th-vid" style="--ar:{{ m.w }}/{{ m.h }}"><video muted playsinline loop preload="none" poster="/{{ m.poster }}" width="{{ m.w }}" height="{{ m.h }}" data-auto><source src="/{{ m.src }}" type="video/mp4"></video></div>
+          {% else %}
+          <div class="chap-stage"><div class="th th-{{ media_kind(m) }}" style="--ar:{{ m.w }}/{{ m.h }}">{{ picture(m.src, m.w, m.h, '', sizes='280px') | safe }}</div></div>
+          {% endif %}
+        </a>
+        <div class="chap-t">
+          <p class="chap-k mono"><span>{{ ui.featured }} · {{ '%02d' % loop.index }}/03</span><span>{{ T(p.meta, lang) }}</span></p>
+          <h3 class="two chap-h"><a href="{{ href }}"><span class="ln"><span class="li">{{ T(p.name, lang) }}</span></span> <span class="ln ln-mute"><span class="li">{{ T(p.kind, lang) }}</span></span></a></h3>
+          <p class="chap-one">{{ T(p.one_line, lang) }}</p>
+          <ul class="chap-res">
+            {% for r in p.results[:3] %}
+            <li><span class="cr-v" data-count>{{ val(r, lang) }}</span><span class="cr-l">{{ T(r.label, lang) }}</span></li>
+            {% endfor %}
+          </ul>
+          <a class="btn btn-p" data-magnet href="{{ href }}">{{ ui.open_case }} <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="idx" id="index">
+      <div class="idx-head">
+        <h3 class="idx-h mono">{{ ui.index_title }} <span class="idx-total">{{ projects | length }}</span></h3>
+        <div class="chips" role="group" aria-label="{{ ui.filter_label }}">
+          {% for f in C.filters %}
+          <button class="chip mono" type="button" data-tag="{{ f.id }}" aria-pressed="{{ 'true' if f.id == 'all' else 'false' }}">{{ T(f.label, lang) }} <span class="chip-c">{{ counts[f.id] }}</span></button>
+          {% endfor %}
+        </div>
+        <p class="vh" id="idx-live" aria-live="polite" data-one="{{ ui.project_one }}" data-few="{{ ui.projects_few }}" data-many="{{ ui.projects_count }}"></p>
+      </div>
+      <ol class="rows" id="rows">
+        {% for p in projects %}
+        <li class="row" data-tags="{{ p.tags | join(' ') }}" data-slug="{{ p.slug }}">
+          <a class="row-a" href="{{ page_url(lang, p.slug) }}">
+            <span class="row-n mono">{{ '%02d' % loop.index }}</span>
+            <span class="row-main">
+              <span class="row-name" style="view-transition-name:vt-{{ p.slug }}">{{ T(p.name, lang) }}</span>
+              <span class="row-one">{{ T(p.one_line, lang) }}</span>
+            </span>
+            <span class="row-meta mono">
+              <span class="row-kind">{{ T(p.kind, lang) }}</span>
+              <span class="row-tags">{% for t in p.tags %}<span class="tg">{{ tag_label(t, lang) }}</span>{% endfor %}{{ M.badges(p, ui) }}</span>
+            </span>
+            <span class="row-th">{{ M.thumb(p, lang, ui) }}</span>
+            <span class="row-arr" aria-hidden="true">→</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="pv" id="pv" aria-hidden="true">
+        {% for p in projects %}
+        <div class="pv-i" data-slug="{{ p.slug }}">{{ M.thumb(p, lang, ui, '360px') }}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec testing" id="testing" aria-labelledby="testing-h">
+  <div class="wrap">
+    {{ M.label('02', T(C.testing.title, lang)) }}
+    <div class="sec-head">
+      <h2 class="two sec-h" id="testing-h"><span class="ln"><span class="li">{{ T(C.testing.title, lang) }}</span></span></h2>
+      <p class="sec-lead">{{ T(C.testing.lead, lang) }}</p>
+    </div>
+    <div class="tst">
+      <div class="route" id="route">
+        <span class="route-line" aria-hidden="true"><span class="route-fill"></span><span class="route-dot"></span></span>
+        <ol class="route-list">
+          {% for t in C.testing["items"] %}
+          {% set tp = projects | selectattr('slug', 'equalto', t.project) | first %}
+          <li class="ri">
+            <a class="ri-a" href="{{ page_url(lang, t.project) }}">
+              <span class="ri-n mono">{{ '%02d' % loop.index }}</span>
+              <span class="ri-b">
+                <span class="ri-h">{{ T(t.title, lang) }}</span>
+                <span class="ri-p">{{ T(t.text, lang) }}</span>
+                <span class="ri-l mono">{{ T(tp.name, lang) }} <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+      <figure class="term" id="term">
+        <figcaption class="term-bar mono"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{{ ui.terminal_title }}</span></figcaption>
+        <pre class="term-body mono"><code>{% for t in C.terminal %}<span class="t-l t-cmd"><span class="t-ps" aria-hidden="true">$ </span><span class="t-tx">{{ t.cmd }}</span></span>
+<span class="t-l t-out"><span class="t-tx">{{ t.out }}</span></span>
+{% endfor %}<span class="t-cur" aria-hidden="true"></span></code></pre>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    {{ M.label('03', ui.how_title) }}
+    <h2 class="two sec-h" id="how-h"><span class="ln"><span class="li">{{ ui.how_title }}</span></span></h2>
+    <ol class="rules">
+      {% for h in C.how_i_work %}
+      <li class="rule rv">
+        <span class="rule-n mono">{{ h.n }}</span>
+        <h3 class="rule-h">{{ T(h.title, lang) }}</h3>
+        <p class="rule-p">{{ T(h.text, lang) }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <h3 class="proc-h mono">{{ ui.process_title }}</h3>
+    <ol class="proc">
+      {% for s in C.process %}
+      <li class="pstep rv">
+        <span class="pstep-n mono">{{ s.n }}</span>
+        <span class="pstep-h">{{ T(s.title, lang) }}</span>
+        <span class="pstep-p">{{ T(s.text, lang) }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec about" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    {{ M.label('04', ui.about_title) }}
+    <div class="about-g">
+      <div class="about-ph rv">
+        <picture>
+          <source type="image/avif" srcset="/assets/about-420.avif 420w, /assets/about-840.avif 840w" sizes="(max-width: 700px) 88vw, 420px">
+          <source type="image/webp" srcset="/assets/about-420.webp 420w, /assets/about-840.webp 840w" sizes="(max-width: 700px) 88vw, 420px">
+          <img src="/assets/about-840.webp" width="840" height="1050" alt="{{ ui.about_photo_alt }}" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="about-t">
+        <h2 class="two sec-h" id="about-h"><span class="ln"><span class="li">{{ T(I.name, lang) }}</span></span> <span class="ln ln-mute"><span class="li">{{ T(I.role, lang) }}</span></span></h2>
+        <p class="about-sum">{{ T(I.summary, lang) }}</p>
+        <div class="facts">
+          <div class="fact"><h3 class="fact-h mono">{{ ui.status_title }}</h3><p>{{ T(I.status, lang) }}</p><p class="mute">{{ T(I.based, lang) }}</p></div>
+          <div class="fact"><h3 class="fact-h mono">{{ ui.languages_title }}</h3><p>{{ T(I.languages, lang) }}</p></div>
+          <div class="fact"><h3 class="fact-h mono">{{ ui.education_title }}</h3><p>{{ T(I.education, lang) }}</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-cols">
+      <div class="exp">
+        <h3 class="sub-h mono">{{ ui.experience_title }}</h3>
+        <ol class="exp-l">
+          {% for x in C.experience %}
+          <li><span class="exp-w mono">{{ T(x.when, lang) }}</span><span class="exp-t">{{ T(x.what, lang) }}</span><span class="exp-d">{{ T(x.where, lang) }}</span></li>
+          {% endfor %}
+        </ol>
+      </div>
+      <div class="skills">
+        <h3 class="sub-h mono">{{ ui.skills_title }}</h3>
+        {% for g in C.skills %}
+        <div class="sk-g"><h4 class="sk-h">{{ T(g.group, lang) }}</h4><ul class="chips-s">{% for s in g["items"] %}<li>{{ s }}</li>{% endfor %}</ul></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="certs">
+      <h3 class="sub-h mono">{{ ui.certs_title }} <span class="mute">· {{ T(C.certs.issuer, lang) }}</span></h3>
+      <ul class="cert-l">
+        {% for c in C.certs["items"] %}
+        <li><span class="cert-n">{{ c.name }}</span>{{ M.ext(c.url, ui.verify, ui, 'cert-v mono') }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-g">
+    <div>
+      {{ M.label('05', ui.faq_label) }}
+      <h2 class="two sec-h" id="faq-h"><span class="ln"><span class="li">{{ ui.faq_title }}</span></span></h2>
+    </div>
+    <div class="faq-l">
+      {% for f in C.faq %}
+      <div class="qa">
+        <h3 class="qa-h"><button class="qa-b" type="button" aria-expanded="false" aria-controls="qa-{{ loop.index }}" id="qb-{{ loop.index }}"><span>{{ T(f.q, lang) }}</span><span class="qa-i" aria-hidden="true"></span></button></h3>
+        <div class="qa-a" id="qa-{{ loop.index }}" role="region" aria-labelledby="qb-{{ loop.index }}"><p>{{ T(f.a, lang) }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 class="two contact-h" id="contact-h"><span class="ln"><span class="li">{{ ui.contact_title }}</span></span></h2>
+    <p class="contact-line">{{ ui.contact_line }}</p>
+    <div class="mail">
+      <span class="mail-l mono">{{ ui.email_label }}</span>
+      <a class="mail-a" href="mailto:{{ I.email }}" id="mail">{{ I.email }}</a>
+      <button class="btn btn-g copy" type="button" data-copy="{{ I.email }}" data-done="{{ ui.copied }}">{{ ui.copy_email }}</button>
+    </div>
+    <ul class="soc mono">
+      <li>{{ M.ext(I.links.telegram, 'Telegram', ui) }}</li>
+      <li>{{ M.ext(I.links.linkedin, 'LinkedIn', ui) }}</li>
+      <li>{{ M.ext(I.links.github, 'GitHub', ui) }}</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
