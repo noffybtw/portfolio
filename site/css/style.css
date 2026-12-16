@@ -418,6 +418,11 @@ main:focus{outline:none}
 .res-v{font:650 clamp(64px,7vw,112px)/.9 var(--disp);font-stretch:80%;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .res-1 .res-v{font-size:clamp(88px,13vw,200px)}
 .res-l{font-size:16px;line-height:1.45;color:var(--tx2);max-width:26ch}
+.res-badge{margin:40px 0 0}
+.res-badge a{display:inline-block;border-radius:10px;transition:opacity .2s var(--out)}
+.res-badge a:focus-visible{border-radius:12px}
+.res-badge img{display:block;width:auto;height:50px}
+@media (hover:hover){.res-badge a:hover{opacity:.8}}
 .sp-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px;align-items:start}
 .chips-l li{font-size:15px;padding:12px 16px;border-radius:10px}
 .proof-l li{border-top:1px solid var(--line)}

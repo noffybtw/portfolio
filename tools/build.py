@@ -147,6 +147,9 @@ def main():
         for m in p["media"]:
             m.setdefault("loop", False)
         p["thumb_i"] = THUMB_FROM.get(p["slug"], 0)
+        p.setdefault("badge", None)  # third-party listing badge, a local image linked to the listing
+        if p["badge"]:
+            p["badge"]["src"] = ver(p["badge"]["img"])
     slugs = [p["slug"] for p in projects]
     if len(set(slugs)) != len(slugs):
         die("duplicate slug")

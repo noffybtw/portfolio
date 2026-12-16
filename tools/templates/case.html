@@ -114,6 +114,9 @@
         <li class="rv"><span class="res-v" data-count>{{ val(r, lang) }}</span><span class="res-l">{{ T(r.label, lang) }}</span></li>
         {% endfor %}
       </ul>
+      {% if p.badge %}
+      <p class="res-badge rv"><a href="{{ p.badge.url }}" target="_blank" rel="noopener"><img src="{{ p.badge.src }}" alt="{{ p.badge.alt }}"{% if lang != 'en' %} lang="en"{% endif %} width="{{ p.badge.w }}" height="{{ p.badge.h }}" loading="lazy" decoding="async"><span class="vh"> ({{ ui.opens_new_tab }})</span></a></p>
+      {% endif %}
     </section>
     {% endif %}
 

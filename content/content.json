@@ -697,6 +697,14 @@
      }
     }
    ],
+   "badge": {
+    "name": "PolyglotScout",
+    "url": "https://polyglotscout.com/resources/subtitle-translator/",
+    "img": "assets/polyglotscout-listed-dark.webp",
+    "w": 220,
+    "h": 60,
+    "alt": "Listed on PolyglotScout"
+   },
    "stack": [
     "JavaScript",
     "Chrome Extensions MV3",
