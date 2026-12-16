@@ -203,13 +203,15 @@ def project_model(p, lang, i):
         "decisions": [{"title": t(d["title"], lang), "text": t(d["text"], lang)} for d in p.get("decisions", [])],
         "checks": [{"title": t(d["title"], lang), "text": t(d["text"], lang)} for d in p.get("checks", [])],
         "results": results, "stack": p.get("stack", []), "links": links,
+        # third-party listing badge: a local image linked to the listing, shown under the results
+        "badge": {**p["badge"], "src": vq(p["badge"]["img"])} if p.get("badge") else None,
         "code": any(l["kind"] == "code" for l in p.get("links", [])),
         "media": media, "avatar": avatar, "hero": media[0] if media else None,
         "gallery": media[1:], "look": look, "url": urls(p["slug"])[lang],
         "isl_icon": ISLAND_ICON.get(p["slug"], ""), "isl_av": ISLAND_AV.get(p["slug"], "#2a2c30"),
     }
     if m["nda"]:  # NDA: no media, no flow, no links
-        m.update(media=[], hero=None, gallery=[], flow=[], side=[], links=[])
+        m.update(media=[], hero=None, gallery=[], flow=[], side=[], links=[], badge=None)
     return m
 
 

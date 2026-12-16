@@ -90,6 +90,7 @@
     <section class="cs-sec" aria-labelledby="h-res">
       <h2 class="cs-h cs-h--big mask" id="h-res">{{ ui('sec_results', lang) }}</h2>
       <ul class="results">{% for r in p.results %}<li class="reveal">{{ M.countnum(r) }}<span>{{ r.label }}</span></li>{% endfor %}</ul>
+      {% if p.badge %}<p class="cs-badge reveal"><a href="{{ p.badge.url }}" target="_blank" rel="noopener"><img src="{{ p.badge.src }}" alt="{{ p.badge.alt }}"{% if lang != 'en' %} lang="en"{% endif %} width="{{ p.badge.w }}" height="{{ p.badge.h }}" loading="lazy" decoding="async"><span class="sr"> ({{ ui('opens_new_tab', lang) }})</span></a></p>{% endif %}
     </section>
     {% endif %}
 
