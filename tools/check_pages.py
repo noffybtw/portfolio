@@ -2,13 +2,16 @@
 """check_pages.py <base-url> [widths=1440,360] [only-pages-containing]: visit every page (home EN/CS, 26 case pages, 404) with Playwright.
 Per page and width: HTTP status, console errors, failed requests, horizontal overflow, broken local links/srcs
 (HEAD each once), images without alt, img/video without width/height, duplicate ids, number of <h1>.
+A page that does not load (timeout, network error) gets one more try on a fresh page; failing twice is a problem
+and the run goes on. CHECK_NAV_MS = navigation timeout (default 30000), CHECK_SHARD=i/n = every n-th page from i.
 Last line: PAGES OK n/n  or  PAGES PROBLEMS <list>. Exit 1 on problems."""
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Error as PWError
 
 base = sys.argv[1].rstrip("/")
 widths = [int(w) for w in (sys.argv[2] if len(sys.argv) > 2 else "1440,360").split(",")]
@@ -16,6 +19,10 @@ C = json.loads((Path(__file__).resolve().parent.parent / "content" / "content.js
 pages = ["/", "/cs/"] + [f"/work/{p['slug']}/" for p in C["projects"]] + [f"/cs/work/{p['slug']}/" for p in C["projects"]] + ["/404.html"]
 if len(sys.argv) > 3:  # optional: only pages containing this string
     pages = [p for p in pages if sys.argv[3] in p]
+if os.environ.get("CHECK_SHARD"):  # "i/n": every n-th page from i, to run n copies side by side
+    si, sn = map(int, os.environ["CHECK_SHARD"].split("/"))
+    pages = pages[si::sn]
+NAV_MS = int(os.environ.get("CHECK_NAV_MS", "30000"))
 
 head_cache = {}
 
@@ -54,14 +61,26 @@ with sync_playwright() as pw:
     br = pw.chromium.launch()
     for w in widths:
         ctx = br.new_context(viewport={"width": w, "height": 900 if w > 800 else 780})
+        ctx.set_default_navigation_timeout(NAV_MS)
         for path in pages:
-            pg = ctx.new_page()
-            errs, failed = [], []
-            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-            pg.on("pageerror", lambda e: errs.append(str(e)))
-            pg.on("requestfailed", lambda r: failed.append(r.url))
-            pg.on("response", lambda r: failed.append(f"{r.status} {r.url}") if r.status >= 400 and not r.url.endswith("/404.html") else None)
-            resp = pg.goto(base + path, wait_until="load")
+            load_err = ""
+            for attempt in (1, 2):
+                pg = ctx.new_page()
+                errs, failed = [], []
+                pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.on("requestfailed", lambda r: failed.append(r.url))
+                pg.on("response", lambda r: failed.append(f"{r.status} {r.url}") if r.status >= 400 and not r.url.endswith("/404.html") else None)
+                try:
+                    resp = pg.goto(base + path, wait_until="load")
+                    break
+                except PWError as e:
+                    load_err = str(e).splitlines()[0]
+                    pg.close()
+            else:
+                print(f"{w:5d} {path:42s} PROBLEM not loaded twice: {load_err}")
+                problems.append(f"{w}{path}")
+                continue
             status = resp.status if resp else 0
             # scroll through so lazy media and observers fire
             h = pg.evaluate("document.documentElement.scrollHeight")
@@ -100,7 +119,7 @@ with sync_playwright() as pw:
                 pr.append(f"h1={r['h1']}")
             if r["anchors"]:
                 pr.append(f"dead anchors {r['anchors'][:3]}")
-            print(f"{w:5d} {path:42s} {status} err={len(errs)} fail={len(failed)} h1={r['h1']} {'OK' if not pr else 'PROBLEM ' + '; '.join(pr)}")
+            print(f"{w:5d} {path:42s} {status} err={len(errs)} fail={len(failed)} h1={r['h1']} {'OK' if not pr else 'PROBLEM ' + '; '.join(pr)}" + (f" retry after: {load_err}" if attempt == 2 else ""))
             if pr:
                 problems.append(f"{w}{path}")
             else:
