@@ -17,7 +17,7 @@ I build LLM agents and automations that do real work every day: a 14-agent syste
 - 14: AI agents in daily use on my own Linux server (openclaw.json)
 - 160+: documents generated for a recruitment agency since 09/2026 (document journal)
 - 2,000+: installs of my Chrome extension (Chrome Web Store)
-- 4.8: extension rating, from 13 ratings (Chrome Web Store)
+- 4.8: extension rating (Chrome Web Store)
 - 64: regression cases across 10 agents (eval suite)
 - 33 + 44: scheduled agent jobs + system jobs (openclaw cron · crontab)
 
@@ -39,8 +39,8 @@ Own product · 09/2026 - now. Hover a word in video subtitles and get a translat
 
 Hover a word in video subtitles for an on-device translation with the Chrome Translator API. Idioms and slang are explained by Gemini Nano; DeepL is optional with the user's own key. Saved words become flashcards with spaced repetition and export to Anki.
 
-How I checked it: 60 test files: Selenium end-to-end tests and JavaScript unit tests. Byte-exact build: Every build is compared with the expected output byte by byte. Users: Rated 4.8 from 13 ratings in the Chrome Web Store.
-Result: 2,000+ installs; 4.8 rating, from 13 ratings; 60 test files; 2 technical articles on Habr.
+How I checked it: 60 test files: Selenium end-to-end tests and JavaScript unit tests. Byte-exact build: Every build is compared with the expected output byte by byte. Users: Rated 4.8 in the Chrome Web Store.
+Result: 2,000+ installs; 4.8 rating; 60 test files; 2 technical articles on Habr.
 Case study: https://yaroslavkostyk.space/work/subtitle-translator/
 - Chrome Web Store: https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf
 - Habr: how the extension works (in Russian): https://habr.com/ru/articles/1087092/

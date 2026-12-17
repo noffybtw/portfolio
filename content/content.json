@@ -129,8 +129,8 @@
    "value": "4.8",
    "value_cs": "4,8",
    "label": {
-    "en": "extension rating, from 13 ratings",
-    "cs": "průměrné hodnocení rozšíření ze 13 hodnocení"
+    "en": "extension rating",
+    "cs": "průměrné hodnocení rozšíření"
    },
    "source": {
     "en": "Chrome Web Store",
@@ -660,8 +660,8 @@
       "cs": "Uživatelé"
      },
      "text": {
-      "en": "Rated 4.8 from 13 ratings in the Chrome Web Store.",
-      "cs": "Hodnocení 4,8 ze 13 hodnocení v Chrome Web Store."
+      "en": "Rated 4.8 in the Chrome Web Store.",
+      "cs": "Hodnocení 4,8 v Chrome Web Store."
      }
     }
    ],
@@ -678,8 +678,8 @@
      "value": "4.8",
      "value_cs": "4,8",
      "label": {
-      "en": "rating, from 13 ratings",
-      "cs": "průměr ze 13 hodnocení"
+      "en": "rating",
+      "cs": "hodnocení"
      }
     },
     {
