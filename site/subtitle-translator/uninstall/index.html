@@ -106,10 +106,9 @@
   }
   textarea::placeholder { color: var(--text-3); opacity: 1; }
   textarea:focus { outline: 2px solid var(--accent-text); outline-offset: 1px; }
-  .note { margin: 6px 0 16px; font-size: 13px; color: var(--text-2); }
 
   .send {
-    display: block; width: 100%; height: 46px; border: 0; border-radius: 12px; cursor: pointer;
+    display: block; width: 100%; height: 46px; margin: 16px 0 0; border: 0; border-radius: 12px; cursor: pointer;
     background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 16px; font-weight: 650;
     transition: background-color 120ms linear, transform 120ms var(--ease);
   }
@@ -176,7 +175,7 @@
             <label class="chip"><input type="radio" name="site" value="other"><span id="t-so">Another site</span></label>
           </div>
           <div class="which" id="which">
-            <label class="fl" for="f-s" id="t-sl">Which one?</label>
+            <label class="fl need" for="f-s" id="t-sl">Which one? (required)</label>
             <input class="txt" type="text" id="f-s" name="site_other" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Name or address">
           </div>
         </div>
@@ -193,7 +192,6 @@
     </fieldset>
     <label class="fl" for="f-d" id="t-fl">Details (optional)</label>
     <textarea id="f-d" name="details" rows="2" maxlength="600" placeholder="Anything to add?"></textarea>
-    <p class="note" id="t-note">Please don't write personal details.</p>
     <button class="send" type="submit" id="f-b">Send</button>
     <p class="err" id="t-err" role="alert" hidden>Couldn't send. Please try again.</p>
   </form>
@@ -211,160 +209,144 @@
       title: 'Subtitle Translator - feedback', h: 'Subtitle Translator is removed',
       sub: 'One question, a few seconds. It helps me see what to fix.', q: "What didn't work out?",
       o: ["It doesn't work on my site", "I don't get how to use it", 'Translation quality', 'The language I need is missing', 'It slowed things down', 'It got in my way', 'I found something else', "I don't need it anymore", 'I was just looking', 'Other'],
-      sq: 'Which site?', so: 'Another site', sl: 'Which one?', sp: 'Site name or address',
-      fl: 'Details (optional)', need: 'Write your reason (required)', one: 'One sentence is enough',
+      sq: 'Which site?', so: 'Another site', sl: 'Which one? (required)', sp: 'Site name or address',
+      fl: 'Details (optional)', need: "What broke or what didn't you like? (required)", one: 'One sentence is enough',
       ph: { none: 'Anything to add?', bad: 'What went wrong?', site: 'What happened there?', language: 'Which language do you need?', alternative: 'What exactly?' },
-      note: "Please don't write personal details.",
       b: 'Send', err: "Couldn't send. Please try again.", done: 'Thanks! This helps me improve the extension.'
     },
     uk: {
       title: 'Subtitle Translator - зворотний зв’язок', h: 'Subtitle Translator видалено',
       sub: 'Одне запитання, пара секунд. Мені це допоможе зрозуміти, що виправити.', q: 'Що не підійшло?',
       o: ['Не працює на моєму сайті', 'Незрозуміло, як користуватися', 'Якість перекладу', 'Немає потрібної мови', 'Гальмує', 'Заважає', 'Знайшлося щось інше', 'Більше не потрібно', 'Просто хотілося подивитися', 'Інше'],
-      sq: 'На якому сайті?', so: 'Інший сайт', sl: 'На якому саме?', sp: 'Назва або адреса',
-      fl: 'Подробиці (необов’язково)', need: 'Напиши причину (обов’язково)', one: 'Досить однієї фрази',
+      sq: 'На якому сайті?', so: 'Інший сайт', sl: 'На якому саме? (обов’язково)', sp: 'Назва або адреса',
+      fl: 'Подробиці (необов’язково)', need: 'Що зламалося або не сподобалося? (обов’язково)', one: 'Досить однієї фрази',
       ph: { none: 'Хочеш щось додати?', bad: 'Що пішло не так?', site: 'Що там сталося?', language: 'Яка мова потрібна?', alternative: 'Що саме?' },
-      note: 'Не пиши особистих даних.',
       b: 'Надіслати', err: 'Не надіслалося. Спробуй ще раз.', done: 'Дякую! Це допомагає покращити розширення.'
     },
     ru: {
       title: 'Subtitle Translator - обратная связь', h: 'Subtitle Translator удалён',
       sub: 'Один вопрос, пара секунд. Мне это поможет понять, что исправить.', q: 'Что не подошло?',
       o: ['Не работает на моём сайте', 'Непонятно, как пользоваться', 'Качество перевода', 'Нет нужного языка', 'Тормозит', 'Мешает', 'Нашлось что-то другое', 'Больше не нужно', 'Просто хотелось посмотреть', 'Другое'],
-      sq: 'На каком сайте?', so: 'Другой сайт', sl: 'На каком именно?', sp: 'Название или адрес',
-      fl: 'Подробности (необязательно)', need: 'Напиши причину (обязательно)', one: 'Хватит одной фразы',
+      sq: 'На каком сайте?', so: 'Другой сайт', sl: 'На каком именно? (обязательно)', sp: 'Название или адрес',
+      fl: 'Подробности (необязательно)', need: 'Что сломалось или не понравилось? (обязательно)', one: 'Хватит одной фразы',
       ph: { none: 'Хочешь что-то добавить?', bad: 'Что пошло не так?', site: 'Что там случилось?', language: 'Какой язык нужен?', alternative: 'Что именно?' },
-      note: 'Не пиши личные данные.',
       b: 'Отправить', err: 'Не отправилось. Попробуй ещё раз.', done: 'Спасибо! Это помогает улучшить расширение.'
     },
     es: {
       title: 'Subtitle Translator - tu opinión', h: 'Has desinstalado Subtitle Translator',
       sub: 'Una pregunta, unos segundos. Me ayuda a saber qué corregir.', q: '¿Qué no te ha convencido?',
       o: ['No funciona en el sitio que uso', 'No entiendo cómo se usa', 'Calidad de la traducción', 'Falta el idioma que necesito', 'Todo iba más lento', 'Me estorbaba', 'He encontrado una alternativa', 'Ya no la necesito', 'Solo quería echar un vistazo', 'Otro motivo'],
-      sq: '¿En qué sitio?', so: 'Otro sitio', sl: '¿Cuál?', sp: 'Nombre o dirección del sitio',
-      fl: 'Detalles (opcional)', need: 'Escribe el motivo (obligatorio)', one: 'Basta con una frase',
+      sq: '¿En qué sitio?', so: 'Otro sitio', sl: '¿Cuál? (obligatorio)', sp: 'Nombre o dirección del sitio',
+      fl: 'Detalles (opcional)', need: '¿Qué ha fallado o qué no te ha gustado? (obligatorio)', one: 'Basta con una frase',
       ph: { none: '¿Quieres añadir algo?', bad: '¿Qué ha fallado?', site: '¿Qué pasó allí?', language: '¿Qué idioma necesitas?', alternative: '¿Cuál exactamente?' },
-      note: 'No escribas datos personales, por favor.',
       b: 'Enviar', err: 'No se ha podido enviar. Inténtalo otra vez.', done: '¡Gracias! Esto me ayuda a mejorar la extensión.'
     },
     de: {
       title: 'Subtitle Translator - Feedback', h: 'Subtitle Translator wurde entfernt',
       sub: 'Eine Frage, wenige Sekunden. Das zeigt mir, was ich verbessern muss.', q: 'Was hat nicht gepasst?',
       o: ['Geht nicht auf der Website, die ich nutze', 'Unklar, wie man es benutzt', 'Übersetzungsqualität', 'Die Sprache, die ich brauche, fehlt', 'Alles wurde langsamer', 'Es hat mich gestört', 'Ich habe etwas anderes gefunden', 'Ich brauche es nicht mehr', 'Ich wollte nur mal reinschauen', 'Anderer Grund'],
-      sq: 'Auf welcher Website?', so: 'Andere Website', sl: 'Welche genau?', sp: 'Name oder Webadresse',
-      fl: 'Details (optional)', need: 'Dein Grund (Pflichtfeld)', one: 'Ein Satz reicht',
+      sq: 'Auf welcher Website?', so: 'Andere Website', sl: 'Welche genau? (Pflichtfeld)', sp: 'Name oder Webadresse',
+      fl: 'Details (optional)', need: 'Was hat nicht funktioniert oder dir nicht gefallen? (Pflichtfeld)', one: 'Ein Satz reicht',
       ph: { none: 'Möchtest du etwas ergänzen?', bad: 'Was ist schiefgelaufen?', site: 'Was ist dort passiert?', language: 'Welche Sprache brauchst du?', alternative: 'Was genau?' },
-      note: 'Bitte keine persönlichen Daten eintragen.',
       b: 'Senden', err: 'Senden hat nicht geklappt. Versuch es bitte noch einmal.', done: 'Danke! Das hilft mir, die Erweiterung zu verbessern.'
     },
     pt: {
       title: 'Subtitle Translator - sua opinião', h: 'Subtitle Translator foi removido',
       sub: 'Uma pergunta, poucos segundos. Isso me ajuda a ver o que corrigir.', q: 'O que não deu certo?',
       o: ['Não funciona no site que eu uso', 'Não entendi como usar', 'Qualidade da tradução', 'Falta o idioma de que preciso', 'Deixou tudo mais lento', 'Estava atrapalhando', 'Encontrei outra opção', 'Não preciso mais', 'Só queria dar uma olhada', 'Outro motivo'],
-      sq: 'Em qual site?', so: 'Outro site', sl: 'Qual?', sp: 'Nome ou endereço do site',
-      fl: 'Detalhes (opcional)', need: 'Escreva o motivo (obrigatório)', one: 'Uma frase já basta',
+      sq: 'Em qual site?', so: 'Outro site', sl: 'Qual? (obrigatório)', sp: 'Nome ou endereço do site',
+      fl: 'Detalhes (opcional)', need: 'O que deu errado ou do que você não gostou? (obrigatório)', one: 'Uma frase já basta',
       ph: { none: 'Quer acrescentar algo?', bad: 'O que deu errado?', site: 'O que aconteceu lá?', language: 'De qual idioma você precisa?', alternative: 'Qual, exatamente?' },
-      note: 'Não escreva dados pessoais, por favor.',
       b: 'Enviar', err: 'Não foi possível enviar. Tente de novo.', done: 'Obrigado! Isso me ajuda a melhorar a extensão.'
     },
     pl: {
       title: 'Subtitle Translator - opinia', h: 'Subtitle Translator został usunięty',
       sub: 'Jedno pytanie, kilka sekund. Dzięki temu widzę, co poprawić.', q: 'Co było nie tak?',
       o: ['Nie działa na stronie, której używam', 'Nie wiem, jak tego używać', 'Jakość tłumaczenia', 'Brakuje języka, którego potrzebuję', 'Wszystko działało wolniej', 'Przeszkadzało mi', 'Mam już coś innego', 'Już tego nie potrzebuję', 'Tylko z ciekawości', 'Inny powód'],
-      sq: 'Na jakiej stronie?', so: 'Inna strona', sl: 'Która?', sp: 'Nazwa lub adres',
-      fl: 'Szczegóły (opcjonalnie)', need: 'Podaj powód (wymagane)', one: 'Wystarczy jedno zdanie',
+      sq: 'Na jakiej stronie?', so: 'Inna strona', sl: 'Która? (wymagane)', sp: 'Nazwa lub adres',
+      fl: 'Szczegóły (opcjonalnie)', need: 'Co nie działało albo co ci się nie spodobało? (wymagane)', one: 'Wystarczy jedno zdanie',
       ph: { none: 'Chcesz coś dodać?', bad: 'Co poszło nie tak?', site: 'Co się tam stało?', language: 'Jakiego języka potrzebujesz?', alternative: 'Co dokładnie?' },
-      note: 'Nie podawaj danych osobowych.',
       b: 'Wyślij', err: 'Nie udało się wysłać. Spróbuj jeszcze raz.', done: 'Dzięki! To pomaga mi ulepszać rozszerzenie.'
     },
     cs: {
       title: 'Subtitle Translator - zpětná vazba', h: 'Subtitle Translator byl odebrán',
       sub: 'Jedna otázka, pár vteřin. Pomůže mi to zjistit, co opravit.', q: 'Co ti nevyhovovalo?',
       o: ['Nefunguje na webu, který používám', 'Nevím, jak se to používá', 'Kvalita překladu', 'Chybí jazyk, který potřebuji', 'Všechno se zpomalilo', 'Překáželo mi to', 'Mám už něco jiného', 'Už to nepotřebuji', 'Jen ze zvědavosti', 'Jiný důvod'],
-      sq: 'Na jakém webu?', so: 'Jiný web', sl: 'Který?', sp: 'Název nebo adresa',
-      fl: 'Podrobnosti (nepovinné)', need: 'Napiš důvod (povinné)', one: 'Stačí jedna věta',
+      sq: 'Na jakém webu?', so: 'Jiný web', sl: 'Který? (povinné)', sp: 'Název nebo adresa',
+      fl: 'Podrobnosti (nepovinné)', need: 'Co nefungovalo nebo se ti nelíbilo? (povinné)', one: 'Stačí jedna věta',
       ph: { none: 'Chceš něco dodat?', bad: 'Co se nepovedlo?', site: 'Co se tam stalo?', language: 'Jaký jazyk potřebuješ?', alternative: 'Co přesně?' },
-      note: 'Nepiš prosím osobní údaje.',
       b: 'Odeslat', err: 'Odeslání se nepovedlo. Zkus to prosím znovu.', done: 'Díky! Pomáhá mi to vylepšovat rozšíření.'
     },
     fr: {
       title: 'Subtitle Translator - votre avis', h: 'Subtitle Translator a été supprimé',
       sub: 'Une question, quelques secondes. Cela m’aide à voir ce qu’il faut corriger.', q: 'Qu’est-ce qui n’allait pas\u00a0?',
       o: ['Ça ne marche pas sur le site que j’utilise', 'Je ne sais pas comment l’utiliser', 'Qualité de la traduction', 'Il manque la langue dont j’ai besoin', 'Tout était plus lent', 'Ça me gênait', 'J’ai trouvé autre chose', 'Je n’en ai plus besoin', 'Je voulais juste jeter un œil', 'Autre raison'],
-      sq: 'Sur quel site\u00a0?', so: 'Un autre site', sl: 'Lequel\u00a0?', sp: 'Nom ou adresse du site',
-      fl: 'Détails (facultatif)', need: 'Indiquez la raison (obligatoire)', one: 'Une phrase suffit',
+      sq: 'Sur quel site\u00a0?', so: 'Un autre site', sl: 'Lequel\u00a0? (obligatoire)', sp: 'Nom ou adresse du site',
+      fl: 'Détails (facultatif)', need: 'Qu’est-ce qui n’a pas marché ou ne vous a pas plu\u00a0? (obligatoire)', one: 'Une phrase suffit',
       ph: { none: 'Quelque chose à ajouter\u00a0?', bad: 'Qu’est-ce qui n’a pas marché\u00a0?', site: 'Que s’est-il passé\u00a0?', language: 'De quelle langue avez-vous besoin\u00a0?', alternative: 'Quoi exactement\u00a0?' },
-      note: 'N’indiquez pas de données personnelles.',
       b: 'Envoyer', err: 'L’envoi a échoué. Réessayez.', done: 'Merci\u00a0! Cela m’aide à améliorer l’extension.'
     },
     it: {
       title: 'Subtitle Translator - il tuo parere', h: 'Subtitle Translator è stato rimosso',
       sub: 'Una domanda, pochi secondi. Mi aiuta a capire cosa correggere.', q: 'Cosa non andava?',
       o: ['Non funziona sul sito che uso', 'Non capisco come si usa', 'Qualità della traduzione', 'Manca la lingua che mi serve', 'Rallentava tutto', 'Mi dava fastidio', 'Ho trovato un’alternativa', 'Non mi serve più', 'Volevo solo dare un’occhiata', 'Altro motivo'],
-      sq: 'Su quale sito?', so: 'Un altro sito', sl: 'Quale?', sp: 'Nome o indirizzo del sito',
-      fl: 'Dettagli (facoltativi)', need: 'Scrivi il motivo (obbligatorio)', one: 'Basta una frase',
+      sq: 'Su quale sito?', so: 'Un altro sito', sl: 'Quale? (obbligatorio)', sp: 'Nome o indirizzo del sito',
+      fl: 'Dettagli (facoltativi)', need: 'Cosa non ha funzionato o non ti è piaciuto? (obbligatorio)', one: 'Basta una frase',
       ph: { none: 'Vuoi aggiungere qualcosa?', bad: 'Cosa è andato storto?', site: 'Cosa è successo?', language: 'Quale lingua ti serve?', alternative: 'Quale, esattamente?' },
-      note: 'Non scrivere dati personali.',
       b: 'Invia', err: 'Invio non riuscito. Riprova.', done: 'Grazie! Mi aiuta a migliorare l’estensione.'
     },
     tr: {
       title: 'Subtitle Translator - geri bildirim', h: 'Subtitle Translator kaldırıldı',
       sub: 'Tek soru, birkaç saniye. Neyi düzeltmem gerektiğini görmeme yardımcı olur.', q: 'Sorun neydi?',
       o: ['Kullandığım sitede çalışmıyor', 'Nasıl kullanıldığını anlamadım', 'Çeviri kalitesi', 'İhtiyacım olan dil yok', 'Her şeyi yavaşlattı', 'Rahatsız ediyordu', 'Başka bir şey buldum', 'Artık ihtiyacım yok', 'Sadece bakmak istemiştim', 'Başka bir neden'],
-      sq: 'Hangi sitede?', so: 'Başka bir site', sl: 'Hangisi?', sp: 'Adı veya adresi',
-      fl: 'Ayrıntılar (isteğe bağlı)', need: 'Nedeni yazın (zorunlu)', one: 'Tek cümle yeter',
+      sq: 'Hangi sitede?', so: 'Başka bir site', sl: 'Hangisi? (zorunlu)', sp: 'Adı veya adresi',
+      fl: 'Ayrıntılar (isteğe bağlı)', need: 'Ne çalışmadı ya da neyi beğenmediniz? (zorunlu)', one: 'Tek cümle yeter',
       ph: { none: 'Eklemek istediğiniz bir şey var mı?', bad: 'Ne ters gitti?', site: 'Orada ne oldu?', language: 'Hangi dile ihtiyacınız var?', alternative: 'Tam olarak ne?' },
-      note: 'Lütfen kişisel bilgi yazmayın.',
       b: 'Gönder', err: 'Gönderilemedi. Lütfen tekrar deneyin.', done: 'Teşekkürler! Bu, eklentiyi geliştirmeme yardımcı oluyor.'
     },
     ja: {
       title: 'Subtitle Translator - ご意見', h: 'Subtitle Translator を削除しました',
       sub: '質問は1つ、数秒で終わります。改善の参考にします。', q: 'どんなところが合いませんでしたか？',
       o: ['使いたいサイトで動かない', '使い方がわからない', '翻訳の質', '必要な言語がない', '動作が重くなった', '邪魔になった', 'ほかのツールに乗り換えた', 'もう必要なくなった', '試してみただけ', 'その他'],
-      sq: 'どのサイトですか？', so: 'ほかのサイト', sl: '具体的にどこですか？', sp: 'サイト名またはアドレス',
-      fl: '詳細（任意）', need: '理由を書いてください（必須）', one: '一言で大丈夫です',
+      sq: 'どのサイトですか？', so: 'ほかのサイト', sl: '具体的にどこですか？（必須）', sp: 'サイト名またはアドレス',
+      fl: '詳細（任意）', need: '動かなかった点や気に入らなかった点は何ですか？（必須）', one: '一言で大丈夫です',
       ph: { none: 'ほかに伝えたいことはありますか？', bad: '何がうまくいきませんでしたか？', site: 'どんな問題が起きましたか？', language: 'どの言語が必要ですか？', alternative: '具体的には何ですか？' },
-      note: '個人情報は書かないでください。',
       b: '送信', err: '送信できませんでした。もう一度お試しください。', done: 'ありがとうございます。拡張機能の改善に役立てます。'
     },
     ko: {
       title: 'Subtitle Translator - 의견 보내기', h: 'Subtitle Translator가 삭제되었습니다',
       sub: '질문 하나, 몇 초면 됩니다. 무엇을 고쳐야 할지 아는 데 도움이 됩니다.', q: '어떤 점이 아쉬웠나요?',
       o: ['제가 쓰는 사이트에서 작동하지 않아요', '사용 방법을 모르겠어요', '번역 품질', '필요한 언어가 없어요', '느려졌어요', '방해가 됐어요', '다른 걸 쓰고 있어요', '이제 필요 없어요', '그냥 한번 써 봤어요', '기타'],
-      sq: '어떤 사이트인가요?', so: '다른 사이트', sl: '어디인가요?', sp: '사이트 이름 또는 주소',
-      fl: '자세한 내용 (선택)', need: '이유를 적어 주세요 (필수)', one: '한 문장이면 충분합니다',
+      sq: '어떤 사이트인가요?', so: '다른 사이트', sl: '어디인가요? (필수)', sp: '사이트 이름 또는 주소',
+      fl: '자세한 내용 (선택)', need: '무엇이 작동하지 않았거나 마음에 들지 않았나요? (필수)', one: '한 문장이면 충분합니다',
       ph: { none: '덧붙일 말이 있나요?', bad: '무엇이 문제였나요?', site: '어떤 문제가 있었나요?', language: '어떤 언어가 필요한가요?', alternative: '어떤 걸 쓰고 있나요?' },
-      note: '개인정보는 적지 마세요.',
       b: '보내기', err: '보내지 못했습니다. 다시 시도해 주세요.', done: '감사합니다! 확장 프로그램을 개선하는 데 도움이 됩니다.'
     },
     id: {
       title: 'Subtitle Translator - masukan', h: 'Subtitle Translator sudah dihapus',
       sub: 'Satu pertanyaan, beberapa detik saja. Ini membantu saya tahu apa yang perlu diperbaiki.', q: 'Apa yang kurang cocok?',
       o: ['Tidak jalan di situs yang saya pakai', 'Tidak paham cara memakainya', 'Kualitas terjemahan', 'Bahasa yang saya butuhkan tidak ada', 'Membuat semuanya jadi lambat', 'Mengganggu', 'Sudah menemukan yang lain', 'Sudah tidak butuh lagi', 'Cuma ingin lihat-lihat', 'Alasan lain'],
-      sq: 'Di situs mana?', so: 'Situs lain', sl: 'Yang mana?', sp: 'Nama atau alamat situs',
-      fl: 'Detail (opsional)', need: 'Tulis alasannya (wajib)', one: 'Satu kalimat sudah cukup',
+      sq: 'Di situs mana?', so: 'Situs lain', sl: 'Yang mana? (wajib)', sp: 'Nama atau alamat situs',
+      fl: 'Detail (opsional)', need: 'Apa yang bermasalah atau yang tidak kamu suka? (wajib)', one: 'Satu kalimat sudah cukup',
       ph: { none: 'Ada yang ingin ditambahkan?', bad: 'Apa yang bermasalah?', site: 'Apa yang terjadi di sana?', language: 'Bahasa apa yang kamu butuhkan?', alternative: 'Apa tepatnya?' },
-      note: 'Jangan tulis data pribadi.',
       b: 'Kirim', err: 'Gagal mengirim. Coba lagi.', done: 'Terima kasih! Ini membantu saya menyempurnakan ekstensi.'
     },
     'zh-CN': {
       title: 'Subtitle Translator - 反馈', h: 'Subtitle Translator 已移除',
       sub: '只有一个问题，几秒钟就好，帮我了解该改进什么。', q: '为什么不用了？',
       o: ['在我用的网站上不能用', '不知道怎么用', '翻译质量', '没有我需要的语言', '速度变慢了', '有点碍事', '找到了别的工具', '不再需要了', '只是想看看', '其他原因'],
-      sq: '哪个网站？', so: '其他网站', sl: '具体是哪个？', sp: '名称或网址',
-      fl: '详细说明（选填）', need: '请写明原因（必填）', one: '一句话就够了',
+      sq: '哪个网站？', so: '其他网站', sl: '具体是哪个？（必填）', sp: '名称或网址',
+      fl: '详细说明（选填）', need: '哪里出了问题，或哪里让你不满意？（必填）', one: '一句话就够了',
       ph: { none: '还有什么想补充的吗？', bad: '哪里出了问题？', site: '当时出现了什么情况？', language: '你需要哪种语言？', alternative: '具体是什么？' },
-      note: '请不要填写个人信息。',
       b: '发送', err: '发送失败，请再试一次。', done: '谢谢！这能帮助我改进这个扩展程序。'
     },
     'zh-TW': {
       title: 'Subtitle Translator - 意見回饋', h: 'Subtitle Translator 已移除',
       sub: '只有一個問題，幾秒鐘就好，幫我了解該改進什麼。', q: '為什麼不用了？',
       o: ['在我用的網站上無法使用', '不知道怎麼用', '翻譯品質', '沒有我需要的語言', '速度變慢了', '有點礙事', '找到了別的工具', '不再需要了', '只是想看看', '其他原因'],
-      sq: '哪個網站？', so: '其他網站', sl: '是哪一個？', sp: '名稱或網址',
-      fl: '詳細說明（選填）', need: '請寫下原因（必填）', one: '一句話就夠了',
+      sq: '哪個網站？', so: '其他網站', sl: '是哪一個？（必填）', sp: '名稱或網址',
+      fl: '詳細說明（選填）', need: '哪裡出了問題，或哪裡讓你不滿意？（必填）', one: '一句話就夠了',
       ph: { none: '還有什麼想補充的嗎？', bad: '哪裡出了問題？', site: '當時發生了什麼狀況？', language: '你需要哪種語言？', alternative: '具體是什麼？' },
-      note: '請不要填寫個人資料。',
       b: '送出', err: '傳送失敗，請再試一次。', done: '謝謝！這能幫助我改進這個擴充功能。'
     }
   };
@@ -398,13 +380,13 @@
   $('t-sub').textContent = t.sub; $('t-q').textContent = t.q;
   for (var k = 0; k < t.o.length; k++) $('t-o' + (k + 1)).textContent = t.o[k];
   $('t-sq').textContent = t.sq; $('t-so').textContent = t.so; $('t-sl').textContent = t.sl; $('f-s').placeholder = t.sp;
-  $('t-fl').textContent = t.fl; $('f-d').placeholder = t.ph.none; $('t-note').textContent = t.note;
+  $('t-fl').textContent = t.fl; $('f-d').placeholder = t.ph.none;
   $('f-b').textContent = t.b; $('t-err').textContent = t.err; $('t-done').textContent = t.done;
   $('f-l').value = lang;
   $('f-v').value = (q.get('v') || '').replace(/[^0-9a-zA-Z.\-]/g, '').slice(0, 20);
 
   var form = $('f'), btn = $('f-b'), err = $('t-err'), done = $('done'), sites = $('sites'), other = $('f-s'), text = $('f-d'), label = $('t-fl');
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 640px)');
   // Placeholder of the details field by the chosen reason.
   var PH = { site: 'site', language: 'language', alternative: 'alternative', howto: 'bad', quality: 'bad', slow: 'bad', 'in-the-way': 'bad' };
   function showDone() {
@@ -416,10 +398,14 @@
   var NEED = { other: true };
   // A word at least: three letters or digits, one sign is enough in Chinese, Japanese and Korean.
   function said() { return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]|([\p{L}\p{N}][^]*){3}/u.test(text.value); }
-  // "Doesn't work on my site" needs one more tap: which site ("Another site" may stay empty).
+  // A site name has at least one letter or digit ("X" is a site too).
+  function named() { return /[\p{L}\p{N}]/u.test(host(other.value)); }
+  // "Doesn't work on my site" needs the site: a button, or the name for "Another site".
   function ready() {
-    var r = val('reason');
-    return !!r && (r !== 'site' || !!val('site')) && (!NEED[r] || said());
+    var r = val('reason'), w = val('site');
+    if (form.getAttribute('aria-busy') || !r) return false;
+    if (r === 'site') return !!w && (w !== 'other' || named());
+    return !NEED[r] || said();
   }
   // A hidden second step is never sent.
   function sync() {
@@ -435,10 +421,11 @@
   form.addEventListener('change', function (e) {
     sync(); err.hidden = true;
     if (e.target.type !== 'radio') return;
-    // Keep the next step on screen: the site buttons, the text or Send.
-    (val('reason') === 'site' && !ready() ? sites : btn).scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    // Keep the next step on screen: the site buttons, the text or Send; on a computer the name of the site and Send fit together.
+    var wait = val('reason') === 'site' && !ready();
+    (wait && !(wide.matches && val('site')) ? sites : btn).scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
   });
-  text.addEventListener('input', function () { btn.disabled = !ready(); });
+  form.addEventListener('input', function () { btn.disabled = !ready(); });
   // Mouse or touch on "Other" goes straight to typing (after the label has passed its click to the button).
   $('opts').addEventListener('click', function (e) {
     var l = e.target.closest('.opt');
@@ -448,10 +435,12 @@
   sites.addEventListener('click', function (e) {
     if (e.target.name === 'site' && e.target.value === 'other' && e.detail > 0) { sync(); other.focus({ preventScroll: true }); }
   });
-  // Only the site name is kept from a pasted address, never the page.
+  // Only the site name is kept from a pasted address, never the page; a video from the computer is just "file".
   function host(x) {
     x = x.trim();
-    return /^\S+\.\S+$/.test(x) ? x.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').split(/[\/?#]/)[0].replace(/^www\./i, '') : x;
+    if (/^file:/i.test(x)) return 'file';
+    var bare = x.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '');
+    return bare !== x || /^\S+\.\S+$/.test(x) ? bare.split(/[\/?#\s]/)[0].replace(/^www\./i, '') : x;
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -463,8 +452,8 @@
     var body = new URLSearchParams(data).toString();
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); showDone(); })
-      .catch(function () { err.hidden = false; btn.disabled = false; })
-      .then(function () { form.removeAttribute('aria-busy'); });
+      .catch(function () { err.hidden = false; })
+      .then(function () { form.removeAttribute('aria-busy'); btn.disabled = !ready(); });
   });
 })();
 </script>
