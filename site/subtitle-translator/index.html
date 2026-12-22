@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subtitle Translator - translate video subtitles on hover</title>
+<meta name="description" content="Hover any word in video subtitles to see its translation. Save words with the sentence, flashcards, Anki export. Free, on-device AI.">
+<link rel="canonical" href="https://yaroslavkostyk.space/subtitle-translator/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/subtitle-translator/">
+<link rel="alternate" hreflang="ru" href="https://yaroslavkostyk.space/subtitle-translator/ru/">
+<link rel="alternate" hreflang="uk" href="https://yaroslavkostyk.space/subtitle-translator/uk/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/subtitle-translator/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/subtitle-translator/a/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/subtitle-translator/a/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/subtitle-translator/a/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Subtitle Translator">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://yaroslavkostyk.space/subtitle-translator/">
+<meta property="og:title" content="Subtitle Translator - translate video subtitles on hover">
+<meta property="og:description" content="Hover any word in video subtitles to see its translation. Save words with the sentence, flashcards, Anki export. Free, on-device AI.">
+<meta property="og:image" content="https://yaroslavkostyk.space/subtitle-translator/a/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A film frame with the subtitle “Hover a word. Keep watching.” and a tooltip with the translation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/subtitle-translator/a/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" href="/subtitle-translator/a/film-d.avif" media="(min-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="/subtitle-translator/a/film-m.avif" media="(max-width: 699px)" fetchpriority="high">
+<link rel="stylesheet" href="/subtitle-translator/a/page.css?v=ed07104d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Subtitle Translator", "description": "Hover any word in video subtitles to see its translation. Save words with the sentence, flashcards, Anki export. Free, on-device AI.", "url": "https://yaroslavkostyk.space/subtitle-translator/", "inLanguage": "en", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome 138+ on a computer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "installUrl": "https://chromewebstore.google.com/detail/subtitle-translator-learn/floomboamhlmkalghefpabefhciknllf?utm_source=site", "image": "https://yaroslavkostyk.space/subtitle-translator/a/og-en.jpg", "author": {"@type": "Person", "name": "Yaroslav Kostyk", "url": "https://yaroslavkostyk.space/"}}</script>
+<script src="/subtitle-translator/a/page.js?v=ed07104d" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ico" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#1b1d22"/><rect x="18" y="51" width="27" height="20" rx="2.5" fill="#eceff3"/><rect x="49" y="51" width="31" height="20" rx="2.5" fill="#ffd140"/><rect x="84" y="51" width="25" height="20" rx="2.5" fill="#eceff3"/><rect x="36" y="83" width="56" height="19" rx="2.5" fill="#eceff3"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="film hero" id="hero" data-video="/subtitle-translator/a/film">
+  <picture class="still"><source media="(max-width: 699px)" type="image/avif" srcset="/subtitle-translator/a/film-m.avif"><source media="(max-width: 699px)" srcset="/subtitle-translator/a/film-m.webp"><source type="image/avif" srcset="/subtitle-translator/a/film-d.avif"><img src="/subtitle-translator/a/film-d.webp" width="1600" height="896" alt="" fetchpriority="high"></picture>
+  <div class="top">
+    <a class="brand" href="/subtitle-translator/"><svg aria-hidden="true"><use href="#ico"/></svg><span>Subtitle Translator</span></a>
+    <nav class="langs" aria-label="Page language"><a href="/subtitle-translator/" lang="en" hreflang="en" aria-current="page">English</a><a href="/subtitle-translator/ru/" lang="ru" hreflang="ru">Русский</a><a href="/subtitle-translator/uk/" lang="uk" hreflang="uk">Українська</a></nav>
+  </div>
+  <div class="subs" id="subs">
+    <h1 class="sub" lang="en"><span class="ln"><span class="w">Hover</span> a <span class="w first">word</span>.</span> <span class="ln"><span class="w">Keep</span> <span class="w">watching</span>.</span></h1>
+    <p class="sub tr" lang="es" aria-hidden="true">Pasa el ratón por una palabra. Sigue viendo.</p>
+  </div>
+  <div class="tip" id="tip" aria-hidden="true"><span class="src"></span><b class="dst"></b><span class="hint"></span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <svg class="cur" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.8v17.4l4.6-4.4 2.9 6.6 3-1.3-2.9-6.5H19z" fill="#fff" stroke="#0b0f18" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <div class="bar" aria-hidden="true"><i></i></div>
+</header>
+
+<main id="main">
+  <section class="go">
+    <p class="lead">Stop pausing the show to look up words. Subtitle Translator shows the translation right on the video, with the whole sentence.</p>
+    <div class="act">
+      <a class="btn" href="https://chromewebstore.google.com/detail/subtitle-translator-learn/floomboamhlmkalghefpabefhciknllf?utm_source=site">Add to Chrome</a>
+      <p class="note">Free. No account. Chrome 138+ on a computer.</p>
+      <p class="phone" id="phone" hidden>It installs on a computer. <button type="button" id="share" data-done="Link copied">Send yourself the link</button></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-steps">
+    <h2 id="h-steps">From a word on screen to a word you know.</h2>
+    <ol class="steps"><li><picture><source media="(max-width: 1023px)" type="image/avif" srcset="/subtitle-translator/a/en-hover-m.avif" width="1050" height="1020"><source media="(max-width: 1023px)" srcset="/subtitle-translator/a/en-hover-m.webp" width="1050" height="1020"><source type="image/avif" srcset="/subtitle-translator/a/en-hover-d.avif"><img src="/subtitle-translator/a/en-hover-d.webp" width="1240" height="776" alt="The word “stubborn” in a subtitle line with its translation in a tooltip" loading="lazy" decoding="async"></picture><h3><i>1</i>Hover</h3><p>The translation appears above the word, with the whole sentence under it.</p></li><li><picture><source media="(max-width: 1023px)" type="image/avif" srcset="/subtitle-translator/a/en-save-m.avif" width="1050" height="1020"><source media="(max-width: 1023px)" srcset="/subtitle-translator/a/en-save-m.webp" width="1050" height="1020"><source type="image/avif" srcset="/subtitle-translator/a/en-save-d.avif"><img src="/subtitle-translator/a/en-save-d.webp" width="1240" height="776" alt="The phrase “spill the beans” selected in a subtitle line and saved" loading="lazy" decoding="async"></picture><h3><i>2</i>Save</h3><p>Click a word, or drag across several to keep the whole phrase. The sentence is saved with it.</p></li><li><picture><source media="(max-width: 1023px)" type="image/avif" srcset="/subtitle-translator/a/en-card-m.avif" width="1050" height="1020"><source media="(max-width: 1023px)" srcset="/subtitle-translator/a/en-card-m.webp" width="1050" height="1020"><source type="image/avif" srcset="/subtitle-translator/a/en-card-d.avif"><img src="/subtitle-translator/a/en-card-d.webp" width="1240" height="776" alt="A flashcard with the word, its translation, the sentence and four grades" loading="lazy" decoding="async"></picture><h3><i>3</i>Review</h3><p>Saved words become flashcards with spaced repetition. There is a quiz too: pick the right translation out of four.</p></li><li><picture><source media="(max-width: 1023px)" type="image/avif" srcset="/subtitle-translator/a/en-export-m.avif" width="1050" height="1020"><source media="(max-width: 1023px)" srcset="/subtitle-translator/a/en-export-m.webp" width="1050" height="1020"><source type="image/avif" srcset="/subtitle-translator/a/en-export-d.avif"><img src="/subtitle-translator/a/en-export-d.webp" width="1240" height="776" alt="The export list: CSV, Excel, Anki, PDF" loading="lazy" decoding="async"></picture><h3><i>4</i>Export</h3><p>Take the list to Anki, Excel or CSV, or print it as a clean PDF.</p></li></ol>
+  </section>
+
+  <section class="ex" aria-labelledby="h-ex">
+    <div class="ex-head">
+      <h2 id="h-ex">“A piece of cake” is not about cake.</h2>
+      <p>Press <kbd>Alt</kbd>&nbsp;<kbd>E</kbd>, and on-device AI explains the phrase in your language: idioms, slang, phrasal verbs.</p>
+    </div>
+    <figure class="film shot"><picture><source media="(max-width: 699px)" type="image/avif" srcset="/subtitle-translator/a/en-explain-m.avif" width="1050" height="1320"><source media="(max-width: 699px)" srcset="/subtitle-translator/a/en-explain-m.webp" width="1050" height="1320"><source type="image/avif" srcset="/subtitle-translator/a/en-explain-d.avif"><img src="/subtitle-translator/a/en-explain-d.webp" width="2480" height="1120" alt="The subtitle “Honestly, that interview was a piece of cake.” with an explanation of the idiom in a tooltip" loading="lazy" decoding="async"></picture></figure>
+  </section>
+
+  <section class="sec" aria-labelledby="h-keys">
+    <h2 id="h-keys">Six more keys.</h2>
+    <ul class="keys"><li><span class="k"><kbd>Alt</kbd><kbd>S</kbd></span><span>Dual subtitles: the original and the translation together</span></li><li><span class="k"><kbd>Alt</kbd><kbd>R</kbd></span><span>Replay the current line</span></li><li><span class="k"><kbd>Alt</kbd><kbd>D</kbd></span><span>Hear the word or the line out loud</span></li><li><span class="k"><kbd>Alt</kbd><kbd>A</kbd></span><span>Save the whole line as a phrase</span></li><li><span class="k"><kbd>Alt</kbd><kbd>Z</kbd></span><span>Undo the last save or removal</span></li><li><span class="k"><kbd>Alt</kbd><kbd>T</kbd></span><span>Turn a message you typed into its translation</span></li></ul>
+    <p class="also">It translates into 39 languages, works in fullscreen, has a light and a dark theme, and switches off on any single site in one click.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-need">
+    <h2 id="h-need">Three things to check first.</h2>
+    <ul class="need"><li><b>138+</b><h3>Chrome 138 or newer, on a computer</h3><p>Translation runs on Chrome's built-in AI. The extension doesn't work on phones.</p></li><li><b>CC</b><h3>Subtitles in the player</h3><p>The extension reads the subtitles your player shows as text. If they are burned into the picture, there is nothing to read.</p></li><li><b>1×</b><h3>One download</h3><p>Chrome downloads the language model once. After that, translation works offline.</p></li></ul>
+  </section>
+
+  <section class="sec">
+    <p class="say"><b>Your words stay in your browser.</b> There is no account, no tracking and no analytics. A phrase goes to DeepL only if you add your own DeepL key. Everything that can leave your device is listed in the <a href="https://docs.google.com/document/d/1C7661ZeSvTv57ruzOQJ5up-MLQbDEQLFvgJ302LQZ7A/view">privacy policy</a>.</p>
+  </section>
+
+  <section class="film end" aria-labelledby="h-end">
+    <picture class="still"><source type="image/avif" srcset="/subtitle-translator/a/end.avif"><img src="/subtitle-translator/a/end.webp" width="1600" height="896" alt="" loading="lazy" decoding="async"></picture>
+    <div class="subs">
+      <h2 class="sub" id="h-end">Make the next video a lesson.</h2>
+      <a class="btn mark" href="https://chromewebstore.google.com/detail/subtitle-translator-learn/floomboamhlmkalghefpabefhciknllf?utm_source=site">Add to Chrome</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="/subtitle-translator/"><svg aria-hidden="true"><use href="#ico"/></svg><span>Subtitle Translator</span></a>
+  <nav aria-label="Links"><a href="https://chromewebstore.google.com/detail/subtitle-translator-learn/floomboamhlmkalghefpabefhciknllf?utm_source=site">Chrome Web Store</a><a href="https://docs.google.com/document/d/1C7661ZeSvTv57ruzOQJ5up-MLQbDEQLFvgJ302LQZ7A/view">Privacy policy</a><a href="/">Made by Yaroslav Kostyk</a></nav>
+</footer>
+<script type="application/json" id="dict">{"lang":"es","auto":1,"order":[1,3,0,2],"ui":{"save":"Click to save","drop":"Saved · click to remove","saved":"Saved","gone":"Removed","total":"{n} in list"},"tr":{"es":{"w":["pasar el ratón","palabra","seguir","viendo"],"s":"Pasa el ratón por una palabra. Sigue viendo."},"de":{"w":["mit der Maus zeigen","Wort","weiter","schauen"],"s":"Zeig mit der Maus auf ein Wort. Schau einfach weiter."},"fr":{"w":["survoler","mot","continuer","regarder"],"s":"Survole un mot. Continue de regarder."},"pt":{"w":["passar o mouse","palavra","continuar","assistindo"],"s":"Passe o mouse sobre uma palavra. Continue assistindo."},"it":{"w":["passare il mouse","parola","continuare","guardare"],"s":"Passa il mouse su una parola. Continua a guardare."},"pl":{"w":["najechać myszą","słowo","dalej","oglądać"],"s":"Najedź myszą na słowo. Oglądaj dalej."},"cs":{"w":["najet myší","slovo","dál","dívat se"],"s":"Najeď myší na slovo. Dívej se dál."},"tr":{"w":["üzerine gelmek","kelime","devam etmek","izlemek"],"s":"Bir kelimenin üzerine gel. İzlemeye devam et."},"ru":{"w":["навести","слово","продолжать","смотреть"],"s":"Наведи на слово. Смотри дальше."},"uk":{"w":["навести","слово","продовжувати","дивитися"],"s":"Наведи на слово. Дивися далі."}}}</script>
+</body>
+</html>
