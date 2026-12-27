@@ -6,7 +6,7 @@ figure  he stands before the light: dark until the last part of the way, in full
 walk    without a mouse the lamp goes by itself, and goes out when the wall is lit; it stands still with "Pause motion"
 late    a picture can be older than the scroll that asked for it (a slow phone, a busy page): the light still goes only towards its goal, never away from it (24.12.2026: from rule 3 to rule 2 he flashed up in full light)
 edge    the photo of the street keeps its light up to the tree, it is nearly dark where the form begins, and the way there has no step
-foot    version 13 (one small foot, the big name stays): at most 260 px on a wide computer and 45 % of a phone's window, the four links of the site on every page (case: on the page of a project too),
+foot    version 13 (his name as wide as the page, a line, one low bar): at most 45 % of the window, the four links of the site on every page (case: on the page of a project too),
         nothing under the button of the assistant; the letters fill with the end of the page,
         empty again on the way back, give way to the mouse and close exactly
 still   reduced motion, "Pause motion" and no JS: everything lit, the plain name, nothing moves
@@ -135,7 +135,7 @@ async def foot(b, url, broken, w, h, lang):
     v = await p.evaluate("""() => { const f = document.querySelector('.foot'), r = f.getBoundingClientRect(), k = document.querySelector('.ask-at .ask-btn'), a = k && k.getBoundingClientRect();
       const t = [...f.querySelectorAll('.ft-copy, .ft-links a, .ft-set a, .ft-set button')].map(e => { if (e.closest('.ft-set')) return e.getBoundingClientRect(); const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); }), hit = a && a.width ? t.filter(q => q.right > a.left - 4 && q.left < a.right + 4 && q.bottom > a.top - 4 && q.top < a.bottom + 4).length : 0;      // the button gives way to words by itself (ask.js), on a small phone it stands higher then: only what really lies under it counts
       return { high: r.height, part: r.height / innerHeight, links: f.querySelectorAll('.ft-main a').length, hit, ask: a ? [a.left, a.top] : null, over: document.documentElement.scrollWidth - innerWidth, text: f.innerText }; }""")
-    ok(v["part"] <= .45 if w < 700 else v["high"] <= 260, f"{w} {lang or 'en/'}: {v['high']:.0f} px, {v['part'] * 100:.0f} % of the window")
+    ok(v["part"] <= .45, f"{w} {lang or 'en/'}: {v['high']:.0f} px, {v['part'] * 100:.0f} % of the window")
     ok(v["links"] == 4 and "AI Engineer" not in v["text"], f"{w} {lang or 'en/'}: {v['links']} links of the site, no trade")
     ok(not v["hit"] and v["over"] <= 0, f"{w} {lang or 'en/'}: nothing under the button of the assistant at {v['ask']}, nothing wider than the page")
     if w == 1440 and not lang:
@@ -183,7 +183,7 @@ async def case(b, url, broken):
         n, high = await p.evaluate("(f => [f.querySelectorAll('.ft-main a').length, f.offsetHeight / innerHeight])(document.querySelector('.foot'))")
     else:
         n, high = 0, 9
-    ok(n == 4 and high <= .3 and not broken, f"page of a project: {n} links of the site, {high * 100:.0f} % of the window ({link.replace(root, '')})")
+    ok(n == 4 and high <= .42 and not broken, f"page of a project: {n} links of the site, {high * 100:.0f} % of the window ({link.replace(root, '')})")
     await p.context.close()
 
 

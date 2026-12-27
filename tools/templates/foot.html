@@ -1,11 +1,12 @@
-{# the foot of the page: his name, small, foot.js fills its thin outline with grains while it comes up; beside it the settings as buttons and the way up. Under it the year and the country, the links of the site, his addresses and the legal texts.
+{# the foot of the page: his name as wide as the page, foot.js fills its thin outline with grains while it comes up. Under it a line that draws itself, then one bar over the whole width: the year and the country, the links of the site, his addresses and the legal texts, the settings as buttons and the way up.
    On the home page the button of the assistant stands at the bottom right (data-ask). Without JS the two switches are not there, the language is a link #}
 {% set I = S.identity %}
 {% set first, last = t(I.name).split(" ") %}
 {% macro to(url_, name) %}<li><a href="{{ url_ }}"{% if url == url_ %} aria-current="page"{% endif %}>{{ name }}</a></li>{% endmacro %}
 <footer class="site-footer foot" data-ask="{{ 'yes' if page == 'home' else 'no' }}">
+  <div class="ft-name" aria-hidden="true"><p><span class="ft-a">{{ first }}</span> <span class="ft-b">{{ last }}</span></p></div>
+  <i class="ft-line mv-line" aria-hidden="true"></i>
   <div class="ft-bar">
-    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">{{ first }}</span> <span class="ft-b">{{ last }}</span></p></div>
     <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>{{ ui.ft_land }}</span></p>
     <nav class="ft-links mv-up" aria-label="{{ ui.ft_site }}">
       <ul class="ft-main">

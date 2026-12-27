@@ -157,7 +157,7 @@ html[data-theme="light"] .one li:not(.on) .who { opacity: .74; }
   .shot { transition: transform .5s var(--ease); }
   .is-open .shot { transform: var(--open, none); }
   .fade { transform-origin: 50% 100%; transition: transform .5s var(--ease); }
-  .is-open .fade { transform: scaleY(1.07); }      /* the sign over the highest name stands clear of the soft upper edge */
+  .is-open .fade { transform: scaleY(1.1); }      /* the sign over the highest name stands clear of the soft upper edge */
   .hero-photo::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 132px; background: linear-gradient(transparent, var(--bg) 62%); opacity: 0; transition: opacity .36s var(--ease); }
   .is-open .hero-photo::after { opacity: .9; }
   .meet { position: relative; z-index: 3; margin-top: 10px; }
