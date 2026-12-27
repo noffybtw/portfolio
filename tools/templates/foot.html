@@ -1,0 +1,32 @@
+{# the foot of the page: his name, small, foot.js fills its thin outline with grains while it comes up; beside it the settings as buttons and the way up. Under it the year and the country, the links of the site, his addresses and the legal texts.
+   On the home page the button of the assistant stands at the bottom right (data-ask). Without JS the two switches are not there, the language is a link #}
+{% set I = S.identity %}
+{% set first, last = t(I.name).split(" ") %}
+{% macro to(url_, name) %}<li><a href="{{ url_ }}"{% if url == url_ %} aria-current="page"{% endif %}>{{ name }}</a></li>{% endmacro %}
+<footer class="site-footer foot" data-ask="{{ 'yes' if page == 'home' else 'no' }}">
+  <div class="ft-bar">
+    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">{{ first }}</span> <span class="ft-b">{{ last }}</span></p></div>
+    <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>{{ ui.ft_land }}</span></p>
+    <nav class="ft-links mv-up" aria-label="{{ ui.ft_site }}">
+      <ul class="ft-main">
+        {% for s in sites %}
+        {{ to(doc(s.slug), t(s.name)) }}
+        {% endfor %}
+        <li><a href="{{ home if page != 'home' else '' }}#contact">{{ ui.ft_contact }}</a></li>
+      </ul>
+      <ul class="ft-more">
+        <li><a href="mailto:{{ I.email }}">{{ I.email }}</a></li>
+        <li><a href="{{ I.linkedin }}" target="_blank" rel="noopener">LinkedIn<span class="vh"> ({{ ui.new_tab }})</span></a></li>
+        {% for d in docs %}
+        {{ to(doc(d.slug), t(d.name)) }}
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="ft-set" role="group" aria-label="{{ ui.ft_set }}">
+      <span class="ft-lang">{% for l, short, long in (("en", "EN", "English (EN)"), ("cs", "CZ", "Česky (CZ)")) %}{% if l == lang %}<b aria-current="true">{{ short }}</b>{% else %}<a href="{{ alt }}" hreflang="{{ l }}" lang="{{ l }}" aria-label="{{ long }}">{{ short }}</a>{% endif %}{% endfor %}</span>
+      <button class="theme" type="button" aria-label="{{ ui.theme_light }}" data-light="{{ ui.theme_light }}" data-dark="{{ ui.theme_dark }}"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><em>{{ ui.ft_light }}</em></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg><em>{{ ui.ft_dark }}</em></span></button>
+      <button class="pause" type="button" aria-pressed="false" data-pause="{{ ui.pause }}" data-play="{{ ui.play }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ft-stop" d="M9 6.5v11M15 6.5v11"/><path class="ft-go" d="M8.5 6.2v11.6l9-5.8z"/></svg><span>{{ ui.pause }}</span></button>
+      <a class="ft-top" href="#top" aria-label="{{ ui.to_top }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</footer>

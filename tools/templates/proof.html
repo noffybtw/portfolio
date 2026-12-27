@@ -1,0 +1,101 @@
+{# band(p): one wide picture of real material from the project, data = p.proof (content/SCHEMA.md) #}
+{% macro band(p) %}
+{% set d = p.proof %}
+{% if d.type == "roles" %}
+<h2>{{ t(S.hero.agents_label) }}</h2>
+{% endif %}
+<figure class="proof pf-{{ d.type }}">
+  <div class="pf">
+{% if d.type == "roles" %}{{ roles() }}
+{% elif d.type == "canvas" %}{{ canvas(d) }}
+{% elif d.type == "page" %}{{ page(d) }}
+{% elif d.type == "runs" %}{{ runs(d) }}
+{% endif %}
+  </div>
+  <figcaption>{{ t(d.cap) }}</figcaption>
+</figure>
+{% endmacro %}
+
+{# the coordinator and the nine it hands work to #}
+{% macro roles() %}
+<dl class="ro">
+  {% for a in S.agents %}
+  <div><dt>{{ t(a.r) }}</dt><dd>{{ t(a.j) }}</dd></div>
+  {% endfor %}
+</dl>
+{% endmacro %}
+
+{# the exported workflow: 1540 x 800 units, a node is 9.2 % of the width; an edge leaves on the right and arrives on the left #}
+{% macro canvas(d) %}
+{% macro px(x) %}{{ "%.2f" | format(x / 1540 * 90.8) }}{% endmacro %}
+{% macro py(y) %}{{ "%.2f" | format(6.5 + y / 800 * 87) }}{% endmacro %}
+<div class="cv">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    {% for e in d.edges %}
+    {% set a, b = d.nodes[e[0]], d.nodes[e[1]] %}
+    {% set ns = namespace(x=a.x / 1540 * 90.8 + 9.2, y=6.5 + a.y / 800 * 87, s="") %}
+    {% set ns.s = "M%.2f %.2f" | format(ns.x, ns.y) %}
+    {% for q in (e[2] if e | length > 2 else []) + [[b.x, b.y]] %}
+    {% set x, y = q[0] / 1540 * 90.8, 6.5 + q[1] / 800 * 87 %}
+    {% set m = (x - ns.x) / 2 %}
+    {% set ns.s = ns.s + " C%.2f %.2f %.2f %.2f %.2f %.2f" | format(ns.x + m, ns.y, x - m, y, x, y) %}
+    {% set ns.x = x %}{% set ns.y = y %}
+    {% endfor %}
+    <path{% if b.side is defined %} class="side"{% endif %} d="{{ ns.s }}"/>
+    {% endfor %}
+  </svg>
+  <ol>
+    {% for x in d.nodes %}
+    <li class="{{ 'ai' if x.ai is defined else '' }}{{ ' side' if x.side is defined else '' }}" style="left:{{ px(x.x) }}%;top:{{ py(x.y) }}%"><span lang="en">{{ x.s }}</span></li>
+    {% endfor %}
+  </ol>
+</div>
+{% endmacro %}
+
+{# a page of the document with the two cited passages, the question and the answer beside it #}
+{% macro page(d) %}
+<div class="pg">
+  <div class="pg-doc" lang="en">
+    <p class="pg-h"><b>{{ d.doc }}</b><span>{{ d.file }}</span></p>
+    <h3>{{ d.head }}</h3>
+    <p class="pg-c"><i class="pg-n">1</i>{{ d.text }}</p>
+    <table>
+      <thead><tr>{% for c in d.cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for r in d.rows %}
+        <tr{% if loop.index0 == d.row %} class="pg-c"{% endif %}>{% set hit = loop.index0 == d.row %}{% for c in r %}<td>{% if hit and loop.first %}<i class="pg-n">2</i>{% endif %}{{ c }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="pg-a">
+    <p class="pg-q" lang="en">{{ d.q }}</p>
+    <p class="pg-t" lang="en">{{ d.a }}</p>
+    <div class="pg-s"><h3>{{ ui.pf_cites }}</h3>
+      <ol>{% for c in d.cites %}<li><i class="pg-n">{{ loop.index }}</i><span>{{ c }}</span></li>{% endfor %}</ol>
+      <p>{{ t(d.check) }}</p>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{# one removed line, two test suites #}
+{% macro runs(d) %}
+<div class="ru">
+  <p class="ru-c"><span>{{ ui.pf_removed }} {{ d.file }}:</span><code>- {{ d.change }}</code></p>
+  <div class="ru-2">
+    {% for r in d.runs %}
+    <section class="{{ r.k }}">
+      <h3>{{ t(r.t) }}</h3>
+      <p class="ru-b" lang="en">{{ r.big }}</p>
+      <ol class="term" lang="en">
+        {% for k, x in r.lines %}
+        <li class="tl {{ k }}"><code>{{ x }}</code></li>
+        {% endfor %}
+      </ol>
+      <p class="ru-s">{{ t(r.say) }}</p>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}

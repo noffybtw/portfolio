@@ -1,0 +1,165 @@
+/* light.css - How I work: the square in front of the cathedral at night. The section is long, .stage stays under the header while the page scrolls through it;
+   light.js turns the light on with every bit of scrolling (street lamp, stones, wall, towers, the moon, he) and writes data-rule="1|2|3" for the open rule.
+   What stands here without light.js is the end of that way: everything is lit. Without motion, without JS or on a very low window the section is that picture beside three open rules. */
+
+.rules, .contact { --ink: 6, 7, 9; }
+.rules { position: relative; overflow: clip; }
+.stage { position: relative; width: 100%; --calm: cubic-bezier(.4, 0, .2, 1); }
+.rules .ph, .photos-off .stage .view { display: none; }
+.stage .shell { position: relative; z-index: 1; }
+.rules ul { display: grid; gap: 28px; margin-top: 40px; }
+.rules h3 { font-size: var(--h4); line-height: 1.25; letter-spacing: -.02em; }
+.rules li p { margin-top: 10px; max-width: 32em; color: var(--body); }
+@media (min-width: 601px) {
+  html:not(.photos-off) .stage { min-height: max(661px, min(59vw, 1080px)); display: flex; align-items: center; overflow: hidden; }
+  html:not(.photos-off) .rules ul { max-width: min(40vw, 560px); }
+}
+.photos-off .rules ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+@media (max-width: 900px) { .photos-off .rules ul { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 600px) {
+  html:not(.photos-off) .stage { --w: 100vw; overflow: hidden; }
+  html:not(.photos-off) .view { display: contents; }
+  html:not(.photos-off) .stage .sc { position: relative; left: 0; right: auto; bottom: auto; margin-top: -28vw; }
+  html:not(.photos-off) .rules .shell { margin-top: -16px; padding-block: 0 40px; }
+  html:not(.photos-off) .rules .ink { bottom: auto; height: 105.4vw; --t: 33px; --t-soft: 6.4px; --b: 83.4%; --b-soft: 2.8%; }
+  .rules ul { gap: 28px; margin-top: 28px; }
+}
+
+/* ---------- the picture: .sc is the frame of the photo, every layer lies in it by percent. On a phone it is the upright photo, from 601 px on the wide one, each with its own places (…0 and …1, tools/scene.py) ---------- */
+.sc { position: absolute; right: 0; bottom: 0; --fw: var(--w); --fh: calc(var(--w) * 4 / 3); width: var(--fw); height: var(--fh); --bx: var(--bx0); --by: var(--by0); --bw: var(--bw0); --bh: var(--bh0); --fx: var(--fx0); --fy: var(--fy0); background: var(--tiny0) 0 0 / 100% 100%; }
+.sc, .sc * { pointer-events: none; }
+.sc img, .sc picture { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.bk { position: absolute; inset: 0; transform-origin: var(--fx) var(--fy); }
+.wide { position: absolute; inset: 0 0 0 -100%; }
+.wide picture { left: 50%; width: 50%; }
+.sc .him { inset: var(--by) auto auto var(--bx); width: var(--bw); height: var(--bh); }
+.sc .dim { filter: brightness(.14) saturate(.5); }
+
+/* the street lamp and the houses behind it, only that corner of the photo */
+.post { position: absolute; left: 52%; top: 36%; width: 48%; height: 50%; overflow: hidden; -webkit-mask-image: radial-gradient(62% 50% at 57% 50%, #000 10%, rgba(0, 0, 0, .6) 38%, rgba(0, 0, 0, .18) 70%, transparent); mask-image: radial-gradient(62% 50% at 57% 50%, #000 10%, rgba(0, 0, 0, .6) 38%, rgba(0, 0, 0, .18) 70%, transparent); }
+.post > div { position: absolute; left: -108.333%; top: -72%; width: 208.333%; height: 200%; }
+
+/* a light that travels: a box with a soft edge moves over the picture, the picture in it moves against it and so stands still. Only transforms, it can turn round at any moment.
+   .gr runs over the stones from the street lamp to the left, .fl climbs from the ground to the tops of the towers. Here both have arrived */
+.gr { position: absolute; inset: 72% auto 0 -100%; width: 320%; overflow: hidden; transform: translateX(-37.5%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .2) 11%, rgba(0, 0, 0, .75) 26%, #000 37.5%), linear-gradient(transparent, rgba(0, 0, 0, .4) 11%, #000 25%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .2) 11%, rgba(0, 0, 0, .75) 26%, #000 37.5%), linear-gradient(transparent, rgba(0, 0, 0, .4) 11%, #000 25%); mask-composite: intersect; }
+.gr > div { position: absolute; left: 0; bottom: 0; width: 62.5%; height: 357.143%; transform: translateX(60%); }
+.fl { position: absolute; inset: 0 0 auto -100%; height: 160%; overflow: hidden; transform: translateY(-37.5%);
+  -webkit-mask-image: linear-gradient(transparent, rgba(0, 0, 0, .2) 11%, rgba(0, 0, 0, .75) 26%, #000 37.5%); mask-image: linear-gradient(transparent, rgba(0, 0, 0, .2) 11%, rgba(0, 0, 0, .75) 26%, #000 37.5%); }
+.fl > div { position: absolute; left: 0; top: 0; width: 100%; height: 62.5%; transform: translateY(60%); }
+.gr .wide, .fl .wide { left: 0; }
+
+/* the moon, in the sky on the right of the towers, and the thin cloud that moves off it; both only near the moon */
+.sky { position: absolute; left: var(--mx, 90.5%); top: var(--my, 30%); width: 15%; aspect-ratio: 1; transform: translate(-50%, -50%); overflow: hidden; -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent); mask-image: radial-gradient(closest-side, #000 50%, transparent); }
+/* of the picture only the disc is taken, 150 of its 480 px; its light in the air is drawn here and ends before the towers */
+.moon-pic { position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(206, 222, 246, .34) 31%, rgba(206, 222, 246, .13) 44%, rgba(206, 222, 246, .04) 66%, transparent 92%); }
+.moon-pic img { -webkit-mask-image: radial-gradient(closest-side, #000 30.4%, transparent 32%); mask-image: radial-gradient(closest-side, #000 30.4%, transparent 32%); }
+.sc .sky .cloud { inset: 26% auto auto -30%; width: 160%; height: auto; transform: translateX(-46%); }
+.sc .bk .rim { inset: 0 0 auto; height: auto; aspect-ratio: 900 / 696; opacity: .8; }
+.pool { position: absolute; left: calc(var(--fx) - 26%); width: 52%; top: 83%; height: 13%; background: radial-gradient(closest-side, rgba(255, 224, 186, .2), rgba(255, 224, 186, .07) 55%, transparent); }
+.near-by :is(.bk, .gr, .gr > div, .fl, .fl > div, .cloud) { will-change: transform; }
+.near-by :is(.post, .rim, .moon-pic, .sc > .lit, .pool) { will-change: opacity; }
+
+/* from 601 px on one wide photo is the ground of the whole stage, his shoes at the lower edge, and no edge of the photo is ever seen. He stands at --at of the window, where he stands in his picture: so a window of 1920 px shows the whole of it (his wish of 26.12.2026).
+   It is never drawn larger than it is up to a window of 1920 px; over 2560 px it stops and stands at the right */
+.view { position: absolute; inset: 0; overflow: hidden; container-type: size; background: rgb(var(--ink)); }
+@media (min-width: 601px) {
+  .stage { --at: .7425; --words: 45%; }
+  .view { --box: min(100cqw, max(2560px, 177.78cqh)); --fw: max(min(100cqw, 2560px), min(112cqw, 1920px), 177.78cqh); --from: max(min(0px, var(--at) * var(--box) - .7425 * var(--fw)), var(--box) - var(--fw)); }
+  .sc { --fw: inherit; --fh: calc(var(--fw) * .5625); right: auto; left: calc(100cqw - var(--box) + var(--from));
+    --bx: var(--bx1); --by: var(--by1); --bw: var(--bw1); --bh: var(--bh1); --fx: var(--fx1); --fy: var(--fy1); background-image: var(--tiny1); }
+  .wide { inset: 0; }
+  .wide picture { left: 0; width: 100%; }
+  .post { left: 78.5%; width: 21.4%; height: 52.6%; }
+  .post > div { left: -366.82%; top: -68.44%; width: 467.29%; height: 190.11%; }
+  .gr { inset: 75.5% auto 0 0; width: 160%; }
+  .gr > div { height: 408.16%; }
+  .fl { left: 0; }
+  .sc .bk .rim { aspect-ratio: 1920 / 670; }
+  .pool { left: calc(var(--fx) - 11%); width: 22%; top: 86%; height: 13%; }
+  /* the moon lies over the shade, so the edge of the window never dims it; on a low window it comes down with the edge */
+  .sky { left: 93.5%; top: max(29.5%, 100% - 100cqh + 88px); width: 6.7%; z-index: 1; }
+}
+@media (min-width: 601px) and (max-width: 900px) { .stage { --at: .5675; --words: 31%; } }
+
+/* the photo ends nowhere: the page lies over it with the mask of shade.css. On the left it goes under the words, on the right behind the street lamp and is gone where the picture ends, and a strip at the top and the bottom */
+.ink { position: absolute; inset: 0; pointer-events: none; }
+@media (min-width: 601px) {
+  .rules .ink { left: auto; width: var(--box); --l: var(--words); --l-soft: 8%; --r: calc(min(105%, var(--from) + var(--fw)) - 5.2 * var(--r-soft)); --r-soft: 1.6%; --t: 5.7%; --t-soft: 1.1%; --b: 94.3%; --b-soft: 1.1%; }
+  /* the fine grain of his file, which the compression has taken out of the dark places */
+  .sc::after, .st::after { content: ""; position: absolute; inset: 0; background: var(--grain-tile) 0 0 / var(--tile); }
+}
+/* over 2560 px the shade stands at the right like the photo; what slipped out of it on the left is covered */
+@media (min-width: 2561px) { .view::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: calc(100cqw - var(--box)); background: rgb(var(--ink)); } }
+/* a box that stands on half a pixel lets its picture through at its very edge, a bright hair: the picture is cut 3 px inside the box, where the soft edge is still empty, and the edge does not start again on the other side */
+.post, .gr, .fl, .sky, .moon-pic img, .lamp { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.gr, .fl, .lamp { box-sizing: border-box; padding: 3px; }
+@supports (overflow-clip-margin: content-box) { .gr, .fl, .lamp { overflow: clip; overflow-clip-margin: content-box; } }
+
+/* ---------- the stage ---------- */
+@media (min-height: 560px) {
+  .has-motion:not(.motion-off, .photos-off) .rules { --stage: calc(100vh - var(--head-h)); --clear: 0px; height: 235vh; }
+  .has-motion:not(.motion-off, .photos-off) .stage { display: block; position: sticky; top: var(--head-h); height: var(--stage); min-height: 0; overflow: hidden; }
+  .has-motion:not(.motion-off, .photos-off) .stage .sc { position: absolute; margin: 0; }
+  .has-motion:not(.motion-off, .photos-off) .stage { --at: .7425; --words: 45%; }
+}
+
+/* the lamp of the visitor: the same two transforms, light.js moves them. It burns behind him: on the wall it is a layer under his figure, over him lies only .edge, the thin line of its light round him */
+.lamp { position: absolute; left: 0; top: 0; width: 520px; height: 520px; overflow: hidden; opacity: 0; transition: opacity .6s; -webkit-mask-image: radial-gradient(closest-side, #000 22%, rgba(0, 0, 0, .72) 48%, rgba(0, 0, 0, .24) 74%, transparent); mask-image: radial-gradient(closest-side, #000 22%, rgba(0, 0, 0, .72) 48%, rgba(0, 0, 0, .24) 74%, transparent); }
+.lamp.on { opacity: 1; transition-duration: .2s; }
+.lamp > div { position: absolute; left: 0; top: 0; width: var(--fw); height: var(--fh); }
+.lamp .bk { filter: brightness(1.3); }
+
+/* the words */
+@media (min-height: 560px) {
+  .has-motion:not(.motion-off, .photos-off) .stage .shell { height: 100%; display: flex; flex-direction: column; justify-content: center; padding-block: 32px; }
+  .has-motion:not(.motion-off, .photos-off) .rules ul { gap: 0; margin-top: clamp(24px, 5vh, 48px); max-width: none; width: min(46vw, 700px); }
+  .has-motion:not(.motion-off, .photos-off) .rules h3 { font-size: var(--h3); line-height: 1.16; letter-spacing: var(--ls-h3); }
+  /* one rule is open: its text lies under its title, the titles below it stand lower by --th, the height of the longest text (light.js) */
+  .rules[data-rule] ul { padding-bottom: var(--th, 9em); }
+  /* the old text is gone before the titles start, the new one comes when they stand: no line ever crosses another */
+  .rules[data-rule] li { position: relative; transition: transform .5s var(--calm) .08s; }
+  .rules[data-rule] li p { position: absolute; top: 100%; left: 0; margin: 0; padding: 2px 0 16px; width: min(100%, 31em); color: var(--text); opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
+  .rules[data-rule] h3 button { display: block; width: 100%; padding: 10px 0; font: inherit; font-stretch: inherit; letter-spacing: inherit; text-align: left; text-wrap: balance; color: #929aa4; transition: color .5s; }
+  .rules[data-rule="1"] li:nth-child(1) p, .rules[data-rule="2"] li:nth-child(2) p, .rules[data-rule="3"] li:nth-child(3) p { opacity: 1; visibility: visible; transition: opacity .4s .44s, visibility 0s; }
+  .rules[data-rule="1"] li:nth-child(1) button, .rules[data-rule="2"] li:nth-child(2) button, .rules[data-rule="3"] li:nth-child(3) button { color: var(--text); }
+  .rules[data-rule="1"] li:nth-child(n + 2), .rules[data-rule="2"] li:nth-child(3) { transform: translateY(var(--th, 9em)); }
+}
+@media (hover: hover) { .rules[data-rule] h3 button:hover { color: var(--text); } }
+
+/* phone and upright tablet: the photo is the whole screen, the words stand on the dark ground below him */
+@media (min-height: 560px) and (max-width: 600px), (min-height: 560px) and (max-aspect-ratio: 1/1) {
+  .has-motion:not(.motion-off, .photos-off) .rules { height: 235vh; height: 235svh; }
+  @supports (height: 100svh) { .has-motion:not(.motion-off, .photos-off) .rules { --stage: calc(100lvh - var(--head-h)); --clear: calc(100lvh - 100svh); } }
+  .has-motion:not(.motion-off, .photos-off) .stage .sc { right: auto; left: calc((100vw - var(--w)) * .5); bottom: auto; top: calc(var(--see) * -.13); }
+  .has-motion:not(.motion-off, .photos-off) .stage { --see: calc(var(--stage) - var(--clear)); --w: max(100vw, .72 * var(--see)); }
+  .has-motion:not(.motion-off, .photos-off) .stage .shell { justify-content: space-between; padding-block: 24px calc(18px + var(--clear)); }
+  .has-motion:not(.motion-off, .photos-off) .rules ul { margin-top: 0; width: 100%; }
+  /* a shade only where the heading stands, the towers beside it keep their light; the lower one begins where the words begin, however long they are */
+  .has-motion:not(.motion-off, .photos-off) .view::after { content: ""; position: absolute; inset: 0; background: radial-gradient(96% 24% at 12% 8%, rgba(6, 7, 9, .74) 30%, rgba(6, 7, 9, .5) 58%, rgba(6, 7, 9, 0)); pointer-events: none; }
+  .has-motion:not(.motion-off, .photos-off) .rules ul { position: relative; }
+  .rules[data-rule] ul::before { content: ""; position: absolute; z-index: -1; inset: -84px calc(-1 * var(--gutter)) calc(-18px - var(--clear)); background: linear-gradient(transparent, rgba(6, 7, 9, .34) 40px, rgba(6, 7, 9, .76) 88px, rgba(6, 7, 9, .82) 55%, rgba(6, 7, 9, .9)); }
+  .rules[data-rule] h3 button { padding: 8px 0; }
+  .lamp { width: 340px; height: 340px; }
+}
+
+@media (min-height: 560px) and (max-width: 600px) {
+  .has-motion:not(.motion-off, .photos-off) .stage .sc { --mx: 78%; --my: 19%; }
+  .has-motion:not(.motion-off, .photos-off) .rules .ink { bottom: auto; height: calc(var(--w) * 4 / 3 - var(--see) * .13 + 48px); --t: 33px; --t-soft: 6.4px; --b: calc(83.4% - 47px); --b-soft: 2.8%; }
+  .has-motion:not(.motion-off, .photos-off) .rules .ink::before, .has-motion:not(.motion-off, .photos-off) .rules .ink::after { --corner: 56px; --masks: radial-gradient(circle at 100% 0, #000, rgb(0 0 0 / .74) calc(var(--corner) * .4), rgb(0 0 0 / .24) calc(var(--corner) * .74), transparent var(--corner)), var(--lo-y), var(--noise), var(--up-y);
+    -webkit-mask-image: var(--masks); mask-image: var(--masks); -webkit-mask-size: auto, auto, var(--tile) var(--tile), auto; mask-size: auto, auto, var(--tile) var(--tile), auto; -webkit-mask-position: 0 0, 0 0, var(--move), 0 0; mask-position: 0 0, 0 0, var(--move), 0 0; -webkit-mask-composite: source-over, source-over, source-in; mask-composite: add, add, intersect; }
+}
+/* the wide photo on an upright tablet: he keeps the size and the place he has in the upright photo (its frame is --w wide), the houses on both sides fill the window; no step on the left, the words are below him */
+@media (min-height: 560px) and (min-width: 601px) and (max-aspect-ratio: 1/1) {
+  .has-motion:not(.motion-off, .photos-off) .view { --wide: max(100cqw, min(2.369 * var(--w), 1920px)); --top: min(0px, 1.187 * var(--w) - .13 * var(--see) - .5099 * var(--wide)); --end: calc(var(--top) + .5625 * var(--wide)); }
+  .has-motion:not(.motion-off, .photos-off) .stage .sc { --fw: var(--wide); left: max(min(0px, 50cqw - .1242 * var(--w) - .732 * var(--fw)), 100cqw - var(--fw)); top: var(--top); }
+  .has-motion:not(.motion-off, .photos-off) .stage .sky { top: 29.5%; }
+  .has-motion:not(.motion-off, .photos-off) .rules .ink { --l: 7.3%; --l-soft: 1.4%; --r: 92.7%; --r-soft: 1.4%; --b: calc(var(--end) - .039 * var(--wide)); --b-soft: calc(.0075 * var(--wide)); }
+}
+
+/* at night the stage grows out of the page and goes back into it, under the words; by day its edge is a clean cut. light.js moves the two shades with the ends of the section */
+.melt { display: none; }
+.has-motion:not(.motion-off, .photos-off, [data-theme="light"]) .rules[data-rule] .melt { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.melt::before, .melt::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14vh; background: linear-gradient(var(--bg), transparent); transform: translateY(var(--up, 0)); }
+.melt::after { top: auto; bottom: 0; background: linear-gradient(transparent, var(--bg)); transform: translateY(var(--dn, 0)); }

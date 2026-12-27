@@ -1,0 +1,33 @@
+{# privacy, terms, accessibility: one narrow column of plain text from content/legal.json, every text and link stands there #}
+{% extends "base.html" %}
+{% block main %}
+<article class="shell lg">
+  <h1>{{ t(d.title) }}</h1>
+  <p class="lg-lead">{{ rich(t(d.lead), ui.new_tab) }}</p>
+  {% for s in d.parts %}
+  <section>
+    <h2>{{ t(s.h) }}</h2>
+    {% for x in s.p %}
+    <p>{{ rich(t(x), ui.new_tab) }}</p>
+    {% endfor %}
+    {% if s.names is defined %}
+    <dl>
+      {% for k in s.names %}
+      <div><dt><code>{{ k.k }}</code></dt><dd>{{ t(k.x) }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+    {% if s.list is defined %}
+    <ul>
+      {% for x in s.list %}
+      <li>{{ rich(t(x), ui.new_tab) }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% for x in s.after|default([]) %}
+    <p>{{ rich(t(x), ui.new_tab) }}</p>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</article>
+{% endblock %}

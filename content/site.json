@@ -1,0 +1,986 @@
+{
+ "identity": {
+  "name": {
+   "en": "Yaroslav Kostyk",
+   "cs": "Jaroslav Kostyk"
+  },
+  "role": {
+   "en": "AI Engineer · LLM agents & automation",
+   "cs": "AI Engineer · LLM agenti a automatizace"
+  },
+  "status": {
+   "en": "Available now, full-time, remote",
+   "cs": "K dispozici ihned, na plný úvazek, na dálku"
+  },
+  "based": {
+   "en": "Czechia, CET",
+   "cs": "Česko, SEČ"
+  },
+  "languages": {
+   "en": "Ukrainian and Russian (native), English B2, Czech B1+",
+   "cs": "ukrajinština a ruština (rodilé), angličtina B2, čeština B1+"
+  },
+  "email": "yarick2021k@gmail.com",
+  "telegram": "https://t.me/noffybtw",
+  "linkedin": "https://www.linkedin.com/in/yaroslav-kostyk-73773b310/",
+  "github": "https://github.com/noffybtw"
+ },
+ "seo": {
+  "base_url": "https://yaroslavkostyk.space",
+  "title": {
+   "en": "Yaroslav Kostyk, AI Engineer: LLM agents and automation",
+   "cs": "Jaroslav Kostyk, AI Engineer: LLM agenti a automatizace"
+  },
+  "description": {
+   "en": "AI Engineer in Czechia, open to remote work. 15 AI agents run every day on my own server. 26 projects, 18 of them with open code.",
+   "cs": "AI Engineer v Česku, hledám práci na dálku. Na mém serveru každý den běží 15 AI agentů. 26 projektů, z toho 18 s otevřeným kódem."
+  }
+ },
+ "nav": [
+  {
+   "id": "work",
+   "t": {
+    "en": "Projects",
+    "cs": "Projekty"
+   }
+  },
+  {
+   "id": "rules",
+   "t": {
+    "en": "How I work",
+    "cs": "Jak pracuji"
+   }
+  },
+  {
+   "id": "experience",
+   "t": {
+    "en": "Experience",
+    "cs": "Praxe"
+   }
+  },
+  {
+   "id": "contact",
+   "t": {
+    "en": "Contact",
+    "cs": "Kontakt"
+   }
+  }
+ ],
+ "hero": {
+  "title": {
+   "en": "Agents that | do real work.",
+   "cs": "Agenti, kteří | opravdu pracují."
+  },
+  "lead": {
+   "en": "I am an AI Engineer in Czechia. I design LLM agents and automations, test them and keep their cost in check. 15 of them run on my own server every day.",
+   "cs": "Jsem AI Engineer v Česku. Navrhuji LLM agenty a automatizace, testuji je a hlídám jejich náklady. Na mém vlastním serveru jich každý den běží 15."
+  },
+  "see": {
+   "en": "See the projects",
+   "cs": "Prohlédnout projekty"
+  },
+  "status": {
+   "en": "Open to full-time remote work",
+   "cs": "Hledám práci na dálku na plný úvazek"
+  },
+  "where": {
+   "en": "Czechia",
+   "cs": "Česko"
+  },
+  "meet": {
+   "en": "Meet the agents",
+   "cs": "Poznejte agenty"
+  },
+  "meet_close": {
+   "en": "Close",
+   "cs": "Zavřít"
+  },
+  "agents_label": {
+   "en": "Ten of them, by role",
+   "cs": "Deset z nich, podle role"
+  },
+  "clock": {
+   "en": "It is {t} in Czechia now",
+   "cs": "V Česku je právě {t}"
+  }
+ },
+ "agents": [
+  {
+   "r": {
+    "en": "Coordinator",
+    "cs": "Koordinátor"
+   },
+   "j": {
+    "en": "Takes my message and hands the task to the right agent",
+    "cs": "Přijme mou zprávu a předá úkol správnému agentovi"
+   }
+  },
+  {
+   "r": {
+    "en": "Coder",
+    "cs": "Vývoj"
+   },
+   "j": {
+    "en": "Writes code and tests, waits for review before release",
+    "cs": "Píše kód a testy, před vydáním čeká na kontrolu"
+   }
+  },
+  {
+   "r": {
+    "en": "Web",
+    "cs": "Web"
+   },
+   "j": {
+    "en": "Builds sites and checks them on every screen size",
+    "cs": "Staví weby a kontroluje je na všech velikostech obrazovky"
+   }
+  },
+  {
+   "r": {
+    "en": "Documents",
+    "cs": "Dokumenty"
+   },
+   "j": {
+    "en": "Fills contracts from templates in 2-3 minutes",
+    "cs": "Vyplní smlouvu podle šablony za 2-3 minuty"
+   }
+  },
+  {
+   "r": {
+    "en": "Research",
+    "cs": "Rešerše"
+   },
+   "j": {
+    "en": "Finds companies and checks their contacts",
+    "cs": "Hledá firmy a ověřuje jejich kontakty"
+   }
+  },
+  {
+   "r": {
+    "en": "Sales",
+    "cs": "Obchod"
+   },
+   "j": {
+    "en": "Drafts letters to clients, a person sends them",
+    "cs": "Připraví dopis klientovi, odešle ho člověk"
+   }
+  },
+  {
+   "r": {
+    "en": "Finance",
+    "cs": "Finance"
+   },
+   "j": {
+    "en": "Reads bank data and shows the month on one screen",
+    "cs": "Čte data z banky a ukáže měsíc na jedné obrazovce"
+   }
+  },
+  {
+   "r": {
+    "en": "Video",
+    "cs": "Video"
+   },
+   "j": {
+    "en": "Turns a script into scenes, voice and a finished MP4",
+    "cs": "Ze scénáře udělá scény, hlas a hotové MP4"
+   }
+  },
+  {
+   "r": {
+    "en": "Promotion",
+    "cs": "Propagace"
+   },
+   "j": {
+    "en": "Prepares posts and store texts for my extension",
+    "cs": "Připravuje příspěvky a texty do obchodu pro mé rozšíření"
+   }
+  },
+  {
+   "r": {
+    "en": "Curator",
+    "cs": "Kurátor"
+   },
+   "j": {
+    "en": "Reads about new tools and passes on what is useful",
+    "cs": "Sleduje nové nástroje a předává dál, co se hodí"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "15",
+   "l": {
+    "en": "AI agents I built, running every day on my own server",
+    "cs": "AI agentů, které jsem postavil a které každý den běží na mém serveru"
+   },
+   "src": {
+    "en": "nick!, my own system",
+    "cs": "nick!, můj vlastní systém"
+   },
+   "slug": "nick"
+  },
+  {
+   "v": "100+",
+   "l": {
+    "en": "documents my agent has made for a recruitment agency",
+    "cs": "dokumentů, které můj agent vytvořil pro personální agenturu"
+   },
+   "src": {
+    "en": "2-3 minutes each, about an hour by hand",
+    "cs": "2-3 minuty na kus, ručně zhruba hodina"
+   },
+   "slug": "documents-agent"
+  },
+  {
+   "v": "2,000+",
+   "v_cs": "2 000+",
+   "l": {
+    "en": "installs of my Chrome extension",
+    "cs": "instalací mého rozšíření pro Chrome"
+   },
+   "src": {
+    "en": "Subtitle Translator, since 09/2026",
+    "cs": "Subtitle Translator, od 09/2026"
+   },
+   "slug": "subtitle-translator"
+  },
+  {
+   "v": "4.8",
+   "v_cs": "4,8",
+   "l": {
+    "en": "rating of the extension, out of 5",
+    "cs": "hodnocení rozšíření z 5"
+   },
+   "src": {
+    "en": "Chrome Web Store, 12/2026",
+    "cs": "Chrome Web Store, 12/2026"
+   },
+   "url": "https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf"
+  }
+ ],
+ "band": {
+  "title": {
+   "en": "I use what I build.",
+   "cs": "Používám to, co stavím."
+  },
+  "text": {
+   "en": "My agents handle my own mail, tasks and documents every day. When something breaks, it breaks for me first.",
+   "cs": "Moji agenti mi každý den vyřizují poštu, úkoly i dokumenty. Když se něco pokazí, pokazí se to nejdřív mně."
+  },
+  "alt": {
+   "en": "Yaroslav Kostyk at the Eiffel Tower at night",
+   "cs": "Jaroslav Kostyk v noci u Eiffelovy věže"
+  }
+ },
+ "work": {
+  "title": {
+   "en": "What I have built",
+   "cs": "Co jsem postavil"
+  },
+  "start": {
+   "en": "Start: an idea",
+   "cs": "Začátek: nápad"
+  },
+  "end": {
+   "en": "Next: yours?",
+   "cs": "Další: ten váš?"
+  },
+  "items": [
+    {
+      "slug": "nick",
+      "one": {"en": "A team of AI agents for my mail, tasks, research and documents.", "cs": "Tým AI agentů pro mou poštu, úkoly, rešerše a dokumenty."},
+      "v": {"en": "15 agents", "cs": "15 agentů"},
+      "now": {"en": "each with its own job, every day", "cs": "každý má svou práci, každý den"},
+      "parts": [{"en": "Turn off my PC", "cs": "Vypni počítač"}, {"en": "What is on today?", "cs": "Co je dnes v plánu?"}, {"en": "Move my reminder", "cs": "Přesuň připomínku"}],
+      "steps": [{"en": "I write", "cs": "Napíšu"}, {"en": "The right agent takes it", "cs": "Ujme se toho správný agent"}, {"en": "The answer comes back", "cs": "Odpověď přijde zpátky"}],
+      "note": {"en": "Real chats, translated. The task list is an example.", "cs": "Skutečné chaty v překladu. Seznam úkolů je ukázkový."}
+    },
+    {
+      "slug": "subtitle-translator",
+      "one": {"en": "Point at a word you do not know in a film, and its meaning appears.", "cs": "Ve filmu ukážete na slovo, které neznáte, a objeví se jeho význam."},
+      "v": {"en": "2,000+ installs", "cs": "2 000+ instalací"},
+      "now": {"en": "rated 4.8 in the Chrome Web Store", "cs": "hodnocení 4,8 v Chrome Web Store"}
+    },
+    {
+      "slug": "documents-agent",
+      "one": {"en": "One chat message becomes a finished contract, ready to be read and signed.", "cs": "Z jedné zprávy v chatu vznikne hotová smlouva, kterou stačí přečíst a podepsat."},
+      "was": {"en": "about an hour", "cs": "zhruba hodina"},
+      "v": {"en": "2-3 minutes", "cs": "2-3 minuty"},
+      "now": {"en": "per document, 100+ so far", "cs": "na dokument, zatím 100+"},
+      "steps": [{"en": "One message", "cs": "Jedna zpráva"}, {"en": "The agent fills the contract", "cs": "Agent vyplní smlouvu"}, {"en": "A person presses OK", "cs": "Člověk stiskne OK"}],
+      "title": {"en": "Rental agreement", "cs": "Smlouva o pronájmu"},
+      "msg": [{"b": {"en": "Rental agreement for ", "cs": "Smlouva o pronájmu pro "}, "v": {"en": "Varnholt Stagecraft", "cs": "Varnholt Stagecraft"}, "k": {"en": "Customer", "cs": "Zákazník"}}, {"b": {"en": ": ", "cs": ": "}, "v": {"en": "1 x scissor lift", "cs": "1 x nůžková plošina"}, "k": {"en": "Equipment", "cs": "Vybavení"}}, {"b": {"en": ", ", "cs": ", "}, "v": {"en": "1 to 7 January 2027", "cs": "1. až 7. ledna 2027"}, "k": {"en": "Period", "cs": "Období"}}, {"b": {"en": ", ", "cs": ", "}, "v": {"en": "350 EUR", "cs": "350 EUR"}, "k": {"en": "Rent", "cs": "Nájem"}}, {"b": {"en": ". Contact: ", "cs": ". Kontakt: "}, "v": {"en": "Ada Wrenley", "cs": "Ada Wrenley"}, "k": {"en": "Contact", "cs": "Kontakt"}}],
+      "ok": {"en": "OK", "cs": "OK"},
+      "done": {"en": "Ready", "cs": "Hotovo"},
+      "alt": {"en": "A chat message with the details of a rental goes in, the details fill the contract, a person presses OK. Names and details are made up.", "cs": "Do chatu přijde zpráva s údaji o pronájmu, údaje se doplní do smlouvy a člověk stiskne OK. Jména a údaje jsou smyšlené."},
+      "note": {"en": "Made-up names and data.", "cs": "Smyšlená jména a údaje."}
+    },
+    {
+      "slug": "agent-eval-harness",
+      "one": {"en": "An exam for an AI agent: a worse version is not let out.", "cs": "Zkouška pro AI agenta: horší verze neprojde."},
+      "was": {"en": "4 of 20", "cs": "4 z 20"},
+      "v": {"en": "18 of 20", "cs": "18 z 20"},
+      "now": {"en": "test questions passed", "cs": "testovacích otázek prošlo"},
+      "runs": [{"t": {"en": "First version", "cs": "První verze"}, "n": 4, "r": {"en": "Stopped", "cs": "Zastaveno"}}, {"t": {"en": "Reworked version", "cs": "Přepracovaná verze"}, "n": 18, "r": {"en": "Passed", "cs": "Prošla"}}],
+      "alt": {"en": "Two versions of an agent answer the same 20 questions. The first one passes 4 and is stopped, the reworked one passes 18 and is let out.", "cs": "Dvě verze agenta odpovídají na stejných 20 otázek. První zvládne 4 a je zastavena, přepracovaná zvládne 18 a projde."}
+    },
+    {
+      "slug": "video-pipeline",
+      "one": {"en": "Give it a script and it makes the whole video: voice, pictures, music and cut.", "cs": "Dáte mu scénář a vyrobí celé video: hlas, obrázky, hudbu i střih."},
+      "v": {"en": "15-20 minutes", "cs": "15-20 minut"},
+      "now": {"en": "of my time per video, 25+ finished", "cs": "mého času na video, hotových 25+"},
+      "steps": [{"en": "A voice reads the script", "cs": "Hlas přečte scénář"}, {"en": "Every scene gets its picture", "cs": "Každá scéna dostane obrázek"}, {"en": "The film is ready", "cs": "Film je hotový"}],
+      "alt": {"en": "A sentence of the script is read aloud, six pictures are made for it, and they become a finished film with the sentence as its subtitle", "cs": "Věta ze scénáře se přečte nahlas, vznikne k ní šest obrázků a z nich hotový film s touto větou v titulku"}
+    }
+  ]
+ },
+ "list": {
+  "title": {
+   "en": "More projects",
+   "cs": "Další projekty"
+  },
+  "first": [
+   "rag-over-company-docs",
+   "mcp-server-toolkit",
+   "n8n-plus-python-agent",
+   "igwatch",
+   "llm-cost-meter",
+   "etf-landing"
+  ],
+  "lines": {
+   "rag-over-company-docs": {"en": "Answers from company PDFs, with the document and page", "cs": "Odpovědi z firemních PDF i s dokumentem a stránkou"},
+   "mcp-server-toolkit": {"en": "AI works with your tasks and deletes nothing without a yes", "cs": "AI pracuje s vašimi úkoly a bez potvrzení nic nesmaže"},
+   "n8n-plus-python-agent": {"en": "Every new lead gets a score, the good ones a draft reply", "cs": "Každá poptávka dostane skóre, ty dobré i návrh odpovědi"},
+   "igwatch": {"en": "Tells me in Telegram who followed and who unfollowed", "cs": "Napíše mi, kdo začal a kdo přestal sledovat účet"},
+   "llm-cost-meter": {"en": "What each AI model, day and project cost", "cs": "Kolik stál který model AI, den a projekt"},
+   "etf-landing": {"en": "The European twin of a popular American fund, and its fees", "cs": "Evropská obdoba známého amerického fondu i s poplatky"},
+   "prompt-regression-action": {"en": "Stops a prompt change that breaks good answers", "cs": "Nepustí úpravu promptu, která pokazí správné odpovědi"},
+   "telegram-human-handoff": {"en": "The bot answers, and a person takes over when needed", "cs": "Bot odpovídá, a když je třeba, předá chat člověku"},
+   "failover-llm-client": {"en": "One AI provider fails, the next one answers", "cs": "Jeden poskytovatel AI selže, odpoví další"},
+   "docs-agent-demo": {"en": "A plain request becomes a contract with checked values", "cs": "Z běžné žádosti je smlouva s ověřenými údaji"},
+   "durable-agent-jobs": {"en": "Long jobs go on when the agent stops", "cs": "Dlouhé úlohy běží dál, i když agent skončí"},
+   "openclaw-guardrail-plugins": {"en": "Catches a bad message before the agent sends it", "cs": "Zachytí špatnou zprávu dřív, než ji agent odešle"},
+   "ad-traffic-quality-scoring": {"en": "Shows which ad sources send fake clicks", "cs": "Ukáže, které zdroje reklamy posílají falešné kliky"},
+   "table-booking-agent": {"en": "The agent agrees on a table with a restaurant in Telegram", "cs": "Agent domluví stůl s restaurací v Telegramu"},
+   "feedback-to-crm-automation-demo": {"en": "Every review gets an owner, a deadline and a next step", "cs": "Každá recenze dostane řešitele, termín a další krok"},
+   "whisper-stt-benchmark": {"en": "Measures which model writes speech down with fewer mistakes", "cs": "Změří, který model přepíše řeč s méně chybami"},
+   "lying-tests-mutation-check": {"en": "Two green tests hid broken code, the new ones catch it", "cs": "Dva zelené testy skrývaly rozbitý kód, nové ho odhalí"},
+   "polymarket-agent": {"en": "Trades on its own and writes down every reason", "cs": "Obchoduje sám a každý důvod si zapíše"},
+   "discord-community": {"en": "A community I co-founded, with a bot of its own", "cs": "Komunita, kterou jsem spoluzaložil, s vlastním botem"},
+   "logram": {"en": "Finds a sentence in old Telegram chats", "cs": "Najde větu ve starých chatech v Telegramu"},
+   "web-studio": {"en": "Agents find a weak website and build a demo of a new one", "cs": "Agenti najdou slabý web a postaví ukázku nového"},
+   "nick": {"en": "My team of 15 AI agents for everyday work", "cs": "Můj tým 15 AI agentů pro každodenní práci"},
+   "subtitle-translator": {"en": "What a word in the subtitles means, while the video plays", "cs": "Co znamená slovo v titulcích, bez zastavení videa"},
+   "documents-agent": {"en": "A chat message becomes a finished contract", "cs": "Ze zprávy v chatu je hotová smlouva"},
+   "agent-eval-harness": {"en": "Stops a release when the agent's answers get worse", "cs": "Zastaví vydání, když se odpovědi agenta zhorší"},
+   "video-pipeline": {"en": "A script becomes a finished YouTube video", "cs": "Ze scénáře je hotové video na YouTube"}
+  },
+  "alts": {
+   "rag-over-company-docs": {"en": "Question: how much is paid per mile? The answer is marked in the document, 0.62 USD per mile", "cs": "Otázka: kolik se platí za míli? Odpověď je označená v dokumentu, 0,62 USD za míli"},
+   "mcp-server-toolkit": {"en": "A document over a waste bin: without a confirmation the deletion is refused, with one it is done", "cs": "Dokument nad košem: bez potvrzení se mazání odmítne, s potvrzením proběhne"},
+   "n8n-plus-python-agent": {"en": "Three companies with their scores 82, 55 and 35; the first one is qualified", "cs": "Tři firmy se skóre 82, 55 a 35; první se kvalifikovala"},
+   "igwatch": {"en": "Two screens of IGWatch: the growth of one account and the list of who followed and unfollowed, sample data", "cs": "Dvě obrazovky IGWatch: růst jednoho účtu a seznam, kdo začal a přestal sledovat, ukázková data"},
+   "llm-cost-meter": {"en": "A receipt with the share of every AI model and the total of $0.18", "cs": "Účtenka s podílem každého modelu AI a součtem 0,18 $"},
+   "prompt-regression-action": {"en": "Before the change 10 of 10 tests passed, after it 2 of 10", "cs": "Před změnou prošlo 10 testů z 10, po ní 2 z 10"},
+   "telegram-human-handoff": {"en": "The bot passes the chat on and a person from support answers", "cs": "Bot chat předá a odpoví člověk z podpory"},
+   "failover-llm-client": {"en": "Two ways: the first provider is broken, the second one answers", "cs": "Dvě cesty: první poskytovatel nefunguje, druhý odpoví"},
+   "docs-agent-demo": {"en": "A filled in contract: 390 of 390 fields correct", "cs": "Vyplněná smlouva: 390 z 390 polí správně"},
+   "durable-agent-jobs": {"en": "A clock with a gap: the agent stops, the job goes on", "cs": "Hodiny s mezerou: agent se zastaví, práce pokračuje"},
+   "openclaw-guardrail-plugins": {"en": "An internal message stands at a closed barrier and never reaches the client", "cs": "Interní zpráva stojí před závorou a ke klientovi se nedostane"},
+   "ad-traffic-quality-scoring": {"en": "A field of clicks, 27 % of them marked as fake", "cs": "Pole kliků, 27 % z nich je označeno jako falešné"},
+   "table-booking-agent": {"en": "A table with a sign: for two, 17:00", "cs": "Stůl s cedulkou: pro dva, 17:00"},
+   "feedback-to-crm-automation-demo": {"en": "Three complaints, each sorted to its department: finance, warranty claims and logistics", "cs": "Tři stížnosti, každá zařazená ke svému oddělení: finance, reklamace a logistika"},
+   "whisper-stt-benchmark": {"en": "A sound wave: 333 seconds of speech become text", "cs": "Zvuková vlna: z 333 sekund řeči je text"},
+   "lying-tests-mutation-check": {"en": "A green tick torn in two: the test says fine, the code is broken", "cs": "Zelená fajfka roztržená na dvě půlky: test hlásí v pořádku, kód je rozbitý"},
+   "polymarket-agent": {"en": "A journal with the entry: not enough evidence, skip", "cs": "Deník se zápisem: málo důkazů, vynechat"},
+   "logram": {"en": "Logram in Telegram: finds a message, saves it and reads a voice note", "cs": "Logram v Telegramu: najde zprávu, uloží ji a přečte hlasovku"},
+   "web-studio": {"en": "The old page of a bakery behind, the new demo page large in front of it, both made up", "cs": "Vzadu starý web pekárny, před ním velká ukázka nového, obojí smyšlené"},
+   "nick": {"en": "A voice message to nick! and its answer with the tasks of the day", "cs": "Hlasová zpráva pro nick! a jeho odpověď s úkoly na dnešek"},
+   "subtitle-translator": {"en": "A film subtitle with one word marked and its Czech translation", "cs": "Titulek filmu s označeným slovem a jeho českým překladem"},
+   "documents-agent": {"en": "Finished contracts with a tick beside the chat with the agent", "cs": "Hotové smlouvy s fajfkou vedle chatu s agentem"},
+   "agent-eval-harness": {"en": "The first prompt passed 4 of 20 tests, the reworked one 18 of 20", "cs": "První prompt prošel 4 testy z 20, přepracovaný 18 z 20"},
+   "video-pipeline": {"en": "The storyboard and the finished video with a subtitle", "cs": "Storyboard a hotové video s titulkem"}
+  },
+  "filters": [
+   {
+    "id": "all",
+    "t": {
+     "en": "All",
+     "cs": "Vše"
+    }
+   },
+   {
+    "id": "agents",
+    "t": {
+     "en": "Agents",
+     "cs": "Agenti"
+    }
+   },
+   {
+    "id": "quality",
+    "t": {
+     "en": "Testing and evaluation",
+     "cs": "Testování a evaluace"
+    }
+   },
+   {
+    "id": "automation",
+    "t": {
+     "en": "Automation and tools",
+     "cs": "Automatizace a nástroje"
+    }
+   },
+   {
+    "id": "products",
+    "t": {
+     "en": "Products and sites",
+     "cs": "Produkty a weby"
+    }
+   }
+  ]
+ },
+ "fix": {
+  "title": {
+   "en": "What I fix | for a team.",
+   "cs": "Co v týmu | vyřeším."
+  },
+  "lead": {
+   "en": "Six problems I have already solved, each with a project you can open.",
+   "cs": "Šest problémů, které už mám vyřešené, u každého je projekt k nahlédnutí."
+  },
+  "rows": [
+   {
+    "pain": {
+     "en": "Documents take hours of copying by hand",
+     "cs": "Dokumenty se hodiny opisují ručně"
+    },
+    "fix": {
+     "en": "An agent fills your own templates and a person checks the result. At a recruitment agency it takes 2-3 minutes per document instead of about an hour.",
+     "cs": "Agent vyplní vaše vlastní šablony a člověk výsledek zkontroluje. V personální agentuře to trvá 2-3 minuty na dokument místo zhruba hodiny."
+    },
+    "slug": "documents-agent"
+   },
+   {
+    "pain": {
+     "en": "A prompt change breaks answers and nobody notices",
+     "cs": "Úprava promptu pokazí odpovědi a nikdo si toho nevšimne"
+    },
+    "fix": {
+     "en": "The same cases run against every version of the prompt. When one breaks, the pull request fails.",
+     "cs": "Každá verze promptu projde stejnými případy. Když se některý rozbije, pull request neprojde."
+    },
+    "slug": "prompt-regression-action"
+   },
+   {
+    "pain": {
+     "en": "The bot makes answers up",
+     "cs": "Bot si odpovědi vymýšlí"
+    },
+    "fix": {
+     "en": "It answers only from your documents and names the source. When the answer is not there, it refuses.",
+     "cs": "Odpovídá jen z vašich dokumentů a uvede zdroj. Když v nich odpověď není, odmítne."
+    },
+    "slug": "rag-over-company-docs"
+   },
+   {
+    "pain": {
+     "en": "Nobody can say what the AI bill is made of",
+     "cs": "Nikdo neumí říct, z čeho se skládá účet za AI"
+    },
+    "fix": {
+     "en": "Usage logs become one table: cost per model, day and project.",
+     "cs": "Z logů vznikne jedna tabulka: náklady podle modelu, dne a projektu."
+    },
+    "slug": "llm-cost-meter"
+   },
+   {
+    "pain": {
+     "en": "New leads wait in the inbox until somebody has time",
+     "cs": "Nové poptávky čekají ve schránce, než si na ně někdo udělá čas"
+    },
+    "fix": {
+     "en": "Each lead is scored, written to the sheet and gets a draft reply.",
+     "cs": "Každá poptávka se vyhodnotí, zapíše do tabulky a dostane návrh odpovědi."
+    },
+    "slug": "n8n-plus-python-agent"
+   },
+   {
+    "pain": {
+     "en": "A night job dies and you find out in the morning",
+     "cs": "Noční úloha spadne a zjistíte to až ráno"
+    },
+    "fix": {
+     "en": "Long jobs go on when the agent restarts, and it is woken when a job ends or fails.",
+     "cs": "Dlouhé úlohy běží dál i po restartu agenta a ten dostane upozornění, když úloha skončí nebo selže."
+    },
+    "slug": "durable-agent-jobs"
+   }
+  ]
+ },
+ "rules": {
+  "title": {
+   "en": "How I work",
+   "cs": "Jak pracuji"
+  },
+  "alt": {
+   "en": "Yaroslav Kostyk in front of a cathedral at night",
+   "cs": "Jaroslav Kostyk v noci před katedrálou"
+  },
+  "items": [
+   {
+    "t": {
+     "en": "Cheap by default",
+     "cs": "Nejdřív levné řešení"
+    },
+    "x": {
+     "en": "If a task can run as a plain script on a schedule, it runs as a script. The model is called only where something has to be understood.",
+     "cs": "Když úloha může běžet jako obyčejný skript podle plánu, běží jako skript. Model volám jen tam, kde je potřeba něčemu porozumět."
+    }
+   },
+   {
+    "t": {
+     "en": "Done means proven",
+     "cs": "Hotovo znamená doloženo"
+    },
+    "x": {
+     "en": "Every \"done\" comes with a command output, a file or a screenshot. If something could not be checked, I say so.",
+     "cs": "Ke každému „hotovo“ patří výstup příkazu, soubor nebo snímek obrazovky. Co se ověřit nedalo, to otevřeně řeknu."
+    }
+   },
+   {
+    "t": {
+     "en": "Agents write, I review",
+     "cs": "Agenti píšou, já kontroluji"
+    },
+    "x": {
+     "en": "I design the architecture, the acceptance tests and the cost limits. Claude Code agents write the code, and I review it before it ships.",
+     "cs": "Navrhuji architekturu, akceptační testy a limity nákladů. Kód píšou agenti Claude Code a já ho kontroluji, než jde ven."
+    }
+   }
+  ]
+ },
+ "background": {
+  "title": {
+   "en": "Experience",
+   "cs": "Praxe"
+  },
+  "experience": [
+   {
+    "from": "2025-01",
+    "to": null,
+    "when": {
+     "en": "01/2025 - now",
+     "cs": "01/2025 - dosud"
+    },
+    "what": {
+     "en": "AI Engineer, independent",
+     "cs": "AI Engineer, vlastní projekty"
+    },
+    "text": {
+     "en": "My system of agents in Telegram on my own Linux server: roles, memory search, failover between accounts, test cases for answers.",
+     "cs": "Můj systém agentů v Telegramu na vlastním Linux serveru: role, vyhledávání v paměti, přepínání mezi účty, testovací případy pro odpovědi."
+    }
+   },
+   {
+    "from": "2026-09",
+    "to": null,
+    "when": {
+     "en": "09/2026 - now",
+     "cs": "09/2026 - dosud"
+    },
+    "what": {
+     "en": "Documents and process automation, part-time",
+     "cs": "Automatizace dokumentů a procesů, částečný úvazek"
+    },
+    "text": {
+     "en": "Recruitment agency, Ukraine - Netherlands, remote.",
+     "cs": "Personální agentura, Ukrajina - Nizozemsko, na dálku."
+    }
+   },
+   {
+    "from": "2024-11",
+    "to": "2026-01",
+    "when": {
+     "en": "11/2024 - 01/2026",
+     "cs": "11/2024 - 01/2026"
+    },
+    "what": {
+     "en": "Electromechanic, Czechia",
+     "cs": "Elektromechanik, Česko"
+    },
+    "text": {
+     "en": "Assembly and testing of electromechanical units from technical documentation.",
+     "cs": "Montáž a testování elektromechanických celků podle technické dokumentace."
+    }
+   }
+  ],
+  "cert_issuer": {
+   "en": "Anthropic Academy, 10/2026",
+   "cs": "Anthropic Academy, 10/2026"
+  },
+  "certificates": [
+   {
+    "t": "Building with the Claude API",
+    "url": "https://verify.skilljar.com/c/j3q6e3t993bj"
+   },
+   {
+    "t": "Claude Code in Action",
+    "url": "https://verify.skilljar.com/c/3nb77b7k2ymx"
+   },
+   {
+    "t": "Introduction to Model Context Protocol",
+    "url": "https://verify.skilljar.com/c/223n4396ve37"
+   },
+   {
+    "t": "Introduction to agent skills",
+    "url": "https://verify.skilljar.com/c/ommhpnmihexv"
+   },
+   {
+    "t": "Introduction to subagents",
+    "url": "https://verify.skilljar.com/c/t85m5go648e4"
+   }
+  ],
+  "stack": [
+   {
+    "t": {
+     "en": "Models and agents",
+     "cs": "Modely a agenti"
+    },
+    "items": [
+     "Claude API",
+     "OpenAI API",
+     "Claude Code",
+     "MCP",
+     "RAG",
+     "evals",
+     "Whisper"
+    ]
+   },
+   {
+    "t": {
+     "en": "Code",
+     "cs": "Kód"
+    },
+    "items": [
+     "Python",
+     "JavaScript",
+     "Node.js",
+     "FastAPI",
+     "pytest"
+    ]
+   },
+   {
+    "t": {
+     "en": "Automation",
+     "cs": "Automatizace"
+    },
+    "items": [
+     "n8n",
+     "Telegram bots",
+     "Playwright",
+     "REST APIs",
+     "Chrome extensions"
+    ]
+   },
+   {
+    "t": {
+     "en": "Infrastructure",
+     "cs": "Infrastruktura"
+    },
+    "items": [
+     "Linux VPS",
+     "systemd",
+     "SQLite",
+     "GitHub Actions",
+     "ComfyUI"
+    ]
+   }
+  ],
+  "languages": [
+   {
+    "t": {"en": "Ukrainian", "cs": "Ukrajinština"},
+    "level": {"en": "native", "cs": "rodilý mluvčí"},
+    "steps": 6
+   },
+   {
+    "t": {"en": "Russian", "cs": "Ruština"},
+    "level": {"en": "native", "cs": "rodilý mluvčí"},
+    "steps": 6
+   },
+   {
+    "t": {"en": "English", "cs": "Angličtina"},
+    "level": {"en": "B2, upper intermediate", "cs": "B2, vyšší střední úroveň"},
+    "steps": 4
+   },
+   {
+    "t": {"en": "Czech", "cs": "Čeština"},
+    "level": {"en": "B1+, intermediate", "cs": "B1+, střední úroveň"},
+    "steps": 3.5
+   }
+  ],
+  "education": {
+   "en": "Lyceum No. 98, Ukraine, secondary education",
+   "cs": "Lyceum č. 98, Ukrajina, středoškolské vzdělání"
+  }
+ },
+ "contact": {
+  "title": {
+   "en": "Write to me",
+   "cs": "Napište mi"
+  },
+  "lead": {
+   "en": "I am available now for full-time remote work as an AI Engineer.",
+   "cs": "Jsem k dispozici ihned na plný úvazek na dálku jako AI Engineer."
+  },
+  "name": {
+   "en": "Name",
+   "cs": "Jméno"
+  },
+  "company": {
+   "en": "Company (you can leave it empty)",
+   "cs": "Firma (můžete nechat prázdné)"
+  },
+  "email": {
+   "en": "Email",
+   "cs": "E-mail"
+  },
+  "message": {
+   "en": "Message",
+   "cs": "Zpráva"
+  },
+  "send": {
+   "en": "Send",
+   "cs": "Odeslat"
+  },
+  "sending": {
+   "en": "Sending",
+   "cs": "Odesílám"
+  },
+  "bad_name": {
+   "en": "Enter your name.",
+   "cs": "Napište své jméno."
+  },
+  "bad_email": {
+   "en": "Enter an email I can answer to.",
+   "cs": "Zadejte e-mail, na který mohu odpovědět."
+  },
+  "bad_message": {
+   "en": "Write a few words.",
+   "cs": "Napište pár slov."
+  },
+  "sent": {
+   "en": "Thank you, {name}. I have your message and will answer by email.",
+   "cs": "Děkuji, {name}. Zpráva dorazila, odpovím e-mailem."
+  },
+  "sent_plain": {
+   "en": "Thank you. I have your message and will answer by email.",
+   "cs": "Děkuji. Zpráva dorazila, odpovím e-mailem."
+  },
+  "failed": {
+   "en": "It did not go through. Try again or write to {email}.",
+   "cs": "Zprávu se nepodařilo odeslat. Zkuste to znovu nebo napište na {email}."
+  },
+  "trap": {
+   "en": "Leave this field empty",
+   "cs": "Toto pole nechte prázdné"
+  },
+  "elsewhere": {
+   "en": "Other ways to reach me",
+   "cs": "Další možnosti kontaktu"
+  }
+ },
+ "machine": {
+  "summary": {
+   "en": "AI Engineer focused on LLM agents and automation. I design and run 15 AI agents on my own Linux server; every day they handle email, tasks, code, research and documents. Since 09/2026 I also automate document work for a recruitment agency: 100+ documents, 2-3 minutes each instead of about an hour by hand. My Chrome extension Subtitle Translator has 2,000+ installs and a 4.8 rating. I design the architecture and the acceptance tests and review the result; the code is written with Claude Code agents.",
+   "cs": "AI Engineer se zaměřením na LLM agenty a automatizaci. Navrhuji a provozuji 15 AI agentů na vlastním Linux serveru; každý den vyřizují e-maily, úkoly, kód, rešerše a dokumenty. Od 09/2026 také automatizuji práci s dokumenty v personální agentuře: 100+ dokumentů, 2-3 minuty na kus místo zhruba hodiny ručně. Moje rozšíření pro Chrome Subtitle Translator má 2 000+ instalací a hodnocení 4,8. Navrhuji architekturu a akceptační testy a kontroluji výsledek; kód píšou agenti Claude Code."
+  }
+ },
+ "states": {
+  "live": {
+   "en": "Live",
+   "cs": "V provozu"
+  },
+  "store": {
+   "en": "In the Chrome Web Store",
+   "cs": "V Chrome Web Store"
+  },
+  "repo": {
+   "en": "Open code",
+   "cs": "Otevřený kód"
+  },
+  "demo": {
+   "en": "Open code, made-up data",
+   "cs": "Otevřený kód, smyšlená data"
+  },
+  "daily": {
+   "en": "In daily use, private code",
+   "cs": "Denně v provozu, neveřejný kód"
+  },
+  "personal": {
+   "en": "My own tool",
+   "cs": "Vlastní nástroj"
+  },
+  "paused": {
+   "en": "My own tool, paused",
+   "cs": "Vlastní nástroj, pozastaveno"
+  },
+  "community": {
+   "en": "Community, 2025",
+   "cs": "Komunita, 2025"
+  }
+ },
+ "ui": {
+  "skip": {
+   "en": "Skip to content",
+   "cs": "Přejít na obsah"
+  },
+  "nav_label": {
+   "en": "Main",
+   "cs": "Hlavní navigace"
+  },
+  "lang_label": {
+   "en": "Language",
+   "cs": "Jazyk"
+  },
+  "theme_light": {
+   "en": "Switch to the light theme",
+   "cs": "Přepnout na světlý vzhled"
+  },
+  "theme_dark": {
+   "en": "Switch to the dark theme",
+   "cs": "Přepnout na tmavý vzhled"
+  },
+  "write": {
+   "en": "Write to me",
+   "cs": "Napište mi"
+  },
+  "menu_open": {
+   "en": "Open the menu",
+   "cs": "Otevřít menu"
+  },
+  "menu_close": {
+   "en": "Close the menu",
+   "cs": "Zavřít menu"
+  },
+  "to_top": {
+   "en": "Back to top",
+   "cs": "Zpět nahoru"
+  },
+  "c_task": {
+   "en": "Task",
+   "cs": "Úkol"
+  },
+  "c_built": {
+   "en": "What I built",
+   "cs": "Co jsem postavil"
+  },
+  "c_result": {
+   "en": "Result",
+   "cs": "Výsledek"
+  },
+  "c_flow": {
+   "en": "How it works",
+   "cs": "Jak to funguje"
+  },
+  "flow_ai": {
+   "en": "model call",
+   "cs": "volání modelu"
+  },
+  "c_numbers": {
+   "en": "Numbers",
+   "cs": "Čísla"
+  },
+  "c_why": {
+   "en": "Decisions",
+   "cs": "Rozhodnutí"
+  },
+  "c_limits": {
+   "en": "Limits",
+   "cs": "Omezení"
+  },
+  "c_stack": {
+   "en": "Stack",
+   "cs": "Technologie"
+  },
+  "c_links": {
+   "en": "Links",
+   "cs": "Odkazy"
+  },
+  "page": {
+   "en": "Page",
+   "cs": "Stránka"
+  },
+  "status": {
+   "en": "Status",
+   "cs": "Stav"
+  },
+  "based": {
+   "en": "Based in",
+   "cs": "Kde"
+  },
+  "languages": {
+   "en": "Languages",
+   "cs": "Jazyky"
+  },
+  "site": {
+   "en": "Site",
+   "cs": "Web"
+  },
+  "experience": {
+   "en": "Experience",
+   "cs": "Praxe"
+  },
+  "projects": {
+   "en": "Projects",
+   "cs": "Projekty"
+  },
+  "stack": {
+   "en": "Stack",
+   "cs": "Technologie"
+  },
+  "certificates": {
+   "en": "Certificates",
+   "cs": "Certifikáty"
+  },
+  "education": {
+   "en": "Education",
+   "cs": "Vzdělání"
+  },
+  "verify": {
+   "en": "Verify",
+   "cs": "Ověřit"
+  },
+  "pause": {
+   "en": "Pause motion",
+   "cs": "Pozastavit pohyb"
+  },
+  "play": {
+   "en": "Play motion",
+   "cs": "Spustit pohyb"
+  },
+  "copy": {
+   "en": "Copy",
+   "cs": "Kopírovat"
+  },
+  "copied": {
+   "en": "Copied",
+   "cs": "Zkopírováno"
+  },
+  "new_tab": {
+   "en": "opens in a new tab",
+   "cs": "otevře se v nové kartě"
+  },
+  "nf_title": {
+   "en": "Page not found",
+   "cs": "Stránka nenalezena"
+  },
+  "nf_text": {
+   "en": "This address does not exist. The projects are on the home page.",
+   "cs": "Tato adresa neexistuje. Projekty najdete na úvodní stránce."
+  },
+  "nf_home": {
+   "en": "Go to the home page",
+   "cs": "Na úvodní stránku"
+  }
+ }
+}

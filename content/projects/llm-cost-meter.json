@@ -1,0 +1,222 @@
+{
+ "slug": "llm-cost-meter",
+ "order": 18,
+ "chapter": false,
+ "group": "automation",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "LLM Cost Meter",
+  "cs": "LLM Cost Meter"
+ },
+ "kind": {
+  "en": "What the AI bill is made of",
+  "cs": "Z čeho se skládá účet za AI"
+ },
+ "one": {
+  "en": "One table made from your AI usage logs: what each model, day and project cost.",
+  "cs": "Jedna tabulka z logů o používání AI: kolik stál který model, den a projekt."
+ },
+ "task": {
+  "en": "A team calls Claude and OpenAI models from scripts, agents and the command line. The logs are there, but nobody can say what the bill is made of.",
+  "cs": "Tým volá modely Claude a OpenAI ze skriptů, agentů i z příkazové řádky. Logy existují, ale nikdo neumí říct, z čeho se účet skládá."
+ },
+ "built": {
+  "en": "You point the tool at a folder of logs. It recognises four log formats, turns every call into the same kind of record and multiplies the tokens by a price table. Every price names the page it comes from and the date it was read. Out come a table, a chart and a CSV file. A model without a price is listed as unpriced and is never counted as zero.",
+  "cs": "Nástroji ukážete složku s logy. Rozpozná čtyři formáty, z každého volání udělá stejný typ záznamu a tokeny vynásobí podle ceníku. U každé ceny je uvedená stránka, odkud pochází, a datum, kdy byla opsána. Výsledkem je tabulka, graf a soubor CSV. Model bez ceny se vypíše jako neoceněný, nikdy se nepočítá jako nula."
+ },
+ "result": {
+  "en": "The tool works offline and never calls a model. On sample logs that I made up, it adds the calls up to $0.18 and names the one model it has no price for.",
+  "cs": "Nástroj pracuje offline a sám žádný model nevolá. Na ukázkových logách, které jsem si vymyslel, sečte volání na 0,18 USD a vypíše jediný model, pro který nemá cenu."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Usage logs",
+    "cs": "Logy o používání"
+   },
+   "n": {
+    "en": "From Claude Code, the Claude API and two OpenAI APIs",
+    "cs": "Z Claude Code, Claude API a dvou API od OpenAI"
+   }
+  },
+  {
+   "t": {
+    "en": "One kind of record",
+    "cs": "Jednotný záznam"
+   },
+   "n": {
+    "en": "Model, day, project and tokens by type",
+    "cs": "Model, den, projekt a tokeny podle druhu"
+   }
+  },
+  {
+   "t": {
+    "en": "Price table",
+    "cs": "Ceník"
+   },
+   "n": {
+    "en": "Every price has its source page and date",
+    "cs": "Každá cena má zdrojovou stránku a datum"
+   }
+  },
+  {
+   "t": {
+    "en": "Cost",
+    "cs": "Výpočet"
+   },
+   "n": {
+    "en": "Exact decimal sums, unknown models listed apart",
+    "cs": "Přesné desetinné součty, neznámé modely zvlášť"
+   }
+  },
+  {
+   "t": {
+    "en": "Table, chart, CSV",
+    "cs": "Tabulka, graf, CSV"
+   },
+   "n": {
+    "en": "Totals by model, day and project",
+    "cs": "Součty podle modelu, dne a projektu"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "0",
+   "l": {
+    "en": "model calls, it only reads logs and counts",
+    "cs": "volání modelu, jen čte logy a počítá"
+   },
+   "url": "https://github.com/noffybtw/llm-cost-meter/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "86",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/llm-cost-meter/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "An unknown price is not zero",
+    "cs": "Neznámá cena není nula"
+   },
+   "x": {
+    "en": "A silent zero would make the total look complete. In strict mode the run fails until the price is added.",
+    "cs": "S tichou nulou by součet vypadal úplný. V přísném režimu běh neprojde, dokud se cena nedoplní."
+   }
+  },
+  {
+   "t": {
+    "en": "Each log format has its own cache rule",
+    "cs": "Každý formát má vlastní pravidlo pro cache"
+   },
+   "x": {
+    "en": "OpenAI counts cached tokens inside the input, Anthropic does not. One shared rule would charge some tokens twice.",
+    "cs": "OpenAI počítá tokeny z cache do vstupu, Anthropic ne. Společné pravidlo by část tokenů započítalo dvakrát."
+   }
+  },
+  {
+   "t": {
+    "en": "Prices live in a dated file",
+    "cs": "Ceny jsou v souboru s datem"
+   },
+   "x": {
+    "en": "Anyone can check a price against its source page, and an old one is easy to spot.",
+    "cs": "Každý si může cenu ověřit na zdrojové stránce a zastaralá se snadno pozná."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "The sample logs are made up, and the API formats come from the documentation, not from captured calls.",
+   "cs": "Ukázkové logy jsou vymyšlené a formáty API pocházejí z dokumentace, ne ze zachycených volání."
+  },
+  {
+   "en": "Prices go stale. Nothing re-reads the price pages automatically.",
+   "cs": "Ceny zastarávají. Stránky s ceníky se samy znovu nenačítají."
+  },
+  {
+   "en": "Only standard rates are applied, without batch or priority pricing.",
+   "cs": "Počítá se jen se standardními sazbami, bez cen pro dávkové a prioritní zpracování."
+  }
+ ],
+ "stack": [
+  "Python",
+  "SVG",
+  "CSV",
+  "TOML",
+  "pytest",
+  "hypothesis",
+  "GitHub Actions"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/llm-cost-meter"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/llm-cost-meter/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "failover-llm-client",
+  "agent-eval-harness"
+ ],
+ "panel": {
+  "type": "bars",
+  "title": {
+   "en": "Where the money went, sample logs",
+   "cs": "Kam šly peníze, ukázkové logy"
+  },
+  "unit": {
+   "en": "share of the total cost",
+   "cs": "podíl na celkové ceně"
+  },
+  "rows": [
+   {
+    "s": "claude-opus-5-5",
+    "v": 43.7,
+    "f": "44 %"
+   },
+   {
+    "s": "gpt-6.2-sol",
+    "v": 23.1,
+    "f": "23 %"
+   },
+   {
+    "s": "claude-sonnet-5-5",
+    "v": 21.2,
+    "f": "21 %"
+   },
+   {
+    "s": "claude-haiku-5-5",
+    "v": 8.3,
+    "f": "8 %"
+   },
+   {
+    "s": "gpt-6.1-terra",
+    "v": 3.8,
+    "f": "4 %"
+   }
+  ],
+  "note": {
+   "en": "One more model has no price, so it is listed as unpriced, not counted as zero.",
+   "cs": "Další model nemá cenu, proto je vypsaný jako neoceněný a nepočítá se jako nula."
+  }
+ },
+ "media": []
+}

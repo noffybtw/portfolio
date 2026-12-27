@@ -1,0 +1,86 @@
+{# How I work: a stream of tasks that passes the three rules and leaves in order (pages.js draws it), then one chapter for each rule: a small scene that shows it and the projects that prove it.
+   Every scene stands finished in this file, the script only plays the way there #}
+{% extends "base.html" %}
+{% import "pages.html" as G with context %}
+{% block head %}{{ G.sheet() }}{% endblock %}
+{% macro mark(ok) %}<svg class="hw-mark {{ 'is-ok' if ok else 'is-no' }}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="{{ 'M7 12.4l3.4 3.4L17 9' if ok else 'M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6' }}"/></svg>{% endmacro %}
+{% macro sort(c) %}
+<div class="hw-sort">
+  <p class="hw-door"><span>{{ t(c.scene.in) }}</span></p>
+  <div class="hw-lane">
+    <p class="hw-who"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg><b>{{ t(c.scene.script) }}</b><span>{{ t(c.scene.script_x) }}</span></p>
+    <div>{% for x in c.scene.tasks %}<span class="hw-task">{{ t(x) }}<i></i></span>{% endfor %}</div>
+  </div>
+  <div class="hw-lane is-model">
+    <p class="hw-who"><svg viewBox="0 0 24 24"><path d="M12 3.5c.9 4.9 3.6 7.6 8.5 8.5-4.9.9-7.6 3.6-8.5 8.5-.9-4.9-3.6-7.6-8.5-8.5 4.9-.9 7.6-3.6 8.5-8.5z"/></svg><b>{{ t(c.scene.model) }}</b><span>{{ t(c.scene.model_x) }}</span></p>
+    <div><span class="hw-task is-say">{{ t(c.scene.say) }}</span></div>
+  </div>
+</div>
+{% endmacro %}
+{% macro runs(c) %}
+<div class="hw-runs">
+  {% for r in c.scene.runs %}
+  {% set last = loop.last %}
+  <div class="hw-run">
+    <p class="hw-name">{{ t(r) }}</p>
+    {% for k in c.scene.checks %}
+    {% set ok = last or not loop.last %}
+    <p class="hw-check{{ '' if ok else ' is-bad' }}">{{ mark(ok) }}<b>{{ t(k) }}</b><span>{{ t(c.scene.ok if ok else c.scene.no) }}</span></p>
+    {% endfor %}
+    <p class="hw-end {{ 'is-ok' if last else 'is-no' }}">{{ t(c.scene.end[loop.index0]) }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+{% macro sheets(c) %}
+<div class="hw-sheets">
+  {% for s in c.scene.steps %}
+  {% set k = loop.index0 %}
+  <div class="hw-step">
+    <div class="hw-sheet"><svg class="hw-paper" aria-hidden="true"><rect width="100%" height="100%"/></svg>{% for x, w in ((0, 46), (1, 74), (1, 58), (2, 66), (2, 40), (1, 70), (0, 30)) %}<i class="{{ 'hw-l' ~ (' is-marked' if loop.index0 == 3 and k == 1 else '') ~ (' is-new' if loop.index0 == 3 and k == 2 else '') }}" style="--x:{{ x }};--w:{{ w }}%"></i>{% endfor %}{% if k == 1 %}<i class="hw-ray"></i>{% endif %}{% if k == 2 %}{{ mark(true) }}{% endif %}</div>
+    <p>{{ t(s) }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+{% block main %}
+{% set draw = [sort, runs, sheets] %}
+<div class="sp hw">
+<section class="hw-top">
+  <div class="shell">
+    <h1>{{ t(d.name) }}</h1>
+    <p class="sp-lead">{{ t(d.lead) }}</p>
+  </div>
+  <div class="hw-flow">
+    <canvas aria-hidden="true"></canvas>
+    <ol class="shell">
+      {% for c in d.chapters %}
+      <li><a href="#{{ c.id }}">{{ t(S.rules["items"][loop.index0].t) }}{{ G.arrow() }}</a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% for c in d.chapters %}
+{% set r = S.rules["items"][loop.index0] %}
+<section class="shell hw-rule hw-{{ loop.index }}" id="{{ c.id }}" aria-labelledby="h-{{ c.id }}">
+  <div class="hw-say">
+    <h2 id="h-{{ c.id }}" data-words>{{ t(r.t) }}</h2>
+    <p>{{ t(r.x) }}</p>
+  </div>
+  <figure class="hw-scene">
+    <div role="img" aria-label="{{ t(c.alt) }}">{{ draw[loop.index0](c) }}</div>
+    <figcaption><span>{{ t(c.note) }}</span><button class="hw-again link" type="button">{{ t(d.again) }}</button></figcaption>
+  </figure>
+  <div class="hw-where">
+    <h3>{{ t(d.where) }}</h3>
+    <ul>
+      {% for slug, i in c.proofs %}
+      <li class="mv-up"><a href="{{ case(slug) }}">{{ G.small(slug) }}<span><b>{{ t(by[slug].why[i].t) }}</b><span>{{ t(by[slug].why[i].x) }}</span><em>{{ t(by[slug].name) }}{{ G.arrow() }}</em></span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+{{ G.way(doc("experience"), t(d.way), t(sites[2].name)) }}
+</div>
+{% endblock %}

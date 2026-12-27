@@ -1,0 +1,56 @@
+{# the light moment of the dark page: a sheet of cool grey paper (in the day theme a sheet of night) with four blocks. All of them share one left column: the years, the school, the groups of the tools, the heading of the languages #}
+{% set B = S.background %}
+<div class="about">
+  <section class="shell ab" id="experience" aria-labelledby="h-exp">
+    <h2 id="h-exp" class="mv-h">{{ t(B.title) }}</h2>
+    {# the newest beginning first; what goes on today carries one breathing point #}
+    <ul class="xp">
+      {% for x in B.experience|sort(attribute="from", reverse=true) %}
+      <li{% if not x.to %} class="is-now"{% endif %}>
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <p class="xp-year mv-h" aria-hidden="true">{{ x.from[:4] }}</p>
+        <div class="mv-up"><h3>{{ t(x.what) }}</h3><p>{{ t(x.text) }}</p></div>
+        <p class="when mv-up">{% if not x.to %}<i aria-hidden="true"></i>{% endif %}{{ t(x.when) }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% set edu = t(B.education).rsplit(", ", 1) %}
+    <div class="xp edu">
+      <div class="xp-row">
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <h3 class="xp-year mv-h">{{ ui.education }}</h3>
+        <div class="mv-up"><p class="edu-name">{{ edu[0] }}</p><p>{{ edu[1]|capitalize }}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell ab" id="certificates" aria-labelledby="h-cert">
+    <div class="ab-head"><h2 id="h-cert" class="mv-h">{{ ui.certificates }}</h2><p class="mv-up">{{ t(B.cert_issuer) }}</p></div>
+    {# five cards, five signs: about.js draws them from grains, each says what its course is about #}
+    <ul class="certs">
+      {% for c in B.certificates %}
+      <li class="mv-up" data-sign="{{ ("api", "code", "mcp", "skills", "sub")[loop.index0 % 5] }}"><a href="{{ c.url }}" target="_blank" rel="noopener" data-cursor="open" aria-label="{{ ui.verify }}: {{ c.t }}, {{ ui.new_tab }}"><b lang="en">{{ c.t }}</b><span class="link">{{ ui.verify }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="shell ab" id="tools" aria-labelledby="h-tools">
+    <h2 id="h-tools" class="mv-h">{{ ui.work_with }}</h2>
+    <dl class="tools">
+      {% for g in B.stack %}
+      <div><dt class="mv-up">{{ t(g.t) }}</dt><dd class="mv-up"><ul>{% for i in g["items"] %}<li>{{ i }}</li>{% endfor %}</ul></dd><i class="xp-line mv-line" aria-hidden="true"></i></div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  <section class="shell ab ab-langs" id="languages" aria-labelledby="h-langs">
+    <h2 id="h-langs" class="mv-h">{{ ui.languages }}</h2>
+    {# six points on a line, a level is reached at ITS point: --v 4 ends exactly on B2, 3.5 half way between B1 and B2 #}
+    <ul class="langs">
+      {% for l in B.languages %}
+      <li style="--v: {{ l.steps }}" data-to="{{ l.steps|round(0, "floor")|int }}"><b>{{ t(l.t) }}</b><span>{{ t(l.level) }}</span><i class="track" aria-hidden="true"><i></i>{% for k in range(1, 7) %}<s style="--k: {{ loop.index0 }}"{% if k <= l.steps %} class="in"{% endif %}></s>{% endfor %}<em></em></i></li>
+      {% endfor %}
+      <li class="langs-key" aria-hidden="true"><i class="track">{% for k in ("A1", "A2", "B1", "B2", "C1", "C2") %}<span style="--k: {{ loop.index0 }}">{{ k }}</span>{% endfor %}</i></li>
+    </ul>
+  </section>
+</div>

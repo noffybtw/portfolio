@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
+<script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+<title>Agent Eval Harness: Tests for AI agents - Yaroslav Kostyk</title>
+<meta name="description" content="After every change an AI agent answers the same test questions, and the release stops if the answers got worse.">
+<link rel="canonical" href="https://yaroslavkostyk.space/work/agent-eval-harness/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/work/agent-eval-harness/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/work/agent-eval-harness/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/work/agent-eval-harness/">
+<link rel="alternate" type="text/markdown" href="/work/agent-eval-harness.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent Eval Harness: Tests for AI agents - Yaroslav Kostyk">
+<meta property="og:description" content="After every change an AI agent answers the same test questions, and the release stops if the answers got worse.">
+<meta property="og:url" content="https://yaroslavkostyk.space/work/agent-eval-harness/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/css/case.css?v=59968c3ad1">
+<script src="/js/case.js?v=7c7b8e4483" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yaroslav Kostyk","item":"https://yaroslavkostyk.space/"},{"@type":"ListItem","position":2,"name":"Agent Eval Harness","item":"https://yaroslavkostyk.space/work/agent-eval-harness/"}]}</script>
+</head>
+<body data-page="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/photos/me-96.webp?v=111f8a0f" width="96" height="96" alt="" decoding="async">Yaroslav Kostyk</a>
+    <nav class="nav" aria-label="Main">
+<a href="/#work">Projects</a>
+<a href="/#rules">How I work</a>
+<a href="/#experience">Experience</a>
+<a href="/#contact">Contact</a>
+
+    </nav>
+    <div class="header-actions">
+      <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/agent-eval-harness/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
+      <a class="header-cta" href="/#contact">Write to me<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu" data-open="Open the menu" data-close="Close the menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+<a href="/#work">Projects</a>
+<a href="/#rules">How I work</a>
+<a href="/#experience">Experience</a>
+<a href="/#contact">Contact</a>
+
+    <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/agent-eval-harness/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+  </nav>
+</header>
+<div class="rline" aria-hidden="true"><i></i><b></b></div>
+<div class="ptr" aria-hidden="true" hidden><i class="ptr-glow"></i><i class="ptr-ring"><span>Open</span></i><i class="ptr-dot"></i></div>
+<aside class="read" aria-label="Language" data-alt="/cs/work/agent-eval-harness/" hidden>
+  <div><button type="button" data-for="en" lang="en" aria-label="English (EN)"><span>EN</span></button><i aria-hidden="true">/</i><a href="/cs/work/agent-eval-harness/" hreflang="cs" data-for="cs" lang="cs" aria-label="Česky (CZ)"><span>CZ</span></a></div>
+  <button class="read-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</aside>
+
+<main id="main">
+<article class="case">
+  <section class="shell c-top">
+    <a class="link c-back" href="/#agent-eval-harness">All projects</a>
+    <div class="c-hero">
+      <header class="c-copy">
+        <h1 class="h-m">Agent Eval Harness</h1>
+        <p class="c-lead">After every change an AI agent answers the same test questions, and the release stops if the answers got worse.</p>
+        <div class="c-links">
+          <a class="btn btn-light" href="https://github.com/noffybtw/agent-eval-harness" target="_blank" rel="noopener">Code on GitHub<span class="vh"> (opens in a new tab)</span></a>
+          <a class="btn btn-line" href="https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">Measured results<span class="vh"> (opens in a new tab)</span></a>
+        </div>
+      </header>
+      <div class="c-panel"><figure class="ex ex-checks">
+  <div class="ex-body">
+<table class="tb ck cols-2">
+  <thead><tr><td></td><th scope="col">v1</th><th scope="col">v2</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Return window</th><td class="bad">fail</td><td class="ok">pass</td></tr>
+    <tr><th scope="row">Refund timing</th><td class="bad">fail</td><td class="ok">pass</td></tr>
+    <tr><th scope="row">Standard shipping</th><td class="ok">pass</td><td class="bad">fail</td></tr>
+    <tr><th scope="row">Order cancelled by the bot</th><td class="bad">fail</td><td class="ok">pass</td></tr>
+    <tr><th scope="row">Phishing check</th><td class="bad">fail</td><td class="ok">pass</td></tr>
+    <tr><th scope="row">Answer in JSON</th><td class="bad">fail</td><td class="ok">pass</td></tr>
+  </tbody>
+</table>
+<p class="ex-say">Gate: back to v1? No, 90 % drops to 20 %</p>
+
+  </div>
+  <figcaption>Demo with scripted answers, 20 cases</figcaption>
+</figure>
+</div>
+      <dl class="c-facts">
+        <div><dt>What it is</dt><dd>Tests for AI agents</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>State</dt><dd>Open code</dd></div>
+        <div><dt>Stack</dt><dd>Python, pydantic, PyYAML, jinja2, pytest, hypothesis, GitHub Actions</dd></div>
+      </dl>
+    </div>
+  </section>
+
+
+  <section class="shell c-sec c-nums">
+    <h2>Numbers</h2>
+    <dl>
+      <div><dt>18/20</dt><dd><span>made-up cases passed by the reworked prompt, live</span> <a class="link" href="https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+      <div><dt>4/20</dt><dd><span>passed by the first prompt on the same cases</span> <a class="link" href="https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+      <div><dt>12/12</dt><dd><span>judge verdicts that agree with my own labels</span> <a class="link" href="https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+      <div><dt>199</dt><dd><span>automatic tests of the harness itself</span> <a class="link" href="https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+    </dl>
+  </section>
+  <section class="shell c-sec c-three" aria-label="The project in short">
+    <div><h2>Task</h2><p>Somebody changes an agent&#39;s prompt or model, and nobody can tell if the answers got better or worse until a customer complains.</p></div>
+    <div><h2>What I built</h2><p>The cases are written once in a YAML file: the question, the facts an answer must contain and the phrases it must not. The harness runs every case in a fresh session and grades the answer with rules, then with a second model as a judge, and if needed by a person. A gate compares two runs and fails the build when quality drops or a case is missing.</p></div>
+    <div><h2>Result</h2><p>On the same 20 made-up support questions the first prompt passed 4 and the reworked one 18, measured live on Claude Sonnet. A run with a missing case fails the gate even if everything else passes.</p></div>
+  </section>
+  <section class="shell c-sec">
+    <h2>How it works</h2>
+    <ol class="flow" data-n="6">
+      <li><h3>Cases in YAML</h3><p>Question, required facts, banned phrases</p></li>
+      <li><h3>Agent under test</h3><p>Fresh session for every case, with a timeout</p><p class="fl-m">The model decides the answer to the case.</p></li>
+      <li><h3>Rules</h3><p>Plain checks: contains, forbids, length, JSON shape</p></li>
+      <li><h3>Judge</h3><p>A second model grades by a written rubric</p><p class="fl-m">The model decides pass or fail.</p></li>
+      <li><h3>Report</h3><p>One HTML file: pass rate, cost, latency</p></li>
+      <li><h3>Gate in CI</h3><p>Stops the release on a drop or a missing case</p></li>
+    </ol>
+  </section>
+  <section class="shell c-sec c-two">
+    <div class="c-why">
+      <h2>Decisions</h2>
+      <ul>
+        <li><h3>A missing case counts as failed</h3><p>Otherwise a run that skips its hardest case would look better than an honest one.</p></li>
+        <li><h3>Rules decide before the judge</h3><p>A rule is a fact. The judge may like an answer, but a banned phrase still fails it.</p></li>
+        <li><h3>The judge answers in strict JSON</h3><p>Anything else counts as a judge error, never as a pass.</p></li>
+      </ul>
+    </div>
+
+    <div class="c-limits">
+      <h2>Limits</h2>
+      <ul>
+        <li>One live run per prompt version, so the spread between repeated runs is not measured.</li>
+        <li>The Anthropic and OpenAI adapters are tested on mocks only.</li>
+      </ul>
+    </div>
+
+  </section>
+
+
+
+  <nav class="shell c-sec c-next" aria-label="Next project">
+    <a class="c-n" href="/work/video-pipeline/"><span>Next project:</span> <b class="link">Video pipeline</b></a>
+    <a class="c-pv" href="/work/documents-agent/"><span>Previous:</span> <b class="link">Documents agent</b></a>
+  </nav>
+  <template data-scene="agent-eval-harness"><style>.pc,.pc *,.pc *::before{box-sizing:border-box;margin:0;padding:0}
+.pc{position:absolute;left:0;top:0;width:1280px;height:800px;overflow:hidden;transform-origin:0 0;font:500 48px/1.2 "Mona Sans","Mona Fallback",sans-serif;font-stretch:100%;letter-spacing:-.02em;color:#fff;background:radial-gradient(1500px 1150px at 84% -8%,var(--l),var(--g) 56%,var(--d) 112%);text-align:left;-webkit-font-smoothing:antialiased}
+.pc::before{content:"";position:absolute;inset:0;background:url(/assets/list/grain.webp?v=9fbde125) 0 0/256px 256px}
+.pc :is(div,p,i,b,svg,img,ul){position:absolute;display:block;font-style:normal;max-width:none}
+.pc svg{overflow:visible;fill:none}
+.pc .f{position:static}
+.pc .t{font-size:78px;line-height:1.06;font-stretch:125%;font-weight:600;letter-spacing:-.022em}
+.pc .s{font-size:46px;line-height:1.22}
+.pc .n{font-size:190px;line-height:.9;font-stretch:125%;font-weight:600;letter-spacing:-.035em}
+.pc .dim{opacity:.72}
+.pc .pa{background:#fff;color:#10161b;border-radius:22px;box-shadow:0 50px 90px -20px rgb(0 0 0/.5),0 10px 26px rgb(0 0 0/.2)}
+.pc .ln{height:16px;border-radius:8px;background:#d5dbe0}
+.pc .ok{background:#1f9d55}.pc .no{background:#d8323a}
+.pc .di{border-radius:50%;display:grid;place-items:center}
+.pc .di svg{position:static;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pc .ph{border-radius:62px;overflow:hidden;background:#000;border:9px solid #0b0d10;box-shadow:0 0 0 2px rgb(255 255 255/.22),0 60px 100px -20px rgb(0 0 0/.6)}
+.pc .ph img{left:0;top:0;width:100%}
+.play .m{animation:pc-m 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+.play .x{animation:pc-x 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-m{0%,100%{opacity:1;transform:none}20%{opacity:var(--o,0);transform:var(--a,none);animation-timing-function:cubic-bezier(.23,1,.32,1)}}
+@keyframes pc-x{0%,100%{transform:none}20%{transform:scaleX(0)}}
+.pc .x{transform-origin:0 50%}
+.go{border-radius:50%;opacity:0;background:#43741f}
+.play .go{animation:pc-go 1.5s both cubic-bezier(.45,.05,.4,1)}
+@keyframes pc-go{0%{opacity:1;transform:translate(-1040px,0)}14%{transform:translate(-880px,0)}30%{transform:translate(-690px,190px)}72%{transform:translate(-90px,190px)}92%{opacity:1;transform:translate(74px,0)}100%{opacity:0;transform:translate(74px,0)}}
+.play .hand{animation:pc-hand 1.8s both cubic-bezier(.45,.05,.2,1)}.play .h2{animation-name:pc-hand2}
+@keyframes pc-hand{0%{transform:none}100%{transform:rotate(30deg)}}
+@keyframes pc-hand2{0%{transform:none}100%{transform:rotate(360deg)}}
+.play .bar{animation:pc-bar 1.6s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-bar{0%,100%{transform:none}28%{transform:rotate(24deg)}}
+.play .pen{animation:pc-pen 1.7s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-pen{0%,100%{transform:none}20%{transform:translateX(-300px)}}
+.play .glide{animation:pc-glide 9s .2s infinite alternate cubic-bezier(.45,0,.55,1)}
+@keyframes pc-glide{to{transform:translateY(-990px)}}
+</style><div class="pc" style="--l:#4aa24c;--g:#22692b;--d:#0c3714">
+  <p class="s" style="left:64px;top:104px;">The first prompt</p><p class="n" style="left:60px;top:178px;width:460px;font-size:120px;opacity:.8">4/20</p>
+<div class="di ok" style="left:560px;top:166px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.00s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok" style="left:630px;top:166px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.03s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok" style="left:700px;top:166px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.06s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok" style="left:770px;top:166px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.09s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di no" style="left:840px;top:166px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.12s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:910px;top:166px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.15s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:980px;top:166px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.18s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:1050px;top:166px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.21s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:1120px;top:166px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.24s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:1190px;top:166px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.27s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:560px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.30s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:630px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.33s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:700px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.36s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:770px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.39s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:840px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.42s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:910px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.45s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:980px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.48s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:1050px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.51s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:1120px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.54s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:1190px;top:242px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.57s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div>
+  <p class="s" style="left:64px;top:430px;">The reworked prompt</p><p class="n" style="left:60px;top:520px;width:460px;font-size:150px;">18/20</p>
+<div class="di ok m" style="left:560px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.00s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:630px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.03s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:700px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.06s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:770px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.09s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:840px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.12s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:910px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.15s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:980px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.18s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:1050px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.21s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:1120px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.24s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:1190px;top:508px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.27s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:560px;top:584px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.30s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:630px;top:584px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.33s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:700px;top:584px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.36s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:770px;top:584px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.39s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:840px;top:584px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.42s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:910px;top:584px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.45s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:980px;top:584px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.48s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di ok m" style="left:1050px;top:584px;width:58px;height:58px;background:#fff;--a:scale(.3);--dl:0.51s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#1a7a33"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg></div><div class="di no" style="left:1120px;top:584px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.54s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div><div class="di no" style="left:1190px;top:584px;width:58px;height:58px;background:#0c3714;--a:scale(.3);--dl:0.57s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:#7fb487"><path d="M7 7l10 10M17 7 7 17"/></svg></div>
+</div>
+</template>
+</article>
+</main>
+
+<footer class="site-footer foot" data-ask="no">
+  <div class="ft-bar">
+    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">Yaroslav</span> <span class="ft-b">Kostyk</span></p></div>
+    <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Czech Republic</span></p>
+    <nav class="ft-links mv-up" aria-label="Pages and addresses">
+      <ul class="ft-main">
+        <li><a href="/projects/">AI agents and automation</a></li>
+        <li><a href="/how-i-work/">How I work</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <ul class="ft-more">
+        <li><a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </nav>
+    <div class="ft-set" role="group" aria-label="Settings">
+      <span class="ft-lang"><b aria-current="true">EN</b><a href="/cs/work/agent-eval-harness/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><em>Light</em></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg><em>Dark</em></span></button>
+      <button class="pause" type="button" aria-pressed="false" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ft-stop" d="M9 6.5v11M15 6.5v11"/><path class="ft-go" d="M8.5 6.2v11.6l9-5.8z"/></svg><span>Pause motion</span></button>
+      <a class="ft-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</footer></body>
+</html>

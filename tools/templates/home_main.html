@@ -1,0 +1,147 @@
+{# a photo beside the text of a section: -1800 is the wide picture, -900 its own upright crop for the phone; upright=true takes the crop everywhere #}
+{% import "photos.html" as PH with context %}
+{% macro photo(name, alt, lazy=true, upright=false) %}
+{% if has("assets/photos/" ~ name ~ "-1800.webp") %}
+<picture class="ph" style="--tiny: url({{ PH.photo[name].tiny }}); --tiny-tall: url({{ PH.photo[name].tiny_tall }})">
+  {% if upright %}
+  <img src="{{ media('assets/photos/' ~ name ~ '-900.webp') }}" width="{{ PH.photo[name].tw }}" height="{{ PH.photo[name].th }}" alt="{{ alt }}" decoding="async"{% if lazy %} loading="lazy"{% endif %}>
+  {% else %}
+  <source media="(max-width: 600px)" srcset="{{ media('assets/photos/' ~ name ~ '-900.webp') }}" width="{{ PH.photo[name].tw }}" height="{{ PH.photo[name].th }}">
+  <img src="{{ media('assets/photos/' ~ name ~ '-1800.webp') }}" width="{{ PH.photo[name].w }}" height="{{ PH.photo[name].h }}" alt="{{ alt }}" decoding="async"{% if lazy %} loading="lazy"{% endif %}>
+  {% endif %}
+</picture>
+{% endif %}
+{% endmacro %}
+{% import "live.html" as live with context %}
+{% import "pic.html" as pic with context %}
+{# one wide picture under the shade .fade, as on the first screen (home.css places both); a phone has the upright frame #}
+<section class="band has-photo" data-photo="band" aria-labelledby="h-band">
+  <picture class="ph mv-pic" style="--tiny: url({{ PH.photo['band'].tiny }}); --tiny-tall: url({{ PH.photo["band"].tiny_tall }})">
+    <source media="(max-width: 600px)" srcset="{{ media('assets/photos/band-900.webp') }}" width="{{ PH.photo['band'].tw }}" height="{{ PH.photo['band'].th }}">
+{% set b = PH.photo['band'] %}
+    <img src="{{ media('assets/photos/band-paris-' ~ b.wide[1] ~ '.webp') }}" srcset="{% for w in b.wide %}{{ media('assets/photos/band-paris-' ~ w ~ '.webp') }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="max(970px, min(93vw, 2000px))" width="{{ b.ww }}" height="{{ b.wh }}" alt="{{ t(S.band.alt) }}" decoding="async" loading="lazy">
+  </picture>
+  <div class="fade" aria-hidden="true"></div>
+  <div class="shell">
+    <h2 id="h-band" data-words>{{ t(S.band.title) }}</h2>
+    <p class="mv-up">{{ t(S.band.text) }}</p>
+  </div>
+</section>
+
+{# five projects, five compositions (home.css). The words of a project are one group everywhere: the name, one sentence, one number, the way in. Everything else is in the panel.
+   The whole group is the way in (route.js opens the project in place, without JS the link leads to its page). x.was: the number before, it turns into the new one in the scene.
+   .disc is the door: there the light of the route enters the scene; .rt-out is where it leaves it #}
+{% macro copy(x, extra="") %}
+{% set name = t(by[x.slug].name) %}
+      <span class="disc" aria-hidden="true">{{ loop_no[x.slug] }}</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="{{ x.slug }}" data-cursor="open">
+        <h3 class="mv-h">{{ name }}</h3>
+        <p class="one mv-up">{{ t(x.one) }}</p>
+        <p class="proof mv-up"><span class="turn">{% if x.was is defined %}<s>{{ t(x.was) }}</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15.5 1.5 20 6l-4.5 4.5"/></svg>{% endif %}<b>{{ t(x.v) }}</b></span> {{ t(x.now) }}</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="{{ case(x.slug) }}" data-open="{{ x.slug }}" aria-label="{{ ui.pj_open }}: {{ name }}">{{ ui.pj_open }}</a></p>{{ extra }}
+        <template>{{ pic.still(x.slug, "92vw") }}</template>
+      </div>
+{% endmacro %}
+{% macro steps(x) %}<p class="steps mv-up">{% for s in x.steps %}<span>{{ t(s) }}</span>{% endfor %}</p>{% endmacro %}
+{% set nick, st, docs, exam, vid = S.work["items"] %}
+{% set loop_no = {nick.slug: 1, st.slug: 2, docs.slug: 3, exam.slug: 4, vid.slug: 5} %}
+<section class="work" id="work" aria-labelledby="h-work">
+  <div class="shell">
+    <h2 id="h-work" data-words>{{ t(S.work.title) }}</h2>
+    <div class="route" style="--grain: url({{ media('assets/list/grain.webp') }})">
+      <div class="rt" aria-hidden="true"></div>
+      <p class="rt-word"><i class="rt-dot"></i>{{ t(S.work.start) }}</p>
+
+    {# the chat itself, no picture: live.js plays the second day once, a button plays the day it asks about. The message goes to one of the agents beside it and comes back as the answer #}
+    <article class="p p-chat" id="nick">
+{{ copy(nick) }}
+      <div class="p-scene mv-up">
+        <div class="sce talk">
+          <i class="flood" aria-hidden="true"></i>
+          {{ live.tg() }}
+          <div class="p-side">
+            {{ live.team(S.agents) }}
+            <div class="asks" role="group" aria-label="{{ ui.chat_parts }}">{% for b in nick.parts %}<button type="button" aria-pressed="false" data-day="{{ [1, 0, 2][loop.index0] }}">{{ t(b) }}</button>{% endfor %}</div>
+            <p class="note">{{ t(nick.note) }}</p>
+          </div>
+        </div>
+        {{ steps(nick) }}
+      </div>
+    </article>
+
+    {# the film is the subject. subs.js plays it while it is on the screen and answers for the words of the subtitle #}
+    <article class="p p-film" id="subtitle-translator">
+{% set badge = by[st.slug].badge %}
+{% set store %}<p class="p-store">{% for l in by[st.slug].links if "chromewebstore" in l.url %}<a class="link" href="{{ l.url }}" target="_blank" rel="noopener">Chrome Web Store</a>{% endfor %}<a class="mark" href="{{ badge.url }}" target="_blank" rel="noopener"><img class="is-night" src="{{ media(badge.img) }}" width="440" height="120" alt="{{ ui.c_listed }}" loading="lazy" decoding="async"><img class="is-day" src="{{ media('assets/polyglotscout-listed-light.webp') }}" width="440" height="120" alt="{{ ui.c_listed }}" loading="lazy" decoding="async"></a></p>{% endset %}
+{{ copy(st, store) }}
+{% macro frame(alt) %}<picture>
+          <source media="(max-width: 600px)" type="image/avif" srcset="{{ media('media/st-film-poster-740.avif') }}" width="740" height="896">
+          <source media="(max-width: 600px)" srcset="{{ media('media/st-film-poster-740.webp') }}" width="740" height="896">
+          <source type="image/avif" srcset="{{ media('media/st-film-poster-1600.avif') }}">
+          <img src="{{ media('media/st-film-poster-1600.webp') }}" width="1600" height="896" alt="{{ alt }}" loading="lazy" decoding="async">
+        </picture>{% endmacro %}
+      <div class="p-scene mv-up">
+      <div class="sce film">
+        {{ frame("") }}
+        <div class="flood">
+        {{ frame(ui.film_alt) }}
+        <video width="1920" height="1056" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="{{ media('media/st-film.webm') }}" data-mp4="{{ media('media/st-film.mp4') }}"></video>
+        </div>
+        {{ live.subs() }}
+        <button class="film-btn" type="button" data-pause="{{ ui.film_pause }}" data-play="{{ ui.film_play }}" hidden>{{ ui.film_play }}</button>
+      </div>
+      </div>
+    </article>
+
+    <article class="p p-deal" id="documents-agent">
+{{ copy(docs) }}
+      <div class="p-scene mv-up">{{ live.deal(docs) }}{{ steps(docs) }}</div>
+    </article>
+
+    <article class="p p-exam" id="agent-eval-harness">
+{{ copy(exam) }}
+      <div class="p-scene mv-up">{{ live.exam(exam) }}</div>
+    </article>
+
+    <article class="p p-movie" id="video-pipeline">
+{{ copy(vid) }}
+      <div class="p-scene mv-up">{{ live.movie(t(vid.alt)) }}{{ steps(vid) }}</div>
+    </article>
+
+      <p class="rt-word rt-end"><i class="rt-dot"></i><a class="link" href="#contact">{{ t(S.work.end) }}</a></p>
+    </div>
+  </div>
+</section>
+
+{% include "list.html" %}
+
+{# the opened project: route.js fills it from the page of the project #}
+<dialog class="pj" aria-labelledby="pj-t" data-wait="{{ ui.pj_wait }}" data-page="{{ ui.pj_page }}" data-built="{{ ui.pj_built }}" data-task="{{ ui.c_task }}" data-flow="{{ ui.c_flow }}" data-result="{{ ui.c_result }}">
+  <div class="pj-back"></div>
+  <div class="pj-skin"></div>
+  <div class="pj-box" tabindex="-1">
+    <div class="pj-bar"><i class="pj-grip" aria-hidden="true"></i><button class="pj-x" type="button" aria-label="{{ ui.pj_close }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
+    <h2 id="pj-t"></h2>
+    <p class="pj-one"></p>
+    <div class="pj-pic" hidden></div>
+    <div class="pj-in"></div>
+  </div>
+</dialog>
+
+{% import "light.html" as light with context %}
+<section class="rules has-photo" id="rules" data-photo="rules" aria-labelledby="h-rules">
+  {{ photo("rules", t(S.rules.alt), upright=true) }}
+  <div class="stage">
+    {{ light.scene(t(S.rules.alt)) }}
+    <div class="shell">
+      <h2 id="h-rules" data-words>{{ t(S.rules.title) }}</h2>
+      <ul>
+        {% for r in S.rules["items"] %}
+        <li><h3>{{ t(r.t) }}</h3><p>{{ t(r.x) }}</p></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% include "about.html" %}

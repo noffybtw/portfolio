@@ -1,0 +1,23 @@
+{# the layers of the photo in How I work, made by tools/scene.py. The frame .sc is the photo itself: 3:4 on a phone (rules-), the wide one from 601 px on (vienna-), light.css places both.
+   Order: every light off, the street lamp, the light on the stones, the light that climbs the wall and the towers, the edge the moon draws, the warm place at his feet, the lamp of the visitor on the wall,
+   the moon and its cloud, he in the dark, he in the light, the edge the moon draws on him, the edge the lamp draws on him: he stands before the lamp, so it never lights him. Then the shade; from 601 px on the moon lies over it #}
+{% import "scene.html" as SC with context %}
+{% set p, s = SC.scene, SC.vienna %}
+{% set phone, wide = "max(100vw, 66vh)", "max(100vw, min(112vw, 1920px), 178vh)" %}
+{% macro files(name, ws, ext) %}{% for w in ws %}{{ media('assets/photos/' ~ name ~ '-' ~ w ~ '.' ~ ext) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}{% endmacro %}
+{% macro pic(name) %}<picture>{% for ext in ("avif", "webp") %}<source media="(max-width: 600px)" type="image/{{ ext }}" srcset="{{ files('rules-' ~ name, (p.w[0], p.w[2]), ext) }}" sizes="{{ phone }}"><source type="image/{{ ext }}" srcset="{{ files('vienna-' ~ name, s.w, ext) }}" sizes="{{ wide }}">{% endfor %}<img src="{{ media('assets/photos/vienna-' ~ name ~ '-1280.webp') }}" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>{% endmacro %}
+{% macro him(cls) %}<picture class="him {{ cls }}"><source media="(max-width: 600px)" srcset="{{ files('rules-him', (p.w[0], p.w[2]), 'webp') }}" sizes="{{ phone }}"><img src="{{ media('assets/photos/vienna-him-1280.webp') }}" srcset="{{ files('vienna-him', s.w, 'webp') }}" sizes="{{ wide }}" alt="" loading="lazy" decoding="async"></picture>{% endmacro %}
+{% macro one(name, cls="") %}<picture{% if cls %} class="{{ cls }}"{% endif %}><source media="(max-width: 600px)" srcset="{{ media('assets/photos/rules-' ~ name ~ '.webp') }}"><img src="{{ media('assets/photos/vienna-' ~ name ~ '.webp') }}" alt="" loading="lazy" decoding="async"></picture>{% endmacro %}
+{% macro scene(alt) %}
+<div class="view">
+<div class="sc" role="img" aria-label="{{ alt }}" style="{% for x in (p, s) %}{% set i = loop.index0 %}{% for k in ('x', 'y', 'w', 'h') %}--b{{ k }}{{ i }}: {{ x.box[loop.index0] }}%; {% endfor %}--fx{{ i }}: {{ x.feet[0] }}%; --fy{{ i }}: {{ x.feet[1] }}%; --tiny{{ i }}: url({{ x.tiny }}); {% endfor %}">
+  <div class="bk"><div class="wide">{{ pic("low") }}</div><div class="post"><div>{{ pic("back") }}</div></div><div class="gr"><div><div class="wide">{{ pic("back") }}</div></div></div><div class="fl"><div><div class="wide">{{ pic("back") }}</div></div></div>{{ one("rim", "rim") }}<div class="pool"></div></div>
+  <div class="lamp"><div><div class="bk"><div class="wide">{{ pic("back") }}</div></div></div></div>
+  <div class="sky"><div class="moon-pic"><img src="{{ media('assets/photos/moon.webp') }}" width="480" height="480" alt="" loading="lazy" decoding="async"></div><img class="cloud" src="{{ media('assets/photos/cloud.webp') }}" width="640" height="256" alt="" loading="lazy" decoding="async"></div>
+  {{ him("dim") }}{{ him("lit") }}{{ one("him-rim", "him rim") }}
+  <div class="lamp edge"><div>{{ one("him-edge", "him") }}</div></div>
+</div>
+<div class="ink"></div>
+</div>
+<div class="melt"></div>
+{% endmacro %}

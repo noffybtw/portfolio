@@ -1,0 +1,10 @@
+{# reading line; pointer of the site (only with a mouse); the offer of the language at the first visit (only with JS, never on the page "not found") #}
+<div class="rline" aria-hidden="true"><i></i><b></b></div>
+<div class="ptr" aria-hidden="true" hidden><i class="ptr-glow"></i><i class="ptr-ring"><span>{{ ui.cur_open }}</span></i><i class="ptr-dot"></i></div>
+{% if page != "404" %}
+{% set names = {"en": ("EN", "English (EN)"), "cs": ("CZ", "Česky (CZ)")} %}
+<aside class="read" aria-label="{{ ui.lang_label }}" data-alt="{{ alt }}" hidden>
+  <div>{% for l in ("en", "cs") %}{% if l == lang %}<button type="button" data-for="{{ l }}" lang="{{ l }}" aria-label="{{ names[l][1] }}"><span>{{ names[l][0] }}</span></button>{% else %}<a href="{{ alt }}" hreflang="{{ l }}" data-for="{{ l }}" lang="{{ l }}" aria-label="{{ names[l][1] }}"><span>{{ names[l][0] }}</span></a>{% endif %}{% if not loop.last %}<i aria-hidden="true">/</i>{% endif %}{% endfor %}</div>
+  <button class="read-x" type="button" aria-label="{{ ui.rd_close }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</aside>
+{% endif %}

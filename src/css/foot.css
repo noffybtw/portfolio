@@ -1,0 +1,61 @@
+/* foot.css - the foot of the page, low on every page: his name about half as wide as the page, beside it the settings as small buttons and the way up; under it the year, the country and the links in two rows.
+   Unbounded: Copyright 2022 The Unbounded Project Authors, SIL Open Font License 1.1 (fonts/unbounded-OFL.txt); the file holds only the letters of his name in both languages.
+   Every target is 44 px high; the buttons are drawn 36 px high inside it, as the pill of the header is */
+@font-face { font-family: "Unbounded"; src: url(/fonts/unbounded-name.woff2) format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+20, U+4A-4B, U+59, U+61, U+6B-6C, U+6F, U+72-74, U+76, U+79; }
+.foot { --side: max(var(--gutter), calc((100% - var(--shell)) / 2)); position: relative; overflow: clip; padding: 24px var(--side) 14px; border-top: 1px solid var(--line); color: var(--text); }
+.ft-bar { display: grid; grid-template: "name name set" auto "copy links links" auto / auto minmax(0, 1fr) auto; align-items: center; gap: 6px clamp(32px, 4vw, 72px); }
+.ft-name { grid-area: name; position: relative; container-type: inline-size; width: min(100%, 50vw - var(--gutter), 700px); pointer-events: none; user-select: none; -webkit-user-select: none; }
+/* --w = the width of the name in ems at this tracking, measured on the ink: the letters end where the box ends. The canvas is wider than the letters: the pointer pushes the grains out of them */
+.ft-name p { --w: 9.25; font: 500 calc(100cqw / var(--w))/1.18 "Unbounded", "Mona Sans", sans-serif; letter-spacing: -.05em; white-space: nowrap; }
+:lang(cs) .ft-name p { --w: 9.31; }
+.ft-name span { letter-spacing: -.05em; }
+.ft-name.on p { color: transparent; }
+.ft-name canvas { position: absolute; left: calc(var(--gutter) * -1); top: -44px; width: calc(100% + 2 * var(--gutter)); height: calc(100% + 88px); }
+.ft-copy { grid-area: copy; display: flex; align-items: center; font-size: var(--fs-3); line-height: 1.5; color: var(--muted); white-space: nowrap; }
+.ft-copy i { flex: none; width: 4px; height: 4px; margin: 1px 8px 0; border-radius: 50%; background: currentColor; }
+.ft-links { grid-area: links; }
+.ft-links ul { display: flex; flex-wrap: wrap; column-gap: 28px; }
+.ft-main { font-size: var(--fs-2); color: var(--text); } .ft-more { font-size: var(--fs-3); color: var(--muted); }
+/* a link of the foot is underlined when the pointer comes, as in the menu; the present page keeps the line */
+.ft-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 5px; white-space: nowrap; transition: color .2s, text-decoration-color .2s; }
+.ft-links [aria-current] { color: var(--text); text-decoration-color: currentColor; }
+
+.ft-set { grid-area: set; display: flex; align-items: center; gap: 8px; font-size: var(--fs-3); color: var(--body); }
+.ft-set :is(.theme, .ft-lang, .pause) { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: auto; min-width: 44px; height: 44px; margin: 0; border-radius: 999px; color: inherit; white-space: nowrap; transition: color .2s; }
+.ft-set :is(.theme, .ft-lang, .pause)::before { content: ""; position: absolute; inset: 4px 0; border: 1px solid var(--line-2); border-radius: 999px; pointer-events: none; transition: border-color .2s; }
+.ft-set :is(.theme, .pause) { padding: 0 14px 0 11px; }
+.ft-set .pause, .ft-set .theme > span { gap: 7px; } .ft-set .theme > span { align-items: center; }
+html:not([data-theme="light"]) .ft-set .theme .sun, html[data-theme="light"] .ft-set .theme .moon { display: flex; }
+.ft-set em { font-style: normal; }
+.ft-set svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ft-set [aria-pressed="false"] .ft-go, .ft-set [aria-pressed="true"] .ft-stop { display: none; }
+.ft-lang > * { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; font-weight: 500; border-radius: 999px; transition: color .2s; }
+.ft-lang b { color: var(--text); }
+.ft-lang b::before { content: ""; position: absolute; z-index: -1; inset: 7px 3px; border-radius: 999px; background: var(--line); }
+.ft-set .ft-lang { isolation: isolate; }
+.ft-top { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-left: 8px; border: 1px solid var(--line-2); border-radius: 50%; color: var(--text); transition: background-color .2s, border-color .2s, color .2s; }
+.ft-top svg { width: 20px; height: 20px; transition: transform .3s var(--ease); }
+.ft-set :is(a, button):focus-visible { outline-offset: -3px; border-radius: 999px; } .ft-set .ft-top:focus-visible { outline-offset: 3px; }
+html:not(.js) .ft-set button { display: none; }
+@media (hover: hover) {
+  .ft-links a:hover { color: var(--text); text-decoration-color: currentColor; }
+  .ft-set .theme:hover { background: none; }
+  .ft-set :is(.theme, .pause):hover, .ft-lang a:hover { color: var(--text); }
+  .ft-set :is(.theme, .pause):hover::before { border-color: var(--text); }
+  .ft-top:hover { background: var(--btn); border-color: var(--btn); color: var(--btn-text); }
+  .ft-top:hover svg { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) { .ft-set .pause { display: none !important; } }      /* the computer has asked already: this switch would change nothing */
+/* no room for the words of the two switches: the signs speak, the words stay for a screen reader (the name of the theme switch is its label) */
+@media (max-width: 1000px) {
+  .ft-set :is(.theme, .pause) { width: 44px; padding: 0; } .ft-set :is(.theme, .pause)::before { inset: 4px; }
+  .ft-set em { display: none; }
+  .ft-set .pause span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ft-set { gap: 4px; }
+}
+@media (max-width: 1000px) { .ft-bar { grid-template: "name set" auto "copy copy" auto "links links" auto / minmax(0, 1fr) auto; } .ft-name { width: 100%; } }
+/* the name in one line as wide as the page; on the home page the lowest row leaves its right end to the button of the assistant, 112 px at most */
+@media (max-width: 600px) {
+  .foot { padding-block: 16px 12px; } .ft-bar { grid-template: "name" auto "copy" auto "links" auto "set" auto / minmax(0, 1fr); row-gap: 0; }
+  .ft-copy { margin-top: 4px; } .ft-links ul { column-gap: 22px; } .ft-set { justify-content: flex-start; } .ft-top { margin-left: auto; } .foot[data-ask="yes"] .ft-set { padding-right: calc(134px - var(--gutter)); }
+}

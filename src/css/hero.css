@@ -1,0 +1,193 @@
+/* hero.css - the first screen: his photo (night in the dark theme, day in the light one), the text, the agents.
+   The photo melts into the page by masks, so there is no page colour in it and both themes work the same way. */
+
+.hero { position: relative; isolation: isolate; overflow: hidden; margin-top: calc(-1 * var(--head-h));
+  min-height: clamp(620px, 100svh, max(720px, min(64vw, 1240px))); display: grid; align-items: center; padding: calc(var(--head-h) + 32px) max(var(--gutter), calc((100% - var(--shell)) / 2)) 128px; }
+.hero-copy { position: relative; z-index: 2; pointer-events: none; }      /* it lies over him too, he feels the mouse through it */
+.hero-copy > * { width: fit-content; pointer-events: auto; }
+.hero h1 { max-width: 11em; font-size: clamp(42px, 5.9vw, 92px); line-height: 1.06; letter-spacing: var(--ls-h1); }
+html[lang="cs"] .hero h1 { font-size: clamp(38px, 4.7vw, 74px); }
+.hero h1 .g { white-space: nowrap; color: var(--grey-h); }
+/* the photo goes on under the words now: behind the end of the headline lies a breath of the page, a wide gaussian spot without any edge, so that the grey line keeps 3 : 1 on the bright clouds and on the dark arches */
+@media (min-width: 900.1px) {
+  .hero h1 { position: relative; }
+  .hero h1::before { content: ""; position: absolute; z-index: -1; inset: -45% -62% -75% 18%; background: var(--bg); pointer-events: none; --m: radial-gradient(closest-side, rgb(0 0 0 / .4), rgb(0 0 0 / .37) 20%, rgb(0 0 0 / .28) 40%, rgb(0 0 0 / .16) 60%, rgb(0 0 0 / .06) 80%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
+}
+.hero h1 .w { display: inline-block; white-space: nowrap; }
+.hero h1 i { display: inline-block; font-style: normal; }
+.hero-lead { max-width: min(26em, 34vw); margin-top: 30px; font-size: var(--lead); line-height: 1.6; color: var(--body); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+/* ---------- the photo ----------
+   A phone shows the upright frame. From 601 px on it is one wide picture of 1920 x 1080, never larger than its own pixels up to a window of 1920 px, there nearly the whole of it is seen (his wish of 26.12.2026):
+   --pw its width, --from its left edge in the box --view (a window over 2560 px: photo and shade stay in it at the right), --at the place in the window where his middle (--him, a part of the picture) stands.
+   .fade lies over it: the page with one mask (shade.css). On the left the photo leaves under the words over nearly half of the window, on the right it begins to go behind the tower and is gone where the picture ends */
+.hero-photo { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
+.shot { display: none; position: absolute; isolation: isolate; transform-origin: 0 0; right: var(--in); width: var(--pw); aspect-ratio: var(--ar); }
+.shot .base { position: relative; width: 100%; height: 100%; object-fit: cover; background: var(--tiny) center / 100% 100%; }
+.shot[data-set="s"] { --pw: min(57%, 1344px); --in: 0px; top: 0; margin-top: calc(var(--head-h) + 14px - .13 * min(57vw, 1344px) * 4 / 3); }
+.fade { position: absolute; inset: 0 0 0 auto; width: 100%; pointer-events: none; --l: 45%; --l-soft: 8%; --r: 87%; --r-soft: 3.4%; }
+.hero .fade { z-index: 1; --t: 12%; --t-soft: 2.3%; --b: 93.2%; --b-soft: 1.3%; }      /* the lower edge begins under his hands and shoes: with its middle at 88.6 % they stood in the haze (26.12.2026) */
+html[data-theme="light"] .hero .fade { --l: 44.5%; }
+@media (min-width: 601px) {
+  .hero-photo { container-type: size; --k: 1.12; --him: .637; --at: .655; --view: min(100cqw, max(2560px, 177.78cqh)); --pw: max(var(--view), min(var(--k) * 100cqw, 1920px), 177.78cqh); --ph: calc(var(--pw) * 9 / 16);
+    --from: max(var(--at) * var(--view) - var(--him) * var(--pw), var(--view) - var(--pw)); }
+  html[data-theme="light"] .hero-photo { --him: .583; --at: .6; }
+  .shot:is([data-set="n"], [data-set="d"], [data-set="dn"]) { right: auto; left: calc(100cqw - var(--view) + var(--from)); }
+  .shot[data-set="n"] { top: max(var(--head-h) + 14px - .17 * var(--ph), 100cqh - var(--ph)); }      /* the tip of the tower right under the header, the foot of the photo never above the foot of the section */
+  .shot:is([data-set="d"], [data-set="dn"]) { bottom: 0; }
+  .hero .fade { width: var(--view); --r: calc(min(105%, var(--from) + var(--pw)) - 5.2 * var(--r-soft)); }
+  /* the fine grain of his file, which the compression has taken out of the dark places */
+  .hero-photo::before { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--grain-tile) 0 0 / var(--tile); }
+}
+html[data-theme="light"] .hero h1 .g { color: #434a53; }
+@media (min-width: 900.1px) and (max-width: 1439.9px) { html[lang="cs"][data-theme="light"] .hero h1 .g { color: #3a4149; } }      /* the end of the Czech line stands on the dark arches there: 2.93 : 1 before, 3 needed */
+html[data-theme="light"] .hero-bottom { color: #1f252b; }
+html[data-theme="light"] .hero-copy .hero-lead { text-shadow: 0 0 18px var(--bg), 0 0 6px rgb(238 240 242 / .7); }
+/* the same breath of the page behind the ends of the lines in the light theme: on a laptop a dark lamp post of the square stands right there, "day." had 3.3 : 1 at 1280 px, 4.5 are needed. Wide and soft on every side, a smaller one was seen as a patch on the arch. From 1440 to 1920 px the lines end before the post, in a wider window one cell of them had 4.4 again */
+@media (min-width: 900.1px) and (max-width: 1439.9px), (min-width: 1920.1px) {
+  html[data-theme="light"] .hero-lead { position: relative; }
+  html[data-theme="light"] .hero-lead::before { content: ""; position: absolute; z-index: -1; inset: -120% -30% -100% 34%; background: var(--bg); pointer-events: none; --m: radial-gradient(closest-side, rgb(0 0 0 / .5), rgb(0 0 0 / .488) 9%, rgb(0 0 0 / .452) 18%, rgb(0 0 0 / .399) 27%, rgb(0 0 0 / .334) 36%, rgb(0 0 0 / .265) 45%, rgb(0 0 0 / .197) 55%, rgb(0 0 0 / .137) 64%, rgb(0 0 0 / .087) 73%, rgb(0 0 0 / .048) 82%, rgb(0 0 0 / .02) 91%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
+}
+/* at 1024 px, a tablet on its side, the Czech clock ends on his sleeve: up to 1060 px it stands under the first line, as in the narrower windows (the rule for all of them stands with .hero-bottom) */
+@media (min-width: 1023.02px) and (max-width: 1060px) {
+  html[lang="cs"] .hero-bottom { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; }
+  html[lang="cs"] .hero-bottom .local { grid-row: 2; }
+  html[lang="cs"] .hero-bottom .pause { grid-row: 1 / 3; grid-column: 2; }
+}
+.him-spot { position: absolute; }
+html:not([data-theme="light"]) .shot[data-set="n"], html[data-theme="light"] .shot[data-set="d"] { display: block; }
+
+/* the same place without him covers him until he gathers out of the grains (hero.js takes it away: .him). It lies over the photo, the shade and the grains over it. Without motion or data to spare it is never shown; should the script be lost, it leaves by itself */
+.patch { display: none; position: absolute; z-index: 1; left: var(--l); top: var(--t); width: var(--w); height: var(--h); max-width: none; transition: opacity .6s cubic-bezier(.45, 0, .55, 1); }
+.js.has-motion:not(.motion-off, .no-dust) .hero:not(.him) .patch { display: block; animation: patch-late .6s 7s forwards; will-change: opacity; }
+.hero.him-late .patch { opacity: 0; }
+@keyframes patch-late { to { opacity: 0; } }
+.dust { position: absolute; z-index: 1; pointer-events: none; }
+
+/* the names are out: the photo steps back into the page colour, he does not. His outline is cut out of the shade (hero.js knows where he stands) */
+.hero { --back: .58; }
+html[data-theme="light"] .hero { --back: .64; }
+.veil { position: absolute; z-index: 1; inset: 0; background: var(--bg); opacity: 0; transition: opacity .36s var(--ease); --him: linear-gradient(transparent, transparent); --him-at: 0 0; --him-size: 100% 100%;
+  -webkit-mask: var(--him) var(--him-at) / var(--him-size) no-repeat, linear-gradient(#000, #000); -webkit-mask-composite: xor; mask: var(--him) var(--him-at) / var(--him-size) no-repeat, linear-gradient(#000, #000); mask-composite: exclude; }
+.is-open .veil { opacity: var(--back); }
+
+/* ---------- the opening ----------
+   One movement of 1.2 s for the whole first screen (html.intro is set before the first picture and leaves at the end; .intro-again: seen in this visit, half as long). --u is one second of it.
+   The photo settles from 1.06, the letters come up out of a mask and close ranks, the text, the buttons and the line below follow, the header is last. Only transform and opacity move */
+.intro { --u: 1s; }
+.intro-again { --u: .5s; }
+.intro:not(.motion-off) .shot { animation: open-photo calc(1.25 * var(--u)) var(--ease) backwards paused; }
+.intro:not(.motion-off) .hero.go .shot { animation-play-state: running; }
+.intro:not(.motion-off) .hero h1 .w { clip-path: inset(-.08em -3em -.2em -.2em); }
+.intro:not(.motion-off) .hero h1 i { animation: open-letter calc(.8 * var(--u)) var(--ease) calc((.02 + var(--i) * .011) * var(--u)) backwards; }
+.intro:not(.motion-off) .hero h1 .g i { animation-delay: calc((.12 + var(--i) * .011) * var(--u)); }
+.intro:not(.motion-off) .hero-lead { animation: open-text calc(.7 * var(--u)) var(--ease) calc(.24 * var(--u)) backwards; }
+.intro:not(.motion-off) .hero-actions > * { animation: open-up calc(.7 * var(--u)) var(--ease) calc(.34 * var(--u)) backwards; }
+.intro:not(.motion-off) .hero-actions > * + * { animation-delay: calc(.41 * var(--u)); }
+.intro:not(.motion-off) .hero :is(.meet, .hero-bottom) { animation: open-up calc(.7 * var(--u)) var(--ease) calc(.46 * var(--u)) backwards; }
+.intro:not(.motion-off) .site-header { animation: open-down calc(.65 * var(--u)) var(--ease) calc(.55 * var(--u)) backwards; }
+@keyframes open-photo { from { transform: translate(-3%, -3%) scale(1.06); } }
+@keyframes open-letter { from { transform: translate(calc(var(--i) * .034em), 128%); } }
+@keyframes open-text { from { opacity: .12; transform: translateY(16px); } }
+@keyframes open-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes open-down { from { opacity: 0; transform: translateY(-14px); } }
+
+/* ---------- the line under it ---------- */
+.hero-bottom { position: absolute; z-index: 2; left: max(var(--gutter), calc((100% - var(--shell)) / 2)); right: max(var(--gutter), calc((100% - var(--shell)) / 2)); bottom: 22px; display: flex; align-items: center; gap: 4px 28px; font-size: 16px; line-height: 1.5; color: var(--body); }
+.status { color: var(--text); }
+.local:empty { display: none; }
+.pause { min-height: 44px; margin-left: auto; white-space: nowrap; transition: color .18s; }
+.pause:hover { color: var(--text); }
+/* a narrow window: beside the first line the Czech clock would run over his sleeve and the lit grass, so it stands under it, as on a phone */
+@media (min-width: 900.1px) and (max-width: 1023px) {
+  .hero-bottom { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; }
+  .hero-bottom .local { grid-row: 2; }
+  .hero-bottom .pause { grid-row: 1 / 3; grid-column: 2; }
+}
+html:not(.js) :is(.pause, .meet) { display: none; }
+
+/* ---------- the agents ----------
+   hero.js puts each name where a grain lands (li.left: the name stands left of him) and makes it a button. Without JS they are a plain list */
+.agents-h { color: var(--muted); font-size: 16px; }
+.agents b { font-size: 18px; font-weight: 500; line-height: 1.4; }
+.agents span { font-size: 16px; line-height: 1.5; color: var(--body); }
+html:not(.js) .agents { position: relative; z-index: 2; margin-top: 64px; }
+html:not(.js) .agents li { margin-top: 14px; }
+html:not(.js) .agents b { display: block; }
+
+.js .agents { position: absolute; z-index: 2; inset: 0; pointer-events: none; visibility: hidden; transition: visibility 0s .4s; }
+.js .is-open .agents { visibility: visible; transition: none; }
+.js :is(.agents-h, .agents span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.js .agents li { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .2s; }
+.js .is-open .agents li { opacity: 1; pointer-events: auto; transition: opacity .3s var(--d, 0s); }
+.who { position: relative; display: block; min-height: 44px; padding: 0 10px 0 21px; color: var(--text); white-space: nowrap; text-shadow: 0 0 6px var(--bg); transition: opacity .3s; }
+.who::before { content: ""; position: absolute; left: 9px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: currentColor; }
+.left .who { padding: 0 21px 0 10px; }
+.left .who::before { left: auto; right: 9px; }
+.one li:not(.on) .who { opacity: .7; }
+html[data-theme="light"] .one li:not(.on) .who { opacity: .74; }
+.meet-cap { font-size: 16px; line-height: 1.45; color: var(--text); opacity: 0; transition: opacity .2s var(--ease); }
+.is-open .meet-cap { opacity: 1; }
+.is-open.job-near .meet-cap { opacity: 0; }
+
+@media (min-width: 900.1px) {
+  .meet { position: absolute; z-index: 3; left: var(--meet-x, 76%); bottom: 80px; width: min(270px, var(--meet-w, 23vw)); }
+  .meet-btn, .meet-btn:hover { background: var(--bg); }
+  .meet-cap { margin-bottom: 14px; }
+  /* the job line under its name and under the frame of the pointer, it comes when the grains of the sign are nearly there */
+  .js .agents li span { top: 52px; width: 240px; height: auto; overflow: visible; clip-path: none; white-space: normal; line-height: 1.4; color: var(--text); text-shadow: 0 0 8px var(--bg), 0 0 3px var(--bg); opacity: 0; pointer-events: none; transition: opacity .18s; }
+  .js .is-open.job-near .agents li.on span { opacity: 1; transition: opacity .4s .35s; }
+}
+
+/* ---------- up to 900 px: the text, then the photo, the job line lies on its melted foot, then the button ---------- */
+@media (max-width: 900px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: calc(var(--head-h) + 40px) var(--gutter) 0; }
+  .hero h1 { font-size: clamp(38px, 10.8vw, 76px); }
+  html[lang="cs"] .hero h1 { font-size: clamp(34px, 9.6vw, 72px); }
+  .hero-lead { max-width: 31em; margin-top: 20px; }
+  .hero-actions { margin-top: 26px; }
+  .hero-copy { order: -1; }
+  .hero-photo { position: relative; inset: auto; margin: 8px calc(-1 * var(--gutter)) 0; aspect-ratio: 768 / 640; }
+  .hero:not(:has(.hero-bottom)) .hero-photo { visibility: hidden; }      /* the photo comes first in the file and stands under the text: on a slow line it was shown at the top and then jumped down when the text came */
+  .hero .fade { inset: -1px 0; width: auto; --l: 7.3%; --l-soft: 1.4%; --r: 92.7%; --r-soft: 1.4%; --b: 85.8%; --b-soft: 2.6%; }      /* a phone with 1.5 or 2.6 pixels to one: without the pixel more half a row of the photo stands bare over its edge, a thin line */
+  html[data-theme="light"] .hero .fade { --l: 7.3%; --b: 93.2%; --b-soft: 1.3%; }
+  html[data-theme="light"] .hero-copy .hero-lead { text-shadow: none; }
+  .shot[data-set="s"] { --pw: 100%; margin-top: 0; top: -10%; }
+  .shot { transition: transform .5s var(--ease); }
+  .is-open .shot { transform: var(--open, none); }
+  .fade { transform-origin: 50% 100%; transition: transform .5s var(--ease); }
+  .is-open .fade { transform: scaleY(1.07); }      /* the sign over the highest name stands clear of the soft upper edge */
+  .hero-photo::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 132px; background: linear-gradient(transparent, var(--bg) 62%); opacity: 0; transition: opacity .36s var(--ease); }
+  .is-open .hero-photo::after { opacity: .9; }
+  .meet { position: relative; z-index: 3; margin-top: 10px; }
+  .meet-cap { position: absolute; left: 0; right: 0; bottom: calc(100% + 12px); min-height: 2.9em; display: grid; align-content: end; }
+  .hero-bottom { position: static; flex-wrap: wrap; padding: 22px 0 18px; }
+}
+/* a tablet: he is as large and stands as in the upright frame, the photo goes on at both sides of him */
+@media (min-width: 601px) and (max-width: 900px) {
+  .hero .fade { --b: 93.2%; --b-soft: 1.3%; }      /* the wide photo stands here too: his shoes reach down to 93 % of it */
+  .hero-photo { --pw: min(220cqw, 1920px); --him: .6135; --at: .387; }
+  html[data-theme="light"] .hero-photo { --pw: min(173cqw, 1920px); --him: .6008; --at: .3635; }
+  .shot[data-set="n"] { top: -11.3cqw; }
+}
+@media (max-width: 600px) {
+  .hero { padding-top: calc(var(--head-h) + 22px); }
+  .hero-lead { font-size: 17px; line-height: 1.5; margin-top: 16px; }
+  .hero-actions { gap: 10px; margin-top: 22px; }
+  .hero-photo { margin-top: 6px; aspect-ratio: auto; }
+  .patch { left: var(--tl); top: var(--tt); width: var(--tw); height: var(--th); }
+  .agents b { font-size: 16px; }
+  .who { padding: 0 4px 0 21px; }
+  .left .who { padding: 0 21px 0 4px; }
+  .shot:is([data-set="n"], [data-set="s"], [data-set="d"], [data-set="dn"]) { --pw: 100%; --in: 0px; position: relative; top: 0; margin-top: 0; aspect-ratio: var(--ar-tall); }
+  .hero .fade::before, .hero .fade::after { --round: transparent 100%, rgb(0 0 0 / .05) 105%, rgb(0 0 0 / .22) 112%, rgb(0 0 0 / .5) 120%, rgb(0 0 0 / .8) 129%, #000 139%;      /* nothing of it at the sides of its box: the arc ends there */
+    --all: radial-gradient(100% 100% at 0 100%, var(--round)), radial-gradient(100% 100% at 100% 100%, var(--round)), var(--lo-y), var(--noise), var(--up-y); -webkit-mask-image: var(--all); mask-image: var(--all);
+    -webkit-mask-position: 100% 0, 0 0, 0 0, var(--move), 0 0; mask-position: 100% 0, 0 0, 0 0, var(--move), 0 0; -webkit-mask-size: 50% 60%, 50% 60%, auto, var(--tile) var(--tile), auto; mask-size: 50% 60%, 50% 60%, auto, var(--tile) var(--tile), auto;
+    -webkit-mask-repeat: no-repeat, no-repeat, repeat, repeat, repeat; mask-repeat: no-repeat, no-repeat, repeat, repeat, repeat; -webkit-mask-composite: source-over, source-over, source-over, source-in; mask-composite: add, add, add, intersect; }
+  .shot .base { background-image: var(--tiny-tall); }
+  .hero-bottom { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
+  .hero-bottom .local { grid-row: 2; }
+  .hero-bottom .pause { grid-row: 1 / 3; grid-column: 2; }
+}
+@media (max-width: 380px) { .js .agents b { font-size: 15px; } }

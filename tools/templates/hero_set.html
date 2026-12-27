@@ -1,0 +1,3 @@
+{# the wide photo of the first screen: its files and how wide it lies in the window (--pw in hero.css). The picture (home_hero.html) and the early fetch (home.html) have to say the same, else it is fetched twice #}
+{% macro wide_set(p) %}{% for w in p.widths %}{{ media('assets/hero/' ~ p.city ~ '-' ~ w ~ '.webp') }} {{ w }}w{{ ", " if not loop.last }}{% endfor %}{% endmacro %}
+{% set wide_sizes = {"n": "(max-width: 900px) min(220vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)", "d": "(max-width: 900px) min(173vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)"} %}

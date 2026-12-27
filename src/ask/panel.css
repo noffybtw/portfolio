@@ -1,0 +1,105 @@
+/* panel.css - the panel of the assistant and the line it folds into (panel.js). Near-black glass in both themes, the same calm by day and by night: the visitor speaks in white, the assistant in grey */
+.ask-map[hidden], .ask[hidden], .ask-line[hidden] { display: none; }
+.ask-map { position: fixed; z-index: 41; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ask, .ask-line { --bg: #060709; --raise: #0f1216; --line: #23282e; --line-2: #5f6873; --text: #eceff2; --body: #b3b9c2; --muted: #969da7; --bubble: #1c2127; --btn: #eceff2; --btn-text: #0e1114; --btn-hover: #fff; --aside: 0px; color: var(--text); color-scheme: dark; }
+.ask { position: fixed; z-index: 50; right: 16px; bottom: 16px; width: 392px; height: min(640px, 100vh - var(--head-h) - 32px); font-size: 16px; line-height: 1.5; outline: none; border-radius: 24px; background: rgba(10, 12, 15, .94); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px #2a2f36, 0 18px 60px rgba(0, 0, 0, .34); transform: translateX(var(--aside)); transition: transform .6s var(--ease); }
+.menu-open .ask { visibility: hidden; }
+.ask-in { display: flex; flex-direction: column; height: 100%; opacity: 0; transition: opacity .12s; }
+.ask.on .ask-in { opacity: 1; transition: opacity .2s .04s; }
+.ask-head { flex: none; display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 12px 10px 12px 18px; border-bottom: 1px solid var(--line); }
+.ask-head > div { flex: 1; min-width: 0; }
+.ask-face { flex: none; width: 48px; height: 48px; }
+.ask-name { font-size: 16px; line-height: 1.35; font-weight: 500; font-stretch: var(--wide); letter-spacing: -.01em; }
+.ask-true { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.ask-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--body); transition: color .15s, background .15s; }
+.ask-x:hover { color: var(--text); background: #1c2127; }
+.ask-log { flex: 1; min-height: 0; padding: 20px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3a4048 transparent; -webkit-mask-image: linear-gradient(transparent, #000 16px); mask-image: linear-gradient(transparent, #000 16px); }
+
+.ask-title { font-size: 30px; line-height: 1.12; font-weight: 500; font-stretch: var(--wide); letter-spacing: -.03em; text-wrap: balance; }
+.ask-hello { margin-top: 12px; color: var(--body); text-wrap: pretty; }
+.ask-next { margin-top: 20px; border-top: 1px solid var(--line); }
+.ask-next li { border-bottom: 1px solid var(--line); }
+.ask-next button { display: block; width: 100%; min-height: 50px; padding: 12px 0; color: var(--text); font-size: 16px; line-height: 1.45; text-align: left; transition: transform .35s var(--ease), color .15s; }
+@media (hover: hover) { .ask-next button:hover { color: #fff; transform: translateX(8px); } }
+.ask-next .ask-put { font-weight: 600; }
+.ask :is(.ask-next button, .ask-x, .ask-form button, .link):focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.ask-did .link:focus-visible { outline-offset: 2px; }
+
+.ask-ex { display: flex; flex-direction: column; }
+.ask-ex + .ask-ex { padding-top: 26px; }
+.ask-ex:last-child { min-height: 100%; }
+.ask-q, .ask-a { max-width: 88%; padding: 11px 17px; border-radius: 22px; overflow-wrap: break-word; text-wrap: pretty; }
+.ask-q { align-self: flex-end; margin-bottom: 14px; border-bottom-right-radius: 7px; background: var(--btn); color: var(--btn-text); }
+.ask-a { align-self: flex-start; max-width: 94%; border-bottom-left-radius: 7px; background: var(--bubble); color: var(--text); transform-origin: 0 100%; transition: transform .45s var(--ease), opacity .2s; }
+.ask-a + .ask-a { margin-top: 6px; border-top-left-radius: 7px; }
+.ask-a:not(.on) { visibility: hidden; opacity: 0; transform: scale(.86); }
+.ask-a .w { opacity: .3; transition: opacity .28s linear; }
+.ask-a .w.on { opacity: 1; }
+.ask-did { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.ask-did span { white-space: nowrap; }
+.ask-did .link { min-height: 0; color: var(--body); font-size: inherit; line-height: inherit; text-align: left; }
+.ask-did .link:hover { color: var(--text); }
+.ask-ex .ask-next { margin-top: 16px; }
+.ask-ex :is(.ask-did, .ask-next) { transition: opacity .3s; }
+.ask-ex:not(.done) :is(.ask-did, .ask-next) { visibility: hidden; opacity: 0; }
+.ask-wait { display: flex; gap: 7px; padding: 19px 18px; }
+.ask-wait i { width: 6px; height: 6px; border-radius: 50%; background: var(--body); }
+.has-motion:not(.motion-off) .ask-wait i { animation: ask-wait 1.4s ease-in-out infinite; }
+.ask-wait i:nth-child(2) { animation-delay: .18s !important; } .ask-wait i:nth-child(3) { animation-delay: .36s !important; }
+@keyframes ask-wait { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+
+.ask-form { flex: none; display: flex; align-items: center; margin: 0 14px 14px; padding: 4px; border-radius: 28px; background: #14181d; box-shadow: inset 0 0 0 1px #5f6873; transition: box-shadow .15s; }
+.ask-form:is(:hover, :focus-within) { box-shadow: inset 0 0 0 1px var(--body); }
+.ask-form:focus-within { box-shadow: inset 0 0 0 1.5px var(--text); }
+.ask-form input { flex: 1; min-width: 0; height: 46px; padding: 0 10px 0 16px; border: 0; background: none; color: var(--text); font: inherit; appearance: none; outline: none; }
+.ask-form input::placeholder { color: var(--muted); opacity: 1; }
+.ask-form button { flex: none; min-width: 64px; height: 46px; padding: 0 18px; border-radius: 999px; background: var(--btn); color: var(--btn-text); font-size: 16px; font-weight: 500; white-space: nowrap; transition: background .15s; }
+.ask-form button:hover { background: var(--btn-hover); }
+
+/* the line at the bottom edge: it says the answer while the page shows the place, then it rests in one row. It grows upwards; its plate (i) is drawn apart, so that the height can change softly */
+.ask-line { position: fixed; z-index: 51; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 392px; display: flex; align-items: flex-end; transform: translateX(var(--aside)); transition: transform .5s var(--ease), opacity .2s, visibility .2s; }
+.ask-line:not(.on) { visibility: hidden; opacity: 0; transform: translate(var(--aside), 12px); }
+.menu-open .ask-line { visibility: hidden; }
+.ask-line > i { position: absolute; inset: auto 0 0; height: 100%; border-radius: 24px; background: #0b0d10; box-shadow: inset 0 0 0 1px #3a4048; }
+.ask-tab { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; min-height: 48px; padding-right: 18px; border-radius: 24px; color: var(--text); text-align: left; }
+.ask-tab canvas { flex: none; width: 48px; height: 48px; }
+.ask-says { flex: 1; min-width: 0; padding: 13px 0 13px 2px; font-size: 15px; line-height: 22px; overflow-wrap: break-word; text-wrap: pretty; }
+.ask-says .w { opacity: .3; transition: opacity .28s linear; } .ask-says .w.on { opacity: 1; }
+.ask-tab svg { flex: none; margin: 16px 0; color: var(--body); transition: transform .35s var(--ease), color .15s; }
+.ask-line .ask-x { position: relative; width: 48px; height: 48px; margin-left: -8px; }
+.ask-line:not(.is-rest) :is(.ask-x, .ask-tab svg) { display: none; }
+.is-rest .ask-tab { padding-right: 12px; }
+@media (hover: hover) { .ask-tab:hover svg { color: #fff; transform: translateY(-3px); } .ask-line .ask-x:hover { background: none; } }
+.ask-line :focus-visible { outline: 2px solid var(--text); outline-offset: -4px; border-radius: 24px; }
+
+/* the short line that speaks first, beside the button: the lightest thing on the dark page, by day the darkest */
+.ask-tip { position: absolute; right: calc(var(--ask-x) + var(--x, 0px)); bottom: calc(16px + var(--y, 0px) + env(safe-area-inset-bottom)); display: flex; align-items: center; height: 36px; border-radius: 999px; background: var(--btn); color: var(--btn-text); font-size: 14px; line-height: 1; font-weight: 500; white-space: nowrap; pointer-events: auto; transition: transform .5s var(--ease), opacity .2s; }
+.ask-tip[hidden] { display: none; }
+.ask-tip:not(.on) { transform: translateX(14px); opacity: 0; }
+.ask-tip button { position: relative; height: 44px; padding: 0 0 0 16px; }
+.ask-tip .ask-tip-x { display: grid; place-items: center; width: 44px; padding: 0; }
+.ask-tip-x svg { width: 13px; height: 13px; }
+.ask-tip :focus-visible { outline: 2px solid var(--btn-text); outline-offset: -7px; border-radius: 999px; }
+.ask-tip button:hover { opacity: .75; }
+
+/* phone and tablet: a sheet from below, the page stays in sight above it and gets the same height at its end */
+@media (max-width: 1000px) {
+  .ask { left: 0; right: 0; bottom: 0; width: auto; max-width: 640px; height: auto; margin: 0 auto; border-radius: 22px 22px 0 0; background: #0b0d10; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -1px 0 #3a4048, 0 60vh 0 #0b0d10, 0 -14px 44px rgba(0, 0, 0, .3); transition: none; }
+  .ask.is-away, .ask-line.is-away { visibility: hidden; }
+  .ask-line { left: 14px; right: 14px; width: auto; max-width: 612px; margin: 0 auto; }
+  .ask-head { touch-action: none; min-height: 68px; padding-block: 8px; }
+  .ask-log { padding-block: 16px 12px; }
+  .ask-title { font-size: 26px; }
+  .ask-hello { margin-top: 8px; }
+  .ask-next { margin-top: 14px; }
+  .ask-next button { min-height: 48px; }
+  .ask-ex:last-child { min-height: 0; }
+  .ask-form { margin-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .ask-sheet body { padding-bottom: var(--ask-h); }
+  /* "How I work" stands still while it is read: its open rule ends above the line */
+  .ask-sheet #rules[data-rule] .stage .shell { padding-bottom: calc(var(--ask-h) + 18px); }
+}
+@media (max-width: 400px) { .ask-head { gap: 8px; padding-inline: 12px 4px; } .ask-face { width: 42px; height: 42px; } .ask-name { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .ask, .ask *, .ask-line, .ask-line * { transition: none !important; } }
+.motion-off :is(.ask, .ask *, .ask-line, .ask-line *) { transition: none !important; }
+@media print { .ask, .ask-line, .ask-map { display: none; } }

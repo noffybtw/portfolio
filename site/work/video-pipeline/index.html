@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
+<script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+<title>Video pipeline: From a script to a finished YouTube video - Yaroslav Kostyk</title>
+<meta name="description" content="Turns a script into a finished YouTube video with voice, pictures and music, for 15-20 minutes of my time.">
+<link rel="canonical" href="https://yaroslavkostyk.space/work/video-pipeline/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/work/video-pipeline/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/work/video-pipeline/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/work/video-pipeline/">
+<link rel="alternate" type="text/markdown" href="/work/video-pipeline.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Video pipeline: From a script to a finished YouTube video - Yaroslav Kostyk">
+<meta property="og:description" content="Turns a script into a finished YouTube video with voice, pictures and music, for 15-20 minutes of my time.">
+<meta property="og:url" content="https://yaroslavkostyk.space/work/video-pipeline/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/css/case.css?v=59968c3ad1">
+<script src="/js/case.js?v=7c7b8e4483" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yaroslav Kostyk","item":"https://yaroslavkostyk.space/"},{"@type":"ListItem","position":2,"name":"Video pipeline","item":"https://yaroslavkostyk.space/work/video-pipeline/"}]}</script>
+</head>
+<body data-page="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/photos/me-96.webp?v=111f8a0f" width="96" height="96" alt="" decoding="async">Yaroslav Kostyk</a>
+    <nav class="nav" aria-label="Main">
+<a href="/#work">Projects</a>
+<a href="/#rules">How I work</a>
+<a href="/#experience">Experience</a>
+<a href="/#contact">Contact</a>
+
+    </nav>
+    <div class="header-actions">
+      <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/video-pipeline/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
+      <a class="header-cta" href="/#contact">Write to me<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu" data-open="Open the menu" data-close="Close the menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+<a href="/#work">Projects</a>
+<a href="/#rules">How I work</a>
+<a href="/#experience">Experience</a>
+<a href="/#contact">Contact</a>
+
+    <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/video-pipeline/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+  </nav>
+</header>
+<div class="rline" aria-hidden="true"><i></i><b></b></div>
+<div class="ptr" aria-hidden="true" hidden><i class="ptr-glow"></i><i class="ptr-ring"><span>Open</span></i><i class="ptr-dot"></i></div>
+<aside class="read" aria-label="Language" data-alt="/cs/work/video-pipeline/" hidden>
+  <div><button type="button" data-for="en" lang="en" aria-label="English (EN)"><span>EN</span></button><i aria-hidden="true">/</i><a href="/cs/work/video-pipeline/" hreflang="cs" data-for="cs" lang="cs" aria-label="Česky (CZ)"><span>CZ</span></a></div>
+  <button class="read-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</aside>
+
+<main id="main">
+<article class="case">
+  <section class="shell c-top">
+    <a class="link c-back" href="/#video-pipeline">All projects</a>
+    <div class="c-hero">
+      <header class="c-copy">
+        <h1 class="h-m">Video pipeline</h1>
+        <p class="c-lead">Turns a script into a finished YouTube video with voice, pictures and music, for 15⁠-⁠20 minutes of my time.</p>
+      </header>
+      <div class="c-panel"><div class="ex-pics">
+<figure class="ex ex-pic is-phone" style="--w:540px"><div class="ex-shot" style="aspect-ratio:540/960"><video class="loop" data-src="/media/video-loop-540.mp4?v=9f99547c" poster="/media/video-loop-540.webp?v=b174936e" width="540" height="960" muted loop playsinline preload="none" aria-label="A few seconds of a video the pipeline made"></video>
+</div><figcaption>A few seconds of a video the pipeline made</figcaption></figure>
+</div>
+</div>
+      <dl class="c-facts">
+        <div><dt>What it is</dt><dd>From a script to a finished YouTube video</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>State</dt><dd>My own tool</dd></div>
+        <div><dt>Stack</dt><dd>Python, ComfyUI, Flux, LTX-Video, ffmpeg</dd></div>
+      </dl>
+    </div>
+  </section>
+
+
+  <section class="shell c-sec c-three" aria-label="The project in short">
+    <div><h2>Task</h2><p>One video by hand means planning scenes, recording a voice, finding a picture for every scene and cutting it all together.</p></div>
+    <div><h2>What I built</h2><p>An agent splits the script into scenes. A speech model reads the text and records when each sentence starts and ends. Image models on my own graphics card draw a picture for every scene. Then plain code puts the pictures under the voice at the right moments, adds music and saves the MP4. I read the script, watch the draft and ask for the scenes I want redone.</p></div>
+    <div><h2>Result</h2><p>25+ finished videos for 3 YouTube channels, each for 15⁠-⁠20 minutes of my time. The computer works longer than that, but it does not need me.</p></div>
+  </section>
+  <section class="shell c-sec">
+    <h2>How it works</h2>
+    <ol class="flow" data-n="5">
+      <li><h3>Script</h3><p>Split into scenes, one idea per scene</p><p class="fl-m">The model decides where a scene ends.</p></li>
+      <li><h3>Voice-over</h3><p>Read by a speech model, timing saved</p><p class="fl-m">The model decides how the text sounds.</p></li>
+      <li><h3>Pictures</h3><p>One for every scene: Flux and LTX-Video on my GPU</p><p class="fl-m">The model decides what the scene looks like.</p></li>
+      <li><h3>Assembly</h3><p>Pictures follow the voice, music goes under it</p></li>
+      <li><h3>My review</h3><p>I watch the draft and send weak scenes back</p></li>
+    </ol>
+  </section>
+  <section class="shell c-sec c-nums">
+    <h2>Numbers</h2>
+    <dl>
+      <div><dt>25+</dt><dd><span>finished videos</span></dd></div>
+      <div><dt>3</dt><dd><span>YouTube channels</span></dd></div>
+      <div><dt>15⁠-⁠20 min</dt><dd><span>of my time per video</span></dd></div>
+    </dl>
+  </section>
+  <section class="shell c-sec c-two">
+    <div class="c-why">
+      <h2>Decisions</h2>
+      <ul>
+        <li><h3>The voice sets the timing</h3><p>Pictures are placed by the real length of each sentence, so nothing has to be moved by hand afterwards.</p></li>
+        <li><h3>Pictures on my own graphics card</h3><p>Trying a scene again costs only time, so I can throw a weak picture away.</p></li>
+        <li><h3>Every scene can be redone alone</h3><p>One bad picture does not mean making the whole video again.</p></li>
+      </ul>
+    </div>
+
+    <div class="c-limits">
+      <h2>Limits</h2>
+      <ul>
+        <li>It is my own tool for my own channels, tied to my computer and its graphics card.</li>
+        <li>Image models still make mistakes, for example in hands or small text. That is why I look at every draft.</li>
+      </ul>
+    </div>
+
+  </section>
+  <section class="shell c-sec" aria-label="From the project">
+    <div class="c-pics" data-n="1"><figure style="--w:610px"><div class="c-img" style="aspect-ratio:610/381"><img src="/assets/vid-board-610.webp?v=9c993654" width="610" height="381" alt="Storyboard with six numbered night scenes, their start times and the voice-over track below" loading="lazy" decoding="async">
+</div><figcaption>Storyboard: a picture, a start time and the voice-over for every scene</figcaption></figure></div>
+  </section>
+
+
+
+  <nav class="shell c-sec c-next" aria-label="Next project">
+    <a class="c-n" href="/work/mcp-server-toolkit/"><span>Next project:</span> <b class="link">MCP Server Toolkit</b></a>
+    <a class="c-pv" href="/work/agent-eval-harness/"><span>Previous:</span> <b class="link">Agent Eval Harness</b></a>
+  </nav>
+  <template data-scene="video-pipeline"><style>.pc,.pc *,.pc *::before{box-sizing:border-box;margin:0;padding:0}
+.pc{position:absolute;left:0;top:0;width:1280px;height:800px;overflow:hidden;transform-origin:0 0;font:500 48px/1.2 "Mona Sans","Mona Fallback",sans-serif;font-stretch:100%;letter-spacing:-.02em;color:#fff;background:radial-gradient(1500px 1150px at 84% -8%,var(--l),var(--g) 56%,var(--d) 112%);text-align:left;-webkit-font-smoothing:antialiased}
+.pc::before{content:"";position:absolute;inset:0;background:url(/assets/list/grain.webp?v=9fbde125) 0 0/256px 256px}
+.pc :is(div,p,i,b,svg,img,ul){position:absolute;display:block;font-style:normal;max-width:none}
+.pc svg{overflow:visible;fill:none}
+.pc .f{position:static}
+.pc .t{font-size:78px;line-height:1.06;font-stretch:125%;font-weight:600;letter-spacing:-.022em}
+.pc .s{font-size:46px;line-height:1.22}
+.pc .n{font-size:190px;line-height:.9;font-stretch:125%;font-weight:600;letter-spacing:-.035em}
+.pc .dim{opacity:.72}
+.pc .pa{background:#fff;color:#10161b;border-radius:22px;box-shadow:0 50px 90px -20px rgb(0 0 0/.5),0 10px 26px rgb(0 0 0/.2)}
+.pc .ln{height:16px;border-radius:8px;background:#d5dbe0}
+.pc .ok{background:#1f9d55}.pc .no{background:#d8323a}
+.pc .di{border-radius:50%;display:grid;place-items:center}
+.pc .di svg{position:static;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pc .ph{border-radius:62px;overflow:hidden;background:#000;border:9px solid #0b0d10;box-shadow:0 0 0 2px rgb(255 255 255/.22),0 60px 100px -20px rgb(0 0 0/.6)}
+.pc .ph img{left:0;top:0;width:100%}
+.play .m{animation:pc-m 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+.play .x{animation:pc-x 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-m{0%,100%{opacity:1;transform:none}20%{opacity:var(--o,0);transform:var(--a,none);animation-timing-function:cubic-bezier(.23,1,.32,1)}}
+@keyframes pc-x{0%,100%{transform:none}20%{transform:scaleX(0)}}
+.pc .x{transform-origin:0 50%}
+.go{border-radius:50%;opacity:0;background:#43741f}
+.play .go{animation:pc-go 1.5s both cubic-bezier(.45,.05,.4,1)}
+@keyframes pc-go{0%{opacity:1;transform:translate(-1040px,0)}14%{transform:translate(-880px,0)}30%{transform:translate(-690px,190px)}72%{transform:translate(-90px,190px)}92%{opacity:1;transform:translate(74px,0)}100%{opacity:0;transform:translate(74px,0)}}
+.play .hand{animation:pc-hand 1.8s both cubic-bezier(.45,.05,.2,1)}.play .h2{animation-name:pc-hand2}
+@keyframes pc-hand{0%{transform:none}100%{transform:rotate(30deg)}}
+@keyframes pc-hand2{0%{transform:none}100%{transform:rotate(360deg)}}
+.play .bar{animation:pc-bar 1.6s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-bar{0%,100%{transform:none}28%{transform:rotate(24deg)}}
+.play .pen{animation:pc-pen 1.7s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-pen{0%,100%{transform:none}20%{transform:translateX(-300px)}}
+.play .glide{animation:pc-glide 9s .2s infinite alternate cubic-bezier(.45,0,.55,1)}
+@keyframes pc-glide{to{transform:translateY(-990px)}}
+</style><div class="pc" style="--l:#1f93a6;--g:#0b5a6b;--d:#032c38">
+  <div class="m" style="left:-40px;top:60px;width:900px;height:562px;--a:translateX(-70px);--o:1"><div style="inset:0;border-radius:26px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 50px 90px -20px rgb(0 0 0/.6)"><img src="/assets/list/m-vid-board.webp?v=2f690311" style="left:0;top:0;width:900px" alt=""></div></div>
+  <div class="m" style="left:420px;top:180px;width:960px;height:600px;--a:translateX(110px);--dl:.1s;--o:1"><div style="inset:0;border-radius:26px;overflow:hidden;transform:rotate(2deg);box-shadow:0 50px 90px -20px rgb(0 0 0/.7)"><img src="/assets/list/m-vid-player.webp?v=912caec9" style="left:0;top:0;width:960px" alt=""></div></div>
+</div>
+</template>
+</article>
+</main>
+
+<footer class="site-footer foot" data-ask="no">
+  <div class="ft-bar">
+    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">Yaroslav</span> <span class="ft-b">Kostyk</span></p></div>
+    <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Czech Republic</span></p>
+    <nav class="ft-links mv-up" aria-label="Pages and addresses">
+      <ul class="ft-main">
+        <li><a href="/projects/">AI agents and automation</a></li>
+        <li><a href="/how-i-work/">How I work</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <ul class="ft-more">
+        <li><a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </nav>
+    <div class="ft-set" role="group" aria-label="Settings">
+      <span class="ft-lang"><b aria-current="true">EN</b><a href="/cs/work/video-pipeline/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><em>Light</em></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg><em>Dark</em></span></button>
+      <button class="pause" type="button" aria-pressed="false" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ft-stop" d="M9 6.5v11M15 6.5v11"/><path class="ft-go" d="M8.5 6.2v11.6l9-5.8z"/></svg><span>Pause motion</span></button>
+      <a class="ft-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</footer></body>
+</html>

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% import "panels.html" as P with context %}
+{% import "proof.html" as V with context %}
+{% import "list_pics.html" as Q with context %}
+{% import "pic.html" as pic with context %}
+{% block main %}
+{% set name, d = t(p.name), p.panel %}
+{% set size = "h-s" if name | length <= 13 else ("h-m" if name | length <= 21 else "h-l") %}
+{# phones and the recording stand on the first screen (panels.html), the other pictures follow below #}
+{% set phones = p.media | selectattr("w", "lt", 700) | selectattr("h", "gt", 700) | list %}
+{% set pics = p.media | reject("in", phones) | list %}
+{% set pics = pics[1:] if d.type == "media" else pics %}
+{# a project of the list opens with its large picture (list_pics.html); its real output, table or screen stands under the first screen, unless the picture is that screen already #}
+{% set own = p.slug not in S.work["items"] | map(attribute="slug") %}
+{% set shown = own and d.type == "media" and p.media[0].src.startswith("assets/list/") %}
+{# a wide recording takes the whole width under the text #}
+{% set wide = not own and (d.type == "subtitle" or (d.type == "media" and p.media[0].w > p.media[0].h)) %}
+<article class="case">
+  <section class="shell c-top">
+    <a class="link c-back" href="{{ home }}{{ '#' + p.slug if p.slug in S.work["items"] | map(attribute="slug") else '?list=' + p.slug }}">{{ ui.c_back }}</a>
+    <div class="c-hero{{ ' is-wide' if wide else (' is-own' if own else '') }}">
+      <header class="c-copy">
+        <h1 class="{{ size }}">{{ name }}</h1>
+        <p class="c-lead">{{ t(p.one) }}</p>
+        {% if p.links %}
+        <div class="c-links">
+          {% for l in p.links[:2] %}
+          <a class="btn {{ 'btn-light' if loop.first else 'btn-line' }}" href="{{ l.url }}" target="_blank" rel="noopener">{{ t(l.l) }}<span class="vh"> ({{ ui.new_tab }})</span></a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </header>
+      {% if own %}
+      <figure class="c-pic"><div style="background:{{ Q.grounds[p.slug][1] }}">{{ pic.still(p.slug, "(min-width: 1001px) 56vw, 94vw", t(p.media[0].alt) if shown else t(S.list.alts[p.slug]), false) }}</div>{% if shown %}<figcaption>{{ t(p.media[0].cap) }}</figcaption>{% endif %}</figure>
+      {% else %}
+      <div class="c-panel">{{ P.panel(p) }}</div>
+      {% endif %}
+      <dl class="c-facts">
+        <div><dt>{{ ui.c_kind }}</dt><dd>{{ t(p.kind) }}</dd></div>
+        <div><dt>{{ ui.c_year }}</dt><dd>{{ p.year }}</dd></div>
+        <div><dt>{{ ui.c_state }}</dt><dd>{{ t(S.states[p.state]) }}</dd></div>
+        <div><dt>{{ ui.c_stack }}</dt><dd>{{ p.stack | join(", ") }}</dd></div>
+        {% if p.links | length > 2 or p.badge is defined %}
+        <div><dt>{{ ui.c_links }}</dt><dd class="c-more">
+          {% for l in p.links[2:] %}
+          <a class="link" href="{{ l.url }}" target="_blank" rel="noopener">{{ t(l.l) }}<span class="vh"> ({{ ui.new_tab }})</span></a>
+          {% endfor %}
+          {% if p.badge is defined %}
+          <a class="c-badge" href="{{ p.badge.url }}" target="_blank" rel="noopener"><img src="{{ media(p.badge.img) }}" width="440" height="120" alt="{{ ui.c_listed }}"></a>
+          {% endif %}
+        </dd></div>
+        {% endif %}
+      </dl>
+    </div>
+  </section>
+
+  {% if own and not shown %}
+  <section class="shell c-sec c-real" aria-label="{{ ui.c_media }}">{{ P.panel(p) }}</section>
+  {% endif %}
+
+{# the parts of the page; the strongest one comes right after the first screen (p.lead), the rest in the usual order #}
+{% set lead = p.lead if p.lead is defined else "" %}
+{% set s_three %}
+  <section class="shell c-sec c-three" aria-label="{{ ui.c_about }}">
+    <div><h2>{{ ui.c_task }}</h2><p>{{ t(p.task) }}</p></div>
+    <div><h2>{{ ui.c_built }}</h2><p>{{ t(p.built) }}</p></div>
+    <div><h2>{{ ui.c_result }}</h2><p>{{ t(p.result) }}</p></div>
+  </section>
+{% endset %}
+{% set s_proof %}
+  {% if p.proof is defined %}
+  <section class="shell c-sec" aria-label="{{ ui.c_media }}">{{ V.band(p) }}</section>
+  {% endif %}
+{% endset %}
+{% set s_flow %}
+  <section class="shell c-sec">
+    <h2>{{ ui.c_flow }}</h2>
+    {% if not p.flow | selectattr("ai", "defined") | list %}
+    <p class="c-note">{{ ui.flow_none }}</p>
+    {% endif %}
+    <ol class="flow" data-n="{{ p.flow | length }}">
+      {% for f in p.flow %}
+      <li><h3>{{ t(f.t) }}</h3><p>{{ t(f.n) }}</p>{% if f.m is defined %}<p class="fl-m">{{ ui.flow_ai_dec }}{{ "," if lang == "cs" and t(f.m).split(" ")[0] in ("co", "jak", "kdo", "kde", "která", "které", "který", "zda") }} {{ t(f.m) }}.</p>{% elif f.ai is defined and f.ai %}<p class="fl-m">{{ ui.flow_ai_step }}.</p>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endset %}
+{% set s_numbers %}
+  {% if p.numbers %}
+  <section class="shell c-sec c-nums">
+    <h2>{{ ui.c_numbers }}</h2>
+    <dl>
+      {% for n in p.numbers %}
+      {% set same = p.links | selectattr("url", "equalto", n.url) | list if n.url is defined else [] %}
+      <div><dt>{{ n.v_cs if lang == "cs" and n.v_cs is defined else n.v }}</dt><dd><span>{{ t(n.l) }}</span>{% if n.url is defined and n.url %}{% set last = n.url.rstrip("/").split("/")[-1].split("#")[0] %} <a class="link" href="{{ n.url }}" target="_blank" rel="noopener">{{ last if last.endswith(".md") else (t(same[0].l) if same else n.url.split("/")[2]) }}<span class="vh"> ({{ ui.new_tab }})</span></a>{% endif %}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+{% endset %}
+{% macro why() %}
+    <div class="c-why">
+      <h2>{{ ui.c_why }}</h2>
+      <ul>
+        {% for w in p.why %}
+        <li><h3>{{ t(w.t) }}</h3><p>{{ t(w.x) }}</p></li>
+        {% endfor %}
+      </ul>
+    </div>
+{% endmacro %}
+{% macro limits() %}
+    <div class="c-limits">
+      <h2>{{ ui.c_limits }}</h2>
+      <ul>
+        {% for x in p.limits %}
+        <li>{{ t(x) }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+{% endmacro %}
+{% set s_why %}
+  <section class="shell c-sec c-whys">
+{{ why() }}
+  </section>
+{% endset %}
+{% set s_limits %}
+  <section class="shell c-sec c-alone">
+{{ limits() }}
+  </section>
+{% endset %}
+{% set s_two %}
+  <section class="shell c-sec c-two">
+{{ why() }}
+{{ limits() }}
+  </section>
+{% endset %}
+{% set s_media %}
+  {% if pics %}
+  <section class="shell c-sec" aria-label="{{ ui.c_media }}">
+    <div class="c-pics" data-n="{{ pics | length }}">{% for m in pics %}<figure style="--w:{{ m.w }}px"><div class="c-img" style="aspect-ratio:{{ m.w }}/{{ m.h }}">{{ P.shot(m) }}</div><figcaption>{{ t(m.cap) }}</figcaption></figure>{% endfor %}</div>
+  </section>
+  {% endif %}
+{% endset %}
+{% if lead == "numbers" %}{{ s_numbers }}{{ s_three }}{{ s_proof }}{{ s_flow }}{{ s_two }}{{ s_media }}
+{% elif lead == "media" %}{{ s_three }}{{ s_media }}{{ s_flow }}{{ s_numbers }}{{ s_two }}
+{% elif lead == "why" %}{{ s_why }}{{ s_three }}{{ s_proof }}{{ s_flow }}{{ s_numbers }}{{ s_media }}{{ s_limits }}
+{% elif lead == "proof" %}{{ s_proof }}{{ s_three }}{{ s_flow }}{{ s_numbers }}{{ s_two }}
+{% else %}{{ s_three }}{{ s_proof }}{{ s_flow }}{{ s_numbers }}{{ s_two }}{{ s_media }}
+{% endif %}
+
+  {% if p.related is defined and p.related %}
+  <section class="shell c-sec c-rel">
+    <h2>{{ ui.c_related }}</h2>
+    <ul>
+      {% for s in p.related if s in by %}
+      <li><a href="{{ case(s) }}"><b class="link">{{ t(by[s].name) }}</b><span>{{ t(by[s].kind) }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <nav class="shell c-sec c-next" aria-label="{{ ui.c_next }}">
+    <a class="c-n" href="{{ case(nxt.slug) }}"><span>{{ ui.c_next }}:</span> <b class="link">{{ t(nxt.name) }}</b></a>
+    <a class="c-pv" href="{{ case(prv.slug) }}"><span>{{ ui.c_prev }}:</span> <b class="link">{{ t(prv.name) }}</b></a>
+  </nav>
+  {{ Q.live(p.slug) }}
+</article>
+{% endblock %}

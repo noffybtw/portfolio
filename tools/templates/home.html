@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block head %}
+{% import "photos.html" as PH with context %}{% from "hero_set.html" import wide_set, wide_sizes with context %}
+{# only the photo of the current theme is fetched early, before it the small picture that covers him until he gathers; the theme is known here, the inline script above has set it.
+   With data saver on there are no grains: the photo simply stands there #}
+<script>(function(d,m,f){var e=d.documentElement,n=navigator.connection,p=f[e.dataset.theme==="light"?"d":"n"][m("(max-width: 600px)").matches?0:1];function add(u,s,z){var l=d.createElement("link");l.rel="preload";l.as="image";l.type="image/webp";l.fetchPriority="high";l.href=u;if(s){l.imageSrcset=s;l.imageSizes=z}d.head.appendChild(l)}if(n&&n.saveData)e.classList.add("no-dust");else if(e.classList.contains("has-motion")&&!e.classList.contains("motion-off"))add(p[2]);add(p[0],p[1],p[3])})(document,matchMedia,{ {%- for k in ("n", "d") %}{% set p = PH.photo[k] %}{{ k }}:[["{{ media('assets/hero/' ~ k ~ '-tall.webp') }}","{{ media('assets/hero/' ~ k ~ '-tall-780.webp') }} 780w, {{ media('assets/hero/' ~ k ~ '-tall.webp') }} {{ p.tw }}w","{{ media('assets/hero/' ~ k ~ '-empty-s.webp') }}","100vw"],["{{ media('assets/hero/' ~ p.city ~ '-1280.webp') }}","{{ wide_set(p) }}","{{ media('assets/hero/' ~ p.city ~ '-empty.webp') }}","{{ wide_sizes[k] }}"]]{{ "," if not loop.last }}{% endfor -%} })</script>
+{% endblock %}
+{% block main %}
+{% include "home_hero.html" %}
+
+{% include "home_main.html" %}
+
+{% include "contact.html" %}
+{% endblock %}

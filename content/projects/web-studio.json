@@ -1,0 +1,254 @@
+{
+ "slug": "web-studio",
+ "order": 26,
+ "chapter": false,
+ "group": "automation",
+ "state": "paused",
+ "year": "2026",
+ "name": {
+  "en": "Agent-run web studio",
+  "cs": "Webové studio s agenty"
+ },
+ "kind": {
+  "en": "From finding a client to a demo website",
+  "cs": "Od nalezení klienta k ukázkovému webu"
+ },
+ "one": {
+  "en": "Agents find small firms with a weak website, draft a letter to them and build a demo site. I check everything.",
+  "cs": "Agenti najdou malé firmy se slabým webem, připraví jim dopis a postaví ukázkový web. Všechno kontroluji já."
+ },
+ "task": {
+  "en": "Selling websites to small firms is mostly preparation: finding the firm, checking its contacts, writing to it and showing something concrete.",
+  "cs": "Nabízet weby malým firmám je hlavně příprava: firmu najít, ověřit kontakty, napsat jí a ukázat něco konkrétního."
+ },
+ "built": {
+  "en": "One agent looks for small firms and checks that their contacts work. Every firm gets a row in a shared table, so nobody is written to twice. A second agent drafts the first letter in the client's language. A third builds a demo site for that firm. I read the letter and open the site before anything leaves, and I am the one who sends it.",
+  "cs": "Jeden agent hledá malé firmy a ověřuje, že jejich kontakty fungují. Každá firma má řádek ve společné tabulce, takže nikomu nepíšeme dvakrát. Druhý agent připraví první dopis v jazyce klienta. Třetí postaví pro firmu ukázkový web. Než něco odejde, dopis si přečtu, web otevřu a odesílám to já."
+ },
+ "result": {
+  "en": "The whole chain works, from the search to a demo site ready to show. It is a process of my own, now paused, and I give no sales numbers for it.",
+  "cs": "Celý řetězec funguje, od hledání po ukázkový web, který se dá předvést. Je to můj vlastní proces, teď pozastavený, a čísla o prodeji k němu neuvádím."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Find a firm",
+    "cs": "Najít firmu"
+   },
+   "n": {
+    "en": "A research agent checks the site and the contacts",
+    "cs": "Agent na rešerše ověří web i kontakty"
+   },
+   "ai": true,
+   "m": {
+    "en": "if the contact is real",
+    "cs": "zda je kontakt pravý"
+   }
+  },
+  {
+   "t": {
+    "en": "Client table",
+    "cs": "Tabulka klientů"
+   },
+   "n": {
+    "en": "One row per firm in Google Sheets",
+    "cs": "Jeden řádek na firmu v Google Sheets"
+   }
+  },
+  {
+   "t": {
+    "en": "First letter",
+    "cs": "První dopis"
+   },
+   "n": {
+    "en": "A sales agent drafts it",
+    "cs": "Návrh napíše obchodní agent"
+   },
+   "ai": true,
+   "m": {
+    "en": "what to write",
+    "cs": "co napsat"
+   }
+  },
+  {
+   "t": {
+    "en": "Demo site",
+    "cs": "Ukázkový web"
+   },
+   "n": {
+    "en": "A web agent builds it for that firm",
+    "cs": "Webový agent ho postaví pro danou firmu"
+   },
+   "ai": true,
+   "m": {
+    "en": "how the page looks",
+    "cs": "jak stránka vypadá"
+   }
+  },
+  {
+   "t": {
+    "en": "My check",
+    "cs": "Má kontrola"
+   },
+   "n": {
+    "en": "I read, open, correct and only then send",
+    "cs": "Přečtu, otevřu, opravím a teprve pak odešlu"
+   }
+  }
+ ],
+ "numbers": [],
+ "why": [
+  {
+   "t": {
+    "en": "A person sends every letter",
+    "cs": "Každý dopis odesílá člověk"
+   },
+   "x": {
+    "en": "A wrong name or a promise I cannot keep would cost more than the minutes this check takes.",
+    "cs": "Špatné jméno nebo slib, který nemůžu splnit, by stály víc než pár minut kontroly."
+   }
+  },
+  {
+   "t": {
+    "en": "A demo site says more than an offer",
+    "cs": "Ukázkový web řekne víc než nabídka"
+   },
+   "x": {
+    "en": "The owner sees their own firm on the page, so there is something real to talk about.",
+    "cs": "Majitel na stránce vidí vlastní firmu, takže je hned o čem mluvit."
+   }
+  },
+  {
+   "t": {
+    "en": "One table for all the agents",
+    "cs": "Jedna tabulka pro všechny agenty"
+   },
+   "x": {
+    "en": "It keeps the state of every firm, so no agent has to remember it.",
+    "cs": "Drží stav každé firmy, takže si ho žádný agent nemusí pamatovat."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "My check is the slowest step, so the process does not scale to hundreds of firms a week. That is on purpose.",
+   "cs": "Nejpomalejší je má kontrola, takže proces nezvládne stovky firem týdně. Je to záměr."
+  },
+  {
+   "en": "A demo site only starts the talk. Real texts and photos still have to come from the client.",
+   "cs": "Ukázkový web jen otevírá jednání. Skutečné texty a fotky musí dodat klient."
+  }
+ ],
+ "stack": [
+  "Claude Code",
+  "OpenClaw",
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "Google Sheets API"
+ ],
+ "links": [],
+ "related": [
+  "nick"
+ ],
+ "panel": {
+  "type": "sheet",
+  "title": {
+   "en": "Client table, made-up rows",
+   "cs": "Tabulka klientů, smyšlené řádky"
+  },
+  "cols": [
+   {
+    "en": "Firm",
+    "cs": "Firma"
+   },
+   {
+    "en": "Contact",
+    "cs": "Kontakt"
+   },
+   {
+    "en": "Letter",
+    "cs": "Dopis"
+   },
+   {
+    "en": "Demo site",
+    "cs": "Ukázkový web"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "Bakery",
+     "cs": "Pekárna"
+    },
+    {
+     "en": "verified",
+     "cs": "ověřený"
+    },
+    {
+     "en": "draft ready",
+     "cs": "návrh hotový"
+    },
+    {
+     "en": "built",
+     "cs": "hotový"
+    }
+   ],
+   [
+    {
+     "en": "Barber shop",
+     "cs": "Holičství"
+    },
+    {
+     "en": "verified",
+     "cs": "ověřený"
+    },
+    {
+     "en": "checked by me",
+     "cs": "zkontrolovaný"
+    },
+    {
+     "en": "built",
+     "cs": "hotový"
+    }
+   ],
+   [
+    {
+     "en": "Joinery",
+     "cs": "Truhlářství"
+    },
+    {
+     "en": "no email found",
+     "cs": "e-mail nenalezen"
+    },
+    {
+     "en": "not started",
+     "cs": "nezačatý"
+    },
+    {
+     "en": "not started",
+     "cs": "nezačatý"
+    }
+   ],
+   [
+    {
+     "en": "Yoga studio",
+     "cs": "Studio jógy"
+    },
+    {
+     "en": "verified",
+     "cs": "ověřený"
+    },
+    {
+     "en": "being drafted",
+     "cs": "píše se"
+    },
+    {
+     "en": "in progress",
+     "cs": "staví se"
+    }
+   ]
+  ]
+ },
+ "media": []
+}

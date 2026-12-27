@@ -1,0 +1,60 @@
+{# AI agents and automation: a wall of all projects that builds itself, the five main ones large, then the index of all with filters. The picture of a row stands in the row on a phone, with a mouse it comes along beside the pointer (pages.js) #}
+{% extends "base.html" %}
+{% import "pages.html" as G with context %}
+{% import "pic.html" as pic with context %}
+{% import "list_pics.html" as Q with context %}
+{% block head %}{{ G.sheet() }}{% endblock %}
+{% block main %}
+{% set n = n_projects | string %}
+<div class="sp pp">
+<section class="shell pp-top">
+  <h1>{{ t(d.name) }}</h1>
+  <p class="sp-lead">{{ t(d.lead) }}</p>
+  <div class="pp-wall">
+    {# the pictures are a second way to the same pages, the index below is the first: a keyboard and a screen reader are spared 26 links without words #}
+    <div class="pp-tiles" aria-hidden="true">
+      {% for p in projects %}
+      <a href="{{ case(p.slug) }}" tabindex="-1" data-name="{{ t(p.name) }}" style="--i:{{ loop.index0 }}">{{ G.small(p.slug) }}</a>
+      {% endfor %}
+    </div>
+    <a class="pp-yours" href="{{ home }}#contact"><span>{{ t(S.work.end) }}</span></a>
+  </div>
+  <p class="pp-say" aria-hidden="true"></p>
+</section>
+
+<section class="shell pp-five" aria-labelledby="h-five">
+  <h2 id="h-five" data-words>{{ t(d.five) }}</h2>
+  {% for x in S.work["items"] %}
+  {% set p = by[x.slug] %}
+  <article class="pp-one" data-slug="{{ x.slug }}">
+    <a class="pp-pic" href="{{ case(x.slug) }}" tabindex="-1" aria-hidden="true"><span class="pp-frame"><span class="pp-in" style="background:{{ Q.grounds[x.slug][1] }}">{{ pic.still(x.slug, "(min-width: 1001px) 62vw, 94vw") }}</span></span></a>
+    <div class="pp-txt">
+      <h3><a href="{{ case(x.slug) }}">{{ t(p.name) }}</a></h3>
+      <p class="pp-what">{{ t(x.one) }}</p>
+      <p class="pp-num">{% if x.was is defined %}<span class="pp-was">{{ t(x.was) }}</span> {% endif %}<b>{{ t(x.v) }}</b> <span>{{ t(x.now) }}</span></p>
+      <a class="btn btn-line" href="{{ case(x.slug) }}">{{ ui.pj_open }}<span class="vh">: {{ t(p.name) }}</span></a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="shell pp-all" id="all" aria-labelledby="h-all">
+  <div class="pp-head">
+    <h2 id="h-all" data-words>{{ t(d.all).replace("{n}", n) }}</h2>
+    <p>{{ t(d.all_lead) }}</p>
+  </div>
+  <div class="pp-filters" role="group" aria-label="{{ ui.filter_label }}">
+    {% for f in S.list.filters %}
+    <button type="button" data-filter="{{ f.id }}" aria-pressed="{{ 'true' if f.id == 'all' else 'false' }}">{{ t(f.t) }}</button>
+    {% endfor %}
+  </div>
+  <p class="vh" aria-live="polite" data-shown="{{ ui.shown }}"></p>
+  <ul class="pp-rows">
+    {% for p in projects %}
+    <li data-group="{{ p.group }}" data-slug="{{ p.slug }}" data-pic="{{ G.file(p.slug) }}"><a href="{{ case(p.slug) }}">{{ G.small(p.slug) }}<b>{{ t(p.name) }}</b> <span class="pp-line">{{ t(S.list.lines[p.slug]) }}</span> <span class="pp-state">{{ t(S.states[p.state]) }}{% if p.year | string not in t(S.states[p.state]) %}, {{ p.year }}{% endif %}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{{ G.way(doc("how-i-work"), t(d.way), t(sites[1].name)) }}
+</div>
+{% endblock %}

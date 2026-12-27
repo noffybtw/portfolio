@@ -1,0 +1,220 @@
+{
+ "slug": "durable-agent-jobs",
+ "order": 13,
+ "chapter": false,
+ "group": "automation",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "Durable Agent Jobs",
+  "cs": "Durable Agent Jobs"
+ },
+ "kind": {
+  "en": "Long tasks an AI agent does not lose",
+  "cs": "Dlouhé úlohy, které agent neztratí"
+ },
+ "one": {
+  "en": "Long tasks go on in the background without the AI agent, and each one wakes it when it ends.",
+  "cs": "Dlouhé úlohy běží na pozadí i bez AI agenta a každá ho probudí, když skončí."
+ },
+ "task": {
+  "en": "An agent starts a job that takes an hour, then it stops or restarts before the end. It never hears the result, or it hears it twice and does the same work again.",
+  "cs": "Agent spustí úlohu na hodinu a sám mezitím skončí nebo se restartuje. O výsledku se pak nedozví, nebo se ho dozví dvakrát a stejnou práci udělá znovu."
+ },
+ "built": {
+  "en": "The agent starts a command with djobs. Linux runs it as a separate service, so it goes on when the agent stops. A small wrapper saves the output and how the job ended. A timer then looks for jobs that finished, failed or disappeared and wakes the agent. If the wake-up fails, it tries again every 15 minutes, later every hour, and gives up after 48 hours.",
+  "cs": "Agent spustí příkaz přes djobs. Linux ho provozuje jako samostatnou službu, takže běží dál, i když agent skončí. Malý obalový skript uloží výstup a to, jak úloha dopadla. Časovač pak hledá úlohy, které doběhly, selhaly nebo zmizely, a agenta probudí. Když se to nepovede, zkouší to znovu po 15 minutách, později každou hodinu, a po 48 hodinách to vzdá."
+ },
+ "result": {
+  "en": "All 12 combinations of how a job can end and how the wake-up can go passed on a real Linux system. The jobs were real; the waiting times between tries ran on a simulated clock.",
+  "cs": "Všech 12 kombinací toho, jak může úloha skončit a jak může dopadnout probuzení, prošlo na skutečném Linuxu. Úlohy byly skutečné, čekání mezi pokusy běželo na simulovaných hodinách."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Start",
+    "cs": "Start"
+   },
+   "n": {
+    "en": "The agent hands over a command",
+    "cs": "Agent předá příkaz"
+   }
+  },
+  {
+   "t": {
+    "en": "Background job",
+    "cs": "Úloha na pozadí"
+   },
+   "n": {
+    "en": "systemd runs it apart from the agent",
+    "cs": "systemd ji provozuje odděleně od agenta"
+   }
+  },
+  {
+   "t": {
+    "en": "Result on disk",
+    "cs": "Výsledek na disku"
+   },
+   "n": {
+    "en": "Output and the way it ended",
+    "cs": "Výstup a způsob, jak skončila"
+   }
+  },
+  {
+   "t": {
+    "en": "Check",
+    "cs": "Kontrola"
+   },
+   "n": {
+    "en": "A timer finds jobs that ended or vanished",
+    "cs": "Časovač najde úlohy, které skončily nebo zmizely"
+   }
+  },
+  {
+   "t": {
+    "en": "Wake-up",
+    "cs": "Probuzení"
+   },
+   "n": {
+    "en": "Repeated if it fails, not after it was accepted",
+    "cs": "Při neúspěchu se opakuje, po přijetí už ne"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "12/12",
+   "l": {
+    "en": "combinations of job end and wake-up passed on real Linux",
+    "cs": "kombinací konce úlohy a probuzení prošlo na skutečném Linuxu"
+   },
+   "url": "https://github.com/noffybtw/durable-agent-jobs/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "159",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/durable-agent-jobs/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "A slow \"yes\" counts as delivered",
+    "cs": "Pomalé „ano“ platí jako doručené"
+   },
+   "x": {
+    "en": "A second wake-up would start the agent on the same result again. That was the bug I built this for.",
+    "cs": "Po druhém probuzení by agent stejný výsledek zpracoval znovu. Kvůli téhle chybě projekt vznikl."
+   }
+  },
+  {
+   "t": {
+    "en": "The job records its own ending",
+    "cs": "Úloha sama zapíše, jak skončila"
+   },
+   "x": {
+    "en": "Linux forgets a finished job at once and then reports success even for one that failed.",
+    "cs": "Linux skončenou úlohu hned zapomene a pak hlásí úspěch i u té, která selhala."
+   }
+  },
+  {
+   "t": {
+    "en": "Not reachable does not mean lost",
+    "cs": "Nedostupné neznamená ztracené"
+   },
+   "x": {
+    "en": "If the system cannot be asked, the check says so and does not raise a false alarm for every job.",
+    "cs": "Když se systému nelze zeptat, kontrola to ohlásí a nespustí falešný poplach u každé úlohy."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "It works only on Linux with systemd, and a running job does not survive a reboot of the server.",
+   "cs": "Funguje jen na Linuxu se systemd a běžící úloha nepřežije restart serveru."
+  },
+  {
+   "en": "Exactly one wake-up is not promised: if the check is killed in the middle, a repeat is possible.",
+   "cs": "Právě jedno probuzení neslibuji: když kontrolu něco ukončí uprostřed, může se opakovat."
+  },
+  {
+   "en": "If the receiver accepts the message and then loses it, nobody sends it again.",
+   "cs": "Když příjemce zprávu přijme a pak ji ztratí, znovu se neposílá."
+  }
+ ],
+ "stack": [
+  "Python",
+  "Linux",
+  "systemd",
+  "Webhooks",
+  "pytest",
+  "hypothesis"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/durable-agent-jobs"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/durable-agent-jobs/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "nick",
+  "failover-llm-client"
+ ],
+ "panel": {
+  "type": "terminal",
+  "title": {
+   "en": "The wake-up fails once, then arrives once",
+   "cs": "Probuzení jednou selže a pak jednou dorazí"
+  },
+  "lines": [
+   {
+    "k": "cmd",
+    "s": "djobs start --name nightly-tests -- ./run-tests.sh"
+   },
+   {
+    "k": "out",
+    "s": "JOB_ID"
+   },
+   {
+    "k": "cmd",
+    "s": "djobs check --notifier command:./wake-agent.sh"
+   },
+   {
+    "k": "bad",
+    "s": "JOB_ID: failed, notify failed, next try 00:15"
+   },
+   {
+    "k": "cmd",
+    "s": "djobs check --notifier command:./wake-agent.sh"
+   },
+   {
+    "k": "ok",
+    "s": "JOB_ID: failed, notified (accepted)"
+   },
+   {
+    "k": "cmd",
+    "s": "djobs check --notifier command:./wake-agent.sh"
+   },
+   {
+    "k": "dim",
+    "s": "(nothing: this job end was delivered once)"
+   }
+  ]
+ },
+ "media": []
+}

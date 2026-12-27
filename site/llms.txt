@@ -1,0 +1,43 @@
+# Yaroslav Kostyk
+
+> AI Engineer in Czechia, open to remote work. 15 AI agents run every day on my own server. 26 projects, 18 of them with open code.
+
+## Profile
+
+- [Full profile, English](https://yaroslavkostyk.space/profile.md)
+- [Full profile, Czech](https://yaroslavkostyk.space/cs/profile.md)
+
+## Pages
+
+- [AI agents and automation](https://yaroslavkostyk.space/projects.md): 26 projects by Yaroslav Kostyk: AI agents for everyday work, tests that check them, automation and small tools. Every project has a page of its own.
+- [How I work](https://yaroslavkostyk.space/how-i-work.md): Three rules of Yaroslav Kostyk, AI Engineer: a script before a model, proof with every done, and a review before anything ships. With the projects that use them.
+- [Experience](https://yaroslavkostyk.space/experience.md): Yaroslav Kostyk, AI Engineer in the Czech Republic: roles since 11/2024, education, Anthropic Academy certificates, languages and tools.
+
+## Projects
+
+- [nick!](https://yaroslavkostyk.space/work/nick.md): My team of 15 AI agents in Telegram: they handle email, tasks, code, research and documents for me every day.
+- [Subtitle Translator](https://yaroslavkostyk.space/work/subtitle-translator.md): Point at a word in video subtitles and see what it means, without pausing the video or opening a dictionary.
+- [Documents agent](https://yaroslavkostyk.space/work/documents-agent.md): A short chat message becomes a finished contract, acceptance report or confirmation in 2-3 minutes, not in about an hour.
+- [Agent Eval Harness](https://yaroslavkostyk.space/work/agent-eval-harness.md): After every change an AI agent answers the same test questions, and the release stops if the answers got worse.
+- [Video pipeline](https://yaroslavkostyk.space/work/video-pipeline.md): Turns a script into a finished YouTube video with voice, pictures and music, for 15-20 minutes of my time.
+- [MCP Server Toolkit](https://yaroslavkostyk.space/work/mcp-server-toolkit.md): Lets an AI assistant work with your tasks, but refuses bad requests and never deletes anything without confirmation.
+- [n8n + Python Lead Agent](https://yaroslavkostyk.space/work/n8n-plus-python-agent.md): New leads from a web form get a score and a row in a sheet. The good ones also get a draft reply.
+- [Prompt Regression Action](https://yaroslavkostyk.space/work/prompt-regression-action.md): Stops a change to an AI prompt from going live when it breaks answers that used to be right.
+- [Telegram Human Handoff](https://yaroslavkostyk.space/work/telegram-human-handoff.md): Answers common customer questions in Telegram and passes the chat to a person when it should not answer alone.
+- [Failover LLM Client](https://yaroslavkostyk.space/work/failover-llm-client.md): When one AI provider fails, the app gets its answer from the next one and never makes more paid calls than you allow.
+- [RAG over Company Docs](https://yaroslavkostyk.space/work/rag-over-company-docs.md): Staff ask a question and get the answer from company PDFs with the document and page. If it is not there, the bot says so.
+- [Docs Agent Demo](https://yaroslavkostyk.space/work/docs-agent-demo.md): Reads a request written in plain words, fills an equipment rental contract and sends it for signature only when every value checks out.
+- [Durable Agent Jobs](https://yaroslavkostyk.space/work/durable-agent-jobs.md): Long tasks go on in the background without the AI agent, and each one wakes it when it ends.
+- [OpenClaw Guardrail Plugins](https://yaroslavkostyk.space/work/openclaw-guardrail-plugins.md): Checks every message an AI agent is about to send and catches dead links, internal notes and replies that are too long.
+- [Ad Traffic Quality Scoring](https://yaroslavkostyk.space/work/ad-traffic-quality-scoring.md): Shows which ad sources send fake clicks, why each click looks wrong and which source to pause.
+- [Table Booking Agent](https://yaroslavkostyk.space/work/table-booking-agent.md): My agent writes to a restaurant manager in Telegram, agrees on a table and asks me when it does not know something.
+- [Feedback to CRM](https://yaroslavkostyk.space/work/feedback-to-crm-automation-demo.md): Every customer review gets an owner, a deadline and a prepared next step.
+- [LLM Cost Meter](https://yaroslavkostyk.space/work/llm-cost-meter.md): One table made from your AI usage logs: what each model, day and project cost.
+- [Whisper Speech Benchmark](https://yaroslavkostyk.space/work/whisper-stt-benchmark.md): Measures how many words three speech-to-text models get wrong, how long they take and how much memory they need.
+- [Tests That Lie](https://yaroslavkostyk.space/work/lying-tests-mutation-check.md): Two tests stayed green on broken code. I rewrote them and proved that the new ones catch the bugs.
+- [ETF landing page](https://yaroslavkostyk.space/work/etf-landing.md): Czech beginners see which European fund they can buy instead of a popular American one, and what the fees cost them.
+- [Polymarket Trading Agent](https://yaroslavkostyk.space/work/polymarket-agent.md): Researches world events, trades on a prediction market on its own and writes down the reason for every trade.
+- [Discord trading community](https://yaroslavkostyk.space/work/discord-community.md): A trading community of about 200 members that I co-founded, with its own bot for roles, tickets and news.
+- [IGWatch](https://yaroslavkostyk.space/work/igwatch.md): Tells me in Telegram who followed and who unfollowed an Instagram account, with the full history kept.
+- [Logram](https://yaroslavkostyk.space/work/logram.md): Finds a sentence in old Telegram chats, saves a whole chat as one file and turns voice notes into text.
+- [Agent-run web studio](https://yaroslavkostyk.space/work/web-studio.md): Agents find small firms with a weak website, draft a letter to them and build a demo site. I check everything.

@@ -1,0 +1,495 @@
+{
+ "slug": "n8n-plus-python-agent",
+ "order": 7,
+ "chapter": false,
+ "group": "automation",
+ "state": "demo",
+ "year": "2026",
+ "name": {
+  "en": "n8n + Python Lead Agent",
+  "cs": "n8n + Python Lead Agent"
+ },
+ "kind": {
+  "en": "Sorts new sales leads",
+  "cs": "Třídí nové obchodní poptávky"
+ },
+ "one": {
+  "en": "New leads from a web form get a score and a row in a sheet. The good ones also get a draft reply.",
+  "cs": "Nové poptávky z webového formuláře dostanou skóre a řádek v tabulce, ty dobré i návrh odpovědi."
+ },
+ "task": {
+  "en": "A sales team gets leads from a web form and loses time sorting them by hand. A serious company sits in the same list as a student project and an advertising offer.",
+  "cs": "Obchodní tým dostává poptávky z webového formuláře a ztrácí čas ručním tříděním. Vážný zájemce je ve stejném seznamu jako studentská práce a reklamní nabídka."
+ },
+ "built": {
+  "en": "The form sends the lead to an n8n workflow. n8n asks my small Python service, where the model gives a score, a segment and a reason. Fixed rules then check that the required fields are filled in. The lead goes into the sheet as qualified or not, and a good one gets a reply draft. If a step fails, the row says \"needs review\" or the form gets a clear error, so no lead disappears.",
+  "cs": "Formulář pošle poptávku do workflow v n8n. To se zeptá mé malé služby v Pythonu, kde model určí skóre, segment a důvod. Pevná pravidla potom ověří, že jsou vyplněná povinná pole. Poptávka se zapíše do tabulky jako vhodná, nebo nevhodná a k té dobré vznikne návrh odpovědi. Když některý krok selže, řádek dostane stav „ke kontrole“ nebo formulář jasnou chybu, takže se žádná poptávka neztratí."
+ },
+ "result": {
+  "en": "In the latest live run all 20 made-up leads were answered and 18 of the 20 decisions matched my own labels, typically in about 4 seconds per lead. The sheet and the mail server are local stand-ins, so nothing was sent to a real customer.",
+  "cs": "V posledním živém běhu dostalo odpověď všech 20 vymyšlených poptávek a 18 z 20 rozhodnutí se shodovalo s mým hodnocením, typicky zhruba za 4 sekundy na poptávku. Tabulka i poštovní server jsou místní náhrady, skutečnému zákazníkovi se nic neposlalo."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Web form",
+    "cs": "Webový formulář"
+   },
+   "n": {
+    "en": "A new lead arrives in the n8n workflow",
+    "cs": "Nová poptávka přijde do workflow v n8n"
+   }
+  },
+  {
+   "t": {
+    "en": "Duplicate check",
+    "cs": "Kontrola duplicit"
+   },
+   "n": {
+    "en": "The same lead sent twice gives one row and one draft",
+    "cs": "Stejná poptávka poslaná dvakrát dá jeden řádek a jeden návrh"
+   }
+  },
+  {
+   "t": {
+    "en": "Score",
+    "cs": "Skóre"
+   },
+   "n": {
+    "en": "The model gives a score, a segment and a reason",
+    "cs": "Model určí skóre, segment a důvod"
+   },
+   "ai": true,
+   "m": {
+    "en": "how good the lead is",
+    "cs": "jak dobrá je poptávka"
+   }
+  },
+  {
+   "t": {
+    "en": "Rules",
+    "cs": "Pravidla"
+   },
+   "n": {
+    "en": "Without name, company, size or budget it cannot pass",
+    "cs": "Bez jména, firmy, velikosti nebo rozpočtu neprojde"
+   }
+  },
+  {
+   "t": {
+    "en": "Row in the sheet",
+    "cs": "Řádek v tabulce"
+   },
+   "n": {
+    "en": "Qualified, not qualified or needs review",
+    "cs": "Vhodná, nevhodná nebo ke kontrole"
+   }
+  },
+  {
+   "t": {
+    "en": "Reply draft",
+    "cs": "Návrh odpovědi"
+   },
+   "n": {
+    "en": "For the sales desk, only from 60 points up",
+    "cs": "Pro obchodní tým, jen od 60 bodů"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "20/20",
+   "l": {
+    "en": "made-up leads answered in the live run",
+    "cs": "vymyšlených poptávek zodpovězených v živém běhu"
+   },
+   "url": "https://github.com/noffybtw/n8n-plus-python-agent/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "18/20",
+   "l": {
+    "en": "decisions that match my own labels, same run",
+    "cs": "rozhodnutí ve shodě s mým hodnocením, stejný běh"
+   },
+   "url": "https://github.com/noffybtw/n8n-plus-python-agent/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "4.1 s",
+   "v_cs": "4,1 s",
+   "l": {
+    "en": "median time per lead, model call included",
+    "cs": "medián času na poptávku i s voláním modelu"
+   },
+   "url": "https://github.com/noffybtw/n8n-plus-python-agent/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "173",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/n8n-plus-python-agent/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "n8n runs the flow, Python only scores",
+    "cs": "n8n řídí postup, Python jen hodnotí"
+   },
+   "x": {
+    "en": "The branches, the sheet and the mail stay visible and editable in n8n. The scoring is code I can test offline.",
+    "cs": "Větvení, tabulka i pošta zůstávají v n8n vidět a dají se tam upravit. Hodnocení je kód, který otestuji offline."
+   }
+  },
+  {
+   "t": {
+    "en": "The model does not decide who passes",
+    "cs": "O tom, kdo projde, nerozhoduje model"
+   },
+   "x": {
+    "en": "A lead whose message asks for the top score still fails when the required fields are missing.",
+    "cs": "Poptávka, která si ve zprávě řekne o nejvyšší skóre, bez povinných polí stejně neprojde."
+   }
+  },
+  {
+   "t": {
+    "en": "One repair, then plain rules",
+    "cs": "Jedna oprava, potom pravidla"
+   },
+   "x": {
+    "en": "If the model breaks the answer format twice, fixed rules score the lead and the row says so.",
+    "cs": "Když model dvakrát nedodrží formát odpovědi, poptávku ohodnotí pevná pravidla a v řádku je to vidět."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "The 20 leads are invented, in English and clearly written. Real ones will be messier.",
+   "cs": "Všech 20 poptávek je vymyšlených, anglických a jasně napsaných. Skutečné budou méně přehledné."
+  },
+  {
+   "en": "Google Sheets and e-mail are local stand-ins. The switch to the real services is described, but I have not run it.",
+   "cs": "Místo Google Sheets a e-mailu běží místní náhrady. Přechod na skutečné služby je popsaný, ale nevyzkoušel jsem ho."
+  },
+  {
+   "en": "One live run per prompt version, so the spread between runs is not measured.",
+   "cs": "Každá verze promptu má jeden živý běh, rozptyl mezi běhy tedy změřený není."
+  }
+ ],
+ "stack": [
+  "n8n",
+  "Python",
+  "FastAPI",
+  "pydantic",
+  "SQLite",
+  "Claude",
+  "pytest"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/n8n-plus-python-agent"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/n8n-plus-python-agent/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "feedback-to-crm-automation-demo",
+  "table-booking-agent"
+ ],
+ "panel": {
+  "type": "sheet",
+  "title": {
+   "en": "Leads sheet, live run on made-up data",
+   "cs": "Tabulka poptávek, živý běh na vymyšlených datech"
+  },
+  "cols": [
+   {
+    "en": "Company",
+    "cs": "Firma"
+   },
+   {
+    "en": "Score",
+    "cs": "Skóre"
+   },
+   {
+    "en": "Segment",
+    "cs": "Segment"
+   },
+   {
+    "en": "Status",
+    "cs": "Stav"
+   }
+  ],
+  "rows": [
+   [
+    "Brindlemoor Analytics",
+    "82",
+    {
+     "en": "Mid-market",
+     "cs": "Střední firma"
+    },
+    {
+     "en": "Qualified",
+     "cs": "Vhodná"
+    }
+   ],
+   [
+    "Valcrestine Logistics",
+    "82",
+    {
+     "en": "Enterprise",
+     "cs": "Velká firma"
+    },
+    {
+     "en": "Qualified",
+     "cs": "Vhodná"
+    }
+   ],
+   [
+    "Quillfether Studio",
+    "55",
+    {
+     "en": "Small business",
+     "cs": "Malá firma"
+    },
+    {
+     "en": "Not qualified",
+     "cs": "Nevhodná"
+    }
+   ],
+   [
+    "Pruitt and Vale Bakeries",
+    "35",
+    {
+     "en": "Small business",
+     "cs": "Malá firma"
+    },
+    {
+     "en": "Not qualified",
+     "cs": "Nevhodná"
+    }
+   ],
+   [
+    {
+     "en": "No company given",
+     "cs": "Firma neuvedena"
+    },
+    "3",
+    {
+     "en": "Not a fit",
+     "cs": "Mimo zaměření"
+    },
+    {
+     "en": "Not qualified",
+     "cs": "Nevhodná"
+    }
+   ]
+  ]
+ },
+ "media": [],
+ "proof": {
+  "type": "canvas",
+  "cap": {
+   "en": "The workflow as it is in the repository, all nodes in their real places. The model is called behind one of them.",
+   "cs": "Workflow tak, jak je v repozitáři, všechny uzly na svých místech. Model volá jen jeden z nich."
+  },
+  "nodes": [
+   {
+    "s": "Lead webhook",
+    "x": 0,
+    "y": 300
+   },
+   {
+    "s": "Qualify lead",
+    "x": 220,
+    "y": 300,
+    "ai": true
+   },
+   {
+    "s": "Is duplicate",
+    "x": 440,
+    "y": 200
+   },
+   {
+    "s": "Score at or above threshold",
+    "x": 660,
+    "y": 300
+   },
+   {
+    "s": "Row: qualified",
+    "x": 880,
+    "y": 200
+   },
+   {
+    "s": "Draft reply",
+    "x": 1100,
+    "y": 100
+   },
+   {
+    "s": "Row: not qualified",
+    "x": 880,
+    "y": 400
+   },
+   {
+    "s": "Respond to webhook",
+    "x": 1540,
+    "y": 300
+   },
+   {
+    "s": "Run stopped by the service",
+    "x": 440,
+    "y": 500,
+    "side": true
+   },
+   {
+    "s": "Row: needs review",
+    "x": 660,
+    "y": 600,
+    "side": true
+   },
+   {
+    "s": "Release lead",
+    "x": 1100,
+    "y": 500,
+    "side": true
+   },
+   {
+    "s": "Record draft failure",
+    "x": 1320,
+    "y": 0,
+    "side": true
+   },
+   {
+    "s": "Respond: run stopped",
+    "x": 660,
+    "y": 800,
+    "side": true
+   },
+   {
+    "s": "Respond: row not written",
+    "x": 1320,
+    "y": 600,
+    "side": true
+   },
+   {
+    "s": "Respond: draft failed",
+    "x": 1540,
+    "y": 0,
+    "side": true
+   }
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    2,
+    7,
+    [
+     [
+      816,
+      202
+     ],
+     [
+      880,
+      300
+     ]
+    ]
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    6,
+    7,
+    [
+     [
+      1180,
+      400
+     ]
+    ]
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    9,
+    7,
+    [
+     [
+      1180,
+      400
+     ]
+    ]
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    11,
+    14
+   ]
+  ]
+ },
+ "lead": "numbers"
+}

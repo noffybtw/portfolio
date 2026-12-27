@@ -1,0 +1,213 @@
+{
+ "slug": "openclaw-guardrail-plugins",
+ "order": 14,
+ "chapter": false,
+ "group": "agents",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "OpenClaw Guardrail Plugins",
+  "cs": "OpenClaw Guardrail Plugins"
+ },
+ "kind": {
+  "en": "Last check before an agent's message goes out",
+  "cs": "Poslední kontrola před odesláním zprávy"
+ },
+ "one": {
+  "en": "Checks every message an AI agent is about to send and catches dead links, internal notes and replies that are too long.",
+  "cs": "Zkontroluje každou zprávu, kterou se AI agent chystá odeslat, a zachytí nefunkční odkazy, interní poznámky a příliš dlouhé odpovědi."
+ },
+ "task": {
+  "en": "An agent that writes to people sometimes sends a link that does not work, a page of text instead of two lines, or a note that was meant only for itself.",
+  "cs": "Agent, který píše lidem, občas pošle nefunkční odkaz, stránku textu místo dvou řádků nebo poznámku, která byla jen pro něj."
+ },
+ "built": {
+  "en": "Three plugins sit between the agent and the chat. The first one cancels texts that must not leave, such as internal reports and control words. The second counts lines and reminds the agent before its next reply if the last one was too long. The third opens the links and adds a short note under the message if a link is dead or leads somewhere else than its label says.",
+  "cs": "Mezi agentem a chatem jsou tři pluginy. První zruší texty, které nesmějí ven, třeba interní reporty a řídicí slova. Druhý počítá řádky, a když byla odpověď moc dlouhá, připomene to agentovi před další odpovědí. Třetí otevře odkazy a pod zprávu přidá krátkou poznámku, pokud odkaz nefunguje nebo vede jinam, než slibuje jeho text."
+ },
+ "result": {
+  "en": "The plugins are open source and pass their tests on sample messages. For each main check I broke the code on purpose and saw the test fail. This public version has not yet been run on a live OpenClaw server.",
+  "cs": "Pluginy jsou open source a testy na vzorových zprávách prošly. U každé hlavní kontroly jsem kód schválně rozbil a ověřil, že test selže. Tato veřejná verze zatím neběžela na živém serveru OpenClaw."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Agent's reply",
+    "cs": "Odpověď agenta"
+   },
+   "n": {
+    "en": "Written by the model, outside the plugins",
+    "cs": "Píše ji model, mimo pluginy"
+   },
+   "ai": true,
+   "m": {
+    "en": "what the reply says",
+    "cs": "co bude v odpovědi"
+   }
+  },
+  {
+   "t": {
+    "en": "Leak check",
+    "cs": "Únik interních textů"
+   },
+   "n": {
+    "en": "Internal notes and control words: cancelled",
+    "cs": "Interní poznámky a řídicí slova: zpráva se zruší"
+   }
+  },
+  {
+   "t": {
+    "en": "Length check",
+    "cs": "Kontrola délky"
+   },
+   "n": {
+    "en": "Too long: a reminder for the next reply",
+    "cs": "Moc dlouhá: připomínka pro příště"
+   }
+  },
+  {
+   "t": {
+    "en": "Link check",
+    "cs": "Kontrola odkazů"
+   },
+   "n": {
+    "en": "Opens each link, adds a note if it is wrong",
+    "cs": "Otevře každý odkaz a ke špatnému přidá poznámku"
+   }
+  },
+  {
+   "t": {
+    "en": "Chat",
+    "cs": "Chat"
+   },
+   "n": {
+    "en": "The person gets the checked message",
+    "cs": "Člověk dostane zkontrolovanou zprávu"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "179",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/openclaw-guardrail-plugins/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "Leaks are cancelled, links are only marked",
+    "cs": "Únik se zruší, odkaz se jen označí"
+   },
+   "x": {
+    "en": "A link check can be wrong, and a mistake there must not swallow a good answer.",
+    "cs": "Kontrola odkazu se může splést a kvůli její chybě se nesmí ztratit dobrá odpověď."
+   }
+  },
+  {
+   "t": {
+    "en": "Private addresses are never opened",
+    "cs": "Soukromé adresy se nikdy neotevírají"
+   },
+   "x": {
+    "en": "Otherwise a link in a message could make the server reach into its own network.",
+    "cs": "Jinak by odkaz ve zprávě mohl server přimět, aby sáhl do vlastní sítě."
+   }
+  },
+  {
+   "t": {
+    "en": "Plain code, no second model",
+    "cs": "Obyčejný kód, žádný druhý model"
+   },
+   "x": {
+    "en": "The check adds no model cost, and I can always see why a message was stopped.",
+    "cs": "Kontrola nestojí žádné volání modelu a vždy vidím, proč se zpráva zastavila."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "Tested with sample events for one OpenClaw version; a later version may change them.",
+   "cs": "Testováno se vzorovými událostmi pro jednu verzi OpenClaw, novější je může změnit."
+  },
+  {
+   "en": "When a text is cancelled, the pictures attached to it are not sent either.",
+   "cs": "Když se text zruší, neodešlou se ani obrázky, které k němu patří."
+  },
+  {
+   "en": "The phrases for dead pages and unproven claims are in English. Other languages need their own settings.",
+   "cs": "Fráze pro nefunkční stránky a nedoložená tvrzení jsou anglické. Jiné jazyky potřebují vlastní nastavení."
+  }
+ ],
+ "stack": [
+  "JavaScript",
+  "Node.js",
+  "OpenClaw",
+  "node --test",
+  "GitHub Actions"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/openclaw-guardrail-plugins"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/openclaw-guardrail-plugins/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "nick",
+  "mcp-server-toolkit"
+ ],
+ "panel": {
+  "type": "chat",
+  "title": {
+   "en": "Two replies from the test samples",
+   "cs": "Dvě odpovědi z testovacích vzorků"
+  },
+  "items": [
+   {
+    "who": "bot",
+    "s": {
+     "en": "Status: the build is waiting for review. NO_REPLY",
+     "cs": "Stav: build čeká na kontrolu. NO_REPLY"
+    }
+   },
+   {
+    "who": "note",
+    "s": {
+     "en": "Cancelled: an internal note, the person never sees it",
+     "cs": "Zrušeno: interní poznámka, člověk ji neuvidí"
+    }
+   },
+   {
+    "who": "bot",
+    "s": {
+     "en": "Log in at paypal.com to confirm.",
+     "cs": "Pro potvrzení se přihlaste na paypal.com."
+    }
+   },
+   {
+    "who": "note",
+    "s": {
+     "en": "The label says paypal.com, but the link goes to paypa1-login.example.net",
+     "cs": "Text slibuje paypal.com, ale odkaz vede na paypa1-login.example.net"
+    }
+   }
+  ]
+ },
+ "media": [],
+ "lead": "why"
+}

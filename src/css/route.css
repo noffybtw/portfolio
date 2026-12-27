@@ -1,0 +1,117 @@
+/* route.css - the line through the projects, the project that opens in place */
+
+/* ---------- the line: route.js draws it through the discs. The faint one is always there, the bright one lies in a box that slides open
+   (its picture slides against it), so scrolling only moves layers. It swings from one scene to the door of the next and never touches words ---------- */
+.route { position: relative; margin-top: 40px; }
+.route > :not(.rt) { z-index: 1; }
+.rt { position: absolute; inset: 0; pointer-events: none; }
+.rt svg { position: absolute; top: 0; left: 0; overflow: visible; fill: none; stroke: var(--line-2); stroke-width: 1.25; }
+.rt > svg { opacity: .45; }
+.rt-cut { position: absolute; inset: 0 0 0 -40px; overflow: hidden; } .rt-cut > svg { left: 40px; }
+.rt-cut, .rt-cut > svg { will-change: transform; }
+.rt-cut > svg { stroke: var(--text); stroke-width: 1.25; opacity: .7; }
+.rt-light { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px rgba(160, 176, 196, .2); transition: opacity .3s; will-change: transform; }
+.rt:is(.done, .inside) .rt-light { opacity: 0; }
+.rt-word { position: relative; display: flex; align-items: center; gap: 18px; min-height: 44px; margin-left: calc(36% - 53px); font-size: var(--h4); font-weight: 500; }
+.rt-end { margin-top: 40px; margin-left: calc(max(52%, 610px) - 7px); }
+.rt-end a { display: inline-flex; align-items: center; min-height: 44px; }
+.rt-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--text); background: radial-gradient(circle, var(--text) 0 2.5px, var(--bg) 3px); }
+.route > .p > .rt-out { position: absolute; width: 0; height: 0; }
+.disc { position: absolute; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.25px var(--line-2); color: var(--btn-text); font-size: var(--fs-2); font-weight: 600; font-stretch: var(--wide); isolation: isolate; }
+.disc::before, .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--btn); }
+.disc::before { z-index: -1; }
+.disc::after { z-index: -2; opacity: 0; }
+.js .route.goes .p:not(.on) .disc { color: var(--muted); }
+.disc, .disc::before { transition: color .3s, opacity .3s, transform .5s var(--ease); }
+.route.goes .p:not(.on) .disc::before { opacity: 0; transform: scale(.5); }
+.route.goes .p.on .disc::after { animation: disc-ring .9s var(--ease); }
+@keyframes disc-ring { from { opacity: .5; transform: none; } to { opacity: 0; transform: scale(2.1); } }
+@keyframes disc-ring-s { from { opacity: .5; transform: none; } to { opacity: 0; transform: scale(1.5); } }
+
+/* the block of a project is a card one can take: it shows its surface under the pointer and is pressed as a whole */
+.js .p-copy { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .p-copy:hover .p-open { background: var(--btn); color: var(--btn-text); } :is(.deal, .exam, .movie) { cursor: pointer; } }
+.p-open:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+[data-card].out { opacity: 0; }
+
+/* ---------- the opened project ---------- */
+.pj { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--text); overflow: hidden; }
+.pj::backdrop { background: none; }
+.pj-back { position: absolute; inset: 0; background: rgba(3, 4, 6, .74); }
+[data-theme="light"] .pj-back { background: rgba(24, 30, 38, .5); }
+.pj-skin, .pj-box { position: absolute; top: max(24px, (100% - 940px) / 2); bottom: max(24px, (100% - 940px) / 2); left: max(var(--gutter), (100% - 1200px) / 2); right: max(var(--gutter), (100% - 1200px) / 2); border-radius: 24px; }
+.pj-skin { background: var(--raise); box-shadow: 0 0 0 1px var(--line); transform-origin: 0 0; }
+.pj-box { overflow: hidden auto; overscroll-behavior: contain; padding: 0 clamp(28px, 4.4vw, 64px) 56px; outline: 0; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.pj-bar { position: sticky; z-index: 2; top: 0; height: 64px; margin-inline: calc(-1 * clamp(28px, 4.4vw, 64px)); padding: 12px 16px 0; display: flex; justify-content: flex-end; pointer-events: none; }
+.pj-x { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bubble); pointer-events: auto; transition: background-color .15s; }
+.pj-x:hover { background: var(--bubble-me); }
+.pj-grip { display: none; }
+.pj h2 { max-width: 16em; line-height: 1.1; }
+.pj-one { margin-top: 14px; max-width: 36em; font-size: var(--lead); line-height: 1.5; }
+.pj-fly { position: absolute; margin: 0; font-weight: 500; font-stretch: var(--wide); letter-spacing: var(--ls-h2); line-height: 1.1; white-space: nowrap; transform-origin: 0 0; pointer-events: none; }
+.pj h3 { font-size: var(--h4); line-height: 1.25; letter-spacing: -.02em; }
+/* everything lies on the one surface of the panel: no plate under a picture, a table or a text */
+.pj-pic { position: relative; aspect-ratio: 16 / 10; margin-top: 32px; border-radius: var(--r-frame); overflow: hidden; }
+.pj-pic > img { width: 100%; height: 100%; object-fit: cover; }
+.pj-in { margin-top: 44px; min-height: 40vh; }
+.pj-two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 72px; }
+.pj-two h3 + p { margin-top: 10px; } .pj-two > div > div + div { margin-top: 28px; }
+.pj-two.none { display: block; } .pj-two.none > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 72px; } .pj-two.none > div > div { margin: 0; }
+.pj p { color: var(--body); } .pj .pj-one { color: var(--text); }
+.pj-num { display: grid; gap: 22px; align-content: start; }
+.pj-num dt { font-size: var(--num); font-weight: 500; font-stretch: var(--wide); line-height: 1.15; letter-spacing: -.03em; color: var(--text); }
+.pj-num dd { margin-top: 4px; font-size: var(--fs-2); line-height: 1.45; color: var(--body); }
+.pj-flow { margin-top: 56px; }
+.pj-flow ol { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 22px; margin-top: 26px; list-style: none; counter-reset: s; }
+.pj-flow li { position: relative; padding-top: 54px; counter-increment: s; }
+.pj-flow li::before { content: counter(s); position: absolute; z-index: 1; top: 0; left: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--btn); color: var(--btn-text); font-size: var(--fs-2); font-weight: 600; }
+.pj-flow li:not(:last-child)::after { content: ""; position: absolute; top: 17px; left: 36px; right: -22px; height: 2px; background: var(--line-2); }
+.pj-flow h4 { margin: 0; font-size: var(--fs); font-weight: 600; line-height: 1.3; }
+.pj-flow li p { margin-top: 6px; font-size: var(--fs-2); line-height: 1.45; }
+.pj-flow li .fl-m { color: var(--text); }
+.pj-fig { margin-top: 56px; }
+.pj-foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 72px; margin-top: 56px; }
+.pj-foot h3 + p { margin-top: 10px; }
+.pj-stack { margin-top: 14px; font-size: var(--fs-2); } .pj .pj-stack { color: var(--text); }
+.pj-links { display: grid; justify-items: start; align-content: start; gap: 6px; }
+.pj-links .btn { margin-bottom: 10px; }
+.pj-links .is-mark { display: inline-flex; margin-top: 6px; } .pj-links .is-mark img { width: 147px; height: 40px; border-radius: 10px; }
+.pj-links .link { display: inline-flex; align-items: center; min-height: 44px; }
+.stands-back { transform: scale(.965); transition: transform .5s var(--ease); }
+.stood-back { transition: transform .4s var(--ease); }
+
+@media (min-width: 1101px) {
+  /* the doors stand on the edge of the scenes, the ways out at the other side */
+  :is(.disc, .p > .rt-out) { position: relative; grid-area: scene; } .route > .p > .rt-out { position: relative; align-self: end; }
+  .p-chat .disc { place-self: start; margin: 178px 0 0 -20px; } .p-chat .rt-out { justify-self: end; margin-right: 9%; }
+  .p-film .disc { place-self: start center; margin-top: -20px; } .p-film .rt-out { left: 72%; }
+  .p-deal .disc { place-self: start; margin: 60px 0 0 -20px; } .p-deal .rt-out { justify-self: end; margin-right: 9%; }
+  .p-exam .disc { place-self: start end; margin: 74px -20px 0 0; } .p-exam .rt-out { left: 24%; }
+  .p-movie .disc { place-self: start center; margin-top: -20px; } .p-movie .rt-out { left: max(52%, 610px); }
+}
+@media (max-width: 1100px) {
+  .route { padding-left: 56px; margin-top: 32px; }
+  .rt-word, .rt-end { margin-left: -44px; gap: 25px; }
+  .disc { top: 0; left: -36px; width: 36px; height: 36px; margin: -1px 0 0 -18px; }
+  .pj-flow ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pj-flow li { padding: 5px 0 24px 56px; }
+  .pj-flow li:not(:last-child)::after { top: 36px; bottom: 0; left: 17px; right: auto; width: 2px; height: auto; }
+}
+@media (max-width: 900px) { .pj-two, .pj-foot, .pj-two.none > div { grid-template-columns: minmax(0, 1fr); } .pj-num { order: -1; } }
+@media (max-width: 600px) {
+  .route { padding-left: 18px; margin-top: 20px; }
+  .rt-word, .rt-end { margin-left: -29px; gap: 14px; min-height: 32px; } .rt-end { margin-top: 44px; }
+  .disc { left: -22px; width: 26px; height: 26px; margin: 1px 0 0 -13px; font-size: 14px; }
+  .route.goes .p.on .disc::after { animation-name: disc-ring-s; }
+  .p-open { width: 100%; }
+  .pj-skin, .pj-box { inset: 10px 0 0; border-radius: 22px 22px 0 0; }
+  .pj-box { padding: 0 20px 48px; }
+  .pj-bar { margin-inline: -20px; height: 60px; padding: 10px 10px 0; }
+  .pj-grip { display: block; position: absolute; left: 50%; top: 10px; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: var(--line-2); }
+  .pj h2 { max-width: 9.5em; } .pj-one { margin-top: 10px; } .pj-pic { margin-top: 22px; }
+  .pj-in { margin-top: 32px; } .pj-two { gap: 36px; } .pj-flow, .pj-fig, .pj-foot { margin-top: 44px; }
+  .pj-links .btn { width: 100%; justify-self: stretch; }
+}
+/* without motion the line is drawn and every disc is lit */
+.motion-off .rt-light { display: none; }
+@media (prefers-reduced-motion: reduce) { .rt-light { display: none; } .stands-back, .stood-back { transform: none; transition: none; } }

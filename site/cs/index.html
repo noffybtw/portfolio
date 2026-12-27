@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
+<script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+<script>try{(function(k){var n=performance.getEntriesByType("navigation")[0];if(k&&k!=="cs"&&/^(en|cs)$/.test(k)&&n&&n.type==="navigate"&&document.referrer.indexOf(location.origin+"/")!==0)location.replace("/"+location.search+location.hash)})(localStorage.getItem("yk-lang"))}catch(e){}</script>
+<title>Jaroslav Kostyk, AI Engineer: LLM agenti a automatizace</title>
+<meta name="description" content="AI Engineer v Česku, hledám práci na dálku. Na mém serveru každý den běží 15 AI agentů. 26 projektů, z toho 18 s otevřeným kódem.">
+<link rel="canonical" href="https://yaroslavkostyk.space/cs/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/">
+<link rel="alternate" type="text/markdown" href="/cs/profile.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jaroslav Kostyk, AI Engineer: LLM agenti a automatizace">
+<meta property="og:description" content="AI Engineer v Česku, hledám práci na dálku. Na mém serveru každý den běží 15 AI agentů. 26 projektů, z toho 18 s otevřeným kódem.">
+<meta property="og:url" content="https://yaroslavkostyk.space/cs/">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-cs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin-ext.woff2" crossorigin>
+<script>(function(d,m,f){var e=d.documentElement,n=navigator.connection,p=f[e.dataset.theme==="light"?"d":"n"][m("(max-width: 600px)").matches?0:1];function add(u,s,z){var l=d.createElement("link");l.rel="preload";l.as="image";l.type="image/webp";l.fetchPriority="high";l.href=u;if(s){l.imageSrcset=s;l.imageSizes=z}d.head.appendChild(l)}if(n&&n.saveData)e.classList.add("no-dust");else if(e.classList.contains("has-motion")&&!e.classList.contains("motion-off"))add(p[2]);add(p[0],p[1],p[3])})(document,matchMedia,{n:[["/assets/hero/n-tall.webp?v=4b22d7aa","/assets/hero/n-tall-780.webp?v=a08ddc59 780w, /assets/hero/n-tall.webp?v=4b22d7aa 1170w","/assets/hero/n-empty-s.webp?v=ff9698c0","100vw"],["/assets/hero/paris-1280.webp?v=34e5d032","/assets/hero/paris-1280.webp?v=34e5d032 1280w, /assets/hero/paris-1600.webp?v=3bd6de9f 1600w, /assets/hero/paris-1920.webp?v=2bbd9f06 1920w","/assets/hero/paris-empty.webp?v=390bdd30","(max-width: 900px) min(220vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)"]],d:[["/assets/hero/d-tall.webp?v=1b3c401e","/assets/hero/d-tall-780.webp?v=a59bbcc2 780w, /assets/hero/d-tall.webp?v=1b3c401e 1170w","/assets/hero/d-empty-s.webp?v=c93be069","100vw"],["/assets/hero/brussels-1280.webp?v=74d89c17","/assets/hero/brussels-1280.webp?v=74d89c17 1280w, /assets/hero/brussels-1600.webp?v=3f0fc633 1600w, /assets/hero/brussels-1920.webp?v=61378574 1920w","/assets/hero/brussels-empty.webp?v=109d4ee1","(max-width: 900px) min(173vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)"]]})</script>
+<link rel="stylesheet" href="/css/home.css?v=785f607d46">
+<script src="/js/home.js?v=08649338e1" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yaroslavkostyk.space/#website","url":"https://yaroslavkostyk.space/cs/","name":"Jaroslav Kostyk","inLanguage":"cs"},{"@type":"Person","@id":"https://yaroslavkostyk.space/#person","name":"Jaroslav Kostyk","url":"https://yaroslavkostyk.space/","jobTitle":"AI Engineer","email":"mailto:yarick2021k@gmail.com","address":{"@type":"PostalAddress","addressCountry":"CZ"},"knowsLanguage":["uk","ru","en","cs"],"sameAs":["https://www.linkedin.com/in/yaroslav-kostyk-73773b310/","https://github.com/noffybtw","https://t.me/noffybtw"]}]}</script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/cs/"><img src="/assets/photos/me-96.webp?v=111f8a0f" width="96" height="96" alt="" decoding="async">Jaroslav Kostyk</a>
+    <nav class="nav" aria-label="Hlavní navigace">
+<a href="#work">Projekty</a>
+<a href="#rules">Jak pracuji</a>
+<a href="#experience">Praxe</a>
+<a href="#contact">Kontakt</a>
+
+    </nav>
+    <div class="header-actions">
+      <span class="lang" role="group" aria-label="Jazyk"><a href="/" hreflang="en" lang="en" aria-label="English (EN)">EN</a><i aria-hidden="true">/</i><b aria-current="true">CZ</b></span>
+      <button class="theme" type="button" aria-label="Přepnout na světlý vzhled" data-light="Přepnout na světlý vzhled" data-dark="Přepnout na tmavý vzhled"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
+      <a class="header-cta" href="#contact">Napište mi<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu" data-open="Otevřít menu" data-close="Zavřít menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Hlavní navigace" hidden>
+<a href="#work">Projekty</a>
+<a href="#rules">Jak pracuji</a>
+<a href="#experience">Praxe</a>
+<a href="#contact">Kontakt</a>
+
+    <span class="lang" role="group" aria-label="Jazyk"><a href="/" hreflang="en" lang="en" aria-label="English (EN)">EN</a><i aria-hidden="true">/</i><b aria-current="true">CZ</b></span>
+  </nav>
+</header>
+<div class="rline" aria-hidden="true"><i></i><b></b></div>
+<div class="ptr" aria-hidden="true" hidden><i class="ptr-glow"></i><i class="ptr-ring"><span>Otevřít</span></i><i class="ptr-dot"></i></div>
+<aside class="read" aria-label="Jazyk" data-alt="/" hidden>
+  <div><a href="/" hreflang="en" data-for="en" lang="en" aria-label="English (EN)"><span>EN</span></a><i aria-hidden="true">/</i><button type="button" data-for="cs" lang="cs" aria-label="Česky (CZ)"><span>CZ</span></button></div>
+  <button class="read-x" type="button" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</aside>
+
+<main id="main">
+<section class="hero" id="top">
+  <script>(function(c,q,h){if(!c.contains("has-motion")||c.contains("motion-off")||h.length>1||/[?&](t|loose|agents)=/.test(q))return;c.add("intro");try{if(sessionStorage.getItem("yk-seen"))c.add("intro-again");sessionStorage.setItem("yk-seen","1")}catch(e){}})(document.documentElement.classList,location.search,location.hash)</script>
+  <div class="hero-photo" aria-hidden="true">
+    <div class="shot" data-set="n" style="--ar: 1920 / 1080; --ar-tall: 1170 / 1342; --tiny: url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAAsAPu1kqk4ppaQiMAgBMB2JYgC7ACIOBqlPw6Dv1FOAAP49AtbPO2QkGvAjg+pRkA6tb2P4QvMDCPS6BpGyjFlMWo+KjPgAAA==); --tiny-tall: url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASoUABcAPu1ur1IppiQiqAgBMB2JQBOmbIAubzqhoo2NmbNXOBupw9FrdP4AAPcexNt0bTr07RtgFp91hsEhEJP/nmGE2mg44PTewCa9hCfsCwPmR3VU1TD8A2OA+IDuLGu0V8xCnOAg7vxmUifpOWeyAAA=)" data-him="0.55 0.3139 0.6771 0.9463 0.6344" data-rows="0.3139 0.9463 0.615 0.655 0.617 0.653 0.583 0.668 0.573 0.674 0.569 0.677 0.567 0.677 0.565 0.677 0.566 0.673 0.566 0.661 0.568 0.657 0.569 0.647 0.564 0.64 0.564 0.639 0.564 0.635 0.557 0.632 0.55 0.639" data-him-s="0.2448 0.2562 0.5292 0.9276 0.4378" data-rows-s="0.2607 0.9193 0.396 0.478 0.4 0.469 0.325 0.505 0.306 0.518 0.297 0.523 0.291 0.521 0.286 0.525 0.289 0.515 0.289 0.486 0.294 0.477 0.293 0.452 0.284 0.441 0.283 0.438 0.282 0.429 0.265 0.428 0.25 0.436" data-box="0.5302 0.2787 0.6969 0.9815" data-lights="0.616 0.15 0.706 0.283 0.706 0.31 0.71 0.31 0.71 0.317 0.706 0.33 0.713 0.33 0.706 0.35 0.706 0.383 0.706 0.39 0.713 0.39 0.71 0.41 0.699 0.423 0.721 0.423 0.421 0.43 0.717 0.43 0.721 0.43 0.702 0.437 0.706 0.437 0.728 0.437 0.721 0.443 0.702 0.483 0.699 0.53 0.736 0.543 0.74 0.543 0.433 0.59 0.699 0.603 0.747 0.603 0.755 0.603 0.699 0.61 0.755 0.617 0.762 0.617 0.755 0.623 0.998 0.69 0.916 0.697 0.848 0.703 0.856 0.703 0.912 0.703 0.961 0.703 0.972 0.703 0.871 0.71 0.848 0.717 0.83 0.723 0.863 0.73" data-fill="0.364" data-grains="/assets/hero/paris-him.webp?v=2fd965dc" data-box-s="0.2052 0.2101 0.5688 0.9736" data-lights-s="0.643 -0.0442 0.223 0.0314 0.657 0.1012 0.137 0.114 0.003 0.1605 0.99 0.2116 0.563 0.2244 0.563 0.264 0.577 0.3116 0.557 0.3174 0.55 0.3279 0.57 0.3279 0.577 0.3512 0.59 0.364 0.557 0.3756 0.563 0.3756 0.57 0.3814 0.577 0.3814 0.55 0.3872 0.563 0.3872 0.563 0.393 0.57 0.3988 0.583 0.4384 0.61 0.4907 0.03 0.5267 0.05 0.5267 0.07 0.5442 0.057 0.5558 0.59 0.5558 0.65 0.5558 0.05 0.5616 0.63 0.5733 0.657 0.5733 0.643 0.5791 0.857 0.6244 0.683 0.6477 0.777 0.6547 0.79 0.6547 0.59 0.6605 0.763 0.6605 0.803 0.6663 0.837 0.6721 0.87 0.6779 0.877 0.6895" data-fill-s="0.33" data-grains-s="/assets/hero/n-him-s.webp?v=a7d5d32a">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/assets/hero/n-empty-s.webp?v=ff9698c0">
+        <img class="patch" style="--l: 53.02%; --w: 16.67%; --t: 27.87%; --h: 70.28%; --tl: 20.52%; --tw: 36.36%; --tt: 21.01%; --th: 76.35%" src="/assets/hero/paris-empty.webp?v=390bdd30" width="320" height="759" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+      <picture>
+        <source media="(max-width: 600px)" srcset="/assets/hero/n-tall-780.webp?v=a08ddc59 780w, /assets/hero/n-tall.webp?v=4b22d7aa 1170w" sizes="100vw" width="1170" height="1342">
+<img class="base" src="/assets/hero/paris-1280.webp?v=34e5d032" srcset="/assets/hero/paris-1280.webp?v=34e5d032 1280w, /assets/hero/paris-1600.webp?v=3bd6de9f 1600w, /assets/hero/paris-1920.webp?v=2bbd9f06 1920w" sizes="(max-width: 900px) min(220vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)" width="1920" height="1080" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+      <div class="veil" data-over></div>
+    </div>
+    <div class="shot" data-set="d" style="--ar: 1920 / 1080; --ar-tall: 1170 / 1341; --tiny: url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPu1iqk2ppaQiMAgBMB2JZwDCgBep+MzsZpa/poAA/RselGzdcnQVGj/achbitpt7yYL5H9If+VNHFIAFcAA=); --tiny-tall: url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoUABcAPu1qrVCppaQiqAqpMB2JZwDIXBQqZZc9bbcgV4O7Hy+7oABhZ3BpNG4v4Q4E9A/vX2tLHNfCbsFuvyP786GO24mp6tO0fQ6pioJyW0JFGqXRqJDQUqgAAA==)" data-him="0.4969 0.4741 0.7047 1.0 0.6037" data-rows="0.4741 1.0 0.569 0.638 0.568 0.639 0.577 0.633 0.567 0.643 0.542 0.668 0.526 0.682 0.515 0.692 0.505 0.7 0.499 0.701 0.497 0.702 0.498 0.705 0.498 0.704 0.503 0.703 0.508 0.694 0.528 0.679 0.541 0.673" data-him-s="0.2641 0.3148 0.7783 1.0 0.5283" data-rows-s="0.3304 1.0 0.4557 0.6157 0.4543 0.6171 0.4529 0.6114 0.4314 0.65 0.36 0.7129 0.3271 0.7357 0.2986 0.7514 0.2771 0.7629 0.2657 0.7614 0.2657 0.7671 0.2686 0.77 0.27 0.7729 0.2814 0.7657 0.3129 0.7171 0.3643 0.6986 0.37 0.7057" data-box="0.4771 0.4389 0.7245 1" data-lights="0.953 0.023 0.833 0.043 0.841 0.057 0.878 0.057 0.803 0.063 0.875 0.07 0.961 0.07 0.74 0.09 0.845 0.117 0.867 0.123 0.953 0.123 0.773 0.15 0.833 0.163 0.871 0.17 0.886 0.17 0.912 0.177 0.934 0.177 0.83 0.183 0.86 0.183 0.852 0.19 0.845 0.197 0.856 0.21 0.938 0.23 0.882 0.25 0.934 0.25 0.856 0.297 0.44 0.617 0.474 0.637 0.459 0.663 0.466 0.67 0.934 0.737 0.886 0.757 0.897 0.77 0.725 0.85 0.998 0.877 0.459 0.917 0.755 0.917 0.931 0.923 0.833 0.93 0.845 0.93 0.979 0.943 0.953 0.957 0.811 0.97 0.991 0.977" data-fill="0.524" data-grains="/assets/hero/brussels-him.webp?v=aa706f0f" data-box-s="0.2076 0.249 0.8349 1.0" data-lights-s="1.0714 -0.5997 1.2329 -0.5581 1.4143 -0.5233 1.1286 -0.5166 1.31 -0.5083 1.2329 -0.4834 1.1186 -0.4734 0.29 -0.4319 1.3 -0.3671 1.3186 -0.3488 1.1857 -0.3405 0.8329 -0.2907 1.0714 -0.2674 1.4043 -0.2591 1.0429 -0.2508 1.3671 -0.2409 1.0529 -0.2326 1.31 -0.2326 1.4243 -0.2326 1.29 -0.2159 1.0814 -0.1993 1.3286 -0.1761 1.2614 -0.1163 1.4243 -0.0847 1.2429 -0.0764 1.3286 0.0 0.0529 0.3738 1.0043 0.397 0.9671 0.4302 1.4143 0.4468 1.0329 0.6379 1.3857 0.6628 0.1286 0.6877 0.2329 0.7957 0.2043 0.8538 1.2143 0.897 1.3286 0.897 0.9757 0.9136 0.09 0.9219 0.11 0.9219 0.0429 0.9468 1.1957 0.9551 1.4243 0.9635 0.2329 0.9801" data-fill-s="0.485" data-grains-s="/assets/hero/d-him-s.webp?v=7869c672">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/assets/hero/d-empty-s.webp?v=c93be069">
+        <img class="patch" style="--l: 47.71%; --w: 24.74%; --t: 43.89%; --h: 56.11%; --tl: 20.76%; --tw: 62.73%; --tt: 24.9%; --th: 75.1%" src="/assets/hero/brussels-empty.webp?v=109d4ee1" width="475" height="606" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+      <picture>
+        <source media="(max-width: 600px)" srcset="/assets/hero/d-tall-780.webp?v=a59bbcc2 780w, /assets/hero/d-tall.webp?v=1b3c401e 1170w" sizes="100vw" width="1170" height="1341">
+<img class="base" src="/assets/hero/brussels-1280.webp?v=74d89c17" srcset="/assets/hero/brussels-1280.webp?v=74d89c17 1280w, /assets/hero/brussels-1600.webp?v=3f0fc633 1600w, /assets/hero/brussels-1920.webp?v=61378574 1920w" sizes="(max-width: 900px) min(173vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)" width="1920" height="1080" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+      <div class="veil" data-over></div>
+    </div>
+    <div class="fade"></div>
+    <div class="him-spot" data-cursor="none"></div>
+  </div>
+
+  <div class="hero-copy">
+    <h1 aria-label="Agenti, kteří opravdu pracují."><span aria-hidden="true"><span class="w"><i style="--i:0">A</i><i style="--i:1">g</i><i style="--i:2">e</i><i style="--i:3">n</i><i style="--i:4">t</i><i style="--i:5">i</i><i style="--i:6">,</i></span> <span class="w"><i style="--i:7">k</i><i style="--i:8">t</i><i style="--i:9">e</i><i style="--i:10">ř</i><i style="--i:11">í</i></span></span><br> <span class="g" aria-hidden="true"><span class="w"><i style="--i:0">o</i><i style="--i:1">p</i><i style="--i:2">r</i><i style="--i:3">a</i><i style="--i:4">v</i><i style="--i:5">d</i><i style="--i:6">u</i></span> <span class="w"><i style="--i:7">p</i><i style="--i:8">r</i><i style="--i:9">a</i><i style="--i:10">c</i><i style="--i:11">u</i><i style="--i:12">j</i><i style="--i:13">í</i><i style="--i:14">.</i></span></span></h1>
+    <p class="hero-lead">Jsem AI Engineer v Česku. Navrhuji LLM agenty a automatizace, testuji je a hlídám jejich náklady. Na mém vlastním serveru jich každý den běží 15.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#contact">Napište mi</a>
+      <a class="btn btn-line" href="#work">Prohlédnout projekty</a>
+    </div>
+  </div>
+
+  <div class="meet">
+    <p class="meet-cap" aria-live="off" data-rest="Deset z nich, podle role">Deset z nich, podle role</p>
+    <button class="btn btn-line meet-btn" type="button" aria-expanded="false" aria-controls="agents" data-open="Poznejte agenty" data-close="Zavřít">Poznejte agenty</button>
+  </div>
+  <div class="agents" id="agents" role="group" aria-label="Deset z nich, podle role">
+    <div class="agents-in">
+      <p class="agents-h">Deset z nich, podle role</p>
+      <ul>
+        <li data-sign="M12 9.2a2.8 2.8 0 1 0 .01 0M12 9.2V5.6M12 1.6a2 2 0 1 0 .01 0M9.6 13.4 6 16.4M4.4 16a2 2 0 1 0 .01 0M14.4 13.4 18 16.4M19.6 16a2 2 0 1 0 .01 0"><b>Koordinátor</b> <span>Přijme mou zprávu a předá úkol správnému agentovi</span></li>
+        <li data-sign="M7.5 6 1.8 12l5.7 6M16.5 6l5.7 6-5.7 6M13.8 4l-3.6 16"><b>Vývoj</b> <span>Píše kód a testy, před vydáním čeká na kontrolu</span></li>
+        <li data-sign="M2.5 4.5h19v15h-19zM2.5 9h19M5 6.8h1.6M8.4 6.8H10M6 12.5h5.5v4H6zM14.5 12.5h4M14.5 16.5h4"><b>Web</b> <span>Staví weby a kontroluje je na všech velikostech obrazovky</span></li>
+        <li data-sign="M5.5 2h8.6l4.9 5v15H5.5zM14 2v5.2h5M8.6 11.5h7M8.6 14.8h7M8.6 18.1h4"><b>Dokumenty</b> <span>Vyplní smlouvu podle šablony za 2⁠-⁠3 minuty</span></li>
+        <li data-sign="M10 2.8a7.2 7.2 0 1 0 .01 0M15.2 15.2l6 6M6.6 10a3.4 3.4 0 0 1 3.4-3.4"><b>Rešerše</b> <span>Hledá firmy a ověřuje jejich kontakty</span></li>
+        <li data-sign="M2 5h20v14H2zM2.4 5.6 12 13l9.6-7.4"><b>Obchod</b> <span>Připraví dopis klientovi, odešle ho člověk</span></li>
+        <li data-sign="M4.5 6.2a7.5 2.9 0 1 0 15 0a7.5 2.9 0 1 0-15 0M4.5 6.2v5.6a7.5 2.9 0 0 0 15 0V6.2M4.5 11.8v5.6a7.5 2.9 0 0 0 15 0v-5.6"><b>Finance</b> <span>Čte data z banky a ukáže měsíc na jedné obrazovce</span></li>
+        <li data-sign="M2 4.5h20v15H2zM9.8 8.4v7.2l6-3.6z"><b>Video</b> <span>Ze scénáře udělá scény, hlas a hotové MP4</span></li>
+        <li data-sign="M3 9.6v4.8h3.6L15 19V5L6.6 9.6zM18 9.2a4 4 0 0 1 0 5.6M20 6.6a8 8 0 0 1 0 10.8"><b>Propagace</b> <span>Připravuje příspěvky a texty do obchodu pro mé rozšíření</span></li>
+        <li data-sign="M12 6C9 4.2 5.6 4 2 4.9v13.6c3.6-.9 7-.7 10 1.1c3-1.8 6.4-2 10-1.1V4.9C18.4 4 15 4.2 12 6zM12 6v13.6"><b>Kurátor</b> <span>Sleduje nové nástroje a předává dál, co se hodí</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <p class="status">Hledám práci na dálku na plný úvazek</p>
+    <p class="local" data-text="V Česku je právě {t}"></p>
+    <button class="pause" type="button" aria-pressed="false" data-pause="Pozastavit pohyb" data-play="Spustit pohyb"><span>Pozastavit pohyb</span></button>
+  </div>
+</section>
+<section class="band has-photo" data-photo="band" aria-labelledby="h-band">
+  <picture class="ph mv-pic" style="--tiny: url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JYwC7ABnT61VF9gy+oAD+6/8++rPQzdUbFv3RGyKOdVZCain7e52uE2CXWr6owLIzgAAA); --tiny-tall: url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASoUABkAPu1wr1KppiQiqAgBMB2JQBjeghrQ8gSESAMT0leDejfFAAD+6Nsyz/uZx4fgdgzVHV8T2+uz3ea3ZGkStbUO4UcZoRLqmVtnNbHbYsWr+ZKiFcUr4PVvwv/eQKpDBAAAAAA=)">
+    <source media="(max-width: 600px)" srcset="/assets/photos/band-900.webp?v=b01bac45" width="900" height="1125">
+    <img src="/assets/photos/band-paris-1100.webp?v=2cfdac62" srcset="/assets/photos/band-paris-1672.webp?v=34c6f0ae 1672w, /assets/photos/band-paris-1100.webp?v=2cfdac62 1100w" sizes="max(970px, min(93vw, 2000px))" width="1672" height="941" alt="Jaroslav Kostyk v noci u Eiffelovy věže" decoding="async" loading="lazy">
+  </picture>
+  <div class="fade" aria-hidden="true"></div>
+  <div class="shell">
+    <h2 id="h-band" data-words>Používám to, co stavím.</h2>
+    <p class="mv-up">Moji agenti mi každý den vyřizují poštu, úkoly i dokumenty. Když se něco pokazí, pokazí se to nejdřív mně.</p>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="h-work">
+  <div class="shell">
+    <h2 id="h-work" data-words>Co jsem postavil</h2>
+    <div class="route" style="--grain: url(/assets/list/grain.webp?v=9fbde125)">
+      <div class="rt" aria-hidden="true"></div>
+      <p class="rt-word"><i class="rt-dot"></i>Začátek: nápad</p>
+
+    <article class="p p-chat" id="nick">
+      <span class="disc" aria-hidden="true">1</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="nick" data-cursor="open">
+        <h3 class="mv-h">nick!</h3>
+        <p class="one mv-up">Tým AI agentů pro mou poštu, úkoly, rešerše a dokumenty.</p>
+        <p class="proof mv-up"><span class="turn"><b>15 agentů</b></span> každý má svou práci, každý den</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/cs/work/nick/" data-open="nick" aria-label="Jak to funguje: nick!">Jak to funguje</a></p>
+        <template><img src="/assets/list/nick-640.webp?v=17def148" srcset="/assets/list/nick-640.webp?v=17def148 640w, /assets/list/nick-1280.webp?v=c569138c 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
+
+      <div class="p-scene mv-up">
+        <div class="sce talk">
+          <i class="flood" aria-hidden="true"></i>
+          <div class="tg" role="group" aria-label="Chat s nick! v Telegramu ze tří dnů: hlasový dotaz na dnešní úkoly, vypnutí počítače, jakmile skončí jiný agent, a přesunutá telefonická připomínka">
+  <div class="tg-top" aria-hidden="true">
+    <span class="tg-clock"></span><i class="tg-island"></i>
+    <svg class="tg-back" width="14" height="22" viewBox="0 0 14 22"><path d="M11.5 2 3 11l8.5 9"/></svg>
+    <p><b>nick!</b><span>bot</span></p>
+    <img src="/assets/nick-av-96.webp?v=ba2d4c10" width="37" height="37" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="tg-log" tabindex="0">
+    <ol lang="en">
+      <li class="tg-day">September 26</li>
+      <li class="tg-me tg-end" data-p>
+        <div class="tg-voice" aria-hidden="true">
+          <span class="tg-play"><svg width="16" height="18" viewBox="0 0 16 18"><path class="is-play" d="M2.5 1.8c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.7c-.9.5-2-.1-2-1.1z"/><path class="is-stop" d="M2.5 1.5h3.6v15H2.5zM9.9 1.5h3.6v15H9.9z"/></svg></span>
+          <span><svg class="tg-wave" width="239" height="22" viewBox="0 0 239 22"><path d="M1 7.5v7M4 8.0v6M7 6.5v9M10 8.5v5M13 8.5v5M16 8.5v5M19 7.5v7M22 3.0v16M25 8.5v5M28 3.5v15M31 7.0v8M34 8.5v5M37 8.0v6M40 5.5v11M43 5.5v11M46 8.0v6M49 7.0v8M52 8.0v6M55 3.5v15M58 5.5v11M61 8.5v5M64 3.0v16M67 8.0v6M70 7.0v8M73 2.5v17M76 2.5v17M79 3.0v16M82 8.5v5M85 3.0v16M88 3.0v16M91 5.5v11M94 8.5v5M97 7.0v8M100 8.5v5M103 3.5v15M106 7.5v7M109 6.5v9M112 5.5v11M115 7.5v7M118 3.5v15M121 8.0v6M124 3.0v16M127 6.5v9M130 3.5v15M133 2.5v17M136 7.5v7M139 8.0v6M142 3.0v16M145 3.0v16M148 2.5v17M151 7.0v8M154 6.0v10M157 8.0v6M160 3.5v15M163 8.0v6M166 3.0v16M169 8.5v5M172 3.0v16M175 7.0v8M178 4.5v13M181 2.5v17M184 3.5v15M187 5.5v11M190 6.0v10M193 4.5v13M196 3.0v16M199 4.5v13M202 6.0v10M205 6.5v9M208 7.0v8M211 7.5v7M214 7.0v8M217 8.0v6M220 3.0v16M223 6.5v9M226 3.5v15M229 4.5v13M232 6.0v10M235 4.5v13M238 6.5v9"/><path class="tg-run" d="M1 7.5v7M4 8.0v6M7 6.5v9M10 8.5v5M13 8.5v5M16 8.5v5M19 7.5v7M22 3.0v16M25 8.5v5M28 3.5v15M31 7.0v8M34 8.5v5M37 8.0v6M40 5.5v11M43 5.5v11M46 8.0v6M49 7.0v8M52 8.0v6M55 3.5v15M58 5.5v11M61 8.5v5M64 3.0v16M67 8.0v6M70 7.0v8M73 2.5v17M76 2.5v17M79 3.0v16M82 8.5v5M85 3.0v16M88 3.0v16M91 5.5v11M94 8.5v5M97 7.0v8M100 8.5v5M103 3.5v15M106 7.5v7M109 6.5v9M112 5.5v11M115 7.5v7M118 3.5v15M121 8.0v6M124 3.0v16M127 6.5v9M130 3.5v15M133 2.5v17M136 7.5v7M139 8.0v6M142 3.0v16M145 3.0v16M148 2.5v17M151 7.0v8M154 6.0v10M157 8.0v6M160 3.5v15M163 8.0v6M166 3.0v16M169 8.5v5M172 3.0v16M175 7.0v8M178 4.5v13M181 2.5v17M184 3.5v15M187 5.5v11M190 6.0v10M193 4.5v13M196 3.0v16M199 4.5v13M202 6.0v10M205 6.5v9M208 7.0v8M211 7.5v7M214 7.0v8M217 8.0v6M220 3.0v16M223 6.5v9M226 3.5v15M229 4.5v13M232 6.0v10M235 4.5v13M238 6.5v9"/></svg><span class="tg-dur">0:04</span></span>
+        </div>
+        <p class="tg-said"><span data-w>Let’s</span> <span data-w>go</span> <span data-w>through</span> <span data-w>the</span> <span data-w>Todoist</span> <span data-w>list.</span> <span data-w>What</span> <span data-w>tasks</span> <span data-w>do</span> <span data-w>we</span> <span data-w>have</span> <span data-w>for</span> <span data-w>today?</span></p><time>09:38<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M.8 5.9 3.9 9 9.7 1.6M5 5.9 8.1 9 13.9 1.6"/></svg></time>
+      </li>
+      <li class="tg-answer tg-last" data-p>
+        <p>Today and overdue in Todoist: 7 tasks:</p>
+        <p data-p>1. <b>P1</b> Compare three CRM tools for the studio (since 23.09)</p>
+        <p data-p>2. Draft a landing page brief for a new client</p>
+        <p data-p>3. Find a text-to-speech model that runs locally</p>
+        <p data-p>4. Check which bot hosting is cheapest</p>
+        <p data-p>5. Summarise the OpenClaw release notes (since 23.09)</p>
+        <p data-p>6. “Reply to emails” and 7. “Update CV” (since 23.09)</p>
+        <p data-p>My suggestion: I’ll research 1, 3, 4 and 5 myself and send one file with the findings.<time>09:39</time></p>
+      </li>
+      <li class="tg-file tg-first tg-last" data-p>
+        <span class="tg-doc" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M6.5 2.5h7.2L19.5 8.3V19a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M13.7 2.5v4.2a1.6 1.6 0 0 0 1.6 1.6h4.2z" fill="#3e88f7" fill-opacity=".45"/></svg></span>
+        <p><b>tasks-breakdown.md</b><span>3.2 KB</span></p><time>09:40</time>
+      </li>
+      <li class="tg-first tg-end" data-p><p>Sent the breakdown of the 7 tasks as a file above.<time>09:40</time></p></li>
+      <li class="tg-day" data-p>October 18</li>
+      <li class="tg-me tg-end" data-p><p>turn off the PC once the Video agent allows it and is done with its stuff there (how much longer?)<time>14:15<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M.8 5.9 3.9 9 9.7 1.6M5 5.9 8.1 9 13.9 1.6"/></svg></time></p></li>
+      <li class="tg-end" data-p><p>I turned off your PC. It no longer responds, so it has shut down. No need to wait: the Video agent finished at 14:16 and told me itself that the PC could be turned off. Its video of October 18 is on the PC, and the file size matches the copy on the server.<time>14:19</time></p></li>
+      <li class="tg-day" data-p>December 3</li>
+      <li class="tg-me tg-end" data-p><p>move the reminder call to 9 20<time>08:32<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M.8 5.9 3.9 9 9.7 1.6M5 5.9 8.1 9 13.9 1.6"/></svg></time></p></li>
+      <li class="tg-end" data-p>
+        <p>Moved the reminder call to 9:20 and removed the one at 9:00. If you don’t pick up, I’ll call 2 more times, a minute apart, the last attempt no later than 9:29. The test run passed without errors.</p>
+        <p data-p>Needed from you: nothing.<time>08:33</time></p>
+      </li>
+      <li class="tg-dots tg-last" aria-hidden="true" hidden><i></i><i></i><i></i></li>
+    </ol>
+  </div>
+</div>
+
+          <div class="p-side">
+            <div class="team" aria-hidden="true">
+<i class="tm is-named" data-agent="1"><svg viewBox="0 0 24 24"><path d="M7.5 6 1.8 12l5.7 6M16.5 6l5.7 6-5.7 6M13.8 4l-3.6 16"/></svg><b>Vývoj</b></i><i class="tm"></i><i class="tm is-named" data-agent="4"><svg viewBox="0 0 24 24"><path d="M10 2.8a7.2 7.2 0 1 0 .01 0M15.2 15.2l6 6M6.6 10a3.4 3.4 0 0 1 3.4-3.4"/></svg><b>Rešerše</b></i><i class="tm is-named" data-agent="2"><svg viewBox="0 0 24 24"><path d="M2.5 4.5h19v15h-19zM2.5 9h19M5 6.8h1.6M8.4 6.8H10M6 12.5h5.5v4H6zM14.5 12.5h4M14.5 16.5h4"/></svg><b>Web</b></i><i class="tm"></i><i class="tm is-named on" data-agent="7"><svg viewBox="0 0 24 24"><path d="M2 4.5h20v15H2zM9.8 8.4v7.2l6-3.6z"/></svg><b>Video</b></i><i class="tm is-named" data-agent="0"><svg viewBox="0 0 24 24"><path d="M12 9.2a2.8 2.8 0 1 0 .01 0M12 9.2V5.6M12 1.6a2 2 0 1 0 .01 0M9.6 13.4 6 16.4M4.4 16a2 2 0 1 0 .01 0M14.4 13.4 18 16.4M19.6 16a2 2 0 1 0 .01 0"/></svg><b>Koordinátor</b></i><i class="tm is-named" data-agent="3"><svg viewBox="0 0 24 24"><path d="M5.5 2h8.6l4.9 5v15H5.5zM14 2v5.2h5M8.6 11.5h7M8.6 14.8h7M8.6 18.1h4"/></svg><b>Dokumenty</b></i><i class="tm"></i><i class="tm is-named" data-agent="6"><svg viewBox="0 0 24 24"><path d="M4.5 6.2a7.5 2.9 0 1 0 15 0a7.5 2.9 0 1 0-15 0M4.5 6.2v5.6a7.5 2.9 0 0 0 15 0V6.2M4.5 11.8v5.6a7.5 2.9 0 0 0 15 0v-5.6"/></svg><b>Finance</b></i><i class="tm is-named" data-agent="5"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2.4 5.6 12 13l9.6-7.4"/></svg><b>Obchod</b></i><i class="tm"></i><i class="tm is-named" data-agent="9"><svg viewBox="0 0 24 24"><path d="M12 6C9 4.2 5.6 4 2 4.9v13.6c3.6-.9 7-.7 10 1.1c3-1.8 6.4-2 10-1.1V4.9C18.4 4 15 4.2 12 6zM12 6v13.6"/></svg><b>Kurátor</b></i><i class="tm is-named" data-agent="8"><svg viewBox="0 0 24 24"><path d="M3 9.6v4.8h3.6L15 19V5L6.6 9.6zM18 9.2a4 4 0 0 1 0 5.6M20 6.6a8 8 0 0 1 0 10.8"/></svg><b>Propagace</b></i><i class="tm"></i></div>
+
+            <div class="asks" role="group" aria-label="Přehrát konverzaci"><button type="button" aria-pressed="false" data-day="1">Vypni počítač</button><button type="button" aria-pressed="false" data-day="0">Co je dnes v plánu?</button><button type="button" aria-pressed="false" data-day="2">Přesuň připomínku</button></div>
+            <p class="note">Skutečné chaty v překladu. Seznam úkolů je ukázkový.</p>
+          </div>
+        </div>
+        <p class="steps mv-up"><span>Napíšu</span><span>Ujme se toho správný agent</span><span>Odpověď přijde zpátky</span></p>
+      </div>
+    </article>
+
+    <article class="p p-film" id="subtitle-translator">
+      <span class="disc" aria-hidden="true">2</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="subtitle-translator" data-cursor="open">
+        <h3 class="mv-h">Subtitle Translator</h3>
+        <p class="one mv-up">Ve filmu ukážete na slovo, které neznáte, a objeví se jeho význam.</p>
+        <p class="proof mv-up"><span class="turn"><b>2 000+ instalací</b></span> hodnocení 4,8 v Chrome Web Store</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/cs/work/subtitle-translator/" data-open="subtitle-translator" aria-label="Jak to funguje: Subtitle Translator">Jak to funguje</a></p><p class="p-store"><a class="link" href="https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf" target="_blank" rel="noopener">Chrome Web Store</a><a class="mark" href="https://polyglotscout.com/resources/subtitle-translator/" target="_blank" rel="noopener"><img class="is-night" src="/assets/polyglotscout-listed-dark.webp?v=d17c395e" width="440" height="120" alt="V katalogu PolyglotScout, otevře se v nové kartě" loading="lazy" decoding="async"><img class="is-day" src="/assets/polyglotscout-listed-light.webp?v=bee5fbf0" width="440" height="120" alt="V katalogu PolyglotScout, otevře se v nové kartě" loading="lazy" decoding="async"></a></p>
+        <template><img src="/assets/list/subtitle-translator-640.webp?v=2e49ad89" srcset="/assets/list/subtitle-translator-640.webp?v=2e49ad89 640w, /assets/list/subtitle-translator-1280.webp?v=03899488 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
+
+      <div class="p-scene mv-up">
+      <div class="sce film">
+        <picture>
+          <source media="(max-width: 600px)" type="image/avif" srcset="/media/st-film-poster-740.avif?v=d681dbba" width="740" height="896">
+          <source media="(max-width: 600px)" srcset="/media/st-film-poster-740.webp?v=3287053a" width="740" height="896">
+          <source type="image/avif" srcset="/media/st-film-poster-1600.avif?v=531d0ec5">
+          <img src="/media/st-film-poster-1600.webp?v=c414745d" width="1600" height="896" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="flood">
+        <picture>
+          <source media="(max-width: 600px)" type="image/avif" srcset="/media/st-film-poster-740.avif?v=d681dbba" width="740" height="896">
+          <source media="(max-width: 600px)" srcset="/media/st-film-poster-740.webp?v=3287053a" width="740" height="896">
+          <source type="image/avif" srcset="/media/st-film-poster-1600.avif?v=531d0ec5">
+          <img src="/media/st-film-poster-1600.webp?v=c414745d" width="1600" height="896" alt="Scéna z filmu: žena u okna večerního vlaku, pod ní titulek" loading="lazy" decoding="async">
+        </picture>
+        <video width="1920" height="1056" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/st-film.webm?v=f5f80300" data-mp4="/media/st-film.mp4?v=ea20bce2"></video>
+        </div>
+        <div class="subs">
+  <p class="sub" lang="en" role="group" aria-label="Titulek: vyberte slovo a uvidíte jeho český překlad"><span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="ona">She</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="má">has</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="byla">been</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="pracuje">working</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="na">on</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="tomto">this</span> <span class="sw on" role="button" tabindex="0" aria-pressed="false" data-t="zapeklitý">stubborn</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="problém">problem</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="po dobu">for</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="týdnů">weeks</span>.</p>
+  <div class="tip on"><span class="tip-w" lang="en">stubborn</span><b lang="cs">zapeklitý</b><span class="tip-s" lang="cs">Na tom zapeklitém problému pracuje už několik týdnů.</span><span class="tip-n" data-save="Klik - uložit" data-save-m="Klepnutím uložíte" data-drop="V seznamu, klik - odebrat" data-drop-m="V seznamu, klepnutím odeberete">Klik - uložit</span></div>
+</div>
+<p class="shelf" aria-hidden="true"><span>Uložená slova</span><i><b lang="en">stubborn</b><em lang="cs">zapeklitý</em></i></p>
+<svg class="cur" data-audit-pointer viewBox="-1 -1 16 22" aria-hidden="true"><path d="M0 0V16.6L3.9 12.9 6.5 19 9.2 17.9 6.6 11.9H12Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
+
+        <button class="film-btn" type="button" data-pause="Zastavit" data-play="Přehrát" hidden>Přehrát</button>
+      </div>
+      </div>
+    </article>
+
+    <article class="p p-deal" id="documents-agent">
+      <span class="disc" aria-hidden="true">3</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="documents-agent" data-cursor="open">
+        <h3 class="mv-h">Agent pro dokumenty</h3>
+        <p class="one mv-up">Z jedné zprávy v chatu vznikne hotová smlouva, kterou stačí přečíst a podepsat.</p>
+        <p class="proof mv-up"><span class="turn"><s>zhruba hodina</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15.5 1.5 20 6l-4.5 4.5"/></svg><b>2⁠-⁠3 minuty</b></span> na dokument, zatím 100+</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/cs/work/documents-agent/" data-open="documents-agent" aria-label="Jak to funguje: Agent pro dokumenty">Jak to funguje</a></p>
+        <template><img src="/assets/list/documents-agent-640.webp?v=8ac35e9c" srcset="/assets/list/documents-agent-640.webp?v=8ac35e9c 640w, /assets/list/documents-agent-1280.webp?v=0bde881a 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
+
+      <div class="p-scene mv-up"><div class="sce deal" data-cursor="open" role="img" aria-label="Do chatu přijde zpráva s údaji o pronájmu, údaje se doplní do smlouvy a člověk stiskne OK. Jména a údaje jsou smyšlené.">
+  <i class="flood"></i>
+  <div class="dl-doc" data-deep="-14">
+    <p class="dl-t">Smlouva o pronájmu</p>
+<p class="dl-r"><span>Zákazník</span><b>Varnholt Stagecraft</b></p><p class="dl-r"><span>Vybavení</span><b>1 x nůžková plošina</b></p><p class="dl-r"><span>Období</span><b>1. až 7. ledna 2027</b></p><p class="dl-r"><span>Nájem</span><b>350 EUR</b></p><p class="dl-r"><span>Kontakt</span><b>Ada Wrenley</b></p>    <p class="dl-ok"><em class="dl-end">Hotovo</em><i>OK<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6 10 17l8.5-9.6"/></svg></i></p>
+  </div>
+  <div class="dl-say" data-deep="16">
+    <p class="dl-msg">Smlouva o pronájmu pro <b>Varnholt Stagecraft</b>: <b>1 x nůžková plošina</b>, <b>1. až 7. ledna 2027</b>, <b>350 EUR</b>. Kontakt: <b>Ada Wrenley</b>.</p>
+    <p class="dl-back"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.5 2.5h7.2L19.5 8.3V19a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5z"/></svg></span><b>Smlouva o pronájmu</b></p>
+  </div>
+  <p class="note">Smyšlená jména a údaje.</p>
+  <svg class="cur" data-audit-pointer viewBox="-1 -1 16 22"><path d="M0 0V16.6L3.9 12.9 6.5 19 9.2 17.9 6.6 11.9H12Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
+</div>
+<p class="steps mv-up"><span>Jedna zpráva</span><span>Agent vyplní smlouvu</span><span>Člověk stiskne OK</span></p></div>
+    </article>
+
+    <article class="p p-exam" id="agent-eval-harness">
+      <span class="disc" aria-hidden="true">4</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="agent-eval-harness" data-cursor="open">
+        <h3 class="mv-h">Agent Eval Harness</h3>
+        <p class="one mv-up">Zkouška pro AI agenta: horší verze neprojde.</p>
+        <p class="proof mv-up"><span class="turn"><s>4 z 20</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15.5 1.5 20 6l-4.5 4.5"/></svg><b>18 z 20</b></span> testovacích otázek prošlo</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/cs/work/agent-eval-harness/" data-open="agent-eval-harness" aria-label="Jak to funguje: Agent Eval Harness">Jak to funguje</a></p>
+        <template><img src="/assets/list/agent-eval-harness-cs-640.webp?v=82e7f53f" srcset="/assets/list/agent-eval-harness-cs-640.webp?v=82e7f53f 640w, /assets/list/agent-eval-harness-cs-1280.webp?v=6dc4a798 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
+
+      <div class="p-scene mv-up"><div class="sce exam" data-cursor="open" role="img" aria-label="Dvě verze agenta odpovídají na stejných 20 otázek. První zvládne 4 a je zastavena, přepracovaná zvládne 18 a projde.">
+  <i class="flood"></i>
+  <p class="xm-t"><span>První verze</span><span class="on">Přepracovaná verze</span></p>
+  <p class="xm-n"><b>18</b>/20</p>
+  <div class="xm-d"><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="11"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in" data-ok="00"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="11"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="11"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in" data-ok="00"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="11"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i></div>
+  <div class="xm-g"><i class="xm-way"></i><i class="xm-up"></i><i class="xm-low"></i><i class="xm-ball"><svg viewBox="0 0 24 24"><path d="M8.6 10.4v3M15.4 10.4v3"/></svg></i></div>
+  <p class="xm-r"><span>Zastaveno</span><span class="on">Prošla</span></p>
+</div>
+</div>
+    </article>
+
+    <article class="p p-movie" id="video-pipeline">
+      <span class="disc" aria-hidden="true">5</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="video-pipeline" data-cursor="open">
+        <h3 class="mv-h">Video pipeline</h3>
+        <p class="one mv-up">Dáte mu scénář a vyrobí celé video: hlas, obrázky, hudbu i střih.</p>
+        <p class="proof mv-up"><span class="turn"><b>15⁠-⁠20 minut</b></span> mého času na video, hotových 25+</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/cs/work/video-pipeline/" data-open="video-pipeline" aria-label="Jak to funguje: Video pipeline">Jak to funguje</a></p>
+        <template><img src="/assets/list/video-pipeline-640.webp?v=72cf63f3" srcset="/assets/list/video-pipeline-640.webp?v=72cf63f3 640w, /assets/list/video-pipeline-1280.webp?v=a0dd1362 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
+
+      <div class="p-scene mv-up"><div class="sce movie" data-cursor="open" role="img" aria-label="Věta ze scénáře se přečte nahlas, vznikne k ní šest obrázků a z nich hotový film s touto větou v titulku">
+  <i class="flood"></i>
+  <div class="mo-track" lang="en">
+    <div class="mo-say">
+      <svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M2.5 17.9v24.3M7.5 19.2v21.6M12.5 15.1v29.7M17.5 20.5v18.9M22.5 20.5v18.9M27.5 20.5v18.9M32.5 17.9v24.3M37.5 5.7v48.6M42.5 20.5v18.9M47.5 7.0v45.9M52.5 16.5v27.0M57.5 20.5v18.9M62.5 19.2v21.6M67.5 12.4v35.1M72.5 12.4v35.1M77.5 19.2v21.6M82.5 16.5v27.0M87.5 19.2v21.6M92.5 7.0v45.9M97.5 12.4v35.1M102.5 20.5v18.9M107.5 5.7v48.6M112.5 19.2v21.6M117.5 16.5v27.0M122.5 4.3v51.3M127.5 4.3v51.3M132.5 5.7v48.6M137.5 20.5v18.9M142.5 5.7v48.6M147.5 5.7v48.6M152.5 12.4v35.1M157.5 20.5v18.9M162.5 16.5v27.0M167.5 20.5v18.9M172.5 7.0v45.9M177.5 17.9v24.3M182.5 15.1v29.7M187.5 12.4v35.1M192.5 17.9v24.3M197.5 7.0v45.9M202.5 19.2v21.6M207.5 5.7v48.6M212.5 15.1v29.7M217.5 7.0v45.9M222.5 4.3v51.3M227.5 17.9v24.3M232.5 19.2v21.6M237.5 5.7v48.6M242.5 5.7v48.6M247.5 4.3v51.3M252.5 16.5v27.0M257.5 13.8v32.4M262.5 19.2v21.6M267.5 7.0v45.9M272.5 19.2v21.6M277.5 5.7v48.6M282.5 20.5v18.9M287.5 5.7v48.6M292.5 16.5v27.0M297.5 9.8v40.5M302.5 4.3v51.3M307.5 7.0v45.9M312.5 12.4v35.1M317.5 13.8v32.4M322.5 9.8v40.5M327.5 5.7v48.6M332.5 9.8v40.5M337.5 13.8v32.4M342.5 15.1v29.7M347.5 16.5v27.0M352.5 17.9v24.3M357.5 16.5v27.0M362.5 19.2v21.6M367.5 5.7v48.6M372.5 15.1v29.7M377.5 7.0v45.9M382.5 9.8v40.5M387.5 13.8v32.4M392.5 9.8v40.5M397.5 15.1v29.7"/><path class="mo-run" d="M2.5 17.9v24.3M7.5 19.2v21.6M12.5 15.1v29.7M17.5 20.5v18.9M22.5 20.5v18.9M27.5 20.5v18.9M32.5 17.9v24.3M37.5 5.7v48.6M42.5 20.5v18.9M47.5 7.0v45.9M52.5 16.5v27.0M57.5 20.5v18.9M62.5 19.2v21.6M67.5 12.4v35.1M72.5 12.4v35.1M77.5 19.2v21.6M82.5 16.5v27.0M87.5 19.2v21.6M92.5 7.0v45.9M97.5 12.4v35.1M102.5 20.5v18.9M107.5 5.7v48.6M112.5 19.2v21.6M117.5 16.5v27.0M122.5 4.3v51.3M127.5 4.3v51.3M132.5 5.7v48.6M137.5 20.5v18.9M142.5 5.7v48.6M147.5 5.7v48.6M152.5 12.4v35.1M157.5 20.5v18.9M162.5 16.5v27.0M167.5 20.5v18.9M172.5 7.0v45.9M177.5 17.9v24.3M182.5 15.1v29.7M187.5 12.4v35.1M192.5 17.9v24.3M197.5 7.0v45.9M202.5 19.2v21.6M207.5 5.7v48.6M212.5 15.1v29.7M217.5 7.0v45.9M222.5 4.3v51.3M227.5 17.9v24.3M232.5 19.2v21.6M237.5 5.7v48.6M242.5 5.7v48.6M247.5 4.3v51.3M252.5 16.5v27.0M257.5 13.8v32.4M262.5 19.2v21.6M267.5 7.0v45.9M272.5 19.2v21.6M277.5 5.7v48.6M282.5 20.5v18.9M287.5 5.7v48.6M292.5 16.5v27.0M297.5 9.8v40.5M302.5 4.3v51.3M307.5 7.0v45.9M312.5 12.4v35.1M317.5 13.8v32.4M322.5 9.8v40.5M327.5 5.7v48.6M332.5 9.8v40.5M337.5 13.8v32.4M342.5 15.1v29.7M347.5 16.5v27.0M352.5 17.9v24.3M357.5 16.5v27.0M362.5 19.2v21.6M367.5 5.7v48.6M372.5 15.1v29.7M377.5 7.0v45.9M382.5 9.8v40.5M387.5 13.8v32.4M392.5 9.8v40.5M397.5 15.1v29.7"/></svg>
+      <p><span>At</span> <span>night</span> <span>the</span> <span>river</span> <span>is</span> <span>quiet,</span> <span>and</span> <span>the</span> <span>last</span> <span>train</span> <span>still</span> <span>runs.</span></p>
+    </div>
+    <div class="mo-pics"><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-9.76%;top:-64.39%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-114.91%;top:-64.39%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-220.6%;top:-64.39%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-9.76%;top:-174.63%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-114.91%;top:-174.63%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-220.6%;top:-174.63%"></span></div>
+    <div class="mo-film"><img src="/assets/list/m-vid-player.webp?v=912caec9" width="1220" height="762" alt="" loading="lazy" decoding="async"><p><span>At</span> <span>night</span> <span>the</span> <span>river</span> <span>is</span> <span>quiet,</span> <span>and</span> <span>the</span> <span>last</span> <span>train</span> <span>still</span> <span>runs.</span></p><i class="mo-bar"><i></i></i></div>
+  </div>
+</div>
+<p class="steps mv-up"><span>Hlas přečte scénář</span><span>Každá scéna dostane obrázek</span><span>Film je hotový</span></p></div>
+    </article>
+
+      <p class="rt-word rt-end"><i class="rt-dot"></i><a class="link" href="#contact">Další: ten váš?</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="list" id="projects" aria-labelledby="h-list">
+  <div class="shell">
+    <h2 id="h-list" data-words>Další projekty</h2>
+    <div class="filters" role="group" aria-label="Zobrazit projekty podle typu">
+      <button type="button" data-filter="all" aria-pressed="true">Vše</button>
+      <button type="button" data-filter="agents" aria-pressed="false">Agenti</button>
+      <button type="button" data-filter="quality" aria-pressed="false">Testování a evaluace</button>
+      <button type="button" data-filter="automation" aria-pressed="false">Automatizace a nástroje</button>
+      <button type="button" data-filter="products" aria-pressed="false">Produkty a weby</button>
+    </div>
+    <p class="vh" aria-live="polite" data-shown="Zobrazené projekty:"></p>
+    <ul class="rows" id="rows">
+<li data-group="agents" data-slug="rag-over-company-docs" data-card="rag-over-company-docs"><a href="/cs/work/rag-over-company-docs/" data-open="rag-over-company-docs"><span class="mini" style="background:#0d5a64" aria-hidden="true"><img src="/assets/list/rag-over-company-docs-cs-640.webp?v=92733c53" srcset="/assets/list/rag-over-company-docs-cs-640.webp?v=92733c53 640w, /assets/list/rag-over-company-docs-cs-1280.webp?v=0ab074db 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>RAG over Company Docs</b> <span class="say">Odpovědi z firemních PDF i s dokumentem a stránkou</span></a></li>
+<li data-group="agents" data-slug="mcp-server-toolkit" data-card="mcp-server-toolkit"><a href="/cs/work/mcp-server-toolkit/" data-open="mcp-server-toolkit"><span class="mini" style="background:#1b479f" aria-hidden="true"><img src="/assets/list/mcp-server-toolkit-cs-640.webp?v=832cea84" srcset="/assets/list/mcp-server-toolkit-cs-640.webp?v=832cea84 640w, /assets/list/mcp-server-toolkit-cs-1280.webp?v=3cc3ca58 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>MCP Server Toolkit</b> <span class="say">AI pracuje s vašimi úkoly a bez potvrzení nic nesmaže</span></a></li>
+<li data-group="automation" data-slug="n8n-plus-python-agent" data-card="n8n-plus-python-agent"><a href="/cs/work/n8n-plus-python-agent/" data-open="n8n-plus-python-agent"><span class="mini" style="background:#1a6a3f" aria-hidden="true"><img src="/assets/list/n8n-plus-python-agent-cs-640.webp?v=8ec66693" srcset="/assets/list/n8n-plus-python-agent-cs-640.webp?v=8ec66693 640w, /assets/list/n8n-plus-python-agent-cs-1280.webp?v=67a5e3f3 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>n8n + Python Lead Agent</b> <span class="say">Každá poptávka dostane skóre, ty dobré i návrh odpovědi</span></a></li>
+<li data-group="products" data-slug="igwatch" data-card="igwatch"><a href="/cs/work/igwatch/" data-open="igwatch"><span class="mini" style="background:#852343" aria-hidden="true"><img src="/assets/list/igwatch-640.webp?v=bd07e310" srcset="/assets/list/igwatch-640.webp?v=bd07e310 640w, /assets/list/igwatch-1280.webp?v=19ec0485 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>IGWatch</b> <span class="say">Napíše mi, kdo začal a kdo přestal sledovat účet</span></a></li>
+<li data-group="automation" data-slug="llm-cost-meter" data-card="llm-cost-meter"><a href="/cs/work/llm-cost-meter/" data-open="llm-cost-meter"><span class="mini" style="background:#5a7518" aria-hidden="true"><img src="/assets/list/llm-cost-meter-cs-640.webp?v=f4b49034" srcset="/assets/list/llm-cost-meter-cs-640.webp?v=f4b49034 640w, /assets/list/llm-cost-meter-cs-1280.webp?v=dd51cfe1 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>LLM Cost Meter</b> <span class="say">Kolik stál který model AI, den a projekt</span></a></li>
+<li data-group="products" data-slug="etf-landing" data-card="etf-landing"><a href="/cs/work/etf-landing/" data-open="etf-landing"><span class="mini" style="background:#2277b0" aria-hidden="true"><img src="/assets/list/etf-landing-640.webp?v=c34c8a05" srcset="/assets/list/etf-landing-640.webp?v=c34c8a05 640w, /assets/list/etf-landing-1280.webp?v=6dd100ed 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>ETF landing page</b> <span class="say">Evropská obdoba známého amerického fondu i s poplatky</span></a></li>
+<li data-group="quality" data-slug="prompt-regression-action" data-card="prompt-regression-action" data-more><a href="/cs/work/prompt-regression-action/" data-open="prompt-regression-action"><span class="mini" style="background:#7c2138" aria-hidden="true"><img src="/assets/list/prompt-regression-action-cs-640.webp?v=0a6c4698" srcset="/assets/list/prompt-regression-action-cs-640.webp?v=0a6c4698 640w, /assets/list/prompt-regression-action-cs-1280.webp?v=240dc802 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Prompt Regression Action</b> <span class="say">Nepustí úpravu promptu, která pokazí správné odpovědi</span></a></li>
+<li data-group="agents" data-slug="telegram-human-handoff" data-card="telegram-human-handoff" data-more><a href="/cs/work/telegram-human-handoff/" data-open="telegram-human-handoff"><span class="mini" style="background:#10756e" aria-hidden="true"><img src="/assets/list/telegram-human-handoff-cs-640.webp?v=fcbf8763" srcset="/assets/list/telegram-human-handoff-cs-640.webp?v=fcbf8763 640w, /assets/list/telegram-human-handoff-cs-1280.webp?v=e21a751a 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Telegram Human Handoff</b> <span class="say">Bot odpovídá, a když je třeba, předá chat člověku</span></a></li>
+<li data-group="automation" data-slug="failover-llm-client" data-card="failover-llm-client" data-more><a href="/cs/work/failover-llm-client/" data-open="failover-llm-client"><span class="mini" style="background:#43741f" aria-hidden="true"><img src="/assets/list/failover-llm-client-cs-640.webp?v=15cf4e94" srcset="/assets/list/failover-llm-client-cs-640.webp?v=15cf4e94 640w, /assets/list/failover-llm-client-cs-1280.webp?v=bdfc2acb 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Failover LLM Client</b> <span class="say">Jeden poskytovatel AI selže, odpoví další</span></a></li>
+<li data-group="agents" data-slug="docs-agent-demo" data-card="docs-agent-demo" data-more><a href="/cs/work/docs-agent-demo/" data-open="docs-agent-demo"><span class="mini" style="background:#264683" aria-hidden="true"><img src="/assets/list/docs-agent-demo-cs-640.webp?v=d6d0a018" srcset="/assets/list/docs-agent-demo-cs-640.webp?v=d6d0a018 640w, /assets/list/docs-agent-demo-cs-1280.webp?v=0379d23b 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Docs Agent Demo</b> <span class="say">Z běžné žádosti je smlouva s ověřenými údaji</span></a></li>
+<li data-group="automation" data-slug="durable-agent-jobs" data-card="durable-agent-jobs" data-more><a href="/cs/work/durable-agent-jobs/" data-open="durable-agent-jobs"><span class="mini" style="background:#0f6146" aria-hidden="true"><img src="/assets/list/durable-agent-jobs-cs-640.webp?v=ad1faf31" srcset="/assets/list/durable-agent-jobs-cs-640.webp?v=ad1faf31 640w, /assets/list/durable-agent-jobs-cs-1280.webp?v=da909bfa 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Durable Agent Jobs</b> <span class="say">Dlouhé úlohy běží dál, i když agent skončí</span></a></li>
+<li data-group="agents" data-slug="openclaw-guardrail-plugins" data-card="openclaw-guardrail-plugins" data-more><a href="/cs/work/openclaw-guardrail-plugins/" data-open="openclaw-guardrail-plugins"><span class="mini" style="background:#98162c" aria-hidden="true"><img src="/assets/list/openclaw-guardrail-plugins-cs-640.webp?v=2eed3cf6" srcset="/assets/list/openclaw-guardrail-plugins-cs-640.webp?v=2eed3cf6 640w, /assets/list/openclaw-guardrail-plugins-cs-1280.webp?v=65cbfa4a 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>OpenClaw Guardrail Plugins</b> <span class="say">Zachytí špatnou zprávu dřív, než ji agent odešle</span></a></li>
+<li data-group="quality" data-slug="ad-traffic-quality-scoring" data-card="ad-traffic-quality-scoring" data-more><a href="/cs/work/ad-traffic-quality-scoring/" data-open="ad-traffic-quality-scoring"><span class="mini" style="background:#12589a" aria-hidden="true"><img src="/assets/list/ad-traffic-quality-scoring-cs-640.webp?v=03ef37d6" srcset="/assets/list/ad-traffic-quality-scoring-cs-640.webp?v=03ef37d6 640w, /assets/list/ad-traffic-quality-scoring-cs-1280.webp?v=e895a92b 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Ad Traffic Quality Scoring</b> <span class="say">Ukáže, které zdroje reklamy posílají falešné kliky</span></a></li>
+<li data-group="agents" data-slug="table-booking-agent" data-card="table-booking-agent" data-more><a href="/cs/work/table-booking-agent/" data-open="table-booking-agent"><span class="mini" style="background:#1a6234" aria-hidden="true"><img src="/assets/list/table-booking-agent-cs-640.webp?v=01efbe89" srcset="/assets/list/table-booking-agent-cs-640.webp?v=01efbe89 640w, /assets/list/table-booking-agent-cs-1280.webp?v=ef6d371a 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Table Booking Agent</b> <span class="say">Agent domluví stůl s restaurací v Telegramu</span></a></li>
+<li data-group="automation" data-slug="feedback-to-crm-automation-demo" data-card="feedback-to-crm-automation-demo" data-more><a href="/cs/work/feedback-to-crm-automation-demo/" data-open="feedback-to-crm-automation-demo"><span class="mini" style="background:#2446a5" aria-hidden="true"><img src="/assets/list/feedback-to-crm-automation-demo-cs-640.webp?v=4adc0d56" srcset="/assets/list/feedback-to-crm-automation-demo-cs-640.webp?v=4adc0d56 640w, /assets/list/feedback-to-crm-automation-demo-cs-1280.webp?v=c930f3fb 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Feedback to CRM</b> <span class="say">Každá recenze dostane řešitele, termín a další krok</span></a></li>
+<li data-group="quality" data-slug="whisper-stt-benchmark" data-card="whisper-stt-benchmark" data-more><a href="/cs/work/whisper-stt-benchmark/" data-open="whisper-stt-benchmark"><span class="mini" style="background:#a02440" aria-hidden="true"><img src="/assets/list/whisper-stt-benchmark-cs-640.webp?v=307f5dc1" srcset="/assets/list/whisper-stt-benchmark-cs-640.webp?v=307f5dc1 640w, /assets/list/whisper-stt-benchmark-cs-1280.webp?v=313fc9c8 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Whisper Speech Benchmark</b> <span class="say">Změří, který model přepíše řeč s méně chybami</span></a></li>
+<li data-group="quality" data-slug="lying-tests-mutation-check" data-card="lying-tests-mutation-check" data-more><a href="/cs/work/lying-tests-mutation-check/" data-open="lying-tests-mutation-check"><span class="mini" style="background:#193d6d" aria-hidden="true"><img src="/assets/list/lying-tests-mutation-check-cs-640.webp?v=0b1db48b" srcset="/assets/list/lying-tests-mutation-check-cs-640.webp?v=0b1db48b 640w, /assets/list/lying-tests-mutation-check-cs-1280.webp?v=1a3b0016 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Tests That Lie</b> <span class="say">Dva zelené testy skrývaly rozbitý kód, nové ho odhalí</span></a></li>
+<li data-group="agents" data-slug="polymarket-agent" data-card="polymarket-agent" data-more><a href="/cs/work/polymarket-agent/" data-open="polymarket-agent"><span class="mini" style="background:#566e1f" aria-hidden="true"><img src="/assets/list/polymarket-agent-cs-640.webp?v=6c08cf81" srcset="/assets/list/polymarket-agent-cs-640.webp?v=6c08cf81 640w, /assets/list/polymarket-agent-cs-1280.webp?v=f379e52e 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Polymarket Trading Agent</b> <span class="say">Obchoduje sám a každý důvod si zapíše</span></a></li>
+<li data-group="products" data-slug="discord-community" data-card="discord-community" data-more><a href="/cs/work/discord-community/" data-open="discord-community"><span class="mini" style="background:#1c6070" aria-hidden="true"><img src="/assets/list/discord-community-cs-640.webp?v=b59ed47a" srcset="/assets/list/discord-community-cs-640.webp?v=b59ed47a 640w, /assets/list/discord-community-cs-1280.webp?v=21634a17 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Komunita traderů, Discord</b> <span class="say">Komunita, kterou jsem spoluzaložil, s vlastním botem</span></a></li>
+<li data-group="products" data-slug="logram" data-card="logram" data-more><a href="/cs/work/logram/" data-open="logram"><span class="mini" style="background:#13704f" aria-hidden="true"><img src="/assets/list/logram-cs-640.webp?v=e8c0f02c" srcset="/assets/list/logram-cs-640.webp?v=e8c0f02c 640w, /assets/list/logram-cs-1280.webp?v=dd08d0c7 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Logram</b> <span class="say">Najde větu ve starých chatech v Telegramu</span></a></li>
+<li data-group="automation" data-slug="web-studio" data-card="web-studio" data-more><a href="/cs/work/web-studio/" data-open="web-studio"><span class="mini" style="background:#1f5bb0" aria-hidden="true"><img src="/assets/list/web-studio-cs-640.webp?v=b5b8b707" srcset="/assets/list/web-studio-cs-640.webp?v=b5b8b707 640w, /assets/list/web-studio-cs-1280.webp?v=67a4bf58 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Webové studio s agenty</b> <span class="say">Agenti najdou slabý web a postaví ukázku nového</span></a></li>
+<li data-group="agents" data-slug="nick" data-card="nick" data-more><a href="/cs/work/nick/" data-open="nick"><span class="mini" style="background:#4a7a22" aria-hidden="true"><img src="/assets/list/nick-640.webp?v=17def148" srcset="/assets/list/nick-640.webp?v=17def148 640w, /assets/list/nick-1280.webp?v=c569138c 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>nick!</b> <span class="say">Můj tým 15 AI agentů pro každodenní práci</span></a></li>
+<li data-group="products" data-slug="subtitle-translator" data-card="subtitle-translator" data-more><a href="/cs/work/subtitle-translator/" data-open="subtitle-translator"><span class="mini" style="background:#14395a" aria-hidden="true"><img src="/assets/list/subtitle-translator-640.webp?v=2e49ad89" srcset="/assets/list/subtitle-translator-640.webp?v=2e49ad89 640w, /assets/list/subtitle-translator-1280.webp?v=03899488 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Subtitle Translator</b> <span class="say">Co znamená slovo v titulcích, bez zastavení videa</span></a></li>
+<li data-group="automation" data-slug="documents-agent" data-card="documents-agent" data-more><a href="/cs/work/documents-agent/" data-open="documents-agent"><span class="mini" style="background:#0f6c64" aria-hidden="true"><img src="/assets/list/documents-agent-640.webp?v=8ac35e9c" srcset="/assets/list/documents-agent-640.webp?v=8ac35e9c 640w, /assets/list/documents-agent-1280.webp?v=0bde881a 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Agent pro dokumenty</b> <span class="say">Ze zprávy v chatu je hotová smlouva</span></a></li>
+<li data-group="quality" data-slug="agent-eval-harness" data-card="agent-eval-harness" data-more><a href="/cs/work/agent-eval-harness/" data-open="agent-eval-harness"><span class="mini" style="background:#22692b" aria-hidden="true"><img src="/assets/list/agent-eval-harness-cs-640.webp?v=82e7f53f" srcset="/assets/list/agent-eval-harness-cs-640.webp?v=82e7f53f 640w, /assets/list/agent-eval-harness-cs-1280.webp?v=6dc4a798 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Agent Eval Harness</b> <span class="say">Zastaví vydání, když se odpovědi agenta zhorší</span></a></li>
+<li data-group="automation" data-slug="video-pipeline" data-card="video-pipeline" data-more><a href="/cs/work/video-pipeline/" data-open="video-pipeline"><span class="mini" style="background:#0b5a6b" aria-hidden="true"><img src="/assets/list/video-pipeline-640.webp?v=72cf63f3" srcset="/assets/list/video-pipeline-640.webp?v=72cf63f3 640w, /assets/list/video-pipeline-1280.webp?v=a0dd1362 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Video pipeline</b> <span class="say">Ze scénáře je hotové video na YouTube</span></a></li>
+    </ul>
+    <button class="btn btn-line more" type="button" aria-expanded="false" aria-controls="rows" data-more-t="Zobrazit všech 26 projektů" data-fewer-t="Zobrazit méně">Zobrazit všech 26 projektů</button>
+    <div class="look" aria-hidden="true"><div><div class="lk"></div></div></div>
+  </div>
+</section>
+<dialog class="pj" aria-labelledby="pj-t" data-wait="Načítám projekt" data-page="Otevřít samostatnou stránku" data-built="Na čem je postavený" data-task="Úkol" data-flow="Jak to funguje" data-result="Výsledek">
+  <div class="pj-back"></div>
+  <div class="pj-skin"></div>
+  <div class="pj-box" tabindex="-1">
+    <div class="pj-bar"><i class="pj-grip" aria-hidden="true"></i><button class="pj-x" type="button" aria-label="Zavřít projekt"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
+    <h2 id="pj-t"></h2>
+    <p class="pj-one"></p>
+    <div class="pj-pic" hidden></div>
+    <div class="pj-in"></div>
+  </div>
+</dialog>
+
+<section class="rules has-photo" id="rules" data-photo="rules" aria-labelledby="h-rules">
+  <picture class="ph" style="--tiny: url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAA0APu1mqk2ppaQiMAgBMB2JYwB33gRD5DIUtu3pJiHgAP70Ke2sXgtI1R+KwhBH1uJpJPt8lnNIabC/R7npcXOifVEST0AAAA==); --tiny-tall: url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBACdASoUABkAPu1qrFEppaQiqAqpMB2JYwC+SAuetCwHnBv1sAmudHhTO/AA/YkOgFKGoq+B/sjF74voxPD8JtV/zFPaOICKLXZjXEh6A+J1biI6cHhoHY7aevNFH9BttdFN5Z6r3JilzueYUAAA)">
+  <img src="/assets/photos/rules-900.webp?v=79250f62" width="900" height="1125" alt="Jaroslav Kostyk v noci před katedrálou" decoding="async" loading="lazy">
+</picture>
+
+  <div class="stage">
+    <div class="view">
+<div class="sc" role="img" aria-label="Jaroslav Kostyk v noci před katedrálou" style="--bx0: 27.865%; --by0: 41.523%; --bw0: 20.365%; --bh0: 47.852%; --fx0: 37.58%; --fy0: 89.02%; --tiny0: url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABQAwCdASoUABsAPu1kqU2ppaOiMAgBMB2JaQAAfC6swbbgAAD+8K/1IvcNLlReUmt0YoAAAAA=); --bx1: 69.479%; --by1: 42.5%; --bw1: 9.479%; --bh1: 48.611%; --fx1: 73.42%; --fy1: 90.65%; --tiny1: url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAAAwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JaQAAetHmSxwAAP7wsja9tCNYQAAA); ">
+  <div class="bk"><div class="wide"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-low-900.avif?v=2ac3ddbc 900w, /assets/photos/rules-low-1350.avif?v=2eb39765 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-low-1280.avif?v=5a9fb947 1280w, /assets/photos/vienna-low-1920.avif?v=987eddfb 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-low-900.webp?v=07a00444 900w, /assets/photos/rules-low-1350.webp?v=60b81b62 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-low-1280.webp?v=bc177b85 1280w, /assets/photos/vienna-low-1920.webp?v=811c0dae 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-low-1280.webp?v=bc177b85" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div><div class="post"><div><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-back-900.avif?v=ddb22be9 900w, /assets/photos/rules-back-1350.avif?v=b2d4cd80 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-back-1280.avif?v=aaea31d1 1280w, /assets/photos/vienna-back-1920.avif?v=12e43791 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-back-900.webp?v=2a23038c 900w, /assets/photos/rules-back-1350.webp?v=d3957527 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4 1280w, /assets/photos/vienna-back-1920.webp?v=7f9f9201 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div><div class="gr"><div><div class="wide"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-back-900.avif?v=ddb22be9 900w, /assets/photos/rules-back-1350.avif?v=b2d4cd80 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-back-1280.avif?v=aaea31d1 1280w, /assets/photos/vienna-back-1920.avif?v=12e43791 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-back-900.webp?v=2a23038c 900w, /assets/photos/rules-back-1350.webp?v=d3957527 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4 1280w, /assets/photos/vienna-back-1920.webp?v=7f9f9201 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div></div><div class="fl"><div><div class="wide"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-back-900.avif?v=ddb22be9 900w, /assets/photos/rules-back-1350.avif?v=b2d4cd80 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-back-1280.avif?v=aaea31d1 1280w, /assets/photos/vienna-back-1920.avif?v=12e43791 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-back-900.webp?v=2a23038c 900w, /assets/photos/rules-back-1350.webp?v=d3957527 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4 1280w, /assets/photos/vienna-back-1920.webp?v=7f9f9201 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div></div><picture class="rim"><source media="(max-width: 600px)" srcset="/assets/photos/rules-rim.webp?v=703918eb"><img width="1920" height="670" src="/assets/photos/vienna-rim.webp?v=f9f7d1d6" alt="" loading="lazy" decoding="async"></picture><div class="pool"></div></div>
+  <div class="lamp"><div><div class="bk"><div class="wide"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-back-900.avif?v=ddb22be9 900w, /assets/photos/rules-back-1350.avif?v=b2d4cd80 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-back-1280.avif?v=aaea31d1 1280w, /assets/photos/vienna-back-1920.avif?v=12e43791 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-back-900.webp?v=2a23038c 900w, /assets/photos/rules-back-1350.webp?v=d3957527 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4 1280w, /assets/photos/vienna-back-1920.webp?v=7f9f9201 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div></div></div>
+  <div class="sky"><div class="moon-pic"><img src="/assets/photos/moon.webp?v=b7558212" width="480" height="480" alt="" loading="lazy" decoding="async"></div><img class="cloud" src="/assets/photos/cloud.webp?v=4d2025b3" width="640" height="256" alt="" loading="lazy" decoding="async"></div>
+  <picture class="him dim"><source media="(max-width: 600px)" srcset="/assets/photos/rules-him-900.webp?v=d9b9f210 900w, /assets/photos/rules-him-1350.webp?v=f2af83e1 1350w" sizes="max(100vw, 66vh)"><img width="121" height="350" src="/assets/photos/vienna-him-1280.webp?v=2d22a612" srcset="/assets/photos/vienna-him-1280.webp?v=2d22a612 1280w, /assets/photos/vienna-him-1920.webp?v=cf12211e 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)" alt="" loading="lazy" decoding="async"></picture><picture class="him lit"><source media="(max-width: 600px)" srcset="/assets/photos/rules-him-900.webp?v=d9b9f210 900w, /assets/photos/rules-him-1350.webp?v=f2af83e1 1350w" sizes="max(100vw, 66vh)"><img width="121" height="350" src="/assets/photos/vienna-him-1280.webp?v=2d22a612" srcset="/assets/photos/vienna-him-1280.webp?v=2d22a612 1280w, /assets/photos/vienna-him-1920.webp?v=cf12211e 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)" alt="" loading="lazy" decoding="async"></picture><picture class="him rim"><source media="(max-width: 600px)" srcset="/assets/photos/rules-him-rim.webp?v=740b82ee"><img width="182" height="525" src="/assets/photos/vienna-him-rim.webp?v=458057b0" alt="" loading="lazy" decoding="async"></picture>
+  <div class="lamp edge"><div><picture class="him"><source media="(max-width: 600px)" srcset="/assets/photos/rules-him-edge.webp?v=c63f40f8"><img width="182" height="525" src="/assets/photos/vienna-him-edge.webp?v=4da54630" alt="" loading="lazy" decoding="async"></picture></div></div>
+</div>
+<div class="ink"></div>
+</div>
+<div class="melt"></div>
+
+    <div class="shell">
+      <h2 id="h-rules" data-words>Jak pracuji</h2>
+      <ul>
+        <li><h3>Nejdřív levné řešení</h3><p>Když úloha může běžet jako obyčejný skript podle plánu, běží jako skript. Model volám jen tam, kde je potřeba něčemu porozumět.</p></li>
+        <li><h3>Hotovo znamená doloženo</h3><p>Ke každému „hotovo“ patří výstup příkazu, soubor nebo snímek obrazovky. Co se ověřit nedalo, to otevřeně řeknu.</p></li>
+        <li><h3>Agenti píšou, já kontroluji</h3><p>Navrhuji architekturu, akceptační testy a limity nákladů. Kód píšou agenti Claude Code a já ho kontroluji, než jde ven.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="about">
+  <section class="shell ab" id="experience" aria-labelledby="h-exp">
+    <h2 id="h-exp" class="mv-h">Praxe</h2>
+    <ul class="xp">
+      <li class="is-now">
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <p class="xp-year mv-h" aria-hidden="true">2026</p>
+        <div class="mv-up"><h3>Automatizace dokumentů a procesů, částečný úvazek</h3><p>Personální agentura, Ukrajina - Nizozemsko, na dálku.</p></div>
+        <p class="when mv-up"><i aria-hidden="true"></i>09/2026 - dosud</p>
+      </li>
+      <li class="is-now">
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <p class="xp-year mv-h" aria-hidden="true">2025</p>
+        <div class="mv-up"><h3>AI Engineer, vlastní projekty</h3><p>Můj systém agentů v Telegramu na vlastním Linux serveru: role, vyhledávání v paměti, přepínání mezi účty, testovací případy pro odpovědi.</p></div>
+        <p class="when mv-up"><i aria-hidden="true"></i>01/2025 - dosud</p>
+      </li>
+      <li>
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <p class="xp-year mv-h" aria-hidden="true">2024</p>
+        <div class="mv-up"><h3>Elektromechanik, Česko</h3><p>Montáž a testování elektromechanických celků podle technické dokumentace.</p></div>
+        <p class="when mv-up">11/2024 - 01/2026</p>
+      </li>
+    </ul>
+    <div class="xp edu">
+      <div class="xp-row">
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <h3 class="xp-year mv-h">Vzdělání</h3>
+        <div class="mv-up"><p class="edu-name">Lyceum č. 98, Ukrajina</p><p>Středoškolské vzdělání</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell ab" id="certificates" aria-labelledby="h-cert">
+    <div class="ab-head"><h2 id="h-cert" class="mv-h">Certifikáty</h2><p class="mv-up">Anthropic Academy, 10/2026</p></div>
+    <ul class="certs">
+      <li class="mv-up" data-sign="api"><a href="https://verify.skilljar.com/c/j3q6e3t993bj" target="_blank" rel="noopener" data-cursor="open" aria-label="Ověřit: Building with the Claude API, otevře se v nové kartě"><b lang="en">Building with the Claude API</b><span class="link">Ověřit</span></a></li>
+      <li class="mv-up" data-sign="code"><a href="https://verify.skilljar.com/c/3nb77b7k2ymx" target="_blank" rel="noopener" data-cursor="open" aria-label="Ověřit: Claude Code in Action, otevře se v nové kartě"><b lang="en">Claude Code in Action</b><span class="link">Ověřit</span></a></li>
+      <li class="mv-up" data-sign="mcp"><a href="https://verify.skilljar.com/c/223n4396ve37" target="_blank" rel="noopener" data-cursor="open" aria-label="Ověřit: Introduction to Model Context Protocol, otevře se v nové kartě"><b lang="en">Introduction to Model Context Protocol</b><span class="link">Ověřit</span></a></li>
+      <li class="mv-up" data-sign="skills"><a href="https://verify.skilljar.com/c/ommhpnmihexv" target="_blank" rel="noopener" data-cursor="open" aria-label="Ověřit: Introduction to agent skills, otevře se v nové kartě"><b lang="en">Introduction to agent skills</b><span class="link">Ověřit</span></a></li>
+      <li class="mv-up" data-sign="sub"><a href="https://verify.skilljar.com/c/t85m5go648e4" target="_blank" rel="noopener" data-cursor="open" aria-label="Ověřit: Introduction to subagents, otevře se v nové kartě"><b lang="en">Introduction to subagents</b><span class="link">Ověřit</span></a></li>
+    </ul>
+  </section>
+
+  <section class="shell ab" id="tools" aria-labelledby="h-tools">
+    <h2 id="h-tools" class="mv-h">S čím pracuji</h2>
+    <dl class="tools">
+      <div><dt class="mv-up">Modely a agenti</dt><dd class="mv-up"><ul><li>Claude API</li><li>OpenAI API</li><li>Claude Code</li><li>MCP</li><li>RAG</li><li>evals</li><li>Whisper</li></ul></dd><i class="xp-line mv-line" aria-hidden="true"></i></div>
+      <div><dt class="mv-up">Kód</dt><dd class="mv-up"><ul><li>Python</li><li>JavaScript</li><li>Node.js</li><li>FastAPI</li><li>pytest</li></ul></dd><i class="xp-line mv-line" aria-hidden="true"></i></div>
+      <div><dt class="mv-up">Automatizace</dt><dd class="mv-up"><ul><li>n8n</li><li>Telegram bots</li><li>Playwright</li><li>REST APIs</li><li>Chrome extensions</li></ul></dd><i class="xp-line mv-line" aria-hidden="true"></i></div>
+      <div><dt class="mv-up">Infrastruktura</dt><dd class="mv-up"><ul><li>Linux VPS</li><li>systemd</li><li>SQLite</li><li>GitHub Actions</li><li>ComfyUI</li></ul></dd><i class="xp-line mv-line" aria-hidden="true"></i></div>
+    </dl>
+  </section>
+
+  <section class="shell ab ab-langs" id="languages" aria-labelledby="h-langs">
+    <h2 id="h-langs" class="mv-h">Jazyky</h2>
+    <ul class="langs">
+      <li style="--v: 6" data-to="6"><b>Ukrajinština</b><span>rodilý mluvčí</span><i class="track" aria-hidden="true"><i></i><s style="--k: 0" class="in"></s><s style="--k: 1" class="in"></s><s style="--k: 2" class="in"></s><s style="--k: 3" class="in"></s><s style="--k: 4" class="in"></s><s style="--k: 5" class="in"></s><em></em></i></li>
+      <li style="--v: 6" data-to="6"><b>Ruština</b><span>rodilý mluvčí</span><i class="track" aria-hidden="true"><i></i><s style="--k: 0" class="in"></s><s style="--k: 1" class="in"></s><s style="--k: 2" class="in"></s><s style="--k: 3" class="in"></s><s style="--k: 4" class="in"></s><s style="--k: 5" class="in"></s><em></em></i></li>
+      <li style="--v: 4" data-to="4"><b>Angličtina</b><span>B2, vyšší střední úroveň</span><i class="track" aria-hidden="true"><i></i><s style="--k: 0" class="in"></s><s style="--k: 1" class="in"></s><s style="--k: 2" class="in"></s><s style="--k: 3" class="in"></s><s style="--k: 4"></s><s style="--k: 5"></s><em></em></i></li>
+      <li style="--v: 3.5" data-to="3"><b>Čeština</b><span>B1+, střední úroveň</span><i class="track" aria-hidden="true"><i></i><s style="--k: 0" class="in"></s><s style="--k: 1" class="in"></s><s style="--k: 2" class="in"></s><s style="--k: 3"></s><s style="--k: 4"></s><s style="--k: 5"></s><em></em></i></li>
+      <li class="langs-key" aria-hidden="true"><i class="track"><span style="--k: 0">A1</span><span style="--k: 1">A2</span><span style="--k: 2">B1</span><span style="--k: 3">B2</span><span style="--k: 4">C1</span><span style="--k: 5">C2</span></i></li>
+    </ul>
+  </section>
+</div>
+<section class="contact has-photo" id="contact" data-photo="contact" data-cursor="none" aria-labelledby="h-contact">
+  <div class="ct-pic">
+    <div class="st" style="--tiny0: url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwBACdASoUABsAPu1iqE2ppaOiMBgMATAdiWUAAC50AV6kpviCPvGQnKD/geMgAP6dUEFPm/AIMAVkZXr2yKAt2l9QSNmWj2dLDsdbHCJkVClnN9g+PWmpmYAAAA==); --tiny1: url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAwAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JZQAASnZWI2qAAP6gxD0+p7+33/JueFfv2RwfFhfpBsAAAAA=)">
+      <picture class="ph"><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/contact-street-900.avif?v=4fb71489"><source type="image/avif" srcset="/assets/photos/antwerp-street-1280.avif?v=5522d4e4 1280w, /assets/photos/antwerp-street-1920.avif?v=66dcdc91 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/contact-street-900.webp?v=04cfa7dd"><source type="image/webp" srcset="/assets/photos/antwerp-street-1280.webp?v=f44790c5 1280w, /assets/photos/antwerp-street-1920.webp?v=7fe77958 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><img src="/assets/photos/antwerp-street-1280.webp?v=f44790c5" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+      <template><div class="street"><div class="dusk"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/contact-dusk-900.avif?v=32dd6bbf"><source type="image/avif" srcset="/assets/photos/antwerp-dusk-1280.avif?v=f99a2b0b 1280w, /assets/photos/antwerp-dusk-1920.avif?v=b2e8ef14 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/contact-dusk-900.webp?v=defeae5c"><source type="image/webp" srcset="/assets/photos/antwerp-dusk-1280.webp?v=4716e8d4 1280w, /assets/photos/antwerp-dusk-1920.webp?v=7d217d03 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><img src="/assets/photos/antwerp-dusk-1280.webp?v=4716e8d4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div>
+        <picture class="lp lp-1 lp-a" style="--l1: 53.111%; --l2: 42.333%; --l3: 13.63%; --l4: 7.833%; --k1: 26.667%; --k2: 43.519%; --k3: 10.0%; --k4: 9.537%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-1a.webp?v=4148e7b9"><img width="192" height="103" src="/assets/photos/antwerp-lamp-1a.webp?v=087a1c8b" alt="" decoding="async"></picture>
+        <picture class="lp lp-1 lp-b" style="--l1: 49.481%; --l2: 43.389%; --l3: 17.778%; --l4: 8.833%; --k1: 26.667%; --k2: 46.759%; --k3: 8.802%; --k4: 7.222%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-1b.webp?v=accd5643"><img width="169" height="78" src="/assets/photos/antwerp-lamp-1b.webp?v=580a5b2c" alt="" decoding="async"></picture>
+        <picture class="lp lp-1 lp-c" style="--l1: 45.333%; --l2: 46.389%; --l3: 22.074%; --l4: 9.722%; --k1: 24.844%; --k2: 47.685%; --k3: 7.24%; --k4: 9.074%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-1c.webp?v=dc5b28e8"><img width="139" height="98" src="/assets/photos/antwerp-lamp-1c.webp?v=b8b202bd" alt="" decoding="async"></picture>
+        <picture class="lp lp-2 lp-a" style="--l1: 0.0%; --l2: 21.611%; --l3: 35.407%; --l4: 27.278%; --k1: 0.0%; --k2: 20.185%; --k3: 17.812%; --k4: 31.111%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-2a.webp?v=b5d0c75d"><img width="342" height="336" src="/assets/photos/antwerp-lamp-2a.webp?v=f0ba8fdc" alt="" decoding="async"></picture>
+        <picture class="lp lp-2 lp-b" style="--l1: 11.852%; --l2: 23.889%; --l3: 26.0%; --l4: 23.722%; --k1: 5.677%; --k2: 22.685%; --k3: 12.708%; --k4: 26.852%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-2b.webp?v=e09a85bc"><img width="244" height="290" src="/assets/photos/antwerp-lamp-2b.webp?v=8ac0a6e3" alt="" decoding="async"></picture>
+        <picture class="lp lp-2 lp-c" style="--l1: 32.222%; --l2: 26.222%; --l3: 22.074%; --l4: 32.444%; --k1: 14.948%; --k2: 25.463%; --k3: 10.0%; --k4: 36.481%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-2c.webp?v=a483528b"><img width="192" height="394" src="/assets/photos/antwerp-lamp-2c.webp?v=a9809927" alt="" decoding="async"></picture>
+        <picture class="lp lp-3 lp-a" style="--l1: 84.963%; --l2: 58.389%; --l3: 2.0%; --l4: 0.333%; --k1: 31.146%; --k2: 42.222%; --k3: 11.875%; --k4: 19.63%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-3a.webp?v=036cb8e8"><img width="228" height="212" src="/assets/photos/antwerp-lamp-3a.webp?v=499893db" alt="" decoding="async"></picture>
+        <picture class="lp lp-3 lp-b" style="--l1: 55.556%; --l2: 47.333%; --l3: 18.37%; --l4: 12.667%; --k1: 24.323%; --k2: 50.648%; --k3: 8.229%; --k4: 11.019%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-3b.webp?v=2c69b3c4"><img width="158" height="119" src="/assets/photos/antwerp-lamp-3b.webp?v=744d9f9c" alt="" decoding="async"></picture>
+        <picture class="lp lp-3 lp-c" style="--l1: 46.741%; --l2: 33.222%; --l3: 12.519%; --l4: 14.111%; --k1: 25.365%; --k2: 34.352%; --k3: 6.354%; --k4: 14.815%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-3c.webp?v=dea5e330"><img width="122" height="160" src="/assets/photos/antwerp-lamp-3c.webp?v=bf10579d" alt="" decoding="async"></picture>
+      </div>
+      <div class="lamp"><div><div class="bk"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/contact-street-900.avif?v=4fb71489"><source type="image/avif" srcset="/assets/photos/antwerp-street-1280.avif?v=5522d4e4 1280w, /assets/photos/antwerp-street-1920.avif?v=66dcdc91 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/contact-street-900.webp?v=04cfa7dd"><source type="image/webp" srcset="/assets/photos/antwerp-street-1280.webp?v=f44790c5 1280w, /assets/photos/antwerp-street-1920.webp?v=7fe77958 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><img src="/assets/photos/antwerp-street-1280.webp?v=f44790c5" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div></div>
+      <div class="spill" style="background-image: url(data:image/webp;base64,UklGRpwBAABXRUJQVlA4IJABAABwDgCdASo8AHgAPm0wkkWkIyGXjmS0QAbEsYBoREukrpMV4eFlU+KC8yCuNUWNKpL1Bd5ZeiDUsfTt5C62NEQ1ab3ZNMHeSPvrttANFdhtF5fUNhIrJ/rplJYuY13ROAOJjXWn90YVmvQvpAMR+cLAd0pOqJELzO3IZAkAAP780n/hTfxNujnFeZ8PO0d99zL6na/BJGKS1s8vKMr+zcLtp79CJa07YQe2k6Dy5hRW/hAtU3IiK7Gp3lUdYyFizMTzw2SXAVdjhP/obX61iwPp44BkabV/L2FFOupFOwmSgEgW8dkaVyfcdwPtzcisVJOP85OvfgbJPQ/VB4mxc7D0gq71LSoVygIzgVXQnfwwoLu52GQGhjdq8aSxrXHnorEnSNGSBppH1koEDqGY8oeSOO7IlzFqamgqtyNlWfvm0xUqUs5Gtbaw1dyLQXE5+Q35hbf+KQt8o2TgtJrlULaVqFuqbGX/J4+/DVm711VfRbFMyyY5JqRYj884Wt9s1QhyVzMPeWCDINFcvIoAAAAA)"></div></template>
+    </div>
+    <div class="ink"></div>
+  </div>
+  <div class="shell ct">
+    <div class="ct-head" data-cursor="none">
+      <h2 id="h-contact" data-words>Napište mi</h2>
+      <p class="ct-lead mv-up">Jsem k dispozici ihned na plný úvazek na dálku jako AI Engineer.</p>
+    </div>
+    <div class="ct-form mv-up" data-cursor="none">
+      <p class="ct-sent" id="sent" tabindex="-1" data-text="Děkuji, {name}. Zpráva dorazila, odpovím e-mailem.">Děkuji. Zpráva dorazila, odpovím e⁠-⁠mailem.</p>
+      <form name="portfolio" method="POST" data-netlify="true" netlify-honeypot="website" action="/cs/?sent=1#sent">
+        <input type="hidden" name="form-name" value="portfolio">
+        <input type="hidden" name="subject" value="Portfolio form">
+        <input type="hidden" name="lang" value="cs">
+        <p class="ct-trap" aria-hidden="true"><label>Toto pole nechte prázdné <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <p class="fd"><label for="f-name">Jméno</label><input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" required aria-describedby="e-name"><span class="fd-e" id="e-name" data-bad="Napište své jméno."></span></p>
+        <p class="fd"><label for="f-company">Firma (můžete nechat prázdné)</label><input id="f-company" name="company" type="text" autocomplete="organization"></p>
+        <p class="fd"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="e-email"><span class="fd-e" id="e-email" data-bad="Zadejte e-mail, na který mohu odpovědět."></span></p>
+        <p class="fd"><label for="f-message">Zpráva</label><textarea id="f-message" name="message" rows="2" required aria-describedby="e-message"></textarea><span class="fd-e" id="e-message" data-bad="Napište pár slov."></span></p>
+        <p class="ct-failed" role="alert"></p>
+        <template><span>Zprávu se nepodařilo odeslat. Zkuste to znovu nebo napište na <a class="link" href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a>.</span></template>
+        <button class="btn btn-light" type="submit" data-busy="Odesílám">Odeslat</button>
+      </form>
+    </div>
+    <ul class="ct-links mv-up" data-cursor="none" aria-label="Další možnosti kontaktu">
+      <li><a class="link" href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a><button class="ct-copy link" type="button" data-copy="yarick2021k@gmail.com" data-done="Zkopírováno">Kopírovat</button></li>
+      <li><a class="link" href="https://t.me/noffybtw" target="_blank" rel="noopener">Telegram<span class="vh"> (otevře se v nové kartě)</span></a></li>
+      <li><a class="link" href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (otevře se v nové kartě)</span></a></li>
+      <li><a class="link" href="https://github.com/noffybtw" target="_blank" rel="noopener">GitHub<span class="vh"> (otevře se v nové kartě)</span></a></li>
+    </ul>
+  </div>
+</section></main>
+
+<footer class="site-footer foot" data-ask="yes">
+  <div class="ft-bar">
+    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">Jaroslav</span> <span class="ft-b">Kostyk</span></p></div>
+    <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Česká republika</span></p>
+    <nav class="ft-links mv-up" aria-label="Stránky a kontakty">
+      <ul class="ft-main">
+        <li><a href="/cs/projects/">AI agenti a automatizace</a></li>
+        <li><a href="/cs/how-i-work/">Jak pracuji</a></li>
+        <li><a href="/cs/experience/">Praxe</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+      <ul class="ft-more">
+        <li><a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (otevře se v nové kartě)</span></a></li>
+        <li><a href="/cs/privacy/">Soukromí</a></li>
+        <li><a href="/cs/terms/">Podmínky</a></li>
+        <li><a href="/cs/accessibility/">Přístupnost</a></li>
+      </ul>
+    </nav>
+    <div class="ft-set" role="group" aria-label="Nastavení">
+      <span class="ft-lang"><a href="/" hreflang="en" lang="en" aria-label="English (EN)">EN</a><b aria-current="true">CZ</b></span>
+      <button class="theme" type="button" aria-label="Přepnout na světlý vzhled" data-light="Přepnout na světlý vzhled" data-dark="Přepnout na tmavý vzhled"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><em>Světlý</em></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg><em>Tmavý</em></span></button>
+      <button class="pause" type="button" aria-pressed="false" data-pause="Pozastavit pohyb" data-play="Spustit pohyb"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ft-stop" d="M9 6.5v11M15 6.5v11"/><path class="ft-go" d="M8.5 6.2v11.6l9-5.8z"/></svg><span>Pozastavit pohyb</span></button>
+      <a class="ft-top" href="#top" aria-label="Zpět nahoru"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</footer><aside class="ask-at" data-ask="" data-panel="/assets/ask/panel.js?v=c49c0e06" data-texts="/assets/ask/cs.json?v=02855d58" aria-label="Dotaz pro mého asistenta">
+  <div class="ask-tip" hidden><button type="button">Máte dotaz?<span class="vh"> Dotaz pro mého asistenta</span></button><button class="ask-tip-x" type="button" aria-label="Zavřít tuto zprávu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
+  <button class="ask-btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-cursor="native"><span class="ask-word">Dotaz<span class="vh"> pro mého asistenta</span></span><canvas aria-hidden="true"></canvas></button>
+</aside></body>
+</html>

@@ -1,0 +1,141 @@
+{
+ "slug": "discord-community",
+ "order": 23,
+ "chapter": false,
+ "group": "products",
+ "state": "community",
+ "year": "2025",
+ "name": {
+  "en": "Discord trading community",
+  "cs": "Komunita traderů, Discord"
+ },
+ "kind": {
+  "en": "A community of about 200 people and its bot",
+  "cs": "Komunita asi 200 lidí a její bot"
+ },
+ "one": {
+  "en": "A trading community of about 200 members that I co-founded, with its own bot for roles, tickets and news.",
+  "cs": "Komunita kolem tradingu, kterou jsem spoluzaložil. Měla asi 200 členů a vlastního bota na role, tikety a zprávy."
+ },
+ "task": {
+  "en": "A growing chat gets messy fast: questions sink between messages, new people do not know where to go, and somebody has to post the news by hand.",
+  "cs": "Rostoucí chat se rychle zamotá: dotazy zapadnou mezi zprávami, noví lidé nevědí, kam jít, a novinky musí někdo vkládat ručně."
+ },
+ "built": {
+  "en": "I wrote the community's own bot. A member opens a ticket with a command and gets a place where a moderator answers. Roles are picked with buttons, and a leaderboard shows the most active people. A separate parser collects news and posts it with raid alerts. I also made the branding and answered members in the Discord and Telegram chats.",
+  "cs": "Napsal jsem pro komunitu vlastního bota. Člen příkazem otevře tiket a dostane místo, kde mu odpoví moderátor. Role se vybírají tlačítky a žebříček ukazuje nejaktivnější lidi. Samostatný parser sbírá novinky a zveřejňuje je i s upozorněními na raidy. Připravil jsem také branding a odpovídal členům v chatech na Discordu a v Telegramu."
+ },
+ "result": {
+  "en": "The community had about 200 members in 2025. I built its tools and also did the support work myself, answering members in two messengers.",
+  "cs": "V roce 2025 měla komunita asi 200 členů. Postavil jsem její nástroje a zároveň jsem sám dělal podporu, členům jsem odpovídal ve dvou messengerech."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Member's command",
+    "cs": "Příkaz člena"
+   },
+   "n": {
+    "en": "A ticket, a role or the leaderboard",
+    "cs": "Tiket, role nebo žebříček"
+   }
+  },
+  {
+   "t": {
+    "en": "Bot",
+    "cs": "Bot"
+   },
+   "n": {
+    "en": "Opens the ticket or changes the role at once",
+    "cs": "Hned otevře tiket nebo změní roli"
+   }
+  },
+  {
+   "t": {
+    "en": "Moderator",
+    "cs": "Moderátor"
+   },
+   "n": {
+    "en": "Takes the ticket, answers and closes it",
+    "cs": "Převezme tiket, odpoví a uzavře ho"
+   }
+  },
+  {
+   "t": {
+    "en": "News parser",
+    "cs": "Parser novinek"
+   },
+   "n": {
+    "en": "Collects news and posts it to a channel",
+    "cs": "Sbírá novinky a vkládá je do kanálu"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "~200",
+   "l": {
+    "en": "members in 2025",
+    "cs": "členů v roce 2025"
+   }
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "Tickets for questions, not the open chat",
+    "cs": "Na dotazy tikety, ne společný chat"
+   },
+   "x": {
+    "en": "In a ticket a question stays visible until somebody answers it and closes it.",
+    "cs": "V tiketu zůstane dotaz vidět, dokud na něj někdo neodpoví a neuzavře ho."
+   }
+  },
+  {
+   "t": {
+    "en": "The bot sorts, people answer",
+    "cs": "Bot třídí, odpovídají lidé"
+   },
+   "x": {
+    "en": "The bot uses no language model. It does the routine, and a moderator writes to the member.",
+    "cs": "Bot nepoužívá jazykový model. Dělá rutinu a členovi píše moderátor."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "It is a project from 2025 and its code is not public, so the pictures here are a sample.",
+   "cs": "Je to projekt z roku 2025 a jeho kód není veřejný, obrázky jsou proto jen ukázka."
+  },
+  {
+   "en": "The member count is approximate. I did not measure how active people were.",
+   "cs": "Počet členů je přibližný. Jak byli lidé aktivní, jsem neměřil."
+  }
+ ],
+ "stack": [
+  "Python",
+  "py-cord",
+  "Discord API",
+  "Telegram"
+ ],
+ "links": [],
+ "panel": {
+  "type": "media"
+ },
+ "media": [
+  {
+   "src": "assets/list/discord-community-1280.webp",
+   "w": 1280,
+   "h": 800,
+   "alt": {
+    "en": "The Discord server: its channels on the left, the community bot with role buttons on the right",
+    "cs": "Server na Discordu: vlevo kanály, vpravo bot komunity s tlačítky pro výběr rolí"
+   },
+   "cap": {
+    "en": "The server redrawn from what its bot does: channels, roles, tickets, news, raid alerts",
+    "cs": "Server překreslený podle toho, co dělá jeho bot: kanály, role, tikety, novinky a raidy"
+   }
+  }
+ ],
+ "lead": "media"
+}

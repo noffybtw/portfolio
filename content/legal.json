@@ -1,0 +1,421 @@
+{
+ "pages": [
+  {
+   "slug": "privacy",
+   "name": {
+    "en": "Privacy",
+    "cs": "Soukromí"
+   },
+   "title": {
+    "en": "Privacy",
+    "cs": "Ochrana soukromí"
+   },
+   "desc": {
+    "en": "What this site receives, where it goes and what stays in your browser. No cookies, no counters.",
+    "cs": "Co tento web dostává, kam to jde a co zůstává ve vašem prohlížeči. Žádné cookies, žádná počítadla."
+   },
+   "lead": {
+    "en": "This site sets no cookies and counts no visitors. I get only what you send me yourself.",
+    "cs": "Tento web neukládá cookies a nepočítá návštěvníky. Dostanu jen to, co mi sami pošlete."
+   },
+   "parts": [
+    {
+     "h": {
+      "en": "Who is responsible",
+      "cs": "Kdo za to odpovídá"
+     },
+     "p": [
+      {
+       "en": "Yaroslav Kostyk, Czech Republic, [yarick2021k@gmail.com](mailto:yarick2021k@gmail.com). Write to this address about anything on this page.",
+       "cs": "Jaroslav Kostyk, Česká republika, [yarick2021k@gmail.com](mailto:yarick2021k@gmail.com). Na tuto adresu pište se vším, co se týká této stránky."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "The contact form",
+      "cs": "Kontaktní formulář"
+     },
+     "p": [
+      {
+       "en": "The form takes your name, your email, your message and, if you fill it in, your company. The language of the page goes along with them.",
+       "cs": "Formulář přebírá vaše jméno, e-mail, zprávu a pokud ji vyplníte, i firmu. Spolu s nimi se odešle jazyk stránky."
+      },
+      {
+       "en": "Netlify, the company that hosts this site, stores the message (Netlify Forms) and passes it on to my mailbox at Gmail. I use it only to answer you. The legal basis is my legitimate interest in answering people who write to me, Article 6(1)(f) GDPR.",
+       "cs": "Zprávu uloží Netlify, firma, u které tento web běží (Netlify Forms), a předá ji do mé schránky na Gmailu. Použiji ji jen k tomu, abych vám odpověděl. Právním základem je můj oprávněný zájem odpovídat lidem, kteří mi píší, čl. 6 odst. 1 písm. f) GDPR."
+      },
+      {
+       "en": "I keep a message as long as our conversation needs it. If you ask me to delete it, I delete it.",
+       "cs": "Zprávu si nechávám tak dlouho, jak je to pro naši konverzaci potřeba. Když mě požádáte o smazání, smažu ji."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "The assistant",
+      "cs": "Asistent"
+     },
+     "p": [
+      {
+       "en": "Its button is on the home page. The line under its name says in which of two ways it answers.",
+       "cs": "Jeho tlačítko je na úvodní stránce. Řádek pod jeho jménem říká, kterým ze dvou způsobů odpovídá."
+      }
+     ],
+     "list": [
+      {
+       "en": "Prepared answers: your question is compared with them in your browser and is sent nowhere.",
+       "cs": "Připravené odpovědi: vaše otázka se s nimi porovná ve vašem prohlížeči a nikam se neposílá."
+      },
+      {
+       "en": "Answers of an AI model, from 27 December 2026: your question (up to 500 characters), the language of the page and up to six earlier questions with their answers go through a function at Netlify to Claude, a model of the company Anthropic. Your name or address goes along only if you type it in.",
+       "cs": "Odpovědi AI modelu, od 27. prosince 2026: vaše otázka (nejvýše 500 znaků), jazyk stránky a nejvýše šest předchozích otázek s odpověďmi jdou přes funkci u Netlify do modelu Claude firmy Anthropic. Vaše jméno nebo adresa jen tehdy, když je sami napíšete."
+      }
+     ],
+     "after": [
+      {
+       "en": "This site keeps no copy of the conversation. It is gone when you leave or reload the page. Anthropic says it deletes questions and answers within 30 days, with exceptions such as misuse, and does not train its models on them by default: [how long Anthropic keeps data](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data).",
+       "cs": "Tento web si konverzaci neukládá. Zmizí, když stránku opustíte nebo znovu načtete. Anthropic uvádí, že otázky a odpovědi maže do 30 dnů, s výjimkami, jako je zneužití, a že na nich ve výchozím nastavení netrénuje své modely: [jak dlouho Anthropic data uchovává](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)."
+      },
+      {
+       "en": "The assistant can also write your question into the contact form. Sending it is left to you.",
+       "cs": "Asistent může vaši otázku také zapsat do kontaktního formuláře. Odeslání je na vás."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "What stays in your browser",
+      "cs": "Co zůstává ve vašem prohlížeči"
+     },
+     "p": [
+      {
+       "en": "The site remembers a few settings in the storage of your browser. They never leave it, and you can delete them there at any time.",
+       "cs": "Web si pamatuje pár nastavení v úložišti vašeho prohlížeče. Nikdy ho neopustí a kdykoli je v něm můžete smazat."
+      }
+     ],
+     "names": [
+      {
+       "k": "yk-theme",
+       "x": {
+        "en": "The light or dark theme you chose.",
+        "cs": "Světlý nebo tmavý vzhled, který jste zvolili."
+       }
+      },
+      {
+       "k": "yk-motion",
+       "x": {
+        "en": "Whether you paused the motion.",
+        "cs": "Zda jste pozastavili pohyb."
+       }
+      },
+      {
+       "k": "yk-lang",
+       "x": {
+        "en": "The language you chose, so that the next visit opens in it.",
+        "cs": "Jazyk, který jste zvolili, aby se v něm web příště otevřel."
+       }
+      },
+      {
+       "k": "yk-lang-seen",
+       "x": {
+        "en": "That the choice of language was offered once.",
+        "cs": "Že vám byl jednou nabídnut výběr jazyka."
+       }
+      },
+      {
+       "k": "yk-seen",
+       "x": {
+        "en": "That you have seen the opening of the home page. Only until you close the tab.",
+        "cs": "Že jste viděli úvod domovské stránky. Jen do zavření karty."
+       }
+      },
+      {
+       "k": "yk-ask",
+       "x": {
+        "en": "That the assistant has said its first line. Only until you close the tab.",
+        "cs": "Že asistent už řekl svou první větu. Jen do zavření karty."
+       }
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Hosting",
+      "cs": "Hosting"
+     },
+     "p": [
+      {
+       "en": "There is no advertising here and no code of other companies. Fonts, pictures and videos come from the same server as the page.",
+       "cs": "Není tu reklama ani kód jiných firem. Písma, obrázky a videa přicházejí ze stejného serveru jako stránka."
+      },
+      {
+       "en": "Like every web server, Netlify receives your IP address, the name of your browser, the page and the time of each request. What it keeps is written in [its privacy policy](https://www.netlify.com/privacy/).",
+       "cs": "Jako každý webový server dostává Netlify při každém požadavku vaši IP adresu, název prohlížeče, stránku a čas. Co si uchovává, píše ve [svých zásadách ochrany soukromí](https://www.netlify.com/privacy/)."
+      },
+      {
+       "en": "Netlify, Google (Gmail) and Anthropic are companies from the USA, so this data can be processed there.",
+       "cs": "Netlify, Google (Gmail) a Anthropic jsou firmy z USA, data se tedy mohou zpracovávat i tam."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Links to other sites",
+      "cs": "Odkazy na jiné weby"
+     },
+     "p": [
+      {
+       "en": "GitHub, LinkedIn, Telegram, the Chrome Web Store and other linked sites learn about you only when you open the link. From then on their own rules apply.",
+       "cs": "GitHub, LinkedIn, Telegram, Chrome Web Store a další odkazované weby se o vás dozvědí, až když odkaz otevřete. Od té chvíle platí jejich vlastní pravidla."
+      },
+      {
+       "en": "My extension Subtitle Translator has [its own page](/subtitle-translator/) with its own privacy policy. The short form shown after its removal asks for the reason, not for your name or email. Netlify stores those answers too.",
+       "cs": "Moje rozšíření Subtitle Translator má [vlastní stránku](/subtitle-translator/) s vlastními zásadami ochrany soukromí. Krátký formulář po jeho odebrání se ptá na důvod, ne na jméno ani e-mail. Také tyto odpovědi ukládá Netlify."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Your rights",
+      "cs": "Vaše práva"
+     },
+     "p": [
+      {
+       "en": "Under the GDPR you can ask what I have about you, have it corrected, erased or handed over to you, limit its use or object to it. An email to [yarick2021k@gmail.com](mailto:yarick2021k@gmail.com) is enough.",
+       "cs": "Podle GDPR se můžete zeptat, co o vás mám, nechat to opravit, smazat nebo si to nechat předat, omezit použití nebo proti němu vznést námitku. Stačí e-mail na [yarick2021k@gmail.com](mailto:yarick2021k@gmail.com)."
+      },
+      {
+       "en": "You can also complain to the Czech data protection authority, Úřad pro ochranu osobních údajů (ÚOOÚ): [uoou.gov.cz](https://uoou.gov.cz/), or to the authority of the EU country you live in.",
+       "cs": "Stížnost můžete podat také u Úřadu pro ochranu osobních údajů (ÚOOÚ): [uoou.gov.cz](https://uoou.gov.cz/), nebo u úřadu země EU, ve které žijete."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "State of this page",
+      "cs": "Stav této stránky"
+     },
+     "p": [
+      {
+       "en": "Written in December 2026 for the site as it works now.",
+       "cs": "Napsáno v prosinci 2026 pro web tak, jak funguje teď."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "terms",
+   "name": {
+    "en": "Terms",
+    "cs": "Podmínky"
+   },
+   "title": {
+    "en": "Terms of use",
+    "cs": "Podmínky použití"
+   },
+   "desc": {
+    "en": "Whose the texts, pictures and code of this site are, and what its content is and is not.",
+    "cs": "Komu patří texty, obrázky a kód tohoto webu a čím jeho obsah je a není."
+   },
+   "lead": {
+    "en": "This is the personal site of one engineer. It shows my work and sells nothing.",
+    "cs": "Toto je osobní web jednoho inženýra. Ukazuje moji práci a nic neprodává."
+   },
+   "parts": [
+    {
+     "h": {
+      "en": "What the site is",
+      "cs": "Co tento web je"
+     },
+     "p": [
+      {
+       "en": "It describes my projects and my experience. Nothing here is a binding offer. If we work together, we agree on the terms separately.",
+       "cs": "Popisuje mé projekty a praxi. Nic z toho není závazná nabídka. Pokud budeme spolupracovat, domluvíme si podmínky zvlášť."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Texts and pictures",
+      "cs": "Texty a obrázky"
+     },
+     "p": [
+      {
+       "en": "The texts, photos and recordings on this site are mine, unless something else is written beside them. You can link to any page and quote from it with my name. For anything more, please ask me first.",
+       "cs": "Texty, fotografie a záznamy na tomto webu jsou moje, pokud u nich není napsáno něco jiného. Na každou stránku můžete odkázat a citovat z ní s mým jménem. Pokud chcete víc, nejdřív se mě prosím zeptejte."
+      },
+      {
+       "en": "The fonts belong to their authors and are used under the SIL Open Font License.",
+       "cs": "Písma patří svým autorům a používám je pod licencí SIL Open Font License."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Code",
+      "cs": "Kód"
+     },
+     "p": [
+      {
+       "en": "The code of my open projects is on [GitHub](https://github.com/noffybtw). The licence file in a repository says what you can do with it. Where there is none, ask me first.",
+       "cs": "Kód mých otevřených projektů je na [GitHubu](https://github.com/noffybtw). Co s ním můžete dělat, říká soubor s licencí v repozitáři. Kde žádný není, nejdřív se mě zeptejte."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Names of other companies",
+      "cs": "Názvy jiných firem"
+     },
+     "p": [
+      {
+       "en": "Names and marks of other companies and products belong to their owners. They are here to say what a project works with. It does not mean that those companies recommend me.",
+       "cs": "Názvy a značky jiných firem a produktů patří jejich majitelům. Jsou tu proto, aby bylo jasné, s čím projekt pracuje. Neznamená to, že mě tyto firmy doporučují."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Answers of the assistant",
+      "cs": "Odpovědi asistenta"
+     },
+     "p": [
+      {
+       "en": "The assistant can be wrong, even when it sounds sure. Its answers are not a promise in my name. If something matters to you, ask me.",
+       "cs": "Asistent se může mýlit, i když zní jistě. Jeho odpovědi nejsou slib mým jménem. Pokud na něčem záleží, zeptejte se mě."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Mistakes and links",
+      "cs": "Chyby a odkazy"
+     },
+     "p": [
+      {
+       "en": "I check what I write here, but a mistake can remain. If you find one, write to [yarick2021k@gmail.com](mailto:yarick2021k@gmail.com). Other people are responsible for the sites I link to.",
+       "cs": "To, co tu píšu, kontroluji, přesto může zůstat chyba. Pokud nějakou najdete, napište na [yarick2021k@gmail.com](mailto:yarick2021k@gmail.com). Za weby, na které odkazuji, odpovídají jejich provozovatelé."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "State of this page",
+      "cs": "Stav této stránky"
+     },
+     "p": [
+      {
+       "en": "Written in December 2026.",
+       "cs": "Napsáno v prosinci 2026."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "accessibility",
+   "name": {
+    "en": "Accessibility",
+    "cs": "Přístupnost"
+   },
+   "title": {
+    "en": "Accessibility",
+    "cs": "Přístupnost"
+   },
+   "desc": {
+    "en": "What works on this site with the keyboard, with less motion and in both themes, and what has not been tested.",
+    "cs": "Co na tomto webu funguje s klávesnicí, s omezeným pohybem a v obou vzhledech a co zatím není otestované."
+   },
+   "lead": {
+    "en": "Everybody should be able to read this site and write to me. Here is what works, what is weak and what has not been tested.",
+    "cs": "Tento web by měl přečíst každý a každý by mi měl moci napsat. Tady je, co funguje, co je slabší a co není otestované."
+   },
+   "parts": [
+    {
+     "h": {
+      "en": "What works",
+      "cs": "Co funguje"
+     },
+     "p": [],
+     "list": [
+      {
+       "en": "Keyboard: the menu, links, buttons and the form work without a mouse. The place you are at has a frame, and the first link of every page jumps to the content.",
+       "cs": "Klávesnice: menu, odkazy, tlačítka i formulář fungují bez myši. Místo, kde právě jste, má rámeček a první odkaz každé stránky vede rovnou na obsah."
+      },
+      {
+       "en": "Motion: if your system asks for less motion, the site stands still. \"Pause motion\" at the foot of every page does the same.",
+       "cs": "Pohyb: když si váš systém přeje méně pohybu, web stojí. Totéž dělá \"Pozastavit pohyb\" v patičce každé stránky."
+      },
+      {
+       "en": "Contrast: in both themes text has at least 5.4:1 against the plain background of the page, the large grey words of the headline 3.6:1, the borders of buttons and fields 3.3:1.",
+       "cs": "Kontrast: v obou vzhledech má text vůči jednolitému pozadí stránky nejméně 5,4:1, velká šedá slova hlavního nadpisu 3,6:1, okraje tlačítek a polí 3,3:1."
+      },
+      {
+       "en": "Without JavaScript the texts, the projects, the links and the form are still there.",
+       "cs": "Bez JavaScriptu zůstávají texty, projekty, odkazy i formulář."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "What is weak",
+      "cs": "Co je slabší"
+     },
+     "p": [],
+     "list": [
+      {
+       "en": "Text over photos was measured at chosen places and sizes of the window, not at all of them.",
+       "cs": "Text přes fotografie je změřený na vybraných místech a velikostech okna, ne na všech."
+      },
+      {
+       "en": "The recordings of programs have no sound. They have a short description, not a full one of every step.",
+       "cs": "Záznamy programů jsou bez zvuku. Mají krátký popis, ne úplný popis každého kroku."
+      },
+      {
+       "en": "The page of the extension Subtitle Translator is a project of its own. What is written here does not cover it.",
+       "cs": "Stránka rozšíření Subtitle Translator je samostatný projekt. To, co je napsáno tady, se na ni nevztahuje."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "What has not been tested",
+      "cs": "Co není otestované"
+     },
+     "p": [
+      {
+       "en": "The checks so far were made with test programs in a browser. Nobody who uses a screen reader, voice control or a screen magnifier every day has tried the site yet. For that reason I claim no level of a standard such as WCAG.",
+       "cs": "Dosavadní kontroly provedly testovací programy v prohlížeči. Nikdo, kdo každý den používá čtečku obrazovky, hlasové ovládání nebo lupu, web zatím nezkoušel. Proto neuvádím žádnou úroveň normy, jako je WCAG."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "Tell me",
+      "cs": "Napište mi"
+     },
+     "p": [
+      {
+       "en": "If something does not work for you, write to [yarick2021k@gmail.com](mailto:yarick2021k@gmail.com). It helps to know the page and the device or program you use.",
+       "cs": "Pokud vám něco nefunguje, napište na [yarick2021k@gmail.com](mailto:yarick2021k@gmail.com). Pomůže, když uvedete stránku a zařízení nebo program, který používáte."
+      }
+     ]
+    },
+    {
+     "h": {
+      "en": "State of this page",
+      "cs": "Stav této stránky"
+     },
+     "p": [
+      {
+       "en": "Written in December 2026.",
+       "cs": "Napsáno v prosinci 2026."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

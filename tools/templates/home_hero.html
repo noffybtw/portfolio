@@ -1,0 +1,78 @@
+{% import "photos.html" as PH with context %}
+{# ---------- the first screen ----------
+   one wide photo per theme, on a phone the upright frame it was made from: n = night (dark theme), d = day (light theme). Sizes, his place in the
+   frame, his outline, the lights and the placeholders come from photos.html (tools/photos.py writes it), where a photo stands on the screen is in hero.css #}
+{% from "hero_set.html" import wide_set, wide_sizes with context %}
+{% macro shot(k) %}
+{% set f = k %}{% set p = PH.photo[k] %}
+    <div class="shot" data-set="{{ k }}" style="--ar: {{ p.w }} / {{ p.h }}; --ar-tall: {{ p.tw }} / {{ p.th }}; --tiny: url({{ p.tiny }}); --tiny-tall: url({{ p.tiny_tall }})"{% if p.him is defined %} data-him="{{ p.him|join(" ") }}" data-rows="{{ p.rows|join(" ") }}" data-him-s="{{ p.phone.him|join(" ") }}" data-rows-s="{{ p.phone.rows|join(" ") }}"{% if p.bare %} data-box="{{ p.patch|join(" ") }}" data-lights="{{ p.lights|join(" ") }}" data-fill="{{ p.fill }}" data-grains="{{ media('assets/hero/' ~ p.city ~ '-him.webp') }}" data-box-s="{{ p.phone.patch|join(" ") }}" data-lights-s="{{ p.phone.lights|join(" ") }}" data-fill-s="{{ p.phone.fill }}" data-grains-s="{{ media('assets/hero/' ~ f ~ '-him-s.webp') }}"{% endif %}{% endif %}>
+{% if p.bare %}
+      {# the same place without him: it covers him until he gathers out of the grains. It stands first, so it arrives before the photo #}
+      {% set x0, y0, x1, y1 = p.patch %}{% set u0, v0, u1, v1 = p.phone.patch %}
+      <picture>
+        <source media="(max-width: 600px)" srcset="{{ media('assets/hero/' ~ f ~ '-empty-s.webp') }}">
+        <img class="patch" style="--l: {{ (100 * x0)|round(3) }}%; --w: {{ (100 * (x1 - x0))|round(3) }}%; --t: {{ (100 * y0)|round(3) }}%; --h: {{ (100 * (y1 - y0))|round(3) }}%; --tl: {{ (100 * u0)|round(3) }}%; --tw: {{ (100 * (u1 - u0))|round(3) }}%; --tt: {{ (100 * v0)|round(3) }}%; --th: {{ (100 * (v1 - v0))|round(3) }}%" src="{{ media('assets/hero/' ~ p.city ~ '-empty.webp') }}" width="{{ ((x1 - x0) * p.w)|round|int }}" height="{{ ((y1 - y0) * p.h)|round|int }}" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+{% endif %}
+      <picture>
+        <source media="(max-width: 600px)" srcset="{% if p.tall|length > 1 %}{{ media('assets/hero/' ~ f ~ '-tall-780.webp') }} 780w, {{ media('assets/hero/' ~ f ~ '-tall.webp') }} {{ p.tw }}w" sizes="100vw"{% else %}{{ media('assets/hero/' ~ f ~ '-tall.webp') }}"{% endif %} width="{{ p.tw }}" height="{{ p.th }}">
+        {% set name = p.city or f %}<img class="base" src="{{ media('assets/hero/' ~ name ~ '-' ~ p.widths[0] ~ '.webp') }}"{% if p.city %} srcset="{{ wide_set(p) }}" sizes="{{ wide_sizes[k[0]] }}"{% endif %} width="{{ p.w }}" height="{{ p.h }}" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+      <div class="veil" data-over></div>
+    </div>
+{% endmacro %}
+{# the letters of the headline, each one a piece that can move: line > word > letter. A word never breaks, a one-letter word holds on to the next one. Read aloud and copied it is the plain sentence #}
+{% macro letters(text) %}{% set n = namespace(i=0) %}{% for w in text.split(" ") %}<span class="w">{% for c in w %}<i style="--i:{{ n.i }}">{{ c }}</i>{% set n.i = n.i + 1 %}{% endfor %}</span>{{ "" if loop.last else " " }}{% endfor %}{% endmacro %}
+<section class="hero" id="top">
+  {# the page opens with movement: decided before the first picture. Not when somebody comes to a place further down, not without motion; the second time in one visit it is short #}
+  <script>(function(c,q,h){if(!c.contains("has-motion")||c.contains("motion-off")||h.length>1||/[?&](t|loose|agents)=/.test(q))return;c.add("intro");try{if(sessionStorage.getItem("yk-seen"))c.add("intro-again");sessionStorage.setItem("yk-seen","1")}catch(e){}})(document.documentElement.classList,location.search,location.hash)</script>
+  <div class="hero-photo" aria-hidden="true">
+{% for k in ("n", "d") %}{{ shot(k) }}{% endfor %}
+    <div class="fade"></div>
+    <div class="him-spot" data-cursor="none"></div>
+  </div>
+
+  <div class="hero-copy">
+    {% set a, b = two_tone(t(S.hero.title)) %}
+    <h1 aria-label="{{ a }} {{ b }}"><span aria-hidden="true">{{ letters(a) }}</span><br> <span class="g" aria-hidden="true">{{ letters(b) }}</span></h1>
+    <p class="hero-lead">{{ t(S.hero.lead) }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#contact">{{ ui.write }}</a>
+      <a class="btn btn-line" href="#work">{{ t(S.hero.see) }}</a>
+    </div>
+  </div>
+
+  {# the names fly out of him and stand around him on every screen (hero.js turns them into buttons). Without JS: a plain list #}
+  <div class="meet">
+    <p class="meet-cap" aria-live="off" data-rest="{{ t(S.hero.agents_label) }}">{{ t(S.hero.agents_label) }}</p>
+    <button class="btn btn-line meet-btn" type="button" aria-expanded="false" aria-controls="agents" data-open="{{ t(S.hero.meet) }}" data-close="{{ t(S.hero.meet_close) }}">{{ t(S.hero.meet) }}</button>
+  </div>
+  {# what each one does, as a sign of 24 x 24 that his grains form over the name: the same order as agents in site.json #}
+  {% set signs = [
+    "M12 9.2a2.8 2.8 0 1 0 .01 0M12 9.2V5.6M12 1.6a2 2 0 1 0 .01 0M9.6 13.4 6 16.4M4.4 16a2 2 0 1 0 .01 0M14.4 13.4 18 16.4M19.6 16a2 2 0 1 0 .01 0",
+    "M7.5 6 1.8 12l5.7 6M16.5 6l5.7 6-5.7 6M13.8 4l-3.6 16",
+    "M2.5 4.5h19v15h-19zM2.5 9h19M5 6.8h1.6M8.4 6.8H10M6 12.5h5.5v4H6zM14.5 12.5h4M14.5 16.5h4",
+    "M5.5 2h8.6l4.9 5v15H5.5zM14 2v5.2h5M8.6 11.5h7M8.6 14.8h7M8.6 18.1h4",
+    "M10 2.8a7.2 7.2 0 1 0 .01 0M15.2 15.2l6 6M6.6 10a3.4 3.4 0 0 1 3.4-3.4",
+    "M2 5h20v14H2zM2.4 5.6 12 13l9.6-7.4",
+    "M4.5 6.2a7.5 2.9 0 1 0 15 0a7.5 2.9 0 1 0-15 0M4.5 6.2v5.6a7.5 2.9 0 0 0 15 0V6.2M4.5 11.8v5.6a7.5 2.9 0 0 0 15 0v-5.6",
+    "M2 4.5h20v15H2zM9.8 8.4v7.2l6-3.6z",
+    "M3 9.6v4.8h3.6L15 19V5L6.6 9.6zM18 9.2a4 4 0 0 1 0 5.6M20 6.6a8 8 0 0 1 0 10.8",
+    "M12 6C9 4.2 5.6 4 2 4.9v13.6c3.6-.9 7-.7 10 1.1c3-1.8 6.4-2 10-1.1V4.9C18.4 4 15 4.2 12 6zM12 6v13.6"] %}
+  <div class="agents" id="agents" role="group" aria-label="{{ t(S.hero.agents_label) }}">
+    <div class="agents-in">
+      <p class="agents-h">{{ t(S.hero.agents_label) }}</p>
+      <ul>
+        {% for g in S.agents %}
+        <li data-sign="{{ signs[loop.index0] }}"><b>{{ t(g.r) }}</b> <span>{{ t(g.j) }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <p class="status">{{ t(S.hero.status) }}</p>
+    <p class="local" data-text="{{ t(S.hero.clock) }}"></p>
+    <button class="pause" type="button" aria-pressed="false" data-pause="{{ ui.pause }}" data-play="{{ ui.play }}"><span>{{ ui.pause }}</span></button>
+  </div>
+</section>

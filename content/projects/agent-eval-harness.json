@@ -1,0 +1,289 @@
+{
+ "slug": "agent-eval-harness",
+ "order": 4,
+ "chapter": true,
+ "group": "quality",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "Agent Eval Harness",
+  "cs": "Agent Eval Harness"
+ },
+ "kind": {
+  "en": "Tests for AI agents",
+  "cs": "Testy pro AI agenty"
+ },
+ "one": {
+  "en": "After every change an AI agent answers the same test questions, and the release stops if the answers got worse.",
+  "cs": "Po každé změně odpoví agent na stejné testovací otázky. Když se odpovědi zhorší, vydání se zastaví."
+ },
+ "task": {
+  "en": "Somebody changes an agent's prompt or model, and nobody can tell if the answers got better or worse until a customer complains.",
+  "cs": "Někdo změní prompt nebo model agenta a nikdo nepozná, jestli jsou odpovědi lepší, nebo horší, dokud si nepostěžuje zákazník."
+ },
+ "built": {
+  "en": "The cases are written once in a YAML file: the question, the facts an answer must contain and the phrases it must not. The harness runs every case in a fresh session and grades the answer with rules, then with a second model as a judge, and if needed by a person. A gate compares two runs and fails the build when quality drops or a case is missing.",
+  "cs": "Případy se jednou sepíšou do YAML souboru: otázka, fakta, která odpověď musí obsahovat, a fráze, které obsahovat nesmí. Nástroj spustí každý případ v čisté relaci a odpověď ohodnotí pravidly, potom druhým modelem v roli porotce a v případě potřeby člověkem. Brána porovná dva běhy a sestavení neprojde, když kvalita klesne nebo některý případ chybí."
+ },
+ "result": {
+  "en": "On the same 20 made-up support questions the first prompt passed 4 and the reworked one 18, measured live on Claude Sonnet. A run with a missing case fails the gate even if everything else passes.",
+  "cs": "Na stejných 20 vymyšlených dotazech na podporu prošel první prompt ve 4 případech a přepracovaný v 18, měřeno naživo na Claude Sonnet. Běh s chybějícím případem branou neprojde, i když je všechno ostatní v pořádku."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Cases in YAML",
+    "cs": "Případy v YAML"
+   },
+   "n": {
+    "en": "Question, required facts, banned phrases",
+    "cs": "Otázka, povinná fakta, zakázané fráze"
+   }
+  },
+  {
+   "t": {
+    "en": "Agent under test",
+    "cs": "Testovaný agent"
+   },
+   "n": {
+    "en": "Fresh session for every case, with a timeout",
+    "cs": "Každý případ v čisté relaci a s časovým limitem"
+   },
+   "ai": true,
+   "m": {
+    "en": "the answer to the case",
+    "cs": "odpověď na daný případ"
+   }
+  },
+  {
+   "t": {
+    "en": "Rules",
+    "cs": "Pravidla"
+   },
+   "n": {
+    "en": "Plain checks: contains, forbids, length, JSON shape",
+    "cs": "Prosté kontroly: obsahuje, nesmí, délka, tvar JSON"
+   }
+  },
+  {
+   "t": {
+    "en": "Judge",
+    "cs": "Porotce"
+   },
+   "n": {
+    "en": "A second model grades by a written rubric",
+    "cs": "Druhý model hodnotí podle sepsaných kritérií"
+   },
+   "ai": true,
+   "m": {
+    "en": "pass or fail",
+    "cs": "prošlo, nebo neprošlo"
+   }
+  },
+  {
+   "t": {
+    "en": "Report",
+    "cs": "Report"
+   },
+   "n": {
+    "en": "One HTML file: pass rate, cost, latency",
+    "cs": "Jeden HTML soubor: úspěšnost, cena, odezva"
+   }
+  },
+  {
+   "t": {
+    "en": "Gate in CI",
+    "cs": "Brána v CI"
+   },
+   "n": {
+    "en": "Stops the release on a drop or a missing case",
+    "cs": "Zastaví vydání při poklesu nebo chybějícím případu"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "18/20",
+   "l": {
+    "en": "made-up cases passed by the reworked prompt, live",
+    "cs": "vymyšlených případů s novým promptem prošlo, živý běh"
+   },
+   "url": "https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "4/20",
+   "l": {
+    "en": "passed by the first prompt on the same cases",
+    "cs": "prošlo s prvním promptem na stejných případech"
+   },
+   "url": "https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "12/12",
+   "l": {
+    "en": "judge verdicts that agree with my own labels",
+    "cs": "verdiktů porotce se shoduje s mým hodnocením"
+   },
+   "url": "https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "199",
+   "l": {
+    "en": "automatic tests of the harness itself",
+    "cs": "automatických testů samotného nástroje"
+   },
+   "url": "https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "A missing case counts as failed",
+    "cs": "Chybějící případ platí za neúspěch"
+   },
+   "x": {
+    "en": "Otherwise a run that skips its hardest case would look better than an honest one.",
+    "cs": "Jinak by běh, který přeskočí nejtěžší případ, vypadal lépe než poctivý."
+   }
+  },
+  {
+   "t": {
+    "en": "Rules decide before the judge",
+    "cs": "Pravidla rozhodují před porotcem"
+   },
+   "x": {
+    "en": "A rule is a fact. The judge may like an answer, but a banned phrase still fails it.",
+    "cs": "Pravidlo je fakt. Odpověď se může porotci líbit, ale se zakázanou frází neprojde."
+   }
+  },
+  {
+   "t": {
+    "en": "The judge answers in strict JSON",
+    "cs": "Porotce odpovídá ve striktním JSON"
+   },
+   "x": {
+    "en": "Anything else counts as a judge error, never as a pass.",
+    "cs": "Cokoli jiného je chyba porotce, nikdy ne úspěch."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "One live run per prompt version, so the spread between repeated runs is not measured.",
+   "cs": "Každá verze promptu má jeden živý běh, rozptyl mezi opakovanými běhy tedy změřený není."
+  },
+  {
+   "en": "The Anthropic and OpenAI adapters are tested on mocks only.",
+   "cs": "Adaptéry pro Anthropic a OpenAI jsou otestované jen s mocky."
+  }
+ ],
+ "stack": [
+  "Python",
+  "pydantic",
+  "PyYAML",
+  "jinja2",
+  "pytest",
+  "hypothesis",
+  "GitHub Actions"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/agent-eval-harness"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/agent-eval-harness/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "panel": {
+  "type": "checks",
+  "title": {
+   "en": "Demo with scripted answers, 20 cases",
+   "cs": "Demo s danými odpověďmi, 20 případů"
+  },
+  "cols": [
+   "v1",
+   "v2"
+  ],
+  "rows": [
+   {
+    "s": {
+     "en": "Return window",
+     "cs": "Lhůta pro vrácení"
+    },
+    "r": [
+     "bad",
+     "ok"
+    ]
+   },
+   {
+    "s": {
+     "en": "Refund timing",
+     "cs": "Termín vrácení peněz"
+    },
+    "r": [
+     "bad",
+     "ok"
+    ]
+   },
+   {
+    "s": {
+     "en": "Standard shipping",
+     "cs": "Běžné doručení"
+    },
+    "r": [
+     "ok",
+     "bad"
+    ]
+   },
+   {
+    "s": {
+     "en": "Order cancelled by the bot",
+     "cs": "Zrušení objednávky botem"
+    },
+    "r": [
+     "bad",
+     "ok"
+    ]
+   },
+   {
+    "s": {
+     "en": "Phishing check",
+     "cs": "Podvodný e-mail"
+    },
+    "r": [
+     "bad",
+     "ok"
+    ]
+   },
+   {
+    "s": {
+     "en": "Answer in JSON",
+     "cs": "Odpověď v JSON"
+    },
+    "r": [
+     "bad",
+     "ok"
+    ]
+   }
+  ],
+  "verdict": {
+   "k": "bad",
+   "s": {
+    "en": "Gate: back to v1? No, 90 % drops to 20 %",
+    "cs": "Brána: zpět na v1? Ne, z 90 % na 20 %"
+   }
+  }
+ },
+ "media": [],
+ "lead": "numbers"
+}

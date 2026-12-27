@@ -1,0 +1,255 @@
+{
+ "slug": "nick",
+ "order": 1,
+ "chapter": true,
+ "group": "agents",
+ "state": "daily",
+ "year": "2026",
+ "name": {
+  "en": "nick!",
+  "cs": "nick!"
+ },
+ "kind": {
+  "en": "15 AI agents on my own server",
+  "cs": "15 AI agentů na vlastním serveru"
+ },
+ "one": {
+  "en": "My team of 15 AI agents in Telegram: they handle email, tasks, code, research and documents for me every day.",
+  "cs": "Můj tým 15 AI agentů v Telegramu: každý den za mě vyřizuje e-maily, úkoly, kód, rešerše a dokumenty."
+ },
+ "task": {
+  "en": "I run several projects alone. Mail, code, research, documents and finance all need attention every day, and one chat with one assistant loses track of them.",
+  "cs": "Vedu sám několik projektů. Pošta, kód, rešerše, dokumenty i finance potřebují pozornost každý den a jeden chat s jedním asistentem se v tom ztratí."
+ },
+ "built": {
+  "en": "I send a text or a voice note in Telegram. The coordinator, nick!, decides which agent should take it: the coder, web, video, sales, research, finance or documents. Each has its own role, rules and memory. Long tasks run in the background and report when they end. Scripts watch the mail and prepare digests on a schedule. When a Claude account reaches its limit, work moves to another one.",
+  "cs": "Pošlu v Telegramu text nebo hlasovou zprávu. Koordinátor nick! rozhodne, kdo se úkolu ujme: vývoj, web, video, obchod, rešerše, finance nebo dokumenty. Každý agent má vlastní roli, pravidla a paměť. Dlouhé úlohy běží na pozadí a ozvou se, když skončí. Skripty podle plánu hlídají poštu a připravují přehledy. Když účet Claude narazí na limit, práce přejde na jiný."
+ },
+ "result": {
+  "en": "All 15 agents run every day on my own Linux server. The system works with my private accounts, so its code is closed. Two parts of it are open: durable-agent-jobs and openclaw-guardrail-plugins.",
+  "cs": "Všech 15 agentů běží každý den na mém vlastním Linux serveru. Systém pracuje s mými soukromými účty, jeho kód proto není veřejný. Dvě části jsou otevřené: durable-agent-jobs a openclaw-guardrail-plugins."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Telegram message",
+    "cs": "Zpráva v Telegramu"
+   },
+   "n": {
+    "en": "A text or a voice note from my phone",
+    "cs": "Text nebo hlasová zpráva z mého telefonu"
+   }
+  },
+  {
+   "t": {
+    "en": "Speech to text",
+    "cs": "Převod řeči na text"
+   },
+   "n": {
+    "en": "Only for voice notes",
+    "cs": "Jen u hlasových zpráv"
+   },
+   "ai": true,
+   "m": {
+    "en": "what was said",
+    "cs": "co zaznělo"
+   }
+  },
+  {
+   "t": {
+    "en": "Coordinator",
+    "cs": "Koordinátor"
+   },
+   "n": {
+    "en": "nick! picks the agent that should do the task",
+    "cs": "nick! vybere agenta, který se úkolu ujme"
+   },
+   "ai": true,
+   "m": {
+    "en": "who works on it",
+    "cs": "kdo na tom bude pracovat"
+   }
+  },
+  {
+   "t": {
+    "en": "Specialist agent",
+    "cs": "Specializovaný agent"
+   },
+   "n": {
+    "en": "Looks into its memory and does the work",
+    "cs": "Podívá se do své paměti a úkol udělá"
+   },
+   "ai": true,
+   "m": {
+    "en": "the next step",
+    "cs": "další krok"
+   }
+  },
+  {
+   "t": {
+    "en": "Background job",
+    "cs": "Úloha na pozadí"
+   },
+   "n": {
+    "en": "Outlives an agent restart, reports when it ends",
+    "cs": "Přežije restart agenta, na konci se ozve"
+   }
+  },
+  {
+   "t": {
+    "en": "My approval",
+    "cs": "Můj souhlas"
+   },
+   "n": {
+    "en": "Letters to clients and payments wait for me",
+    "cs": "Dopisy klientům a platby čekají na mě"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "15",
+   "l": {
+    "en": "agents, each with its own role, running every day",
+    "cs": "agentů s vlastní rolí, každý den v provozu"
+   }
+  },
+  {
+   "v": "3",
+   "l": {
+    "en": "Claude accounts that take over from each other at a limit",
+    "cs": "účty Claude, které se při vyčerpání limitu střídají"
+   }
+  },
+  {
+   "v": "250+",
+   "l": {
+    "en": "Python scripts behind the agents",
+    "cs": "skriptů v Pythonu, o které se agenti opírají"
+   }
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "A script first, a model second",
+    "cs": "Nejdřív skript, potom model"
+   },
+   "x": {
+    "en": "Checks, backups and data collection are plain scripts on a schedule. A model is called only when something has to be understood.",
+    "cs": "Kontroly, zálohy a sběr dat jsou obyčejné skripty podle plánu. Model volám, jen když je potřeba něčemu porozumět."
+   }
+  },
+  {
+   "t": {
+    "en": "Memory search stays on the server",
+    "cs": "Hledání v paměti zůstává na serveru"
+   },
+   "x": {
+    "en": "It combines meaning and exact words (embeddings and BM25) in SQLite with a local model, so searching needs no paid service.",
+    "cs": "Kombinuje význam a přesná slova (embeddingy a BM25) v SQLite s lokálním modelem, takže nepotřebuje placenou službu."
+   }
+  },
+  {
+   "t": {
+    "en": "Limits are part of the design",
+    "cs": "S limity se počítá předem"
+   },
+   "x": {
+    "en": "Work moves to another Claude account, and jobs that failed on a limit run again after the reset.",
+    "cs": "Práce přejde na jiný účet Claude a úlohy, které spadly na limitu, se po jeho obnovení spustí znovu."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "It is built for one person, me. It has no user accounts or access rights for a team.",
+   "cs": "Je postavený pro jednoho člověka, pro mě. Nemá uživatelské účty ani přístupová práva pro tým."
+  },
+  {
+   "en": "When all the accounts are at their limit, model work waits for the reset. Only the plain scripts go on.",
+   "cs": "Když jsou na limitu všechny účty, práce modelů čeká na jeho obnovení. Dál běží jen obyčejné skripty."
+  },
+  {
+   "en": "Test cases catch known mistakes in agent answers. They do not prove that every fact is right.",
+   "cs": "Testovací případy odhalí známé chyby v odpovědích agentů. Nezaručí, že je správně každý fakt."
+  }
+ ],
+ "stack": [
+  "Claude",
+  "OpenClaw",
+  "Claude Code",
+  "Python",
+  "MCP",
+  "SQLite",
+  "Telegram Bot API",
+  "Linux"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "durable-agent-jobs on GitHub",
+    "cs": "durable-agent-jobs na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/durable-agent-jobs"
+  },
+  {
+   "kind": "code",
+   "l": {
+    "en": "Guardrail plugins on GitHub",
+    "cs": "Kontrolní pluginy na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/openclaw-guardrail-plugins"
+  }
+ ],
+ "related": [
+  "durable-agent-jobs",
+  "openclaw-guardrail-plugins"
+ ],
+ "panel": {
+  "type": "agents",
+  "items": [
+   {
+    "who": "voice",
+    "len": "0:04",
+    "s": {
+     "en": "Let's go through the Todoist list. What tasks do we have for today?",
+     "cs": "Pojďme projít seznam v Todoistu. Jaké úkoly máme na dnešek?"
+    },
+    "at": "09:38"
+   },
+   {
+    "who": "bot",
+    "s": {
+     "en": "Today and overdue in Todoist: 7 tasks.",
+     "cs": "V Todoistu je na dnešek a po termínu 7 úkolů."
+    },
+    "at": "09:39"
+   },
+   {
+    "who": "bot",
+    "s": {
+     "en": "My suggestion: I'll research 1, 3, 4 and 5 myself and send one file with the findings.",
+     "cs": "Můj návrh: k úkolům 1, 3, 4 a 5 udělám rešerši sám a výsledky pošlu v jednom souboru."
+    },
+    "at": "09:39"
+   },
+   {
+    "who": "file",
+    "s": "tasks-breakdown.md",
+    "size": "3.2 KB",
+    "at": "09:40"
+   }
+  ]
+ },
+ "media": [],
+ "proof": {
+  "type": "roles",
+  "cap": {
+   "en": "A model does the work in every one of them.",
+   "cs": "V každém z nich pracuje model."
+  }
+ },
+ "lead": "proof"
+}

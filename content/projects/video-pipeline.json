@@ -1,0 +1,249 @@
+{
+ "slug": "video-pipeline",
+ "order": 5,
+ "chapter": true,
+ "group": "automation",
+ "state": "personal",
+ "year": "2026",
+ "name": {
+  "en": "Video pipeline",
+  "cs": "Video pipeline"
+ },
+ "kind": {
+  "en": "From a script to a finished YouTube video",
+  "cs": "Od scénáře k hotovému videu na YouTube"
+ },
+ "one": {
+  "en": "Turns a script into a finished YouTube video with voice, pictures and music, for 15-20 minutes of my time.",
+  "cs": "Ze scénáře vyrobí hotové video na YouTube s hlasem, obrázky a hudbou. Mně to zabere 15-20 minut."
+ },
+ "task": {
+  "en": "One video by hand means planning scenes, recording a voice, finding a picture for every scene and cutting it all together.",
+  "cs": "Udělat jedno video ručně znamená naplánovat scény, namluvit komentář, ke každé scéně najít obrázek a všechno sestříhat."
+ },
+ "built": {
+  "en": "An agent splits the script into scenes. A speech model reads the text and records when each sentence starts and ends. Image models on my own graphics card draw a picture for every scene. Then plain code puts the pictures under the voice at the right moments, adds music and saves the MP4. I read the script, watch the draft and ask for the scenes I want redone.",
+  "cs": "Agent rozdělí scénář na scény. Hlasový model text namluví a uloží, kdy která věta začíná a končí. Obrazové modely na mé vlastní grafické kartě nakreslí obrázek ke každé scéně. Obyčejný kód pak obrázky přesně načasuje podle hlasu, přidá hudbu a uloží MP4. Já si přečtu scénář, projdu hrubou verzi a řeknu, které scény předělat."
+ },
+ "result": {
+  "en": "25+ finished videos for 3 YouTube channels, each for 15-20 minutes of my time. The computer works longer than that, but it does not need me.",
+  "cs": "25+ hotových videí pro 3 kanály na YouTube, každé za 15-20 minut mého času. Počítač pracuje déle, ale mě k tomu nepotřebuje."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Script",
+    "cs": "Scénář"
+   },
+   "n": {
+    "en": "Split into scenes, one idea per scene",
+    "cs": "Rozdělený na scény, v každé jedna myšlenka"
+   },
+   "ai": true,
+   "m": {
+    "en": "where a scene ends",
+    "cs": "kde končí scéna"
+   }
+  },
+  {
+   "t": {
+    "en": "Voice-over",
+    "cs": "Komentář"
+   },
+   "n": {
+    "en": "Read by a speech model, timing saved",
+    "cs": "Namluví ho hlasový model, uloží se i časy"
+   },
+   "ai": true,
+   "m": {
+    "en": "how the text sounds",
+    "cs": "jak text zní"
+   }
+  },
+  {
+   "t": {
+    "en": "Pictures",
+    "cs": "Obrázky"
+   },
+   "n": {
+    "en": "One for every scene: Flux and LTX-Video on my GPU",
+    "cs": "Jeden pro každou scénu: Flux a LTX-Video na mém GPU"
+   },
+   "ai": true,
+   "m": {
+    "en": "what the scene looks like",
+    "cs": "jak scéna vypadá"
+   }
+  },
+  {
+   "t": {
+    "en": "Assembly",
+    "cs": "Sestavení"
+   },
+   "n": {
+    "en": "Pictures follow the voice, music goes under it",
+    "cs": "Obrázky jdou podle hlasu, pod něj přijde hudba"
+   }
+  },
+  {
+   "t": {
+    "en": "My review",
+    "cs": "Má kontrola"
+   },
+   "n": {
+    "en": "I watch the draft and send weak scenes back",
+    "cs": "Projdu video, slabé scény vrátím"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "25+",
+   "l": {
+    "en": "finished videos",
+    "cs": "hotových videí"
+   }
+  },
+  {
+   "v": "3",
+   "l": {
+    "en": "YouTube channels",
+    "cs": "kanály na YouTube"
+   }
+  },
+  {
+   "v": "15-20 min",
+   "l": {
+    "en": "of my time per video",
+    "cs": "mého času na jedno video"
+   }
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "The voice sets the timing",
+    "cs": "Rytmus určuje hlas"
+   },
+   "x": {
+    "en": "Pictures are placed by the real length of each sentence, so nothing has to be moved by hand afterwards.",
+    "cs": "Obrázky se řadí podle skutečné délky vět, takže se potom nic neposouvá ručně."
+   }
+  },
+  {
+   "t": {
+    "en": "Pictures on my own graphics card",
+    "cs": "Obrázky na vlastní grafické kartě"
+   },
+   "x": {
+    "en": "Trying a scene again costs only time, so I can throw a weak picture away.",
+    "cs": "Další pokus stojí jen čas, takže slabý obrázek můžu bez váhání zahodit."
+   }
+  },
+  {
+   "t": {
+    "en": "Every scene can be redone alone",
+    "cs": "Každou scénu lze předělat zvlášť"
+   },
+   "x": {
+    "en": "One bad picture does not mean making the whole video again.",
+    "cs": "Kvůli jednomu špatnému obrázku se nemusí dělat celé video znovu."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "It is my own tool for my own channels, tied to my computer and its graphics card.",
+   "cs": "Je to můj nástroj pro mé vlastní kanály, závislý na mém počítači a jeho grafické kartě."
+  },
+  {
+   "en": "Image models still make mistakes, for example in hands or small text. That is why I look at every draft.",
+   "cs": "Obrazové modely pořád dělají chyby, třeba v rukou nebo drobném textu. Proto každé video předem prohlížím."
+  }
+ ],
+ "stack": [
+  "Python",
+  "ComfyUI",
+  "Flux",
+  "LTX-Video",
+  "ffmpeg"
+ ],
+ "links": [],
+ "panel": {
+  "type": "video",
+  "steps": [
+   {
+    "t": {
+     "en": "Script",
+     "cs": "Scénář"
+    },
+    "n": {
+     "en": "Split into scenes",
+     "cs": "Rozdělený na scény"
+    },
+    "ai": true
+   },
+   {
+    "t": {
+     "en": "Voice",
+     "cs": "Hlas"
+    },
+    "n": {
+     "en": "Every sentence gets its time",
+     "cs": "Každá věta má svůj čas"
+    },
+    "ai": true
+   },
+   {
+    "t": {
+     "en": "Pictures",
+     "cs": "Obrázky"
+    },
+    "n": {
+     "en": "One for every scene",
+     "cs": "Jeden pro každou scénu"
+    },
+    "ai": true
+   },
+   {
+    "t": {
+     "en": "Assembly",
+     "cs": "Sestavení"
+    },
+    "n": {
+     "en": "Pictures, voice and music in one MP4",
+     "cs": "Obrázky, hlas a hudba v jednom MP4"
+    },
+    "ai": false
+   },
+   {
+    "t": {
+     "en": "Review",
+     "cs": "Kontrola"
+    },
+    "n": {
+     "en": "I watch it before it goes out",
+     "cs": "Než video vyjde, podívám se"
+    },
+    "ai": false
+   }
+  ],
+  "clip": "media/video-loop-540.mp4",
+  "poster": "assets/vid-player-610.webp"
+ },
+ "media": [
+  {
+   "src": "assets/vid-board-610.webp",
+   "w": 610,
+   "h": 381,
+   "alt": {
+    "en": "Storyboard with six numbered night scenes, their start times and the voice-over track below",
+    "cs": "Storyboard se šesti očíslovanými nočními scénami, časy a zvukovou stopou komentáře"
+   },
+   "cap": {
+    "en": "Storyboard: a picture, a start time and the voice-over for every scene",
+    "cs": "Storyboard: obrázek, čas začátku a komentář ke každé scéně"
+   }
+  }
+ ]
+}

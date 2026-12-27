@@ -1,0 +1,6 @@
+{# the assistant: the button and the short line that speaks first. The panel (src/ask/, built by tools/ask.py) is fetched when the page rests, or when the pointer or a finger comes near the button.
+   data-ask is the address of a function that answers ("/api/ask"); empty: only the prepared answers of content/ask.json #}
+<aside class="ask-at" data-ask="" data-panel="{{ media('assets/ask/panel.js') }}" data-texts="{{ media('assets/ask/' ~ lang ~ '.json') }}" aria-label="{{ ui.ask_word }} {{ ui.ask_whom }}">
+  <div class="ask-tip" hidden><button type="button">{{ ui.ask_tip }}<span class="vh"> {{ ui.ask_word }} {{ ui.ask_whom }}</span></button><button class="ask-tip-x" type="button" aria-label="{{ ui.ask_tip_x }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
+  <button class="ask-btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-cursor="native"><span class="ask-word">{{ ui.ask_word }}<span class="vh"> {{ ui.ask_whom }}</span></span><canvas aria-hidden="true"></canvas></button>
+</aside>

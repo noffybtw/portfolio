@@ -1,0 +1,26 @@
+{# More projects: a picture, the name and one line. Six stand open, the button opens the rest in place (list.js); without JS the whole list is there.
+   With a mouse the picture stands large beside the list and follows the row; on a tablet and a phone it stands in the card itself. /?list=<slug> opens the list at that row #}
+{% import "list_pics.html" as Q with context %}
+{% import "pic.html" as pic with context %}
+{% macro row(p, more) %}
+<li data-group="{{ p.group }}" data-slug="{{ p.slug }}" data-card="{{ p.slug }}"{% if more %} data-more{% endif %}><a href="{{ case(p.slug) }}" data-open="{{ p.slug }}"><span class="mini" style="background:{{ Q.grounds[p.slug][1] }}" aria-hidden="true">{{ pic.still(p.slug, "(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw") }}</span><b>{{ t(p.name) }}</b> <span class="say">{{ t(S.list.lines[p.slug]) }}</span></a></li>
+{% endmacro %}
+<section class="list" id="projects" aria-labelledby="h-list">
+  <div class="shell">
+    <h2 id="h-list" data-words>{{ t(S.list.title) }}</h2>
+    <div class="filters" role="group" aria-label="{{ ui.filter_label }}">
+      {% for f in S.list.filters %}
+      <button type="button" data-filter="{{ f.id }}" aria-pressed="{{ 'true' if f.id == 'all' else 'false' }}">{{ t(f.t) }}</button>
+      {% endfor %}
+    </div>
+    <p class="vh" aria-live="polite" data-shown="{{ ui.shown }}"></p>
+    <ul class="rows" id="rows">
+      {% for slug in S.list.first %}{{ row(by[slug], false) }}{% endfor %}
+      {% for p in projects if p.slug not in S.list.first and p.slug not in S.work["items"]|map(attribute="slug")|list %}{{ row(p, true) }}{% endfor %}
+      {% for x in S.work["items"] %}{{ row(by[x.slug], true) }}{% endfor %}
+    </ul>
+    {% set more = ui.more | replace("{n}", n_projects) %}
+    <button class="btn btn-line more" type="button" aria-expanded="false" aria-controls="rows" data-more-t="{{ more }}" data-fewer-t="{{ ui.fewer }}">{{ more }}</button>
+    <div class="look" aria-hidden="true"><div><div class="lk"></div></div></div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+{# the form goes to Netlify Forms; contact.js sends it without leaving the page, without JS the browser posts it itself #}
+{% set I, C = S.identity, S.contact %}
+{% import "scene.html" as SC with context %}
+<section class="contact has-photo" id="contact" data-photo="contact" data-cursor="none" aria-labelledby="h-contact">
+  {# contact.js lays the template over the photo when the section is near: the same street with its lamps low, the lamps one by one, the lamp of the visitor, which lights him too (tools/scene.py) #}
+  {# up to 600 px the upright photo (contact-), wider the wide one (antwerp-), each with its own places: --l of the first, --k of the second #}
+  {% set L, A = SC.lamps, SC.antwerp %}
+  {% macro pic(name, cls="") %}<picture{% if cls %} class="{{ cls }}"{% endif %}>{% for ext in ("avif", "webp") %}<source media="(max-width: 600px)" type="image/{{ ext }}" srcset="{{ media('assets/photos/contact-' ~ name ~ '-900.' ~ ext) }}"><source type="image/{{ ext }}" srcset="{% for w in (1280, 1920) %}{{ media('assets/photos/antwerp-' ~ name ~ '-' ~ w ~ '.' ~ ext) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="max(100vw, min(118vw, 1920px), 1690px)">{% endfor %}<img src="{{ media('assets/photos/antwerp-' ~ name ~ '-1280.webp') }}" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>{% endmacro %}
+  {% macro part(name, k, cls) %}<picture class="{{ cls }}" style="{% for v in L[k] %}--l{{ loop.index }}: {{ v }}%; {% endfor %}{% for v in A[k] %}--k{{ loop.index }}: {{ v }}%; {% endfor %}"><source media="(max-width: 600px)" srcset="{{ media('assets/photos/contact-' ~ name ~ '.webp') }}"><img src="{{ media('assets/photos/antwerp-' ~ name ~ '.webp') }}" alt="" decoding="async"></picture>{% endmacro %}
+  <div class="ct-pic">
+    <div class="st" style="--tiny0: url({{ L.tiny }}); --tiny1: url({{ A.tiny }})">
+      {{ pic("street", "ph") }}
+      <template><div class="street"><div class="dusk">{{ pic("dusk") }}</div>
+        {% for k in A if k|length == 2 %}
+        {{ part("lamp-" ~ k, k, "lp lp-" ~ k[0] ~ " lp-" ~ k[1]) }}
+        {% endfor %}
+      </div>
+      <div class="lamp"><div><div class="bk">{{ pic("street") }}</div></div></div>
+      <div class="spill" style="background-image: url({{ L.streaks }})"></div></template>
+    </div>
+    <div class="ink"></div>
+  </div>
+  <div class="shell ct">
+    <div class="ct-head" data-cursor="none">
+      <h2 id="h-contact" data-words>{{ t(C.title) }}</h2>
+      <p class="ct-lead mv-up">{{ t(C.lead) }}</p>
+    </div>
+    <div class="ct-form mv-up" data-cursor="none">
+      <p class="ct-sent" id="sent" tabindex="-1" data-text="{{ t(C.sent) }}">{{ t(C.sent_plain) }}</p>
+      <form name="portfolio" method="POST" data-netlify="true" netlify-honeypot="website" action="{{ home }}?sent=1#sent">
+        <input type="hidden" name="form-name" value="portfolio">
+        <input type="hidden" name="subject" value="Portfolio form">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <p class="ct-trap" aria-hidden="true"><label>{{ t(C.trap) }} <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <p class="fd"><label for="f-name">{{ t(C.name) }}</label><input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" required aria-describedby="e-name"><span class="fd-e" id="e-name" data-bad="{{ t(C.bad_name) }}"></span></p>
+        <p class="fd"><label for="f-company">{{ t(C.company) }}</label><input id="f-company" name="company" type="text" autocomplete="organization"></p>
+        <p class="fd"><label for="f-email">{{ t(C.email) }}</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="e-email"><span class="fd-e" id="e-email" data-bad="{{ t(C.bad_email) }}"></span></p>
+        <p class="fd"><label for="f-message">{{ t(C.message) }}</label><textarea id="f-message" name="message" rows="2" required aria-describedby="e-message"></textarea><span class="fd-e" id="e-message" data-bad="{{ t(C.bad_message) }}"></span></p>
+        {% set fa, fb = t(C.failed).split("{email}") %}
+        <p class="ct-failed" role="alert"></p>
+        <template><span>{{ fa }}<a class="link" href="mailto:{{ I.email }}">{{ I.email }}</a>{{ fb }}</span></template>
+        <button class="btn btn-light" type="submit" data-busy="{{ t(C.sending) }}">{{ t(C.send) }}</button>
+      </form>
+    </div>
+    <ul class="ct-links mv-up" data-cursor="none" aria-label="{{ t(C.elsewhere) }}">
+      <li><a class="link" href="mailto:{{ I.email }}">{{ I.email }}</a><button class="ct-copy link" type="button" data-copy="{{ I.email }}" data-done="{{ ui.copied }}">{{ ui["copy"] }}</button></li>
+      {% for name, url in (("Telegram", I.telegram), ("LinkedIn", I.linkedin), ("GitHub", I.github)) %}
+      <li><a class="link" href="{{ url }}" target="_blank" rel="noopener">{{ name }}<span class="vh"> ({{ ui.new_tab }})</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

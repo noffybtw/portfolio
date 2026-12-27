@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="{{ lang }}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
+{# theme and motion before the first paint; a browser that skips its own page-to-page transition on a slow line must not leave an error in the console #}
+<script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+{% if page == "home" %}
+{# the language chosen earlier: only when somebody arrives from outside, never on a step back, a reload or a link of the site itself #}
+<script>try{(function(k){var n=performance.getEntriesByType("navigation")[0];if(k&&k!=="{{ lang }}"&&/^(en|cs)$/.test(k)&&n&&n.type==="navigate"&&document.referrer.indexOf(location.origin+"/")!==0)location.replace("{{ alt }}"+location.search+location.hash)})(localStorage.getItem("yk-lang"))}catch(e){}</script>
+{% endif %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+{% if page == "home" and lang == "en" %}
+<meta name="google-site-verification" content="FYnZV4Pc5-LWBZXcgLJF8uyzJNF9k3SUbLmhLPjGYpo">
+{% endif %}
+{% if page == "404" %}
+<meta name="robots" content="noindex">
+{% else %}
+<link rel="canonical" href="{{ BASE }}{{ url }}">
+<link rel="alternate" hreflang="{{ lang }}" href="{{ BASE }}{{ url }}">
+<link rel="alternate" hreflang="{{ other }}" href="{{ BASE }}{{ alt }}">
+<link rel="alternate" hreflang="x-default" href="{{ BASE }}{{ url if lang == 'en' else alt }}">
+{% if md %}
+<link rel="alternate" type="text/markdown" href="{{ md }}">
+{% endif %}
+{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ BASE }}{{ url }}">
+<meta property="og:locale" content="{{ 'cs_CZ' if lang == 'cs' else 'en_US' }}">
+<meta property="og:image" content="{{ BASE }}/assets/og-{{ lang }}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
+{% if lang == "cs" %}
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin-ext.woff2" crossorigin>
+{% endif %}
+{% block head %}{% endblock %}
+<link rel="stylesheet" href="{{ css }}">
+<script src="{{ js }}" defer></script>
+{% if own.css %}
+<link rel="stylesheet" href="{{ own.css }}">
+<script src="{{ own.js }}" defer></script>
+{% endif %}
+{% if ld %}
+<script type="application/ld+json">{{ ld }}</script>
+{% endif %}
+</head>
+<body data-page="{{ page }}">
+<a class="skip" href="#main">{{ ui.skip }}</a>
+{% macro nav_links() %}
+{% for n in S.nav %}
+<a href="{{ home if page != 'home' else '' }}#{{ n.id }}">{{ t(n.t) }}</a>
+{% endfor %}
+{% endmacro %}
+{% macro langs() %}<span class="lang" role="group" aria-label="{{ ui.lang_label }}">{% if lang == "en" %}<b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="{{ alt }}" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a>{% else %}<a href="{{ alt }}" hreflang="en" lang="en" aria-label="English (EN)">EN</a><i aria-hidden="true">/</i><b aria-current="true">CZ</b>{% endif %}</span>{% endmacro %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ home }}"><img src="{{ avatar }}" width="96" height="96" alt="" decoding="async">{{ t(S.identity.name) }}</a>
+    <nav class="nav" aria-label="{{ ui.nav_label }}">
+{{ nav_links() }}
+    </nav>
+    <div class="header-actions">
+      {{ langs() }}
+      <button class="theme" type="button" aria-label="{{ ui.theme_light }}" data-light="{{ ui.theme_light }}" data-dark="{{ ui.theme_dark }}"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
+      <a class="header-cta" href="{{ home if page != 'home' else '' }}#contact">{{ ui.write }}<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ ui.menu_open }}" data-open="{{ ui.menu_open }}" data-close="{{ ui.menu_close }}"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="{{ ui.nav_label }}" hidden>
+{{ nav_links() }}
+    {{ langs() }}
+  </nav>
+</header>
+{% include "shell.html" %}
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+{% include "foot.html" %}
+{% if page == "home" %}{% include "ask.html" %}{% endif %}
+</body>
+</html>

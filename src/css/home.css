@@ -1,0 +1,113 @@
+/* home.css - the photo band and the five projects of the home page.
+   A project is one group of words (name, one sentence, one number, the way in) and one scene on its own deep colour. No two neighbours are built alike:
+   chat right and taller than its stage, film over the full width, contract with a message over its edge, wall of tiles left, a strip of film over the whole window. */
+
+/* ---------- photo band: he and the tower in the middle of the night, it sinks into the colour of the page at both sides ---------- */
+.band { position: relative; display: flex; align-items: center; overflow: clip; }
+.band .shell { padding-block: clamp(48px, 6vw, 88px); }
+.band h2 { max-width: 9em; }
+.band .shell p { margin-top: 18px; max-width: 26em; font-size: var(--lead); line-height: 1.5; color: var(--text); text-wrap: balance; }
+.ph img { width: 100%; height: 100%; }
+html:not(.photos-off) .band { min-height: clamp(480px, 44vw, 990px); }
+/* the wide picture: he stands at 61.2 % of the window, the tower and both shoes are free of the soft ends. Its left edge lies under the full shade. Over 2560 px picture and shade stay in a box at the right */
+@media (min-width: 601px) {
+  .band .ph { position: absolute; inset: 0 0 0 max(0px, 100% - 2560px); container-type: size; }
+  .band .ph::after { content: ""; position: absolute; inset: 0; background: var(--grain-tile) 0 0 / var(--tile); }
+  .band .ph img { position: absolute; --pw: calc(113.6cqh * 1672 / 941); left: calc(61.2cqw - .4545 * var(--pw)); top: -4.7%; width: var(--pw); height: 113.6%; max-width: none; background: var(--tiny) center / 100% 100%; }
+  .band .fade { width: min(100%, 2560px); --l: 47%; --l-soft: 5%; --t: 5.7%; --t-soft: 1.1%; --b: 94.3%; --b-soft: 1.1%; }      /* the picture begins at 20.8 % of the window, there the shade is the page */
+}
+.photos-off .band .fade { display: none; }
+
+/* ---------- five projects ---------- */
+.work > .shell { padding-bottom: 48px; }
+.p { position: relative; margin-top: 112px; }
+.p-scene { position: relative; min-width: 0; container-type: inline-size; }
+.p-copy { position: relative; }
+.work h3 { font-size: var(--h3); line-height: 1.15; letter-spacing: var(--ls-h3); }
+.p-copy .one { margin-top: 12px; max-width: 24em; font-size: var(--lead); line-height: 1.5; color: var(--body); }
+.p-copy .proof { margin-top: 24px; max-width: 26em; font-size: var(--fs-2); line-height: 1.45; color: var(--body); }
+/* the number, and before it the one it has replaced */
+.turn { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; margin-bottom: 3px; }
+.turn b { font-size: var(--num); font-weight: 500; font-stretch: var(--wide); line-height: 1.15; letter-spacing: -.03em; color: var(--text); white-space: nowrap; }
+.turn s { font-size: var(--lead); line-height: 1.3; color: var(--muted); text-decoration: none; white-space: nowrap; transform-origin: 0 82%; }
+.turn svg { flex: none; width: 22px; height: 12px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.turn :is(s, b, svg) { transition: transform .6s var(--ease), opacity .3s, color .4s; }
+.turns .turn s { transform: scale(1.75); color: var(--text); }
+.turns .turn b { opacity: 0; transform: translateY(.5em); } .turns .turn svg { opacity: 0; transform: translateX(-12px); }
+.p-links { margin-top: 24px; }
+.p-store { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 12px; }
+.p-store a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; }
+.mark img { width: 132px; height: 36px; border-radius: 9px; transition: transform .25s var(--ease); }
+@media (hover: hover) { .mark:hover img { transform: scale(1.03); } }
+html[data-theme="light"] .mark .is-night, html:not([data-theme="light"]) .mark .is-day { display: none; }
+/* what happens, in three words each; while it plays the present one is bright */
+.steps { display: flex; flex-wrap: wrap; gap: 4px 44px; margin-top: 18px; font-size: var(--fs-2); line-height: 1.45; color: var(--body); }
+.steps span { position: relative; transition: color .3s; }
+.steps span:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 10px); top: .72em; width: 24px; height: 1px; background: var(--line-2); }
+.steps.goes span { color: var(--muted); } .steps.goes span.now { color: var(--text); }
+
+/* a scene: a dark stage, and in it its colour, which pours in from the door (--fx --fy) when the light of the route has come. The key light comes from there too.
+   Everything on it is measured in hundredths of its width */
+.sce { --l: #2b5c86; --m: #14395a; --d: #071a2d; --fx: 0%; --fy: 30%; position: relative; border-radius: var(--r-frame); color: #fff; isolation: isolate; background: #11161c; box-shadow: inset 0 0 0 1px #252c34; }
+.flood { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; background: var(--grain) 0 0 / 256px 256px, radial-gradient(120% 150% at var(--fx) var(--fy), var(--l), var(--m) 52%, var(--d) 108%); }
+.goes .flood { clip-path: circle(145% at var(--fx) var(--fy)); transition: clip-path .75s cubic-bezier(.4, .1, .3, 1) .06s; }
+.goes .full .flood { clip-path: none; transition: none; }
+.goes .sce:not(.lit) .flood { clip-path: circle(0% at var(--fx) var(--fy)); }
+.goes .sce > :not(.flood, .fx, .cur, picture, .tg, .dl-doc, .dl-say) { transition: opacity .5s; } .goes .sce:not(.lit) > :not(.flood, .fx, .cur, picture, .tg, .dl-doc, .dl-say) { opacity: .42; }
+.goes :is(.tg, .dl-doc, .dl-msg)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #0b0f14; opacity: 0; transition: opacity .5s; pointer-events: none; } .goes .sce:not(.lit) :is(.tg, .dl-doc, .dl-msg)::after { opacity: .6; }
+.sce .note { font-size: var(--fs-3); line-height: 1.45; color: rgb(255 255 255 / .86); }
+.fx { position: absolute; z-index: 5; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); pointer-events: none; }
+.talk { --l: #5d8f31; --m: #3b6419; --d: #1a350a; }
+.deal { --l: #2a9385; --m: #0f6c64; --d: #053a38; --fy: 14%; }
+.exam { --l: #3a8a3d; --m: #22692b; --d: #0c3714; --fx: 100%; --fy: 16%; }
+.movie { --l: #8c2c58; --m: #5b173a; --d: #2b091b; --fx: 50%; --fy: 0%; }
+.film { --fx: 50%; --fy: 0%; }
+
+@media (min-width: 1101px) {
+  .rt-word + .p { margin-top: 20px; } .p-chat .steps { margin-top: 66px; }
+  .p-chat, .p-deal { display: grid; grid-template: "copy scene" auto / 29% 64%; justify-content: space-between; align-items: center; }
+  .p-deal { grid-template-columns: 27% 64%; }
+  .p-deal .turn b { flex-basis: 100%; } .p-deal.turns .turn s { transform: translateY(1.75em) scale(1.75); }
+  .p-exam { display: grid; grid-template: "scene copy" auto / 60% 32%; justify-content: space-between; align-items: center; }
+  .p-film, .p-movie { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .p-film { grid-template-areas: "copy" "scene"; gap: 34px; } .p-movie { grid-template-areas: "scene" "copy"; gap: 34px; }
+  .p-copy { grid-area: copy; } .p-scene { grid-area: scene; }
+  /* the words of the two wide scenes: name, sentence and button left, the number right, the line between them */
+  :is(.p-film, .p-movie) .p-copy { display: grid; grid-template: "name num" auto "one num" 1fr "way more" auto / 37% 33%; justify-content: space-between; column-gap: 24px; }
+  :is(.p-film, .p-movie) .p-copy > h3 { grid-area: name; } :is(.p-film, .p-movie) .p-copy > .one { grid-area: one; } :is(.p-film, .p-movie) .p-copy > .proof { grid-area: num; margin-top: 0; } :is(.p-film, .p-movie) .p-links { grid-area: way; } .p-film .p-store { grid-area: more; align-self: end; margin: 0; }
+  .p-movie .p-scene { width: 100vw; margin-left: calc(50% - 50vw); } .p-movie .steps { width: min(100% - 2 * var(--gutter), var(--shell)); margin-inline: auto; }
+  .p-movie .sce { border-radius: 0; box-shadow: none; }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) { .band .shell p { max-width: 20em; } }
+/* on a tablet the words reach further into the photo: narrower lines, and the dark goes with them up to where he stands */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .band .shell p { max-width: 17em; }
+}
+@media (max-width: 1100px) {
+  .p { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 72px; } .rt-word + .p { margin-top: 36px; }
+  .p-copy .one, .p-copy .proof { max-width: 34em; }
+  .sce { --fx: 0%; --fy: 0%; }
+}
+@media (max-width: 600px) {
+  /* the phone picture shows him from head to feet and melts into the page at its lower edge */
+  html:not(.photos-off) .band.has-photo { display: block; min-height: 0; }
+  html:not(.photos-off) .band .ph { position: relative; width: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .band .ph::after { content: ""; position: absolute; inset: 80% 0 0; background: linear-gradient(transparent, var(--bg)); }      /* the page laid over the lower edge, not a mask: the page dies in Safari's engine when a picture arrives inside its mask (24.12.2026, check_t11 mask) */
+  .band .ph { background: var(--tiny-tall) 50% 50% / cover; }
+  .band .ph img { object-position: 50% 50%; }
+  .band .fade { display: none; }
+  html:not(.photos-off) .band .shell { margin-top: -56px; padding-block: 0 40px; }
+  .band .shell p { margin-top: 14px; }
+  .work > .shell { padding-block: 48px 32px; }
+  .p { gap: 24px; margin-top: 60px; } .rt-word + .p { margin-top: 28px; }
+  .p-copy .one { margin-top: 8px; } .p-copy .proof { margin-top: 16px; } .p-links { margin-top: 18px; } .p-store { margin-top: 8px; }
+  /* the scene takes the whole width of the page, from edge to edge */
+  .p-scene { margin: 0 -20px 0 -38px; } .sce, .p-movie .sce { border-radius: 0; box-shadow: none; }
+  .steps { flex-direction: column; gap: 2px; margin: 14px 20px 0 38px; font-size: var(--fs-3); } .steps span::after { display: none; }
+}
+
+/* the night page has the Eiffel Tower on its first screen already: there the sentence stands alone, the photo belongs to the day page */
+html:not([data-theme="light"]) .band { min-height: 0; }
+html:not([data-theme="light"]) .band :is(.ph, .fade) { display: none; }
+html:not([data-theme="light"]) .band .shell { margin-top: 0; padding-block: clamp(48px, 6vw, 88px); }

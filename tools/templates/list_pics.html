@@ -1,0 +1,267 @@
+{# The pictures of the list: one scene per project, a stage of 1280 x 800 with one object on a deep ground of its own colour.
+   tools/list_pics.py photographs them (site/assets/list/); the page of a project carries its scene in a <template>, list.js plays it once over the photograph.
+   Every movement starts and ends in the still picture (.play in the style below). Names, numbers and sentences come from content/projects/. #}
+{% macro L(en, cs) %}{{ cs if lang == "cs" else en }}{% endmacro %}
+
+{# light, middle and dark of the ground #}
+{% set grounds = {
+  "rag-over-company-docs": ("#24959b", "#0d5a64", "#053038"),
+  "mcp-server-toolkit": ("#3f7be0", "#1b479f", "#0a2259"),
+  "n8n-plus-python-agent": ("#43a565", "#1a6a3f", "#083a22"),
+  "igwatch": ("#c4486a", "#852343", "#450d23"),
+  "llm-cost-meter": ("#8fae3f", "#5a7518", "#2c3b08"),
+  "etf-landing": ("#56aede", "#2277b0", "#0c4168"),
+  "prompt-regression-action": ("#b8455f", "#7c2138", "#3e0a1a"),
+  "telegram-human-handoff": ("#30b0a2", "#10756e", "#064240"),
+  "failover-llm-client": ("#75a643", "#43741f", "#1f400c"),
+  "docs-agent-demo": ("#4a72b8", "#264683", "#101f45"),
+  "durable-agent-jobs": ("#2f9c72", "#0f6146", "#053325"),
+  "openclaw-guardrail-plugins": ("#d13a52", "#98162c", "#4e0716"),
+  "ad-traffic-quality-scoring": ("#2e8fd0", "#12589a", "#062e5c"),
+  "table-booking-agent": ("#3f9a5a", "#1a6234", "#07321a"),
+  "feedback-to-crm-automation-demo": ("#4b74dd", "#2446a5", "#0d205c"),
+  "whisper-stt-benchmark": ("#d8506a", "#a02440", "#560d20"),
+  "lying-tests-mutation-check": ("#35639c", "#193d6d", "#091c3a"),
+  "polymarket-agent": ("#8aa544", "#566e1f", "#2b390a"),
+  "discord-community": ("#3f93a5", "#1c6070", "#092f39"),
+  "logram": ("#37a57d", "#13704f", "#053f2c"),
+  "web-studio": ("#4a8fe0", "#1f5bb0", "#0b2c62"),
+  "nick": ("#7fae48", "#4a7a22", "#20410c"),
+  "subtitle-translator": ("#2b5c86", "#14395a", "#071a2d"),
+  "documents-agent": ("#2fa394", "#0f6c64", "#053a38"),
+  "agent-eval-harness": ("#4aa24c", "#22692b", "#0c3714"),
+  "video-pipeline": ("#1f93a6", "#0b5a6b", "#032c38")} %}
+
+{% macro style() %}
+.pc,.pc *,.pc *::before{box-sizing:border-box;margin:0;padding:0}
+.pc{position:absolute;left:0;top:0;width:1280px;height:800px;overflow:hidden;transform-origin:0 0;font:500 48px/1.2 "Mona Sans","Mona Fallback",sans-serif;font-stretch:100%;letter-spacing:-.02em;color:#fff;background:radial-gradient(1500px 1150px at 84% -8%,var(--l),var(--g) 56%,var(--d) 112%);text-align:left;-webkit-font-smoothing:antialiased}
+.pc::before{content:"";position:absolute;inset:0;background:url({{ media("assets/list/grain.webp") }}) 0 0/256px 256px}
+.pc :is(div,p,i,b,svg,img,ul){position:absolute;display:block;font-style:normal;max-width:none}
+.pc svg{overflow:visible;fill:none}
+.pc .f{position:static}
+.pc .t{font-size:78px;line-height:1.06;font-stretch:125%;font-weight:600;letter-spacing:-.022em}
+.pc .s{font-size:46px;line-height:1.22}
+.pc .n{font-size:190px;line-height:.9;font-stretch:125%;font-weight:600;letter-spacing:-.035em}
+.pc .dim{opacity:.72}
+.pc .pa{background:#fff;color:#10161b;border-radius:22px;box-shadow:0 50px 90px -20px rgb(0 0 0/.5),0 10px 26px rgb(0 0 0/.2)}
+.pc .ln{height:16px;border-radius:8px;background:#d5dbe0}
+.pc .ok{background:#1f9d55}.pc .no{background:#d8323a}
+.pc .di{border-radius:50%;display:grid;place-items:center}
+.pc .di svg{position:static;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pc .ph{border-radius:62px;overflow:hidden;background:#000;border:9px solid #0b0d10;box-shadow:0 0 0 2px rgb(255 255 255/.22),0 60px 100px -20px rgb(0 0 0/.6)}
+.pc .ph img{left:0;top:0;width:100%}
+.play .m{animation:pc-m 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+.play .x{animation:pc-x 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-m{0%,100%{opacity:1;transform:none}20%{opacity:var(--o,0);transform:var(--a,none);animation-timing-function:cubic-bezier(.23,1,.32,1)}}
+@keyframes pc-x{0%,100%{transform:none}20%{transform:scaleX(0)}}
+.pc .x{transform-origin:0 50%}
+{% endmacro %}
+{% macro tick(w) %}<svg width="{{ w }}" height="{{ w }}" viewBox="0 0 24 24"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg>{% endmacro %}
+{% macro cross(w) %}<svg width="{{ w }}" height="{{ w }}" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>{% endmacro %}
+{% macro at(x, y, w=none, h=none) %}left:{{ x }}px;top:{{ y }}px;{% if w is not none %}width:{{ w }}px;{% endif %}{% if h is not none %}height:{{ h }}px;{% endif %}{% endmacro %}
+{% macro lines(x, y, ws, gap=44) %}{% for w in ws %}<i class="ln" style="{{ at(x, y + loop.index0 * gap, w) }}"></i>{% endfor %}{% endmacro %}
+
+{% macro scene(slug) %}
+{% set c = grounds[slug] %}
+<div class="pc" style="--l:{{ c[0] }};--g:{{ c[1] }};--d:{{ c[2] }}">
+{% if slug == "rag-over-company-docs" %}
+  <div class="pa" style="{{ at(622, 64, 760, 900) }}transform:rotate(3deg);border-radius:14px">
+    <p class="s" style="left:64px;top:56px;font-weight:600;white-space:nowrap">{{ L("Travel expenses", "Cestovní výdaje") }}</p>
+    {{ lines(64, 150, [560, 600, 430]) }}
+    <i class="x" style="{{ at(40, 300, 640, 118) }}background:#ffe04a;border-radius:10px;--dl:.1s"></i>
+    <p style="left:64px;top:322px;font-size:60px;font-weight:600;letter-spacing:-.035em;white-space:nowrap">{{ L("0.62 USD per mile", "0,62 USD za míli") }}</p>
+    {{ lines(64, 466, [600, 520, 580, 300, 0, 560, 600]) }}
+  </div>
+  <div class="m" style="{{ at(48, 236, 540) }}padding:36px 40px 44px;border-radius:44px 44px 44px 12px;background:#052a31;box-shadow:0 40px 80px -20px rgb(0 0 0/.55);--a:translateX(-60px)"><p class="f t" style="font-size:62px">{{ L("How much is paid per mile?", "Kolik se platí za míli?") }}</p></div>
+{% elif slug == "mcp-server-toolkit" %}
+  <svg style="{{ at(700, 440, 480, 460) }}" viewBox="0 0 480 460"><path d="M10 70h460l-44 420H54z" fill="#0a2055"/><path d="M10 70h460l-6 58H16z" fill="#071740"/><path d="M130 160l16 300M240 160v300M350 160l-16 300" stroke="#1d4aa8" stroke-width="22" stroke-linecap="round"/></svg>
+  <div class="m" style="{{ at(738, 70, 400, 420) }}--a:translateY(74px);--o:1">
+    <svg style="{{ at(0, 0, 400, 430) }}transform:rotate(-7deg);filter:drop-shadow(0 34px 40px rgb(0 0 0/.4))" viewBox="0 0 400 430"><path d="M26 0h246l128 124v280a26 26 0 0 1-26 26H26a26 26 0 0 1-26-26V26A26 26 0 0 1 26 0z" fill="#fff"/><path d="M272 0l128 124H298a26 26 0 0 1-26-26z" fill="#c3d2ee"/><path d="M58 190h270M58 246h230M58 302h260" stroke="#ccd5e2" stroke-width="18" stroke-linecap="round"/></svg>
+  </div>
+  <svg style="{{ at(672, 470, 540, 60) }}" viewBox="0 0 540 60"><rect width="540" height="54" rx="27" fill="#5f97f2"/></svg>
+  <p class="t" style="{{ at(64, 96, 600) }}">{{ L("Delete it?", "Smazat?") }}</p>
+  <div class="di no m" style="{{ at(64, 262, 84, 84) }}--a:scale(.4)">{{ cross(56) }}</div><p class="s" style="{{ at(174, 246, 480) }}">{{ L("No confirmation: refused", "Bez potvrzení: odmítnuto") }}</p>
+  <div class="di ok m" style="{{ at(64, 432, 84, 84) }}--a:scale(.4);--dl:.25s">{{ tick(56) }}</div><p class="s" style="{{ at(174, 416, 480) }}">{{ L("With confirmation: done", "S potvrzením: hotovo") }}</p>
+{% elif slug == "n8n-plus-python-agent" %}
+  {% macro lead(y, x, w, name, n, say, good, o, dl) %}
+  <div class="m" style="{{ at(x, y, w, 236) }}--a:translateY(90px);--dl:{{ dl }}s"><div class="pa" style="inset:0;opacity:{{ o }}">
+    <p style="left:52px;top:46px;font-size:{{ 60 if good else 52 }}px;font-weight:600;white-space:nowrap">{{ name }}</p>
+    <p class="s" style="left:52px;top:126px;color:{{ '#137a3f' if good else '#59636d' }}">{{ say }}</p>
+    <p class="n" style="right:44px;top:50px;font-size:{{ 150 if good else 124 }}px;color:{{ '#137a3f' if good else '#59636d' }}">{{ n }}</p></div></div>
+  {% endmacro %}
+  {{ lead(640, 170, 940, "Pruitt and Vale Bakeries", "35", L("Not qualified", "Nevhodná"), false, 0.6, 0.2) }}
+  {{ lead(394, 120, 1040, "Quillfether Studio", "55", L("Not qualified", "Nevhodná"), false, 0.85, 0.1) }}
+  {{ lead(110, 70, 1140, "Brindlemoor Analytics", "82", L("Qualified", "Vhodná"), true, 1, 0) }}
+{% elif slug == "igwatch" %}
+  <div class="m" style="{{ at(130, 76, 470, 1000) }}--a:translateY(70px);--o:1"><div class="ph" style="inset:0;transform:rotate(-4deg)"><img src="{{ media('assets/list/m-igw-overview.webp') }}" alt=""></div></div>
+  <div class="m" style="{{ at(676, 150, 470, 1000) }}--a:translateY(120px);--o:1;--dl:.08s"><div class="ph" style="inset:0;transform:rotate(4deg)"><img src="{{ media('assets/list/m-igw-events.webp') }}" alt=""></div></div>
+{% elif slug == "llm-cost-meter" %}
+  <div class="m" style="{{ at(280, -60, 760, 960) }}--a:translateY(-120px);--o:1"><div style="inset:0;transform:rotate(-3deg);filter:drop-shadow(0 40px 50px rgb(0 0 0/.4))">
+    <svg style="{{ at(0, 0, 760, 800) }}" viewBox="0 0 760 800"><path d="M0 0h760v770l-38-34-38 34-38-34-38 34-38-34-38 34-38-34-38 34-38-34-38 34-38-34-38 34-38-34-38 34-38-34-38 34-38-34-38 34-38-34-38 34z" fill="#fff"/></svg>
+    {% set y0 = 104 %}
+    {% for name, v, col in (("claude-opus-5-5", 44, "#4d6810"), ("gpt-6.2-sol", 23, "#7d9a35"), ("claude-sonnet-5-5", 21, "#a5bd66"), ("claude-haiku-5-5", 8, "#c6d69b"), ("gpt-6.1-terra", 4, "#c6d69b")) %}
+    <p class="s" style="left:56px;top:{{ y0 + loop.index0 * 100 }}px;color:#10161b;font-size:42px;white-space:nowrap">{{ name }}</p><p class="s" style="right:56px;top:{{ y0 + loop.index0 * 100 }}px;color:#10161b;font-weight:600">{{ v }} %</p>
+    <i class="x" style="{{ at(56, y0 + 58 + loop.index0 * 100, v * 14.7, 20) }}background:{{ col }};border-radius:4px;--dl:{{ loop.index0 * 0.08 }}s"></i>
+    {% endfor %}
+    <p style="left:56px;top:632px;color:#10161b;font-size:60px;font-weight:600">{{ L("Total", "Celkem") }}</p><p style="right:56px;top:620px;color:#10161b;font-size:78px;font-weight:600;font-stretch:125%;letter-spacing:-.02em">{{ L("$0.18", "0,18 $") }}</p>
+  </div></div>
+{% elif slug == "etf-landing" %}
+  <div style="{{ at(110, 74, 1060, 900) }}border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 50px 90px -20px rgb(0 0 0/.5)">
+    <div class="glide" style="left:0;top:0;width:1060px;height:1720px"><img src="{{ media('assets/list/m-etf-page.webp') }}" style="left:0;top:0;width:1060px" alt=""></div>
+  </div>
+{% elif slug == "prompt-regression-action" %}
+  {% macro sheet(head, good, n) %}
+    <p style="left:52px;top:44px;font-size:56px;font-weight:600">{{ head }}</p>
+    <p class="n" style="left:46px;top:134px;font-size:164px;color:{{ '#137a3f' if n == 10 else '#c3222b' }}">{{ n }}/10</p>
+    {% for i in range(10) %}<div class="di {{ 'ok' if i < n else 'no' }}{% if n < 10 and i >= n %} m{% endif %}" style="{{ at(48 + (i % 5) * 90, 346 + (i // 5) * 96, 78, 78) }}--a:scale(.3);--dl:{{ i * 0.05 }}s">{{ tick(54) if i < n else cross(54) }}</div>{% endfor %}
+  {% endmacro %}
+  <div class="pa" style="{{ at(76, 170, 530, 760) }}">{{ sheet(L("Before", "Před"), true, 10) }}</div>
+  <div class="m" style="{{ at(672, 196, 530, 760) }}--o:1;--a:translateY(-40px) rotate(-5deg)"><div class="pa" style="inset:0;transform:rotate(5deg)">{{ sheet(L("After the change", "Po úpravě"), false, 2) }}</div></div>
+{% elif slug == "telegram-human-handoff" %}
+  <div class="m" style="{{ at(64, 70, 900, 200) }}opacity:1;--o:1;--a:translate(70px,50px) scale(1.1)"><div style="{{ at(0, 0, 116, 116) }}border-radius:34px;background:#0c5b56"><svg style="left:22px;top:20px" width="72" height="72" viewBox="0 0 24 24" stroke="#7cc4bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="13" rx="4"/><path d="M12 3.4v4M8.8 13.2v1.4M15.2 13.2v1.4"/></svg></div>
+    <p style="{{ at(140, 0) }}height:116px;padding:0 40px;display:grid;align-items:center;border-radius:36px 36px 36px 12px;background:#0c5b56;color:#a3d9d2;font-size:42px;white-space:nowrap">{{ L("I am passing this to a colleague.", "Předávám to kolegyni.") }}</p></div>
+  <div class="m" style="{{ at(180, 250, 1180, 640) }}--a:translate(150px,50px);--dl:.14s"><div class="pa" style="inset:0;border-radius:64px 0 0 12px">
+    <div class="di" style="{{ at(56, 54, 132, 132) }}background:#10756e;color:#fff;font-size:64px;font-weight:600"><span>M</span></div>
+    <p style="{{ at(220, 90) }}font-size:50px;color:#46525b;white-space:nowrap">{{ L("Martina, support", "Martina, podpora") }}</p>
+    <p style="{{ at(58, 230, 960) }}font-size:{{ 82 if lang == "en" else 76 }}px;line-height:1.14;font-weight:600;letter-spacing:-.035em">{{ L("Hello, I found your parcel and started the refund today.", "Dobrý den, váš balík jsem našla a peníze vám dnes začínám vracet.") }}</p></div>
+  </div>
+{% elif slug == "failover-llm-client" %}
+  <svg style="left:0;top:0" width="1280" height="800" viewBox="0 0 1280 800" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 400H150M150 400C250 400 230 210 340 210H540" stroke="#1d3d0b" stroke-width="44"/><path d="M820 210h120c110 0 90 190 190 190h180" stroke="#1d3d0b" stroke-width="44"/><path d="M540 210l44-40-6 66 44-22M820 210l-40 42 2-72-42 34" stroke="#1d3d0b" stroke-width="14"/>
+  <path d="M-20 400H150c100 0 80 190 190 190H940c110 0 90-190 190-190h180" stroke="#fff" stroke-width="44"/></svg>
+  <div class="di no m" style="{{ at(616, 26, 124, 124) }}--a:scale(.4)">{{ cross(84) }}</div>
+  <p class="s" style="{{ at(290 if lang == "en" else 256, 104) }}white-space:nowrap">{{ L("Provider 1", "Poskytovatel 1") }}</p>
+  <p style="{{ at(290, 640) }}font-size:62px;font-weight:600;white-space:nowrap">{{ L("Provider 2 answers", "Odpoví poskytovatel 2") }}</p>
+  <i class="go" style="{{ at(1026, 370, 60, 60) }}"></i>
+  <div class="di ok" style="{{ at(1080, 326, 148, 148) }}box-shadow:0 0 0 12px #fff">{{ tick(104) }}</div>
+{% elif slug == "docs-agent-demo" %}
+  <div class="m" style="{{ at(620, 56, 900, 1273) }}--o:1;--a:translateY(60px)"><div style="inset:0;transform:rotate(4deg);background:#fff;box-shadow:0 50px 90px -20px rgb(0 0 0/.55)"><img src="{{ media('assets/docs-demo-page-827.webp') }}" style="left:0;top:0;width:900px" alt=""></div></div>
+  <div class="di ok m" style="{{ at(64, 96, 180, 180) }}--a:scale(.4);--dl:.2s">{{ tick(126) }}</div>
+  <p class="n" style="{{ at(56, 356) }}font-size:118px">390/390</p>
+  <p class="s" style="{{ at(64, 494, 400) }}">{{ L("contract fields correct", "polí smlouvy správně") }}</p>
+{% elif slug == "durable-agent-jobs" %}
+  <div style="{{ at(560, 60, 860, 860) }}border-radius:50%;background:#fff;box-shadow:0 60px 110px -20px rgb(0 0 0/.55)">
+    <svg style="inset:0" width="860" height="860" viewBox="-430 -430 860 860"><path d="M0 0V-352A352 352 0 0 1 305-176z" fill="#0a4633"/>{% for i in range(12) %}<path d="M0-352V-{{ 296 if i % 3 == 0 else 318 }}" transform="rotate({{ i * 30 }})" stroke="{{ '#7fc4a8' if i < 3 and i > 0 else '#10161b' }}" stroke-width="{{ 20 if i % 3 == 0 else 12 }}" stroke-linecap="round"/>{% endfor %}<path d="M118-262l-44 74h50l-34 68" stroke="#ffe04a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="hand" style="inset:0"><svg style="inset:0" width="860" height="860" viewBox="-430 -430 860 860"><path d="M0 40L-196-132" stroke="#10161b" stroke-width="30" stroke-linecap="round"/></svg></div>
+    <div class="hand h2" style="inset:0"><svg style="inset:0" width="860" height="860" viewBox="-430 -430 860 860"><path d="M14 56L-76-300" stroke="#17936a" stroke-width="20" stroke-linecap="round"/><circle r="30" fill="#10161b"/></svg></div>
+  </div>
+  <p class="s dim" style="{{ at(64, 240, 520) }}">{{ L("The agent stops.", "Agent skončí.") }}</p>
+  <p class="t m" style="{{ at(60, 312, 480) }}--a:translateX(-40px)">{{ L("The job goes on.", "Úloha běží dál.") }}</p>
+{% elif slug == "openclaw-guardrail-plugins" %}
+  <div class="m" style="{{ at(-40, 96, 850, 270) }}--a:translateX(-260px);--o:1"><div class="pa" style="inset:0;border-radius:50px 50px 12px 50px"><p style="left:104px;top:50px;width:700px;font-size:64px;font-weight:600;line-height:1.24;letter-spacing:-.035em">{{ L("Internal: do not", "Interní: neposílat") }}<br>{{ L("send to the client", "klientovi") }}</p></div></div>
+  <div style="{{ at(880, 250, 96, 600) }}border-radius:16px 16px 0 0;background:#3d0511"></div>
+  <div class="bar" style="{{ at(-60, 440, 1070, 92) }}transform-origin:988px 46px"><i style="inset:0;border-radius:46px;background:repeating-linear-gradient(115deg,#fff 0 90px,#d8323a 90px 180px);box-shadow:0 30px 50px -10px rgb(0 0 0/.5)"></i></div>
+  <div class="di" style="{{ at(832, 390, 192, 192) }}background:#d8323a;box-shadow:0 0 0 12px #fff,0 30px 60px rgb(0 0 0/.4)"><i style="{{ at(38, 78, 116, 36) }}border-radius:8px;background:#fff"></i></div>
+  <p class="s" style="{{ at(64, 606, 790) }}">{{ L("Cancelled. The person never sees it.", "Zrušeno. Člověk to neuvidí.") }}</p>
+{% elif slug == "ad-traffic-quality-scoring" %}
+  {% set bad = [2, 5, 11, 13, 16, 20, 24, 27, 31, 33, 38, 40, 42, 45, 49, 52, 56, 58, 61, 67, 70, 74, 77, 83, 85, 91, 96] %}
+  {% for i in range(100) %}<svg{% if i in bad %} class="m"{% endif %} style="{{ at(548 + (i % 10) * 76, 24 + (i // 10) * 80, 48, 64) }}--a:translateY(-26px);--dl:{{ '%0.2f' | format((i // 10) * 0.04) }}s" viewBox="-1 -1 14 21"><path d="M0 0V16.6L3.9 12.9 6.5 19 9.2 17.9 6.6 11.9H12Z" fill="{{ '#ff5a5f' if i in bad else '#bfe0f7' }}"{% if i not in bad %} opacity=".5"{% endif %}/></svg>{% endfor %}
+  <p class="n" style="{{ at(54, 190) }}">27<span style="font-size:110px;letter-spacing:0"> %</span></p>
+  <p class="s" style="{{ at(64, 396, 430) }}font-size:54px">{{ L("of the clicks from one source are fake", "kliků z jednoho zdroje je falešných") }}</p>
+{% elif slug == "table-booking-agent" %}
+  {% macro table(x, y, r, on=false) %}<svg style="{{ at(x - r * 1.6, y - r * 1.6, r * 3.2, r * 3.2) }}" viewBox="-160 -160 320 320">{% for a in ((90, 270) if on else (45, 135, 225, 315)) %}<rect x="-46" y="-152" width="92" height="64" rx="26" transform="rotate({{ a }})" fill="{{ '#cfeeda' if on else '#2c7a47' }}"/>{% endfor %}<circle r="100" fill="{{ '#fff' if on else '#45915f' }}"/></svg>{% endmacro %}
+  {{ table(120, 130, 104) }}{{ table(1130, 120, 104) }}{{ table(110, 640, 104) }}{{ table(1190, 660, 104) }}{{ table(640, 20, 90) }}
+  <div style="{{ at(300, 90, 680, 760) }}">{{ table(340, 370, 250, true) }}
+    <div class="m" style="{{ at(150, 262, 380, 216) }}--a:translateY(-120px) rotate(-6deg)"><div class="pa" style="inset:0;background:#14502a;color:#fff;border-radius:18px;text-align:center"><p style="left:0;right:0;top:34px;font-size:48px">{{ L("Table for two", "Stůl pro dva") }}</p><p style="left:0;right:0;top:92px;font-size:88px;font-weight:600;font-stretch:125%;line-height:1;letter-spacing:-.04em">17:00</p></div></div></div>
+{% elif slug == "feedback-to-crm-automation-demo" %}
+  {% for say, team, col in ((L("The card was charged twice", "Platba kartou se strhla dvakrát"), L("Finance", "Finance"), "#d8323a"), (L("The jacket zip broke after 3 weeks", "Zip na bundě praskl po 3 týdnech"), L("Warranty claims", "Reklamace"), "#0b7d78"), (L("Parcel stuck at the depot for 4 days", "Balík leží 4 dny na depu"), L("Logistics", "Logistika"), "#0b1c4e")) %}
+  <div style="{{ at(640, 62 + loop.index0 * 236, 700, 200) }}border-radius:24px;background:{{ col }}"><p style="left:120px;top:0;height:200px;width:500px;display:grid;align-items:center;font-size:58px;font-weight:600;line-height:1.08;letter-spacing:-.035em">{{ team }}</p></div>
+  <div class="m" style="{{ at(56, 62 + loop.index0 * 236, 640, 200) }}--a:translateX(-140px);--dl:{{ loop.index0 * 0.12 }}s"><div class="pa" style="inset:0"><p style="left:44px;top:0;height:200px;width:550px;display:grid;align-items:center;font-size:50px;line-height:1.16;letter-spacing:-.03em">{{ say }}</p></div></div>
+  {% endfor %}
+{% elif slug == "whisper-stt-benchmark" %}
+  {% for h in [60, 130, 220, 110, 300, 190, 350, 250, 130, 310, 390, 200, 280, 140, 330, 220, 100, 260, 180, 310, 120, 210, 90, 160, 60, 110, 40, 70] %}<i class="m" style="{{ at(-14 + loop.index0 * 47, 240 - h / 2, 25, h) }}border-radius:13px;background:rgb(255 255 255/{{ '%0.2f' | format(1 - loop.index0 * 0.027) }});--o:1;--a:scaleY({{ '%0.2f' | format(0.25 + (h % 7) / 10) }});--dl:{{ '%0.2f' | format(loop.index0 * 0.012) }}s"></i>{% endfor %}
+  <p class="t" style="{{ at(64, 496, 1180) }}font-size:100px;line-height:1.04">{% for w in L("333 seconds of speech become text", "333 sekund řeči se mění v text").split(" ") %}<span class="m" style="display:inline-block;--a:translateY(-46px);--dl:{{ '%0.2f' | format(0.1 + loop.index0 * 0.09) }}s">{{ w }}</span>{{ " " if not loop.last }}{% endfor %}</p>
+{% elif slug == "lying-tests-mutation-check" %}
+  {% macro half(clip) %}<svg style="inset:0" width="760" height="760" viewBox="0 0 760 760"><g clip-path="path('{{ clip }}')"><circle cx="380" cy="380" r="370" fill="#23a55a"/><path d="M196 398l128 128 248-268" stroke="#fff" stroke-width="82" stroke-linecap="round" stroke-linejoin="round"/></g></svg>{% endmacro %}
+  <div style="{{ at(620, 40, 760, 760) }}"><svg style="inset:0" width="760" height="760" viewBox="0 0 760 760"><circle cx="380" cy="380" r="352" fill="#d8323a"/><path d="M250 250l260 260M510 250 250 510" stroke="#8e1219" stroke-width="82" stroke-linecap="round"/></svg>
+    <div class="m" style="inset:0;--o:1;--a:translate(46px,-10px) rotate(4deg)"><div style="inset:0;transform:translate(-46px,14px) rotate(-5deg)">{{ half("M-40-40H420L352 130 438 250 338 372 432 480 344 610 402 800H-40z") }}</div></div>
+    <div class="m" style="inset:0;--o:1;--a:translate(-46px,10px) rotate(-4deg)"><div style="inset:0;transform:translate(52px,-8px) rotate(6deg)">{{ half("M420-40L352 130 438 250 338 372 432 480 344 610 402 800H800V-40z") }}</div></div></div>
+  <p class="t" style="{{ at(60, 236, 540) }}font-size:74px">{{ L("The test says fine.", "Test hlásí: v pořádku.") }}</p>
+  <p class="s" style="{{ at(64, 236 + 184, 440) }}font-size:54px;color:#ffb3b0">{{ L("The code is broken.", "Kód je rozbitý.") }}</p>
+{% elif slug == "polymarket-agent" %}
+  <div class="pa" style="{{ at(300, 70, 860, 900) }}transform:rotate(-3deg);border-radius:10px 28px 28px 10px">
+    <i style="{{ at(0, 0, 92, 900) }}background:#2b390a;border-radius:10px 0 0 10px"></i>{% for i in range(7) %}<i style="{{ at(58, 54 + i * 120, 68, 26) }}border-radius:13px;background:#cfd6da"></i>{% endfor %}
+    <p class="s" style="left:170px;top:62px;color:#59636d">{{ L("Journal", "Deník") }}</p>
+    <p class="s" style="left:170px;top:150px;width:640px;font-size:56px">{{ L("Not enough evidence", "Málo podkladů") }}</p>
+    {% for i in range(6) %}<i style="{{ at(170, 240 + i * 96, 630, 3) }}background:#dde2e6"></i>{% endfor %}
+    <p class="t" style="left:164px;top:{{ 290 if lang == "en" else 318 }}px;font-size:{{ 150 if lang == "en" else 112 }}px">{{ L("Skip", "Vynechat") }}</p>
+    <i class="x" style="{{ at(170, 456, 340 if lang == "en" else 620, 18) }}border-radius:9px;background:#7a9a2c"></i>
+  </div>
+  <div class="pen" style="{{ at(830 if lang == "en" else 1000, 500, 330, 360) }}"><svg width="330" height="360" viewBox="0 0 330 360" style="filter:drop-shadow(0 24px 24px rgb(0 0 0/.35))"><path d="M0 0l92 40 238 254-66 62L30 96z" fill="#14200a"/><path d="M0 0l92 40-62 56z" fill="#f0c9a5"/><path d="M0 0l36 16-24 22z" fill="#14200a"/></svg></div>
+{% elif slug == "discord-community" %}
+  <div class="m" style="{{ at(64, 64, 1230, 860) }}--o:1;--a:translateY(60px)">{{ discord() }}</div>
+{% elif slug == "logram" %}
+  <div class="m" style="{{ at(96, 60, 500, 1080) }}--a:translateY(70px);--o:1"><div class="ph" style="inset:0;transform:rotate(-4deg)"><img src="{{ media('assets/logram-440.webp') }}" alt=""></div></div>
+  <div class="m" style="{{ at(680, 140, 520, 240) }}--a:translateX(60px)"><p class="t">{{ L("Find it", "Najít") }}</p></div>
+  <div class="m" style="{{ at(680, 260, 520, 240) }}--a:translateX(60px);--dl:.1s"><p class="t">{{ L("Save it", "Uložit") }}</p></div>
+  <div class="m" style="{{ at(680, 380, 540, 240) }}--a:translateX(60px);--dl:.2s"><p class="t">{{ L("Read a voice note", "Přečíst hlasovku") }}</p></div>
+{% elif slug == "web-studio" %}
+  {# the old page of the firm behind, the new demo in front; both are made up #}
+  <div style="{{ at(40, 60, 700, 640) }}transform:rotate(-6deg);background:#d4d6d8;color:#5d6266;font:400 22px/1.3 'Times New Roman',Times,serif;letter-spacing:0;box-shadow:0 40px 70px -20px rgb(0 0 0/.5)">
+    <i style="{{ at(0, 0, 700, 74) }}background:#a9adb0"></i><p style="left:24px;top:18px;font-size:32px;color:#3f4447">{{ L("Welcome to our bakery", "Vítejte v naší pekárně") }}</p>
+    {% for w in L("Home,Prices,Bread,Rolls,Cakes,Contact,Map,Links", "Úvod,Ceník,Chléb,Rohlíky,Dorty,Kontakt,Mapa,Odkazy").split(",") %}<p style="{{ at(24, 96 + loop.index0 * 58, 150, 46) }}padding:8px 12px;border:2px solid #b3b7ba;color:#47618a;text-decoration:underline">{{ w }}</p>{% endfor %}
+    {% for i in range(16) %}<i style="{{ at(206, 104 + i * 30, 440 - (i * 53) % 190, 8) }}background:#b1b5b8"></i>{% endfor %}
+  </div>
+  <div class="m" style="{{ at(400, 170, 820, 720) }}--a:translateY(170px);--o:1"><div class="pa" style="inset:0;overflow:hidden;border-radius:26px">
+    <i style="{{ at(460, 0, 360, 720) }}background:radial-gradient(520px 620px at 78% 12%,#f1f5f8,#c4d0da 48%,#8a9cad)"></i>
+    <p class="t" style="left:56px;top:150px;font-size:{{ 92 if lang == "en" else 80 }}px">{{ L("Bakery", "Pekárna") }}</p>
+    {{ lines(60, 300, [340, 270], 44) }}
+    <p style="{{ at(56, 418) }}padding:24px 44px;border-radius:50px;background:#10161b;color:#fff;font-size:44px;font-weight:600;white-space:nowrap">{{ L("Contact", "Kontakt") }}</p>
+  </div></div>
+{% elif slug == "nick" %}
+  <div class="m" style="{{ at(290, 64, 700, 880) }}--a:translateY(70px);--o:1"><div class="ph" style="inset:0;transform:rotate(-3deg);border-radius:44px"><img src="{{ media('assets/proc-tasks-780.webp') }}" style="top:-44px" alt=""></div></div>
+{% elif slug == "subtitle-translator" %}
+  <img src="{{ media('media/st-film-poster-1600.webp') }}" style="left:-75px;top:0;width:1430px;height:801px" alt=""><i style="inset:0;background:linear-gradient(transparent 45%,rgb(2 8 18/.72))"></i>
+  <p style="left:40px;right:40px;top:628px;text-align:center;font-size:54px;line-height:1.3">She has been working on this <span style="text-decoration:underline 5px #ffe04a;text-underline-offset:12px">stubborn</span><br>problem for weeks.</p>
+  <div class="pa m" style="{{ at(640, 392, 400, 200) }}--a:translateY(30px)"><p class="s" style="left:38px;top:28px;color:#59636d">stubborn</p><p style="left:38px;top:88px;font-size:66px;font-weight:600;letter-spacing:-.03em">zapeklitý</p></div>
+{% elif slug == "documents-agent" %}
+  <div class="m" style="{{ at(720, 60, 470, 1010) }}--a:translateY(70px);--o:1"><div class="ph" style="inset:0;transform:rotate(4deg)"><img src="{{ media('assets/list/m-docs.webp') }}" style="top:-190px" alt=""></div></div>
+  {% for i in range(3) %}<div class="m" style="{{ at(90 + i * 120, 250 - i * 80, 420, 560) }}--a:translateX(-80px);--dl:{{ i * 0.1 }}s"><div class="pa" style="inset:0;border-radius:14px;transform:rotate({{ (i - 1) * 5 - 4 }}deg)">{{ lines(48, 70, [250, 0, 320, 300, 320, 210, 0, 320, 280], 46) }}<div class="di ok" style="{{ at(290, 420, 96, 96) }}">{{ tick(66) }}</div></div></div>{% endfor %}
+{% elif slug == "agent-eval-harness" %}
+  {% macro run(y, n, big) %}<p class="n" style="{{ at(60, y, 460) }}font-size:{{ 150 if big else 120 }}px;{% if not big %}opacity:.8{% endif %}">{{ n }}/20</p>
+  {% for i in range(20) %}<div class="di {{ 'ok' if i < n else 'no' }}{{ ' m' if big and i < n }}" style="{{ at(560 + (i % 10) * 70, y - 12 + (i // 10) * 76, 58, 58) }}{% if i < n %}background:#fff;{% else %}background:#0c3714;{% endif %}--a:scale(.3);--dl:{{ '%0.2f' | format(i * 0.03) }}s"><svg width="40" height="40" viewBox="0 0 24 24" style="stroke:{{ '#1a7a33' if i < n else '#7fb487' }}"><path d="{{ 'M5.5 12.6l4.4 4.4L18.8 7.6' if i < n else 'M7 7l10 10M17 7 7 17' }}"/></svg></div>{% endfor %}{% endmacro %}
+  <p class="s" style="{{ at(64, 104) }}">{{ L("The first prompt", "První prompt") }}</p>{{ run(178, 4, false) }}
+  <p class="s" style="{{ at(64, 430) }}">{{ L("The reworked prompt", "Přepracovaný prompt") }}</p>{{ run(520, 18, true) }}
+{% elif slug == "video-pipeline" %}
+  <div class="m" style="{{ at(-40, 60, 900, 562) }}--a:translateX(-70px);--o:1"><div style="inset:0;border-radius:26px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 50px 90px -20px rgb(0 0 0/.6)"><img src="{{ media('assets/list/m-vid-board.webp') }}" style="left:0;top:0;width:900px" alt=""></div></div>
+  <div class="m" style="{{ at(420, 180, 960, 600) }}--a:translateX(110px);--dl:.1s;--o:1"><div style="inset:0;border-radius:26px;overflow:hidden;transform:rotate(2deg);box-shadow:0 50px 90px -20px rgb(0 0 0/.7)"><img src="{{ media('assets/list/m-vid-player.webp') }}" style="left:0;top:0;width:960px" alt=""></div></div>
+{% endif %}
+</div>
+{% endmacro %}
+
+{# the community's server, rebuilt from what its bot does: channels, roles with buttons, tickets, the leaderboard, news. No member, no name, nothing anybody wrote #}
+{% macro discord() %}
+<div style="inset:0;border-radius:26px;overflow:hidden;background:#313338;color:#f2f3f5;box-shadow:0 50px 90px -20px rgb(0 0 0/.6)">
+  <div style="left:0;top:0;width:392px;height:860px;background:#2b2d31"><p style="left:36px;top:32px;font-size:44px;font-weight:600">{{ L("Community", "Komunita") }}</p>
+    {% for c in (L("news", "novinky"), "roles", "tickets", L("leaderboard", "žebříček"), "raid-alerts") %}
+    <div style="{{ at(18, 122 + loop.index0 * 82, 356, 72) }}border-radius:12px;{% if c == "roles" %}background:#404249{% endif %}"><p style="left:20px;top:7px;font-size:46px;color:{{ '#fff' if c == 'roles' else '#a3a9b2' }};white-space:nowrap"><span style="color:#80848e">#</span> {{ c }}</p></div>
+    {% endfor %}
+  </div>
+  <p style="left:440px;top:30px;font-size:46px;font-weight:600"><span style="color:#80848e">#</span> roles</p><i style="{{ at(392, 106, 900, 2) }}background:#1f2023"></i>
+  <div style="{{ at(440, 148, 96, 96) }}border-radius:50%;background:#1c8b7a"><svg style="left:21px;top:19px" width="54" height="54" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 4v4M9 13v1.4M15 13v1.4"/></svg></div>
+  <p style="left:566px;top:142px;font-size:44px;font-weight:600;white-space:nowrap">{{ L("Community bot", "Bot komunity") }} <span style="display:inline-block;vertical-align:5px;padding:2px 12px;border-radius:8px;background:#4752c4;font-size:28px">APP</span></p>
+  <div style="{{ at(566, 212, 600, 390) }}border-radius:10px;background:#2b2d31;border-left:10px solid #4752c4"><p style="left:36px;top:28px;font-size:50px;font-weight:600">{{ L("Pick your roles", "Vyberte si role") }}</p>
+    {% for r, on in ((L("News", "Novinky"), 1), (L("Events", "Akce"), 0), (L("Beginners", "Začátečníci"), 0), ("Off-topic", 1)) %}
+    <div style="{{ at(36 + (loop.index0 % 2) * 264, 122 + (loop.index0 // 2) * 116, 248, 92) }}border-radius:16px;background:#4e5058"><i class="{{ 'm' if on }}" style="inset:0;border-radius:16px;--a:scale(.86);--dl:{{ 0.2 + loop.index0 * 0.12 }}s;{% if on %}background:#248046{% endif %}"></i><p style="left:0;right:0;top:20px;text-align:center;font-size:42px;letter-spacing:-.03em">{{ r }}</p></div>
+    {% endfor %}
+  </div>
+  <p style="left:566px;top:630px;font-size:42px;color:#b5bac1;white-space:nowrap">{{ L("Tap a button to get a role", "Roli dostanete tlačítkem") }}</p>
+</div>
+{% endmacro %}
+
+{% macro own_moves() %}
+.go{border-radius:50%;opacity:0;background:#43741f}
+.play .go{animation:pc-go 1.5s both cubic-bezier(.45,.05,.4,1)}
+@keyframes pc-go{0%{opacity:1;transform:translate(-1040px,0)}14%{transform:translate(-880px,0)}30%{transform:translate(-690px,190px)}72%{transform:translate(-90px,190px)}92%{opacity:1;transform:translate(74px,0)}100%{opacity:0;transform:translate(74px,0)}}
+.play .hand{animation:pc-hand 1.8s both cubic-bezier(.45,.05,.2,1)}.play .h2{animation-name:pc-hand2}
+@keyframes pc-hand{0%{transform:none}100%{transform:rotate(30deg)}}
+@keyframes pc-hand2{0%{transform:none}100%{transform:rotate(360deg)}}
+.play .bar{animation:pc-bar 1.6s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-bar{0%,100%{transform:none}28%{transform:rotate(24deg)}}
+.play .pen{animation:pc-pen 1.7s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-pen{0%,100%{transform:none}20%{transform:translateX(-300px)}}
+.play .glide{animation:pc-glide 9s .2s infinite alternate cubic-bezier(.45,0,.55,1)}
+@keyframes pc-glide{to{transform:translateY(-990px)}}
+{% endmacro %}
+
+{# for the page of a project: list.js takes it from there #}
+{% macro live(slug) %}<template data-scene="{{ slug }}"><style>{{ style() }}{{ own_moves() }}</style>{{ scene(slug) }}</template>{% endmacro %}

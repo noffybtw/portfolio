@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
+<script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+<title>Tests That Lie: Odhalí testy, které nic nehlídají - Jaroslav Kostyk</title>
+<meta name="description" content="Dva testy procházely i na rozbitém kódu. Přepsal jsem je a doložil, že nové verze chyby zachytí.">
+<link rel="canonical" href="https://yaroslavkostyk.space/cs/work/lying-tests-mutation-check/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/work/lying-tests-mutation-check/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/work/lying-tests-mutation-check/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/work/lying-tests-mutation-check/">
+<link rel="alternate" type="text/markdown" href="/cs/work/lying-tests-mutation-check.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tests That Lie: Odhalí testy, které nic nehlídají - Jaroslav Kostyk">
+<meta property="og:description" content="Dva testy procházely i na rozbitém kódu. Přepsal jsem je a doložil, že nové verze chyby zachytí.">
+<meta property="og:url" content="https://yaroslavkostyk.space/cs/work/lying-tests-mutation-check/">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-cs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin-ext.woff2" crossorigin>
+<link rel="stylesheet" href="/css/case.css?v=59968c3ad1">
+<script src="/js/case.js?v=7c7b8e4483" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Jaroslav Kostyk","item":"https://yaroslavkostyk.space/cs/"},{"@type":"ListItem","position":2,"name":"Tests That Lie","item":"https://yaroslavkostyk.space/cs/work/lying-tests-mutation-check/"}]}</script>
+</head>
+<body data-page="case">
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/cs/"><img src="/assets/photos/me-96.webp?v=111f8a0f" width="96" height="96" alt="" decoding="async">Jaroslav Kostyk</a>
+    <nav class="nav" aria-label="Hlavní navigace">
+<a href="/cs/#work">Projekty</a>
+<a href="/cs/#rules">Jak pracuji</a>
+<a href="/cs/#experience">Praxe</a>
+<a href="/cs/#contact">Kontakt</a>
+
+    </nav>
+    <div class="header-actions">
+      <span class="lang" role="group" aria-label="Jazyk"><a href="/work/lying-tests-mutation-check/" hreflang="en" lang="en" aria-label="English (EN)">EN</a><i aria-hidden="true">/</i><b aria-current="true">CZ</b></span>
+      <button class="theme" type="button" aria-label="Přepnout na světlý vzhled" data-light="Přepnout na světlý vzhled" data-dark="Přepnout na tmavý vzhled"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
+      <a class="header-cta" href="/cs/#contact">Napište mi<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu" data-open="Otevřít menu" data-close="Zavřít menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Hlavní navigace" hidden>
+<a href="/cs/#work">Projekty</a>
+<a href="/cs/#rules">Jak pracuji</a>
+<a href="/cs/#experience">Praxe</a>
+<a href="/cs/#contact">Kontakt</a>
+
+    <span class="lang" role="group" aria-label="Jazyk"><a href="/work/lying-tests-mutation-check/" hreflang="en" lang="en" aria-label="English (EN)">EN</a><i aria-hidden="true">/</i><b aria-current="true">CZ</b></span>
+  </nav>
+</header>
+<div class="rline" aria-hidden="true"><i></i><b></b></div>
+<div class="ptr" aria-hidden="true" hidden><i class="ptr-glow"></i><i class="ptr-ring"><span>Otevřít</span></i><i class="ptr-dot"></i></div>
+<aside class="read" aria-label="Jazyk" data-alt="/work/lying-tests-mutation-check/" hidden>
+  <div><a href="/work/lying-tests-mutation-check/" hreflang="en" data-for="en" lang="en" aria-label="English (EN)"><span>EN</span></a><i aria-hidden="true">/</i><button type="button" data-for="cs" lang="cs" aria-label="Česky (CZ)"><span>CZ</span></button></div>
+  <button class="read-x" type="button" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</aside>
+
+<main id="main">
+<article class="case">
+  <section class="shell c-top">
+    <a class="link c-back" href="/cs/?list=lying-tests-mutation-check">Všechny projekty</a>
+    <div class="c-hero is-own">
+      <header class="c-copy">
+        <h1 class="h-m">Tests That Lie</h1>
+        <p class="c-lead">Dva testy procházely i na rozbitém kódu. Přepsal jsem je a doložil, že nové verze chyby zachytí.</p>
+        <div class="c-links">
+          <a class="btn btn-light" href="https://github.com/noffybtw/lying-tests-mutation-check" target="_blank" rel="noopener">Kód na GitHubu<span class="vh"> (otevře se v nové kartě)</span></a>
+          <a class="btn btn-line" href="https://github.com/noffybtw/lying-tests-mutation-check/blob/main/MUTATION.md" target="_blank" rel="noopener">Celý výstup kontroly<span class="vh"> (otevře se v nové kartě)</span></a>
+        </div>
+      </header>
+      <figure class="c-pic"><div style="background:#193d6d"><img src="/assets/list/lying-tests-mutation-check-cs-640.webp?v=0b1db48b" srcset="/assets/list/lying-tests-mutation-check-cs-640.webp?v=0b1db48b 640w, /assets/list/lying-tests-mutation-check-cs-1280.webp?v=1a3b0016 1280w" sizes="(min-width: 1001px) 56vw, 94vw" width="1280" height="800" alt="Zelená fajfka roztržená na dvě půlky: test hlásí v pořádku, kód je rozbitý" decoding="async"></div></figure>
+      <dl class="c-facts">
+        <div><dt>Co to je</dt><dd>Odhalí testy, které nic nehlídají</dd></div>
+        <div><dt>Rok</dt><dd>2026</dd></div>
+        <div><dt>Stav</dt><dd>Otevřený kód</dd></div>
+        <div><dt>Technologie</dt><dd>JavaScript, Node.js, Vitest</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="shell c-sec c-real" aria-label="Z projektu"><figure class="ex ex-diff">
+  <div class="ex-body">
+<div class="df"><p>Před</p><ol lang="en" translate="no">
+  <li class="ch"><span>-</span><code>await saveClient(c);</code></li>
+  <li class="ch"><span>-</span><code>expect(db.save).toHaveBeenCalled();</code></li>
+</ol></div>
+<div class="df"><p>Po</p><ol lang="en" translate="no">
+  <li class="ch"><span>+</span><code>await saveClient(client, db);</code></li>
+  <li class="ch"><span>+</span><code>expect(await db.findById(&#39;c-42&#39;)).toStrictEqual({</code></li>
+  <li class="ch"><span>+</span><code>  id: &#39;c-42&#39;,</code></li>
+  <li class="ch"><span>+</span><code>  name: &#39;Olena Koval&#39;,</code></li>
+  <li class="ch"><span>+</span><code>  // ...and the phone</code></li>
+  <li class="ch"><span>+</span><code>});</code></li>
+</ol></div>
+<p class="ex-say">Předtím: zavolalo se to? Potom: co se opravdu uložilo?</p>
+
+  </div>
+  <figcaption>Test na uložení klienta</figcaption>
+</figure>
+</section>
+
+  <section class="shell c-sec c-whys">
+    <div class="c-why">
+      <h2>Rozhodnutí</h2>
+      <ul>
+        <li><h3>Rozbít kód a tím prověřit test</h3><p>Je to jediný přímý důkaz, že test vůbec umí selhat.</p></li>
+        <li><h3>Dát každému poli skutečnou hodnotu</h3><p>Starý test neměl ve vzorku telefon, takže jeho ztráta vypadala stejně jako správné zkopírování.</p></li>
+        <li><h3>Přečíst zpátky, co se uložilo</h3><p>Starý test se ptal jen na to, jestli se ukládání zavolalo, ne co v záznamu bylo.</p></li>
+      </ul>
+    </div>
+
+  </section>
+  <section class="shell c-sec c-three" aria-label="Projekt ve zkratce">
+    <div><h2>Úkol</h2><p>Zelené testy uklidní celý tým. Tyhle dva zůstaly zelené, i když kód přestal vracet telefonní číslo a přestal ukládat jméno.</p></div>
+    <div><h2>Co jsem postavil</h2><p>Zjistil jsem, proč oba testy chyby přehlédnou, a přepsal je. Každé pole má teď vlastní hodnotu a uložený záznam se přečte zpátky a porovná celý. Skript pak v kopii kódu schválně udělá jednu a potom druhou chybu a pokaždé pustí staré i nové testy.</p></div>
+    <div><h2>Výsledek</h2><p>S kteroukoli z obou chyb staré testy dál procházejí, ale jeden ze dvou nových selže, takže se na chybu přijde. Z toho mám pravidlo pro agenty: test, který projde i na rozbitém kódu, se nepočítá.</p></div>
+  </section>
+  <section class="shell c-sec" aria-label="Z projektu"><figure class="proof pf-runs">
+  <div class="pf">
+<div class="ru">
+  <p class="ru-c"><span>Odstraněno z src/clientView.js:</span><code>- phone: client.phone,</code></p>
+  <div class="ru-2">
+    <section class="ok">
+      <h3>Původní testy</h3>
+      <p class="ru-b" lang="en">2 passed</p>
+      <ol class="term" lang="en">
+        <li class="tl dim"><code>RUN  v5.1.1 /tmp/mutation-A-ZHhJ5e</code></li>
+        <li class="tl ok"><code>test/old.test.js (2 tests) 19ms</code></li>
+        <li class="tl dim"><code>Test Files  1 passed (1)</code></li>
+        <li class="tl out"><code>     Tests  2 passed (2)</code></li>
+      </ol>
+      <p class="ru-s">Telefon zmizel a nikdo se to nedozví.</p>
+    </section>
+    <section class="bad">
+      <h3>Nové testy</h3>
+      <p class="ru-b" lang="en">1 failed</p>
+      <ol class="term" lang="en">
+        <li class="tl dim"><code>RUN  v5.1.1 /tmp/mutation-A-ZHhJ5e</code></li>
+        <li class="tl bad"><code>returns the id, name and phone 22ms</code></li>
+        <li class="tl ok"><code>saves the id, name and phone 3ms</code></li>
+        <li class="tl dim"><code>AssertionError: expected { id: &#39;c-42&#39;, name: &#39;Olena Koval&#39; }</code></li>
+        <li class="tl out"><code>    &#34;id&#34;: &#34;c-42&#34;,</code></li>
+        <li class="tl out"><code>    &#34;name&#34;: &#34;Olena Koval&#34;,</code></li>
+        <li class="tl bad"><code>    &#34;phone&#34;: &#34;+380001234567&#34;,</code></li>
+      </ol>
+      <p class="ru-s">Chybějící řádek je v hlášení přímo vidět.</p>
+    </section>
+  </div>
+</div>
+
+  </div>
+  <figcaption>Skutečný výstup obou sad na stejném rozbitém kódu: chybí v něm jeden řádek.</figcaption>
+</figure>
+</section>
+  <section class="shell c-sec">
+    <h2>Jak to funguje</h2>
+    <p class="c-note">Není tu žádný model, jen kód.</p>
+    <ol class="flow" data-n="5">
+      <li><h3>Funkční kód</h3><p>Staré i nové testy projdou</p></li>
+      <li><h3>Záměrná chyba</h3><p>Skript v čerstvé kopii odstraní jeden řádek</p></li>
+      <li><h3>Staré testy</h3><p>Dál procházejí, chyby si nikdo nevšimne</p></li>
+      <li><h3>Nové testy</h3><p>Selžou a ukážou, které pole chybí</p></li>
+      <li><h3>Report</h3><p>Uloží se celý výstup obou běhů</p></li>
+    </ol>
+  </section>
+  <section class="shell c-sec c-alone">
+    <div class="c-limits">
+      <h2>Omezení</h2>
+      <ul>
+        <li>Dvě funkce a dvě chyby: je to ukázka postupu, ne nástroj pro celý projekt.</li>
+        <li>Chyby jsem vybral ručně. Další skript nehledá.</li>
+      </ul>
+    </div>
+
+  </section>
+
+
+  <section class="shell c-sec c-rel">
+    <h2>Související projekty</h2>
+    <ul>
+      <li><a href="/cs/work/agent-eval-harness/"><b class="link">Agent Eval Harness</b><span>Testy pro AI agenty</span></a></li>
+      <li><a href="/cs/work/prompt-regression-action/"><b class="link">Prompt Regression Action</b><span>Kontrola změn promptů na GitHubu</span></a></li>
+    </ul>
+  </section>
+
+  <nav class="shell c-sec c-next" aria-label="Další projekt">
+    <a class="c-n" href="/cs/work/etf-landing/"><span>Další projekt:</span> <b class="link">ETF landing page</b></a>
+    <a class="c-pv" href="/cs/work/whisper-stt-benchmark/"><span>Předchozí:</span> <b class="link">Whisper Speech Benchmark</b></a>
+  </nav>
+  <template data-scene="lying-tests-mutation-check"><style>.pc,.pc *,.pc *::before{box-sizing:border-box;margin:0;padding:0}
+.pc{position:absolute;left:0;top:0;width:1280px;height:800px;overflow:hidden;transform-origin:0 0;font:500 48px/1.2 "Mona Sans","Mona Fallback",sans-serif;font-stretch:100%;letter-spacing:-.02em;color:#fff;background:radial-gradient(1500px 1150px at 84% -8%,var(--l),var(--g) 56%,var(--d) 112%);text-align:left;-webkit-font-smoothing:antialiased}
+.pc::before{content:"";position:absolute;inset:0;background:url(/assets/list/grain.webp?v=9fbde125) 0 0/256px 256px}
+.pc :is(div,p,i,b,svg,img,ul){position:absolute;display:block;font-style:normal;max-width:none}
+.pc svg{overflow:visible;fill:none}
+.pc .f{position:static}
+.pc .t{font-size:78px;line-height:1.06;font-stretch:125%;font-weight:600;letter-spacing:-.022em}
+.pc .s{font-size:46px;line-height:1.22}
+.pc .n{font-size:190px;line-height:.9;font-stretch:125%;font-weight:600;letter-spacing:-.035em}
+.pc .dim{opacity:.72}
+.pc .pa{background:#fff;color:#10161b;border-radius:22px;box-shadow:0 50px 90px -20px rgb(0 0 0/.5),0 10px 26px rgb(0 0 0/.2)}
+.pc .ln{height:16px;border-radius:8px;background:#d5dbe0}
+.pc .ok{background:#1f9d55}.pc .no{background:#d8323a}
+.pc .di{border-radius:50%;display:grid;place-items:center}
+.pc .di svg{position:static;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pc .ph{border-radius:62px;overflow:hidden;background:#000;border:9px solid #0b0d10;box-shadow:0 0 0 2px rgb(255 255 255/.22),0 60px 100px -20px rgb(0 0 0/.6)}
+.pc .ph img{left:0;top:0;width:100%}
+.play .m{animation:pc-m 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+.play .x{animation:pc-x 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-m{0%,100%{opacity:1;transform:none}20%{opacity:var(--o,0);transform:var(--a,none);animation-timing-function:cubic-bezier(.23,1,.32,1)}}
+@keyframes pc-x{0%,100%{transform:none}20%{transform:scaleX(0)}}
+.pc .x{transform-origin:0 50%}
+.go{border-radius:50%;opacity:0;background:#43741f}
+.play .go{animation:pc-go 1.5s both cubic-bezier(.45,.05,.4,1)}
+@keyframes pc-go{0%{opacity:1;transform:translate(-1040px,0)}14%{transform:translate(-880px,0)}30%{transform:translate(-690px,190px)}72%{transform:translate(-90px,190px)}92%{opacity:1;transform:translate(74px,0)}100%{opacity:0;transform:translate(74px,0)}}
+.play .hand{animation:pc-hand 1.8s both cubic-bezier(.45,.05,.2,1)}.play .h2{animation-name:pc-hand2}
+@keyframes pc-hand{0%{transform:none}100%{transform:rotate(30deg)}}
+@keyframes pc-hand2{0%{transform:none}100%{transform:rotate(360deg)}}
+.play .bar{animation:pc-bar 1.6s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-bar{0%,100%{transform:none}28%{transform:rotate(24deg)}}
+.play .pen{animation:pc-pen 1.7s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-pen{0%,100%{transform:none}20%{transform:translateX(-300px)}}
+.play .glide{animation:pc-glide 9s .2s infinite alternate cubic-bezier(.45,0,.55,1)}
+@keyframes pc-glide{to{transform:translateY(-990px)}}
+</style><div class="pc" style="--l:#35639c;--g:#193d6d;--d:#091c3a">
+  <div style="left:620px;top:40px;width:760px;height:760px;"><svg style="inset:0" width="760" height="760" viewBox="0 0 760 760"><circle cx="380" cy="380" r="352" fill="#d8323a"/><path d="M250 250l260 260M510 250 250 510" stroke="#8e1219" stroke-width="82" stroke-linecap="round"/></svg>
+    <div class="m" style="inset:0;--o:1;--a:translate(46px,-10px) rotate(4deg)"><div style="inset:0;transform:translate(-46px,14px) rotate(-5deg)"><svg style="inset:0" width="760" height="760" viewBox="0 0 760 760"><g clip-path="path('M-40-40H420L352 130 438 250 338 372 432 480 344 610 402 800H-40z')"><circle cx="380" cy="380" r="370" fill="#23a55a"/><path d="M196 398l128 128 248-268" stroke="#fff" stroke-width="82" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></div>
+    <div class="m" style="inset:0;--o:1;--a:translate(-46px,10px) rotate(-4deg)"><div style="inset:0;transform:translate(52px,-8px) rotate(6deg)"><svg style="inset:0" width="760" height="760" viewBox="0 0 760 760"><g clip-path="path('M420-40L352 130 438 250 338 372 432 480 344 610 402 800H800V-40z')"><circle cx="380" cy="380" r="370" fill="#23a55a"/><path d="M196 398l128 128 248-268" stroke="#fff" stroke-width="82" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></div></div>
+  <p class="t" style="left:60px;top:236px;width:540px;font-size:74px">Test hlásí: v pořádku.</p>
+  <p class="s" style="left:64px;top:420px;width:440px;font-size:54px;color:#ffb3b0">Kód je rozbitý.</p>
+</div>
+</template>
+</article>
+</main>
+
+<footer class="site-footer foot" data-ask="no">
+  <div class="ft-bar">
+    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">Jaroslav</span> <span class="ft-b">Kostyk</span></p></div>
+    <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Česká republika</span></p>
+    <nav class="ft-links mv-up" aria-label="Stránky a kontakty">
+      <ul class="ft-main">
+        <li><a href="/cs/projects/">AI agenti a automatizace</a></li>
+        <li><a href="/cs/how-i-work/">Jak pracuji</a></li>
+        <li><a href="/cs/experience/">Praxe</a></li>
+        <li><a href="/cs/#contact">Kontakt</a></li>
+      </ul>
+      <ul class="ft-more">
+        <li><a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (otevře se v nové kartě)</span></a></li>
+        <li><a href="/cs/privacy/">Soukromí</a></li>
+        <li><a href="/cs/terms/">Podmínky</a></li>
+        <li><a href="/cs/accessibility/">Přístupnost</a></li>
+      </ul>
+    </nav>
+    <div class="ft-set" role="group" aria-label="Nastavení">
+      <span class="ft-lang"><a href="/work/lying-tests-mutation-check/" hreflang="en" lang="en" aria-label="English (EN)">EN</a><b aria-current="true">CZ</b></span>
+      <button class="theme" type="button" aria-label="Přepnout na světlý vzhled" data-light="Přepnout na světlý vzhled" data-dark="Přepnout na tmavý vzhled"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><em>Světlý</em></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg><em>Tmavý</em></span></button>
+      <button class="pause" type="button" aria-pressed="false" data-pause="Pozastavit pohyb" data-play="Spustit pohyb"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ft-stop" d="M9 6.5v11M15 6.5v11"/><path class="ft-go" d="M8.5 6.2v11.6l9-5.8z"/></svg><span>Pozastavit pohyb</span></button>
+      <a class="ft-top" href="#top" aria-label="Zpět nahoru"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</footer></body>
+</html>

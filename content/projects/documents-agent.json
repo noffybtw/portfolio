@@ -1,0 +1,258 @@
+{
+ "slug": "documents-agent",
+ "order": 3,
+ "chapter": true,
+ "group": "automation",
+ "state": "daily",
+ "year": "2026",
+ "name": {
+  "en": "Documents agent",
+  "cs": "Agent pro dokumenty"
+ },
+ "kind": {
+  "en": "Contracts and forms from a chat message",
+  "cs": "Smlouvy a formuláře ze zprávy v chatu"
+ },
+ "one": {
+  "en": "A short chat message becomes a finished contract, acceptance report or confirmation in 2-3 minutes, not in about an hour.",
+  "cs": "Z krátké zprávy v chatu připraví hotovou smlouvu, protokol nebo potvrzení za 2-3 minuty místo zhruba hodiny."
+ },
+ "task": {
+  "en": "A recruitment agency working between Ukraine and the Netherlands typed its contracts, acceptance reports and confirmations by hand. One document took about an hour.",
+  "cs": "Personální agentura, která působí mezi Ukrajinou a Nizozemskem, psala smlouvy, protokoly a potvrzení ručně. Jeden dokument zabral zhruba hodinu."
+ },
+ "built": {
+  "en": "Staff write to the agent in Telegram the way they would write to a colleague. The agent picks out the data and asks for what is missing. From there plain Python takes over: it fills the agency's own Word template, adds the exchange rate and the amount in words, makes the PDF and sends it for e-signature. The model never writes the legal text.",
+  "cs": "Lidé z agentury napíšou agentovi v Telegramu stejně, jako by psali kolegovi. Agent ze zprávy vybere údaje a doptá se na to, co chybí. Dál už pracuje obyčejný Python: vyplní vlastní šablonu agentury ve Wordu, doplní kurz a částku slovy, vytvoří PDF a odešle ho k elektronickému podpisu. Právní text model nikdy nepíše."
+ },
+ "result": {
+  "en": "In daily use since 09/2026: 100+ documents, 2-3 minutes each. The agency's code and documents stay private, so docs-agent-demo shows the same idea in open code with made-up data. It is a separate project, not the agency's code.",
+  "cs": "Denně v provozu od 09/2026: 100+ dokumentů, každý za 2-3 minuty. Kód ani dokumenty agentury zveřejnit nemohu. Stejnou myšlenku ukazuje docs-agent-demo s otevřeným kódem a smyšlenými daty. Je to samostatný projekt, ne kód agentury."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Message in Telegram",
+    "cs": "Zpráva v Telegramu"
+   },
+   "n": {
+    "en": "Who the document is for and what it should say",
+    "cs": "Pro koho dokument je a co v něm má být"
+   }
+  },
+  {
+   "t": {
+    "en": "Agent reads it",
+    "cs": "Agent ji přečte"
+   },
+   "n": {
+    "en": "Picks out the data, asks for what is missing",
+    "cs": "Vybere údaje a doptá se na to, co chybí"
+   },
+   "ai": true,
+   "m": {
+    "en": "which data is still missing",
+    "cs": "které údaje ještě chybí"
+   }
+  },
+  {
+   "t": {
+    "en": "Word template",
+    "cs": "Šablona ve Wordu"
+   },
+   "n": {
+    "en": "Python fills the agency's own contract",
+    "cs": "Python vyplní vlastní smlouvu agentury"
+   }
+  },
+  {
+   "t": {
+    "en": "PDF",
+    "cs": "PDF"
+   },
+   "n": {
+    "en": "Exchange rate, amount in words, contract number",
+    "cs": "Kurz, částka slovy a číslo smlouvy"
+   }
+  },
+  {
+   "t": {
+    "en": "E-signature",
+    "cs": "Elektronický podpis"
+   },
+   "n": {
+    "en": "Goes to the signing service over its API",
+    "cs": "Odejde do podpisové služby přes její API"
+   }
+  },
+  {
+   "t": {
+    "en": "Signed copy",
+    "cs": "Podepsaná kopie"
+   },
+   "n": {
+    "en": "A script collects it and writes a line in the journal",
+    "cs": "Skript ji stáhne a zapíše řádek do deníku"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "100+",
+   "l": {
+    "en": "documents made since 09/2026",
+    "cs": "dokumentů od 09/2026"
+   }
+  },
+  {
+   "v": "2-3 min",
+   "l": {
+    "en": "per document, about 1 hour by hand before",
+    "cs": "na dokument, dříve ručně zhruba 1 hodina"
+   }
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "The legal text comes only from the template",
+    "cs": "Právní text pochází jen ze šablony"
+   },
+   "x": {
+    "en": "A model can rephrase a clause without anyone noticing. Here it handles the conversation and the data, nothing else.",
+    "cs": "Model může větu ve smlouvě přeformulovat, aniž si toho někdo všimne. Tady má na starosti jen konverzaci a údaje."
+   }
+  },
+  {
+   "t": {
+    "en": "The agency's own contract is the template",
+    "cs": "Šablonou je vlastní smlouva agentury"
+   },
+   "x": {
+    "en": "Staff get the document they already know, so nobody has to learn a new form.",
+    "cs": "Lidé dostanou dokument, který už znají, a nikdo se neučí nový formulář."
+   }
+  },
+  {
+   "t": {
+    "en": "Every document leaves a line in a journal",
+    "cs": "Každý dokument má řádek v deníku"
+   },
+   "x": {
+    "en": "The count on this page comes from there, not from an estimate.",
+    "cs": "Počet na této stránce pochází odtud, není to odhad."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "It handles only document types that have a template. A new type means preparing a new template first.",
+   "cs": "Umí jen typy dokumentů, pro které existuje šablona. Pro nový typ se musí nejdřív připravit."
+  },
+  {
+   "en": "If the message contains a wrong but believable date or amount, it goes into the document. A person still has to read it before signing.",
+   "cs": "Když je ve zprávě chybné, ale uvěřitelné datum nebo částka, dostane se i do dokumentu. Před podpisem ho musí přečíst člověk."
+  }
+ ],
+ "stack": [
+  "Python",
+  "Claude",
+  "python-docx",
+  "PyMuPDF",
+  "REST API",
+  "Telegram"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Open demo on made-up data",
+    "cs": "Otevřené demo se smyšlenými daty"
+   },
+   "url": "https://github.com/noffybtw/docs-agent-demo"
+  }
+ ],
+ "related": [
+  "docs-agent-demo"
+ ],
+ "panel": {
+  "type": "doc",
+  "title": {
+   "en": "Sample with made-up data",
+   "cs": "Ukázka se smyšlenými daty"
+  },
+  "ask": {
+   "en": "Contract for a new worker, please: Olena Sample, warehouse in Utrecht, starts on 11 January.",
+   "cs": "Prosím smlouvu pro novou pracovnici: Olena Vzorová, sklad v Utrechtu, nástup 11. ledna."
+  },
+  "fields": [
+   {
+    "l": {
+     "en": "Document",
+     "cs": "Dokument"
+    },
+    "v": {
+     "en": "Employment contract",
+     "cs": "Pracovní smlouva"
+    }
+   },
+   {
+    "l": {
+     "en": "Contract no.",
+     "cs": "Číslo smlouvy"
+    },
+    "v": "SAMPLE-01"
+   },
+   {
+    "l": {
+     "en": "Worker",
+     "cs": "Pracovnice"
+    },
+    "v": {
+     "en": "Olena Sample",
+     "cs": "Olena Vzorová"
+    }
+   },
+   {
+    "l": {
+     "en": "Place of work",
+     "cs": "Místo výkonu práce"
+    },
+    "v": {
+     "en": "Warehouse, Utrecht",
+     "cs": "Sklad, Utrecht"
+    }
+   },
+   {
+    "l": {
+     "en": "Start date",
+     "cs": "Datum nástupu"
+    },
+    "v": {
+     "en": "11 January",
+     "cs": "11. ledna"
+    }
+   }
+  ],
+  "stamp": {
+   "en": "Ready to sign",
+   "cs": "Připraveno k podpisu"
+  }
+ },
+ "media": [
+  {
+   "src": "assets/docs-440.webp",
+   "w": 440,
+   "h": 952,
+   "alt": {
+    "en": "Telegram chat with the documents agent: a contract, a report and a confirmation come back as files",
+    "cs": "Chat s agentem v Telegramu: smlouva, protokol a potvrzení se vracejí jako soubory"
+   },
+   "cap": {
+    "en": "The agent in Telegram: a contract, a report and a confirmation, no personal data shown",
+    "cs": "Agent v Telegramu: smlouva, protokol a potvrzení, bez osobních údajů"
+   }
+  }
+ ],
+ "lead": "media"
+}

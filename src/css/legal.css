@@ -1,0 +1,16 @@
+/* legal.css - privacy, terms, accessibility: text to be read, one column of at most 70 characters, on a wide window the heading of a part stands beside its text */
+.lg { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px); }
+.lg h1 { font-size: var(--h2); line-height: 1.08; letter-spacing: var(--ls-h2); }
+.lg-lead { max-width: 33em; margin-top: 22px; font-size: var(--lead); color: var(--body); }
+.lg section { margin-top: clamp(36px, 3.6vw, 52px); }
+.lg h2 { margin-bottom: 12px; font-size: var(--h4); line-height: 1.35; letter-spacing: -.01em; word-spacing: 0; }
+.lg section > :is(p, ul, dl) { max-width: 33em; color: var(--body); }
+.lg :is(p, ul, dl) + :is(p, ul, dl) { margin-top: 14px; }
+.lg li { position: relative; padding-left: 20px; } .lg li + li { margin-top: 8px; }
+.lg li::before { content: ""; position: absolute; left: 0; top: .8em; width: 9px; height: 1px; background: var(--muted); }
+.lg dl > div { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 4px 20px; padding-block: 11px; border-top: 1px solid var(--line); }
+.lg code { font: 15px/1.6 var(--mono); color: var(--text); }
+.lg .link { color: var(--text); overflow-wrap: anywhere; }
+@media (min-width: 1001px) { .lg section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 88px); } .lg section > * { grid-column: 2; } .lg h2 { grid-column: 1; grid-row: 1 / span 9; margin: 0; } }
+@media (max-width: 480px) { .lg dl > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .lg { padding-top: var(--sec-y); } }      /* the heading as low as on the other inner pages, clear of the language pill under the menu */

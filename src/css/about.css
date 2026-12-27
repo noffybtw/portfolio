@@ -1,0 +1,103 @@
+/* about.css - experience, certificates, tools, languages: the light moment of the dark page. A sheet of cool grey paper, in the day theme a sheet of night; only the tokens turn round.
+   Everything stands complete without JS. What arrives does it by the classes mv-* of base.css; about.js draws the signs of the certificates and starts the lines of the languages. */
+:root .about { --bg: #dfe2e5; --raise: #eceef0; --line: #b9bfc6; --line-2: #6a727b; --text: #0e1114; --body: #343a41; --muted: #4c545c; --grey-h: #5b636c; --btn: #0e1114; --btn-text: #ffffff; --btn-hover: #2b3138; --metal: 34%; color-scheme: light; }
+:root[data-theme="light"] .about { --bg: #0b0d10; --raise: #14181d; --line: #2c333b; --line-2: #68717c; --text: #eceff2; --body: #b3b9c2; --muted: #8b929c; --grey-h: #7a828c; --btn: #eceff2; --btn-text: #0e1114; --btn-hover: #ffffff; --metal: 44%; color-scheme: dark; }
+.about { --left: calc((100% - 32px) * .29); --col: var(--left) minmax(0, 1fr); position: relative; z-index: 1; padding-block: 24px; border-radius: 36px; background: var(--bg); color: var(--text); }
+.ab { padding-block: 42px; }
+.ab-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; }
+.ab-head p { color: var(--body); }
+
+/* ---------- experience and education: the year large and quiet, the work beside it, the exact dates at the end of the row ---------- */
+.xp { margin-top: 28px; }
+.xp > * { position: relative; display: grid; grid-template-columns: var(--col) auto; gap: 4px 32px; align-items: start; padding: 20px 0 20px; }
+.xp-line { position: absolute; inset: 0 0 auto; height: 1px; background: var(--line); }
+.xp-year { font-size: clamp(38px, 4vw, 60px); font-weight: 300; font-stretch: var(--wide); line-height: 1; letter-spacing: -.045em; color: var(--grey-h); transition: color .3s; }
+.xp :is(h3, .edu-name):not(.xp-year) { font-size: var(--h4); font-weight: 500; font-stretch: var(--wide); line-height: 1.3; letter-spacing: var(--ls-row); color: var(--text); }
+.xp div p { max-width: 60ch; margin-top: 4px; color: var(--body); }
+.xp .when { justify-self: end; color: var(--body); white-space: nowrap; }
+/* the one sign of what goes on today */
+.when i { position: relative; display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; background: var(--text); vertical-align: .12em; }
+.when i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--text); opacity: 0; }
+.has-motion:not(.motion-off) .xp.live .when i::after { animation: xp-now 3.2s 1.2s ease-out infinite; }
+@keyframes xp-now { 0% { opacity: .7; transform: none; } 65%, 100% { opacity: 0; transform: scale(3.2); } }
+.edu { margin-top: 0; } .edu > * { padding-bottom: 0; }
+@media (hover: hover) { .xp > :hover .xp-year { color: var(--text); } }
+
+/* ---------- certificates: five cards that lock into each other, each with a sign of its own from grains and a metal of its own under the pointer ---------- */
+.certs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 162px 64px 162px; gap: 14px; margin-top: 28px; }
+.certs li { perspective: 1000px; grid-area: var(--at); }
+[data-sign="api"] { --at: 1 / 1 / 3 / 6; --tint: #c3d3e6; --lean: -24deg; --long: 620px; --thin: 190px; }
+[data-sign="code"] { --at: 1 / 6 / 4 / 9; --tint: #8fb0d8; --lean: 68deg; --long: 560px; --thin: 210px; }
+[data-sign="mcp"] { --at: 3 / 1 / 4 / 6; --tint: #86c1cb; --lean: 0deg; --long: 760px; --thin: 130px; }
+[data-sign="skills"] { --at: 1 / 9 / 2 / 13; --tint: #a6b4c4; --lean: 28deg; --long: 520px; --thin: 150px; }
+[data-sign="sub"] { --at: 2 / 9 / 4 / 13; --tint: #93bfae; --lean: 0deg; --long: 330px; --thin: 330px; }
+.certs a { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 20px 22px; border-radius: 18px; overflow: hidden; isolation: isolate; background: var(--text); color: var(--bg); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s var(--ease); }
+.certs a:focus-visible { outline-color: var(--text); border-radius: 18px; }
+.certs b { max-width: 46%; font-size: var(--h4); font-weight: 500; font-stretch: var(--wide); line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+[data-sign="code"] b { max-width: none; }
+.certs .link { align-self: flex-start; }
+.certs canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+/* the light on the metal: a streak that lies the way this card was brushed */
+.certs a::after { content: ""; position: absolute; z-index: -2; left: calc(var(--long) / -2); top: calc(var(--thin) / -2); width: var(--long); height: var(--thin); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--tint) var(--metal), transparent), color-mix(in srgb, var(--tint) 10%, transparent) 60%, transparent); opacity: 0; transform: translate(var(--lx, 0), var(--ly, 0)) rotate(var(--lean)); transition: opacity .35s; }
+@media (hover: hover) { .certs a:hover::after { opacity: 1; } .certs a:hover .link { text-decoration-thickness: 2px; } }
+
+/* ---------- tools: the words themselves ---------- */
+.tools { margin-top: 28px; }
+.tools > div { position: relative; display: grid; grid-template-columns: var(--col); gap: 4px 32px; align-items: baseline; padding: 12px 0; }
+.tools dt { color: var(--muted); }
+.tools ul { display: flex; flex-wrap: wrap; gap: 0; }
+.tools li { font-size: clamp(19px, 1.55vw, 25px); font-weight: 500; font-stretch: var(--wide); line-height: 1.45; letter-spacing: -.02em; word-spacing: .08em; white-space: nowrap; transition: opacity .2s; }
+.tools li:not(:last-child)::after { content: "/"; margin: 0 .38em; color: var(--muted); font-weight: 300; }
+@media (hover: hover) { .tools ul:hover li:not(:hover) { opacity: .45; } }
+
+/* ---------- languages: six points on a line; the line of a language ends where its level is reached ---------- */
+.ab-langs { display: grid; grid-template-columns: var(--col); gap: 24px 32px; align-items: start; }
+.langs > li { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 2.7fr) minmax(0, 3.8fr); gap: 4px 24px; align-items: center; min-height: 50px; }
+.langs > li:first-child { margin-top: -4px; }
+.langs b { font-size: var(--h4); font-weight: 500; font-stretch: var(--wide); letter-spacing: -.02em; }
+.langs li > span { color: var(--body); }
+.track { position: relative; display: block; height: 11px; margin-inline: 12px; }
+.track > i, .track::before { position: absolute; left: 0; top: 5px; height: 1px; }
+.track::before { content: ""; right: 0; background: var(--line); }
+.track > i { top: 4px; width: calc((var(--v) - 1) * 20%); height: 3px; background: var(--text); transform-origin: 0 50%; }
+.track s { position: absolute; left: calc(var(--k) * 20%); top: 2px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-2); }
+.track s.in { background: var(--text); box-shadow: none; }
+/* where the language stands today */
+.track em { position: absolute; left: calc((var(--v) - 1) * 20%); top: -1px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--bg); }
+.langs .langs-key { min-height: 26px; font-size: 14px; line-height: 20px; }
+.langs-key .track { grid-column: 3; height: 20px; font-style: normal; } .langs-key .track::before { content: none; }
+.langs-key span { position: absolute; left: calc(var(--k) * 20%); transform: translateX(-50%); color: var(--muted); transition: color .2s; }
+@media (hover: hover) { .langs:has([data-to="6"]:hover) span:nth-child(6), .langs:has([data-to="4"]:hover) .langs-key span:nth-child(4), .langs:has([data-to="3"]:hover) .langs-key span:is(:nth-child(3), :nth-child(4)) { color: var(--text); } }
+.has-motion:not(.motion-off) .langs .track > i { transition: transform .7s calc(var(--n, 0) * .07s) cubic-bezier(.5, 0, .1, 1); }
+.has-motion:not(.motion-off) .langs .track em { transition: transform .3s calc(.42s + var(--n, 0) * .07s) var(--ease); }
+.has-motion:not(.motion-off) .langs .track s.in { transition: transform .3s calc(var(--k) * .07s + var(--n, 0) * .07s) var(--ease); }
+.has-motion:not(.motion-off) .langs.wait .track > i { transform: scaleX(0); }
+.has-motion:not(.motion-off) .langs.wait .track :is(em, .in) { transform: scale(0); }
+
+@media (max-width: 1180px) { .certs b { font-size: 17px; } :is([data-sign="skills"], [data-sign="sub"]) b { max-width: 54%; } }
+@media (max-width: 1000px) {
+  .ab { padding-block: 40px; }
+  .xp > * { grid-template-columns: var(--col); } .xp .when { grid-column: 2; justify-self: start; margin-top: 6px; }
+  /* two and two, the hub across */
+  .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 176px; }
+  .certs li { grid-area: auto; } [data-sign="mcp"] { grid-column: 1 / -1 !important; }
+  [data-sign="code"] b { max-width: 46%; }
+  .ab-langs { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 600px) {
+  .about { padding-block: 12px; border-radius: 24px; }
+  .ab { padding-block: 32px; }
+  .xp, .tools, .certs { margin-top: 18px; } .edu { margin-top: 0; }
+  .xp > * { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 16px 0 22px; } .edu > * { padding-bottom: 0; }
+  .xp .when { grid-area: 1 / 2; margin: 0; font-size: var(--fs-2); } .xp > * > div { grid-column: 1 / -1; }
+  .xp div p, .tools dt, .langs li > span { font-size: var(--fs-2); line-height: 1.5; }
+  .certs { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 116px; gap: 10px; }
+  .certs a { padding: 16px 18px; } .certs li b { max-width: 64%; font-size: 16px; }
+  .tools > div { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 11px 0; }
+  .tools li { line-height: 1.4; }
+  .langs > li { grid-template-columns: auto 1fr; min-height: 0; padding: 9px 0; gap: 10px 16px; } .langs li > span { text-align: right; } .langs .track { grid-column: 1 / -1; }
+  .langs .langs-key { padding: 0; min-height: 22px; }
+}
+/* z, y and k, t, i and f of these headings would touch at the tracking of the others */
+#h-langs:lang(cs) { letter-spacing: 0; }
+#h-cert:lang(cs) { letter-spacing: -.015em; }

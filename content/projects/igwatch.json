@@ -1,0 +1,166 @@
+{
+ "slug": "igwatch",
+ "order": 24,
+ "chapter": false,
+ "group": "products",
+ "state": "personal",
+ "year": "2026",
+ "name": {
+  "en": "IGWatch",
+  "cs": "IGWatch"
+ },
+ "kind": {
+  "en": "Instagram follower changes in Telegram",
+  "cs": "Změny sledujících na Instagramu v Telegramu"
+ },
+ "one": {
+  "en": "Tells me in Telegram who followed and who unfollowed an Instagram account, with the full history kept.",
+  "cs": "Napíše mi do Telegramu, kdo začal a kdo přestal sledovat účet na Instagramu, a uchová celou historii."
+ },
+ "task": {
+  "en": "Instagram shows how many followers an account has. It does not show who left, or when.",
+  "cs": "Instagram ukáže, kolik má účet sledujících. Neukáže, kdo odešel ani kdy."
+ },
+ "built": {
+  "en": "The tool takes a snapshot of the follower list and compares it with the previous one. The difference becomes a list of events: who came, who left and when. A bot sends the news to Telegram, and a small app inside Telegram shows the history and the growth of the account. It only reads: it never likes, follows or marks stories as seen.",
+  "cs": "Nástroj uloží snímek seznamu sledujících a porovná ho s předchozím. Z rozdílu vznikne seznam událostí: kdo přibyl, kdo odešel a kdy. Bot pošle novinky do Telegramu a malá aplikace přímo v Telegramu ukáže historii a růst účtu. Jen čte: nikdy nedává lajky, nikoho nesleduje a neoznačuje stories jako zhlédnuté."
+ },
+ "result": {
+  "en": "It works as a tool of my own, for one account at a time. The code is private. The pictures show a sample account.",
+  "cs": "Funguje jako můj vlastní nástroj, vždy pro jeden účet. Kód není veřejný. Na obrázcích je ukázkový účet."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Snapshot",
+    "cs": "Snímek"
+   },
+   "n": {
+    "en": "The follower list of one account",
+    "cs": "Seznam sledujících jednoho účtu"
+   }
+  },
+  {
+   "t": {
+    "en": "Comparison",
+    "cs": "Porovnání"
+   },
+   "n": {
+    "en": "The new list against the previous one",
+    "cs": "Nový seznam proti předchozímu"
+   }
+  },
+  {
+   "t": {
+    "en": "Events",
+    "cs": "Události"
+   },
+   "n": {
+    "en": "Who came and who left, saved with the date",
+    "cs": "Kdo přibyl a kdo odešel, uložené s datem"
+   }
+  },
+  {
+   "t": {
+    "en": "Telegram",
+    "cs": "Telegram"
+   },
+   "n": {
+    "en": "A message with the changes, history in the app",
+    "cs": "Zpráva se změnami, historie v aplikaci"
+   }
+  }
+ ],
+ "numbers": [],
+ "why": [
+  {
+   "t": {
+    "en": "It only reads",
+    "cs": "Jen čte"
+   },
+   "x": {
+    "en": "The tool cannot like, follow or write to anybody, so a bug in it cannot act in my name.",
+    "cs": "Nástroj neumí dát lajk, někoho sledovat ani mu napsat, takže chyba v něm nemůže jednat mým jménem."
+   }
+  },
+  {
+   "t": {
+    "en": "No model at all",
+    "cs": "Vůbec žádný model"
+   },
+   "x": {
+    "en": "Comparing two lists is a job for plain code. A model would only add cost and mistakes here.",
+    "cs": "Porovnat dva seznamy zvládne obyčejný kód. Model by tu přidal jen náklady a chyby."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "It uses an unofficial library for Instagram, so a change on their side can break it.",
+   "cs": "Používá neoficiální knihovnu pro Instagram, takže ho může rozbít změna na straně Instagramu."
+  },
+  {
+   "en": "It sees changes between two snapshots. Someone who followed and left in between stays invisible.",
+   "cs": "Vidí změny mezi dvěma snímky. Kdo mezi nimi začal a zase přestal sledovat, zůstane neviditelný."
+  }
+ ],
+ "stack": [
+  "Python",
+  "aiogram",
+  "instagrapi",
+  "SQLite",
+  "Docker"
+ ],
+ "links": [],
+ "panel": {
+  "type": "diff",
+  "title": {
+   "en": "Two snapshots, sample accounts",
+   "cs": "Dva snímky, ukázkové účty"
+  },
+  "before": [
+   "@mark_photo",
+   "@city_coffee",
+   "@shop_deals24"
+  ],
+  "after": [
+   "@mark_photo",
+   "@city_coffee",
+   "@nina.codes",
+   "@anna.travels"
+  ],
+  "note": {
+   "en": "Message in Telegram: two people followed, one unfollowed",
+   "cs": "Zpráva v Telegramu: dva lidé začali sledovat, jeden přestal"
+  }
+ },
+ "media": [
+  {
+   "src": "assets/igw-events-440.webp",
+   "w": 440,
+   "h": 952,
+   "alt": {
+    "en": "Event list in IGWatch: accounts with the marks followed and unfollowed and the time",
+    "cs": "Seznam událostí v IGWatch: účty s označením začal nebo přestal sledovat a s časem"
+   },
+   "cap": {
+    "en": "Events: who followed and who unfollowed, sample accounts",
+    "cs": "Události: kdo začal a kdo přestal sledovat, ukázkové účty"
+   }
+  },
+  {
+   "src": "assets/igw-overview-440.webp",
+   "w": 440,
+   "h": 952,
+   "alt": {
+    "en": "Overview in IGWatch: follower count, a growth chart and the state of the last snapshot",
+    "cs": "Přehled v IGWatch: počet sledujících, graf růstu a stav posledního snímku"
+   },
+   "cap": {
+    "en": "Overview of one account, sample data",
+    "cs": "Přehled jednoho účtu, ukázková data"
+   }
+  }
+ ],
+ "lead": "why"
+}

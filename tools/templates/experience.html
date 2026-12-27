@@ -1,0 +1,89 @@
+{# Experience: the roles as bars on a line of time, drawn to scale (axis() in build.py), the same roles as a line that draws itself with the scroll, then education, certificates, languages, tools and the way to write #}
+{% extends "base.html" %}
+{% import "pages.html" as G with context %}
+{% block head %}{{ G.sheet() }}{% endblock %}
+{% macro cv(look) %}<a class="btn {{ look }} yr-cv" href="{{ media(t(d.cv_file)) }}" download>{{ t(d.cv) }}<small>PDF</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg></a>{% endmacro %}
+{% block main %}
+{% set B = S.background %}
+<div class="sp yr">
+<section class="shell yr-top">
+  <h1>{{ t(d.name) }}</h1>
+  <div class="yr-intro">
+    <p class="sp-lead">{{ t(d.lead) }}</p>
+    {{ cv("btn-light") }}
+  </div>
+  <div class="yr-axis" aria-hidden="true">
+    {% for y, x in axis.years %}<i class="yr-year" style="left:{{ x }}%"><b>{{ y }}</b></i>{% endfor %}
+    <i class="yr-year is-now" style="left:100%"><b>{{ t(d.today) }}</b></i>
+    {% for x, w, on in axis.bars %}
+    <p class="yr-row{{ ' is-late' if x > 50 }}" style="--x:{{ x }}%;--w:{{ w }}%"><span>{{ t(B.experience[loop.index0].what) }}</span><i class="yr-bar{{ ' is-on' if on }}"></i>{% if on %}<i class="yr-tip"></i>{% endif %}</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="shell yr-roles" aria-labelledby="h-roles">
+  <h2 id="h-roles" data-words>{{ t(d.roles) }}</h2>
+  <ol class="yr-line">
+    {% for x in B.experience | sort(attribute="from", reverse=true) %}
+    {% set slug = d.links[B.experience.index(x)] %}
+    <li>
+      <p class="yr-when">{{ t(x.when) }}</p>
+      <div>
+        <h3>{{ t(x.what) }}</h3>
+        <p>{{ t(x.text) }}</p>
+        {% if slug %}<a class="yr-see" href="{{ case(slug) }}">{{ G.small(slug) }}<span><b>{{ t(by[slug].name) }}</b><span>{{ t(d.seen) }}{{ G.arrow() }}</span></span></a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+    <li class="yr-edu">
+      <p class="yr-when">{{ ui.education }}</p>
+      <div><p>{{ t(B.education) }}</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="shell yr-certs" aria-labelledby="h-certs">
+  <h2 id="h-certs" data-words>{{ ui.certificates }}</h2>
+  <p class="yr-sub">{{ t(B.cert_issuer) }}</p>
+  <ul>
+    {% for c in B.certificates %}
+    <li><a href="{{ c.url }}" target="_blank" rel="noopener"><b lang="en">{{ c.t }}</b><span>{{ ui.verify }}{{ G.arrow() }}<span class="vh"> ({{ ui.new_tab }})</span></span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="shell yr-langs" aria-labelledby="h-langs">
+  <h2 id="h-langs" data-words>{{ ui.languages }}</h2>
+  <ul>
+    {% for x in B.languages %}
+    <li><p class="yr-word" style="--n:{{ (x.steps * 100 / 6) | round(2) }}%"><b>{{ t(x.t) }}</b><span aria-hidden="true"><i>{{ t(x.t) }}</i></span></p><p>{{ t(x.level) }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="shell yr-tools" aria-labelledby="h-tools">
+  <div>
+    <h2 id="h-tools" data-words>{{ t(d.tools) }}</h2>
+    <p class="yr-hint">{{ t(d.tools_lead) }}</p>
+    <dl>
+      {% for g in B.stack %}
+      <div><dt>{{ t(g.t) }}</dt><dd>{% for k in g["items"] %}{% set uses = [] %}{% for p in projects if k in p.stack %}{{ uses.append(p.slug) or "" }}{% endfor %}{% if uses %}<button type="button" aria-pressed="false" data-uses="{{ uses | join(' ') }}">{{ k }}</button>{% else %}<span>{{ k }}</span>{% endif %}{% endfor %}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+  <div class="yr-uses" role="region" aria-live="polite" aria-label="{{ t(d.used) }}">
+    <p>{{ t(d.used) }} <b></b></p>
+    <ul>
+      {% for p in projects %}
+      <li data-slug="{{ p.slug }}" hidden><a href="{{ case(p.slug) }}">{{ G.small(p.slug) }}<span>{{ t(p.name) }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="shell yr-end">
+  <h2 data-words>{{ t(d.end) }}</h2>
+  <p><a class="btn btn-light" href="{{ home }}#contact">{{ ui.write }}</a>{{ cv("btn-line") }}<a class="link" href="mailto:{{ S.identity.email }}">{{ S.identity.email }}</a></p>
+</section>
+</div>
+{% endblock %}

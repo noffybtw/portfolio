@@ -1,0 +1,6 @@
+{
+ "ask_word": {"en": "Ask", "cs": "Dotaz"},
+ "ask_whom": {"en": "my assistant", "cs": "pro mého asistenta"},
+ "ask_tip": {"en": "Any questions?", "cs": "Máte dotaz?"},
+ "ask_tip_x": {"en": "Close this message", "cs": "Zavřít tuto zprávu"}
+}

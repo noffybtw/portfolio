@@ -1,0 +1,258 @@
+{
+ "slug": "whisper-stt-benchmark",
+ "order": 19,
+ "chapter": false,
+ "group": "quality",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "Whisper Speech Benchmark",
+  "cs": "Whisper Speech Benchmark"
+ },
+ "kind": {
+  "en": "Compares speech-to-text models",
+  "cs": "Porovnává modely pro přepis řeči"
+ },
+ "one": {
+  "en": "Measures how many words three speech-to-text models get wrong, how long they take and how much memory they need.",
+  "cs": "Měří, kolik slov tři modely pro přepis řeči spletou, jak dlouho jim to trvá a kolik potřebují paměti."
+ },
+ "task": {
+  "en": "If you want to turn speech into text on an ordinary computer without a graphics card, you have to choose a model size. A bigger model should make fewer mistakes, but what does it cost in time and memory?",
+  "cs": "Kdo chce převádět řeč na text na běžném počítači bez grafické karty, musí zvolit velikost modelu. Větší model by měl chybovat méně, ale kolik stojí času a paměti?"
+ },
+ "built": {
+  "en": "A fixed rule picks 50 recordings from LibriSpeech, a public collection of read English. Each model runs in a fresh process, so its memory use does not affect the next one. The program waits until the server is calm, transcribes every recording and compares the text with the correct one. Before it writes the table, it checks that no recording is missing or swapped.",
+  "cs": "Pevné pravidlo vybere 50 nahrávek z veřejné sbírky čtené angličtiny LibriSpeech. Každý model běží v novém procesu, takže jeho paměť neovlivní další. Program počká, až bude server v klidu, přepíše všechny nahrávky a porovná je se správným textem. Než zapíše tabulku, ověří, že žádná nahrávka nechybí ani není prohozená."
+ },
+ "result": {
+  "en": "The largest of the three made the fewest mistakes, 4.26% of words, but took almost 5 times as long as the smallest. With 50 recordings the difference in mistakes is too small to be sure. Measured once on a shared server.",
+  "cs": "Největší ze tří modelů chyboval nejméně, u 4,26 % slov, ale pracoval skoro 5krát déle než nejmenší. Na 50 nahrávkách je rozdíl v chybách příliš malý na jistý závěr. Měřeno jednou na sdíleném serveru."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Recordings",
+    "cs": "Nahrávky"
+   },
+   "n": {
+    "en": "50 clips, always the same ones",
+    "cs": "50 nahrávek, vždy stejných"
+   }
+  },
+  {
+   "t": {
+    "en": "Transcription",
+    "cs": "Přepis"
+   },
+   "n": {
+    "en": "Three speech models, one after another",
+    "cs": "Tři modely řeči, jeden po druhém"
+   },
+   "ai": true,
+   "m": {
+    "en": "which words were said",
+    "cs": "která slova zazněla"
+   }
+  },
+  {
+   "t": {
+    "en": "Clean-up",
+    "cs": "Sjednocení"
+   },
+   "n": {
+    "en": "Same spelling rules for both texts",
+    "cs": "Stejná pravidla zápisu pro oba texty"
+   }
+  },
+  {
+   "t": {
+    "en": "Comparison",
+    "cs": "Porovnání"
+   },
+   "n": {
+    "en": "Wrong, missing and extra words are counted",
+    "cs": "Spočítají se špatná, chybějící a přebytečná slova"
+   }
+  },
+  {
+   "t": {
+    "en": "Table",
+    "cs": "Tabulka"
+   },
+   "n": {
+    "en": "Mistakes, time and memory, with raw files",
+    "cs": "Chyby, čas a paměť, i se surovými daty"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "4.26%",
+   "v_cs": "4,26 %",
+   "l": {
+    "en": "of words wrong with the largest model, small.en",
+    "cs": "slov chybně u největšího modelu, small.en"
+   },
+   "url": "https://github.com/noffybtw/whisper-stt-benchmark/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "0.53",
+   "v_cs": "0,53",
+   "l": {
+    "en": "seconds of work per second of audio, smallest model, tiny.en",
+    "cs": "sekundy práce na sekundu zvuku, nejmenší model, tiny.en"
+   },
+   "url": "https://github.com/noffybtw/whisper-stt-benchmark/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "50",
+   "l": {
+    "en": "public recordings, the same for every model",
+    "cs": "veřejných nahrávek, stejných pro každý model"
+   },
+   "url": "https://github.com/noffybtw/whisper-stt-benchmark/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "163",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/whisper-stt-benchmark/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "The recordings are picked by a rule",
+    "cs": "Nahrávky vybírá pravidlo"
+   },
+   "x": {
+    "en": "I could not choose the easy ones, and anybody can get the same list again.",
+    "cs": "Nemohl jsem si vybrat ty snadné a stejný seznam si může sestavit kdokoli."
+   }
+  },
+  {
+   "t": {
+    "en": "The uncertainty is part of the result",
+    "cs": "Nejistota patří k výsledku"
+   },
+   "x": {
+    "en": "Without it, the table would look like a clear ranking, and it is not one.",
+    "cs": "Bez ní by tabulka vypadala jako jasné pořadí, a to není."
+   }
+  },
+  {
+   "t": {
+    "en": "Two ways to count mistakes",
+    "cs": "Chyby se počítají dvěma způsoby"
+   },
+   "x": {
+    "en": "The tests compare the usual library with my own short version, so a slip in either one shows.",
+    "cs": "Testy porovnávají běžnou knihovnu s mou krátkou verzí, takže se chyba v kterékoli z nich ukáže."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "Only clean, read English. It says nothing about phone calls, noise or other languages.",
+   "cs": "Jen čistá čtená angličtina. O telefonátech, hluku ani jiných jazycích nic neříká."
+  },
+  {
+   "en": "Each model was measured once, so the times have no spread.",
+   "cs": "Každý model je změřený jednou, u časů proto není vidět rozptyl."
+  },
+  {
+   "en": "A number written as digits counts as a mistake when the correct text spells it out.",
+   "cs": "Číslo zapsané číslicemi se počítá jako chyba, když ho správný text píše slovem."
+  }
+ ],
+ "stack": [
+  "Python",
+  "faster-whisper",
+  "Whisper",
+  "CTranslate2",
+  "jiwer",
+  "LibriSpeech",
+  "pytest"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/whisper-stt-benchmark"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/whisper-stt-benchmark/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "llm-cost-meter",
+  "agent-eval-harness"
+ ],
+ "panel": {
+  "type": "sheet",
+  "title": {
+   "en": "The same 333 seconds of speech",
+   "cs": "Stejných 333 sekund řeči"
+  },
+  "cols": [
+   {
+    "en": "Model",
+    "cs": "Model"
+   },
+   {
+    "en": "Wrong words",
+    "cs": "Chybná slova"
+   },
+   {
+    "en": "Time",
+    "cs": "Čas"
+   },
+   {
+    "en": "Memory",
+    "cs": "Paměť"
+   }
+  ],
+  "rows": [
+   [
+    "tiny.en",
+    {
+     "en": "5.26%",
+     "cs": "5,26 %"
+    },
+    "176 s",
+    "261 MiB"
+   ],
+   [
+    "base.en",
+    {
+     "en": "5.04%",
+     "cs": "5,04 %"
+    },
+    "330 s",
+    "443 MiB"
+   ],
+   [
+    "small.en",
+    {
+     "en": "4.26%",
+     "cs": "4,26 %"
+    },
+    "859 s",
+    "655 MiB"
+   ]
+  ]
+ },
+ "media": [],
+ "lead": "numbers"
+}

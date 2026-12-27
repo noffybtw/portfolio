@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
+<script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+<title>Jak pracuji - Jaroslav Kostyk</title>
+<meta name="description" content="Tři pravidla Jaroslava Kostyka, AI Engineer: skript dřív než model, důkaz ke každé hotové věci a kontrola, než jde cokoli ven. S projekty, kde je používám.">
+<link rel="canonical" href="https://yaroslavkostyk.space/cs/how-i-work/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/how-i-work/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/how-i-work/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/how-i-work/">
+<link rel="alternate" type="text/markdown" href="/cs/how-i-work.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jak pracuji - Jaroslav Kostyk">
+<meta property="og:description" content="Tři pravidla Jaroslava Kostyka, AI Engineer: skript dřív než model, důkaz ke každé hotové věci a kontrola, než jde cokoli ven. S projekty, kde je používám.">
+<meta property="og:url" content="https://yaroslavkostyk.space/cs/how-i-work/">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-cs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin-ext.woff2" crossorigin>
+<style>.sp{--wall:url(/assets/pages/wall-cs.webp?v=b2817dfb);--wall-size:700% 400%}</style><link rel="stylesheet" href="/css/case.css?v=59968c3ad1">
+<script src="/js/case.js?v=7c7b8e4483" defer></script>
+<link rel="stylesheet" href="/css/pages.css?v=82cc7df243">
+<script src="/js/pages.js?v=e53f753ced" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Jaroslav Kostyk","item":"https://yaroslavkostyk.space/cs/"},{"@type":"ListItem","position":2,"name":"Jak pracuji","item":"https://yaroslavkostyk.space/cs/how-i-work/"}]}</script>
+</head>
+<body data-page="how-i-work">
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/cs/"><img src="/assets/photos/me-96.webp?v=111f8a0f" width="96" height="96" alt="" decoding="async">Jaroslav Kostyk</a>
+    <nav class="nav" aria-label="Hlavní navigace">
+<a href="/cs/#work">Projekty</a>
+<a href="/cs/#rules">Jak pracuji</a>
+<a href="/cs/#experience">Praxe</a>
+<a href="/cs/#contact">Kontakt</a>
+
+    </nav>
+    <div class="header-actions">
+      <span class="lang" role="group" aria-label="Jazyk"><a href="/how-i-work/" hreflang="en" lang="en" aria-label="English (EN)">EN</a><i aria-hidden="true">/</i><b aria-current="true">CZ</b></span>
+      <button class="theme" type="button" aria-label="Přepnout na světlý vzhled" data-light="Přepnout na světlý vzhled" data-dark="Přepnout na tmavý vzhled"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
+      <a class="header-cta" href="/cs/#contact">Napište mi<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu" data-open="Otevřít menu" data-close="Zavřít menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Hlavní navigace" hidden>
+<a href="/cs/#work">Projekty</a>
+<a href="/cs/#rules">Jak pracuji</a>
+<a href="/cs/#experience">Praxe</a>
+<a href="/cs/#contact">Kontakt</a>
+
+    <span class="lang" role="group" aria-label="Jazyk"><a href="/how-i-work/" hreflang="en" lang="en" aria-label="English (EN)">EN</a><i aria-hidden="true">/</i><b aria-current="true">CZ</b></span>
+  </nav>
+</header>
+<div class="rline" aria-hidden="true"><i></i><b></b></div>
+<div class="ptr" aria-hidden="true" hidden><i class="ptr-glow"></i><i class="ptr-ring"><span>Otevřít</span></i><i class="ptr-dot"></i></div>
+<aside class="read" aria-label="Jazyk" data-alt="/how-i-work/" hidden>
+  <div><a href="/how-i-work/" hreflang="en" data-for="en" lang="en" aria-label="English (EN)"><span>EN</span></a><i aria-hidden="true">/</i><button type="button" data-for="cs" lang="cs" aria-label="Česky (CZ)"><span>CZ</span></button></div>
+  <button class="read-x" type="button" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</aside>
+
+<main id="main">
+<div class="sp hw">
+<section class="hw-top">
+  <div class="shell">
+    <h1>Jak pracuji</h1>
+    <p class="sp-lead">Tři pravidla, podle kterých pracuji. Níže uvidíte každé v akci a můžete otevřít projekty, kde ho používám.</p>
+  </div>
+  <div class="hw-flow">
+    <canvas aria-hidden="true"></canvas>
+    <ol class="shell">
+      <li><a href="#script-first">Nejdřív levné řešení<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></a></li>
+      <li><a href="#proof">Hotovo znamená doloženo<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></a></li>
+      <li><a href="#review">Agenti píšou, já kontroluji<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></a></li>
+    </ol>
+  </div>
+</section>
+<section class="shell hw-rule hw-1" id="script-first" aria-labelledby="h-script-first">
+  <div class="hw-say">
+    <h2 id="h-script-first" data-words>Nejdřív levné řešení</h2>
+    <p>Když úloha může běžet jako obyčejný skript podle plánu, běží jako skript. Model volám jen tam, kde je potřeba něčemu porozumět.</p>
+  </div>
+  <figure class="hw-scene">
+    <div role="img" aria-label="Čtyři úkoly pro nick!: kontroly, zálohy a sběr dat jdou do obyčejných skriptů, jen zpráva psaná běžnou řečí jde k modelu."><div class="hw-sort">
+  <p class="hw-door"><span>Úkoly</span></p>
+  <div class="hw-lane">
+    <p class="hw-who"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg><b>Skript</b><span>Běží podle plánu</span></p>
+    <div><span class="hw-task">Kontroly<i></i></span><span class="hw-task">Zálohy<i></i></span><span class="hw-task">Sběr dat<i></i></span></div>
+  </div>
+  <div class="hw-lane is-model">
+    <p class="hw-who"><svg viewBox="0 0 24 24"><path d="M12 3.5c.9 4.9 3.6 7.6 8.5 8.5-4.9.9-7.6 3.6-8.5 8.5-.9-4.9-3.6-7.6-8.5-8.5 4.9-.9 7.6-3.6 8.5-8.5z"/></svg><b>Model</b><span>Spí, dokud není potřeba něčemu porozumět</span></p>
+    <div><span class="hw-task is-say">Zpráva běžnou řečí</span></div>
+  </div>
+</div>
+</div>
+    <figcaption><span>Takhle si práci dělí nick!, můj tým agentů.</span><button class="hw-again link" type="button">Přehrát znovu</button></figcaption>
+  </figure>
+  <div class="hw-where">
+    <h3>Kde ho používám</h3>
+    <ul>
+      <li class="mv-up"><a href="/cs/work/nick/"><svg class="sp-pic" style="--at:0.0% 0.0%" aria-hidden="true"></svg><span><b>Nejdřív skript, potom model</b><span>Kontroly, zálohy a sběr dat jsou obyčejné skripty podle plánu. Model volám, jen když je potřeba něčemu porozumět.</span><em>nick!<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></em></span></a></li>
+      <li class="mv-up"><a href="/cs/work/igwatch/"><svg class="sp-pic" style="--at:33.333% 100.0%" aria-hidden="true"></svg><span><b>Vůbec žádný model</b><span>Porovnat dva seznamy zvládne obyčejný kód. Model by tu přidal jen náklady a chyby.</span><em>IGWatch<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></em></span></a></li>
+      <li class="mv-up"><a href="/cs/work/prompt-regression-action/"><svg class="sp-pic" style="--at:0.0% 33.333%" aria-hidden="true"></svg><span><b>Na GitHubu se model nevolá</b><span>Kontrola nepotřebuje API klíč, neplatí za volání modelu a výsledek je pokaždé stejný.</span><em>Prompt Regression Action<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></em></span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="shell hw-rule hw-2" id="proof" aria-labelledby="h-proof">
+  <div class="hw-say">
+    <h2 id="h-proof" data-words>Hotovo znamená doloženo</h2>
+    <p>Ke každému „hotovo“ patří výstup příkazu, soubor nebo snímek obrazovky. Co se ověřit nedalo, to otevřeně řeknu.</p>
+  </div>
+  <figure class="hw-scene">
+    <div role="img" aria-label="Dva běhy stejných kontrol. V prvním projdou data, částky a identifikátory, zpětné načtení hotového souboru selže a smlouva se zastaví. Po opravě projdou všechny čtyři a smlouva pokračuje."><div class="hw-runs">
+  <div class="hw-run">
+    <p class="hw-name">První běh</p>
+    <p class="hw-check"><svg class="hw-mark is-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9"/></svg><b>Data</b><span>prošlo</span></p>
+    <p class="hw-check"><svg class="hw-mark is-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9"/></svg><b>Částky</b><span>prošlo</span></p>
+    <p class="hw-check"><svg class="hw-mark is-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9"/></svg><b>Identifikátory</b><span>prošlo</span></p>
+    <p class="hw-check is-bad"><svg class="hw-mark is-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"/></svg><b>Zpětné načtení souboru</b><span>neprošlo</span></p>
+    <p class="hw-end is-no">Zastaveno</p>
+  </div>
+  <div class="hw-run">
+    <p class="hw-name">Po opravě</p>
+    <p class="hw-check"><svg class="hw-mark is-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9"/></svg><b>Data</b><span>prošlo</span></p>
+    <p class="hw-check"><svg class="hw-mark is-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9"/></svg><b>Částky</b><span>prošlo</span></p>
+    <p class="hw-check"><svg class="hw-mark is-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9"/></svg><b>Identifikátory</b><span>prošlo</span></p>
+    <p class="hw-check"><svg class="hw-mark is-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9"/></svg><b>Zpětné načtení souboru</b><span>prošlo</span></p>
+    <p class="hw-end is-ok">Jde k podpisu</p>
+  </div>
+</div>
+</div>
+    <figcaption><span>Kontroly z Docs Agent Demo. Údaj se v PDF může ztratit, proto se hotový soubor načte zpátky.</span><button class="hw-again link" type="button">Přehrát znovu</button></figcaption>
+  </figure>
+  <div class="hw-where">
+    <h3>Kde ho používám</h3>
+    <ul>
+      <li class="mv-up"><a href="/cs/work/agent-eval-harness/"><svg class="sp-pic" style="--at:50.0% 0.0%" aria-hidden="true"></svg><span><b>Chybějící případ platí za neúspěch</b><span>Jinak by běh, který přeskočí nejtěžší případ, vypadal lépe než poctivý.</span><em>Agent Eval Harness<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></em></span></a></li>
+      <li class="mv-up"><a href="/cs/work/lying-tests-mutation-check/"><svg class="sp-pic" style="--at:83.333% 66.667%" aria-hidden="true"></svg><span><b>Rozbít kód a tím prověřit test</b><span>Je to jediný přímý důkaz, že test vůbec umí selhat.</span><em>Tests That Lie<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></em></span></a></li>
+      <li class="mv-up"><a href="/cs/work/docs-agent-demo/"><svg class="sp-pic" style="--at:66.667% 33.333%" aria-hidden="true"></svg><span><b>Hotové soubory se čtou zpět</b><span>Údaj se v PDF může ztratit nebo poškodit. Při vývoji tahle kontrola přesně takovou chybu našla.</span><em>Docs Agent Demo<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></em></span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="shell hw-rule hw-3" id="review" aria-labelledby="h-review">
+  <div class="hw-say">
+    <h2 id="h-review" data-words>Agenti píšou, já kontroluji</h2>
+    <p>Navrhuji architekturu, akceptační testy a limity nákladů. Kód píšou agenti Claude Code a já ho kontroluji, než jde ven.</p>
+  </div>
+  <figure class="hw-scene">
+    <div role="img" aria-label="Tři listy: agent napíše kód, já ho přečtu a označím jeden řádek, opravená verze jde ven."><div class="hw-sheets">
+  <div class="hw-step">
+    <div class="hw-sheet"><svg class="hw-paper" aria-hidden="true"><rect width="100%" height="100%"/></svg><i class="hw-l" style="--x:0;--w:46%"></i><i class="hw-l" style="--x:1;--w:74%"></i><i class="hw-l" style="--x:1;--w:58%"></i><i class="hw-l" style="--x:2;--w:66%"></i><i class="hw-l" style="--x:2;--w:40%"></i><i class="hw-l" style="--x:1;--w:70%"></i><i class="hw-l" style="--x:0;--w:30%"></i></div>
+    <p>Agent píše</p>
+  </div>
+  <div class="hw-step">
+    <div class="hw-sheet"><svg class="hw-paper" aria-hidden="true"><rect width="100%" height="100%"/></svg><i class="hw-l" style="--x:0;--w:46%"></i><i class="hw-l" style="--x:1;--w:74%"></i><i class="hw-l" style="--x:1;--w:58%"></i><i class="hw-l is-marked" style="--x:2;--w:66%"></i><i class="hw-l" style="--x:2;--w:40%"></i><i class="hw-l" style="--x:1;--w:70%"></i><i class="hw-l" style="--x:0;--w:30%"></i><i class="hw-ray"></i></div>
+    <p>Já kontroluji</p>
+  </div>
+  <div class="hw-step">
+    <div class="hw-sheet"><svg class="hw-paper" aria-hidden="true"><rect width="100%" height="100%"/></svg><i class="hw-l" style="--x:0;--w:46%"></i><i class="hw-l" style="--x:1;--w:74%"></i><i class="hw-l" style="--x:1;--w:58%"></i><i class="hw-l is-new" style="--x:2;--w:66%"></i><i class="hw-l" style="--x:2;--w:40%"></i><i class="hw-l" style="--x:1;--w:70%"></i><i class="hw-l" style="--x:0;--w:30%"></i><svg class="hw-mark is-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9"/></svg></div>
+    <p>Jde to ven</p>
+  </div>
+</div>
+</div>
+    <figcaption><span>Označený řádek se vrátí opravený a teprve pak jde kód ven.</span><button class="hw-again link" type="button">Přehrát znovu</button></figcaption>
+  </figure>
+  <div class="hw-where">
+    <h3>Kde ho používám</h3>
+    <ul>
+      <li class="mv-up"><a href="/cs/work/web-studio/"><svg class="sp-pic" style="--at:66.667% 100.0%" aria-hidden="true"></svg><span><b>Každý dopis odesílá člověk</b><span>Špatné jméno nebo slib, který nemůžu splnit, by stály víc než pár minut kontroly.</span><em>Webové studio s agenty<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></em></span></a></li>
+      <li class="mv-up"><a href="/cs/work/mcp-server-toolkit/"><svg class="sp-pic" style="--at:83.333% 0.0%" aria-hidden="true"></svg><span><b>Potvrzení hlídá server, ne prompt</b><span>Větu v promptu může model přehlédnout. Kontrolu v kódu neobejde.</span><em>MCP Server Toolkit<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></em></span></a></li>
+      <li class="mv-up"><a href="/cs/work/failover-llm-client/"><svg class="sp-pic" style="--at:33.333% 33.333%" aria-hidden="true"></svg><span><b>Peníze rezervovat před voláním</b><span>Když jeden limit sdílí víc programů, kontrola až po volání přichází pozdě.</span><em>Failover LLM Client<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></em></span></a></li>
+    </ul>
+  </div>
+</section>
+<nav class="shell sp-way" aria-label="Kde jsem zatím pracoval"><a href="/cs/experience/"><span>Kde jsem zatím pracoval</span><b>Praxe<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg></b></a></nav>
+
+</div>
+</main>
+
+<footer class="site-footer foot" data-ask="no">
+  <div class="ft-bar">
+    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">Jaroslav</span> <span class="ft-b">Kostyk</span></p></div>
+    <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Česká republika</span></p>
+    <nav class="ft-links mv-up" aria-label="Stránky a kontakty">
+      <ul class="ft-main">
+        <li><a href="/cs/projects/">AI agenti a automatizace</a></li>
+        <li><a href="/cs/how-i-work/" aria-current="page">Jak pracuji</a></li>
+        <li><a href="/cs/experience/">Praxe</a></li>
+        <li><a href="/cs/#contact">Kontakt</a></li>
+      </ul>
+      <ul class="ft-more">
+        <li><a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (otevře se v nové kartě)</span></a></li>
+        <li><a href="/cs/privacy/">Soukromí</a></li>
+        <li><a href="/cs/terms/">Podmínky</a></li>
+        <li><a href="/cs/accessibility/">Přístupnost</a></li>
+      </ul>
+    </nav>
+    <div class="ft-set" role="group" aria-label="Nastavení">
+      <span class="ft-lang"><a href="/how-i-work/" hreflang="en" lang="en" aria-label="English (EN)">EN</a><b aria-current="true">CZ</b></span>
+      <button class="theme" type="button" aria-label="Přepnout na světlý vzhled" data-light="Přepnout na světlý vzhled" data-dark="Přepnout na tmavý vzhled"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><em>Světlý</em></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg><em>Tmavý</em></span></button>
+      <button class="pause" type="button" aria-pressed="false" data-pause="Pozastavit pohyb" data-play="Spustit pohyb"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ft-stop" d="M9 6.5v11M15 6.5v11"/><path class="ft-go" d="M8.5 6.2v11.6l9-5.8z"/></svg><span>Pozastavit pohyb</span></button>
+      <a class="ft-top" href="#top" aria-label="Zpět nahoru"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</footer></body>
+</html>

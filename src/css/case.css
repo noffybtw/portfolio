@@ -1,0 +1,164 @@
+/* case.css - the project page: title with the real thing beside it, task / built / result, steps, numbers, decisions, pictures, other projects */
+.case .shell { padding-block: 0; }
+.case .c-sec { padding-top: clamp(72px, 8vw, 116px); }
+.case > :last-child { padding-bottom: clamp(56px, 6vw, 88px); }
+.case h2 { font-size: var(--h3); line-height: 1.2; letter-spacing: var(--ls-h3); }
+.case h3 { font-size: 19px; line-height: 1.35; letter-spacing: -.01em; text-wrap: pretty; }
+.case :is(p, li, dd) { color: var(--body); }
+
+/* ---------- first screen ---------- */
+.c-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-size: 16px; color: var(--body); }
+.c-hero { display: grid; grid-template: "copy fig" auto "facts fig" 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 88px); margin-top: 28px; }
+.c-copy { grid-area: copy; } .c-panel { grid-area: fig; min-width: 0; } .c-facts { grid-area: facts; }
+.c-hero.is-wide { grid-template: "copy facts" auto "fig fig" auto / minmax(0, 1.25fr) minmax(0, 1fr); gap: 52px clamp(40px, 6vw, 88px); }
+/* a project of the list: its large picture on the right, what it really shows in a section of its own */
+.c-hero.is-own { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.c-pic { grid-area: fig; min-width: 0; }
+.case .c-real { padding-top: clamp(56px, 6vw, 88px); }
+.c-real > .ex { max-width: none; }
+@media (min-width: 1001px) {                                /* its screens stand under the large picture, on the same column */
+  .c-real:has(> .ex-pics) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 88px); }
+  .c-real > .ex-pics { grid-column: 2; }
+}
+.is-wide .c-facts { align-self: end; }
+.is-wide .ex-pic { flex-basis: 100%; max-width: var(--w); }
+.c-copy h1 { line-height: 1.06; letter-spacing: var(--ls-h1); }
+.c-copy .h-s { font-size: clamp(42px, 5.4vw, 80px); }
+.c-copy .h-m { font-size: clamp(36px, 4.1vw, 60px); }
+.c-copy .h-l { font-size: clamp(33px, 3.4vw, 50px); line-height: 1.1; }
+.case .c-lead { margin-top: 22px; max-width: 34em; font-size: var(--lead); line-height: 1.55; }
+.c-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.c-links .btn { padding-inline: 20px; font-size: 16px; }
+.c-facts { font-size: 16px; line-height: 1.55; }
+.c-facts > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.c-facts dt { color: var(--muted); }
+.c-facts dd { color: var(--text); }
+.c-more { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; margin-block: -10px; }
+.c-more a { display: inline-flex; align-items: center; min-height: 44px; }
+.c-badge { flex-basis: 100%; }
+.c-badge img { width: 147px; height: 40px; border-radius: 10px; }
+
+/* ---------- task / built / result ---------- */
+.c-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(32px, 4vw, 60px); }
+.c-three p { margin-top: 14px; }
+
+/* ---------- how it works: a real sequence, so the steps are counted ---------- */
+.case .c-note { margin-top: 12px; }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(32px, 4vw, 60px); margin-top: 36px; counter-reset: step; }
+.flow[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.flow li { padding-top: 16px; border-top: 1px solid var(--line-2); counter-increment: step; }
+.flow h3::before { content: counter(step) ". "; }
+.flow p { margin-top: 8px; font-size: 17px; line-height: 1.55; }
+.flow .fl-m { margin-top: 10px; color: var(--text); }
+
+/* ---------- numbers: value on the left, what it means and where it is written on the right ---------- */
+.c-nums dl { margin-top: 28px; border-bottom: 1px solid var(--line); }
+.c-nums dl > div { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr); gap: 6px 32px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
+.c-nums dt { font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+.c-nums dd span:first-child { margin-right: 8px; }
+.c-nums dd a { color: var(--text); white-space: nowrap; }
+
+/* ---------- decisions and limits ---------- */
+.c-two { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 64px clamp(48px, 7vw, 110px); align-items: start; }
+.c-two ul, .c-alone ul { margin-top: 28px; border-top: 1px solid var(--line); }
+:is(.c-two, .c-alone) li { padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+.c-why p { margin-top: 6px; max-width: 68ch; }
+.c-whys ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px clamp(32px, 4vw, 60px); margin-top: 28px; }
+.c-alone ul { max-width: 860px; }
+
+/* ---------- pictures ---------- */
+.c-pics { display: grid; gap: 40px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.c-pics figure { max-width: var(--w); }
+.c-pics[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- proof: real material of the project over the whole width ---------- */
+.pf-canvas .pf, .pf-page .pf, .pf-runs .pf { border-radius: var(--r-frame); background: var(--raise); }
+/* ten roles */
+.pf-roles { margin-top: 28px; }
+.ro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(40px, 6vw, 88px); border-bottom: 1px solid var(--line); }
+.ro > div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+.ro dt { font-weight: 500; }
+/* the workflow */
+.cv { position: relative; height: 580px; padding: 0; }
+.pf-canvas .pf { padding: 20px 28px; }
+.cv svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cv path { fill: none; stroke: var(--line-2); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.cv path.side { stroke-dasharray: 4 4; }
+.cv li { position: absolute; display: flex; align-items: center; justify-content: center; width: 9.2%; min-height: 58px; padding: 6px; transform: translateY(-50%); border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); font-size: 14px; line-height: 1.25; text-align: center; color: var(--text); }
+.cv li.side { border-color: var(--line); color: var(--body); }
+/* the cited page and the answer */
+.pf-page .pf { background: none; }
+.pg { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.pg-n { display: inline-block; min-width: 1.1em; font-style: normal; font-weight: 500; color: var(--text); }
+.pg-doc { padding: 32px 36px; border-radius: var(--r-frame); background: var(--raise); }
+.pg-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 16px; }
+.pg-h b { font-weight: 500; color: var(--text); }
+.pg-doc h3 { margin: 22px 0 14px; font-size: 22px; }
+.pg-c { background: var(--bubble); }
+.pg-doc p.pg-c { padding: 14px 16px; font-size: 16px; line-height: 1.55; color: var(--text); }
+.pg-doc table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 16px; line-height: 1.4; color: var(--body); }
+.pg-doc :is(th, td) { padding: 9px 12px 9px 0; text-align: left; font-weight: 400; }
+.pg-doc th { color: var(--muted); }
+.pg-doc td { border-top: 1px solid var(--line); }
+.pg-doc :is(th, td):first-child { padding-left: 16px; }
+.pg-doc tr.pg-c td { font-weight: 500; color: var(--text); }
+.pg-a { display: grid; gap: 22px; }
+.case .pg-q { justify-self: end; max-width: 92%; padding: 12px 18px 13px; border-radius: 16px; background: var(--bubble-me); color: var(--text); font-size: 17px; line-height: 1.5; }
+.case .pg-t { font-size: 20px; line-height: 1.5; color: var(--text); }
+.pg-s h3 { font-size: 17px; }
+.pg-s li { margin-top: 6px; font-size: 16px; }
+.pg-s p { margin-top: 12px; }
+/* two test runs */
+.pf-runs .pf { padding: 28px 32px 32px; }
+.ru-c { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--line); font-size: 16px; }
+.ru-c code { color: var(--text); font-size: 15px; }
+.ru-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 72px); }
+.case .ru-b { margin: 6px 0 18px; font-size: 24px; line-height: 1.25; color: var(--text); }
+.case .ru-s { margin-top: 20px; }
+
+/* ---------- other projects ---------- */
+.c-rel ul { margin-top: 24px; border-top: 1px solid var(--line); }
+.c-rel li { border-bottom: 1px solid var(--line); }
+.c-rel a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2px 32px; align-items: baseline; padding: 16px 0; }
+.c-rel b { justify-self: start; font-weight: 500; color: var(--text); }
+.c-rel a:hover .link, .c-next a:hover .link { text-decoration-thickness: 2px; }
+.c-next { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.c-next a { padding: 8px 0; color: var(--body); }
+.c-next b { font-weight: 500; color: var(--text); }
+.c-n { font-size: var(--h3); font-stretch: var(--wide); line-height: 1.25; letter-spacing: var(--ls-h3); }
+.c-n .link { text-underline-offset: 7px; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1180px) {
+  /* no room for eight columns: the nodes become a list */
+  .cv { height: auto; } .cv svg { display: none; }
+  .cv ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .cv li { position: static; width: auto; min-height: 48px; transform: none; font-size: 15px; }
+  .flow[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ro > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1000px) {
+  .c-hero, .c-hero.is-wide { grid-template: "copy" auto "fig" auto "facts" auto / minmax(0, 1fr); gap: 40px; margin-top: 16px; }
+  .c-copy .h-s { font-size: clamp(42px, 8.6vw, 80px); } .c-copy .h-m { font-size: clamp(36px, 7.4vw, 62px); } .c-copy .h-l { font-size: clamp(32px, 6.4vw, 54px); }
+  .c-hero.is-own { grid-template-columns: minmax(0, 1fr); }
+  .c-three, .c-two, .pg { grid-template-columns: minmax(0, 1fr); }
+  .c-three p { max-width: 68ch; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-a { order: -1; }
+}
+@media (max-width: 700px) {
+  .flow, .flow[data-n="4"], .ro, .ru-2, .c-pics { grid-template-columns: minmax(0, 1fr); }
+  .flow { gap: 24px; margin-top: 26px; }
+  .cv ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+@media (max-width: 600px) {
+  .c-back { margin-top: 4px; }
+  .c-hero, .c-hero.is-wide { gap: 32px; margin-top: 8px; }
+  .case .c-lead { margin-top: 16px; }
+  .c-links { margin-top: 24px; }
+  .c-facts > div { grid-template-columns: 96px minmax(0, 1fr); }
+  .c-nums dl > div { grid-template-columns: minmax(0, 1fr); }
+  .c-rel a { grid-template-columns: minmax(0, 1fr); }
+  .pf-canvas .pf { padding: 16px; } .pf-runs .pf { padding: 20px 18px 22px; }
+  .pg-doc { padding: 22px 16px; } .pg-doc :is(th, td) { padding-right: 8px; font-size: 15px; } .pg-doc :is(th, td):first-child { padding-left: 8px; }
+}

@@ -1,0 +1,23 @@
+{
+ "film_alt": {"en": "A film scene: a woman by the window of an evening train, with a subtitle below her", "cs": "Scéna z filmu: žena u okna večerního vlaku, pod ní titulek"},
+ "film_pause": {"en": "Pause", "cs": "Zastavit"},
+ "film_play": {"en": "Play", "cs": "Přehrát"},
+ "subs_label": {"en": "Subtitle: choose a word to see its Czech translation", "cs": "Titulek: vyberte slovo a uvidíte jeho český překlad"},
+ "subs_save": {"en": "Click to save", "cs": "Klik - uložit"},
+ "subs_save_m": {"en": "Tap to save", "cs": "Klepnutím uložíte"},
+ "subs_drop": {"en": "Saved, click to remove", "cs": "V seznamu, klik - odebrat"},
+ "subs_drop_m": {"en": "Saved, tap to remove", "cs": "V seznamu, klepnutím odeberete"},
+ "subs_shelf": {"en": "Saved words", "cs": "Uložená slova"},
+ "chat_parts": {"en": "Play a conversation", "cs": "Přehrát konverzaci"},
+ "chat_alt": {"en": "Telegram chat with nick! on three days: a voice message about today’s tasks, a PC to turn off once another agent is done with it, a reminder call to move", "cs": "Chat s nick! v Telegramu ze tří dnů: hlasový dotaz na dnešní úkoly, vypnutí počítače, jakmile skončí jiný agent, a přesunutá telefonická připomínka"},
+ "more": {"en": "See all {n} projects", "cs": "Zobrazit všech {n} projektů"},
+ "fewer": {"en": "Show fewer", "cs": "Zobrazit méně"},
+ "filter_label": {"en": "Show projects by type", "cs": "Zobrazit projekty podle typu"},
+ "shown": {"en": "Projects shown:", "cs": "Zobrazené projekty:"},
+ "work_with": {"en": "What I work with", "cs": "S čím pracuji"},
+ "pj_open": {"en": "See how it works", "cs": "Jak to funguje"},
+ "pj_close": {"en": "Close the project", "cs": "Zavřít projekt"},
+ "pj_page": {"en": "Open its own page", "cs": "Otevřít samostatnou stránku"},
+ "pj_built": {"en": "What it is built with", "cs": "Na čem je postavený"},
+ "pj_wait": {"en": "Loading the project", "cs": "Načítám projekt"}
+}

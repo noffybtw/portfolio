@@ -1,0 +1,246 @@
+{
+ "slug": "telegram-human-handoff",
+ "order": 9,
+ "chapter": false,
+ "group": "agents",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "Telegram Human Handoff",
+  "cs": "Telegram Human Handoff"
+ },
+ "kind": {
+  "en": "Support bot that knows when to stop",
+  "cs": "Bot podpory, který ví, kdy přestat"
+ },
+ "one": {
+  "en": "Answers common customer questions in Telegram and passes the chat to a person when it should not answer alone.",
+  "cs": "Odpovídá v Telegramu na běžné dotazy zákazníků a chat předá člověku, když by sám odpovídat neměl."
+ },
+ "task": {
+  "en": "A small shop gets the same questions about delivery and payment all day. A bot can take those, but a refund, a legal complaint or an account problem needs a person, and the bot has to recognise it.",
+  "cs": "Malý obchod celý den dostává stejné dotazy na doručení a platbu. Ty zvládne bot, ale vrácení peněz, právní stížnost nebo problém s účtem potřebují člověka a bot to musí poznat."
+ },
+ "built": {
+  "en": "The model writes an answer from a fixed FAQ and says how sure it is and which entries it used. My rules decide if the answer goes out. If it does not, the operators get a card with Take and Close buttons. One of them takes the chat and replies right in Telegram. Until the case is closed, the bot stays silent and no model is called.",
+  "cs": "Model napíše odpověď z pevně daných častých dotazů a uvede, jak si je jistý a které položky použil. O odeslání rozhodují má pravidla. Když odpověď neprojde, operátoři dostanou kartu s tlačítky Převzít a Uzavřít. Jeden z nich chat převezme a odpovídá přímo v Telegramu. Dokud se případ neuzavře, bot mlčí a žádný model se nevolá."
+ },
+ "result": {
+  "en": "In a live run on 20 made-up messages, all 10 that needed a person were passed to a person. Of all 20 decisions 18 were right; the 2 misses were answers that cited more FAQ entries than they should.",
+  "cs": "V živém běhu na 20 vymyšlených zprávách se všech 10, které potřebovaly člověka, k člověku dostalo. Ze všech 20 rozhodnutí bylo správných 18, u 2 chybných odpověď citovala víc položek, než měla."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Customer message",
+    "cs": "Zpráva zákazníka"
+   },
+   "n": {
+    "en": "Arrives in the Telegram bot",
+    "cs": "Přijde do bota v Telegramu"
+   }
+  },
+  {
+   "t": {
+    "en": "Who has the chat?",
+    "cs": "Kdo má chat?"
+   },
+   "n": {
+    "en": "If a person has it, the message goes straight to them",
+    "cs": "Pokud ho má člověk, zpráva jde rovnou k němu"
+   }
+  },
+  {
+   "t": {
+    "en": "Answer",
+    "cs": "Odpověď"
+   },
+   "n": {
+    "en": "From the FAQ, with confidence and the entries used",
+    "cs": "Z častých dotazů, s mírou jistoty a použitými položkami"
+   },
+   "ai": true,
+   "m": {
+    "en": "what to answer, how sure it is",
+    "cs": "co odpovědět a s jakou jistotou"
+   }
+  },
+  {
+   "t": {
+    "en": "Rules",
+    "cs": "Pravidla"
+   },
+   "n": {
+    "en": "Legal, money, security or no matching entry: a person",
+    "cs": "Právo, peníze, bezpečnost nebo žádná shoda: člověk"
+   }
+  },
+  {
+   "t": {
+    "en": "Operator",
+    "cs": "Operátor"
+   },
+   "n": {
+    "en": "Takes the case, replies in the thread, closes it",
+    "cs": "Převezme případ, odpoví ve vlákně a uzavře ho"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "10/10",
+   "l": {
+    "en": "messages for a person passed to a person, live run",
+    "cs": "zpráv pro člověka předaných člověku, živý běh"
+   },
+   "url": "https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "18/20",
+   "l": {
+    "en": "correct decisions on made-up messages, same run",
+    "cs": "správných rozhodnutí na vymyšlených zprávách, stejný běh"
+   },
+   "url": "https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "1.7 s",
+   "v_cs": "1,7 s",
+   "l": {
+    "en": "mean time of one model call",
+    "cs": "průměrná doba jednoho volání modelu"
+   },
+   "url": "https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "277",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "The model does not decide alone",
+    "cs": "Model nerozhoduje sám"
+   },
+   "x": {
+    "en": "It can sound sure and have no FAQ entry behind the answer. A plain check catches that every time.",
+    "cs": "Může znít jistě, i když za odpovědí žádná položka není. Jednoduchá kontrola to zachytí pokaždé."
+   }
+  },
+  {
+   "t": {
+    "en": "A broken answer goes to a person",
+    "cs": "Vadná odpověď jde k člověku"
+   },
+   "x": {
+    "en": "A second try would cost time and money on exactly the messages that are already unusual.",
+    "cs": "Druhý pokus by stál čas a peníze právě u zpráv, které jsou už tak neobvyklé."
+   }
+  },
+  {
+   "t": {
+    "en": "The bot does not store what people write",
+    "cs": "Bot neukládá, co lidé píšou"
+   },
+   "x": {
+    "en": "The database holds only ids, states, reasons and times. That is enough to survive a restart.",
+    "cs": "V databázi jsou jen ID, stavy, důvody a časy. K přežití restartu to stačí."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "It has only run against a stand-in for Telegram, never against the real service.",
+   "cs": "Zatím běžel jen proti náhradě Telegramu, nikdy proti skutečné službě."
+  },
+  {
+   "en": "A confident answer that cites a real but wrong FAQ entry still goes out.",
+   "cs": "Sebejistá odpověď, která cituje existující, ale nesprávnou položku, se přesto odešle."
+  },
+  {
+   "en": "The word lists in the rules are English only. Other wording is left to the model.",
+   "cs": "Seznamy slov v pravidlech jsou jen anglické. Ostatní formulace zůstávají na modelu."
+  }
+ ],
+ "stack": [
+  "Python",
+  "aiogram",
+  "pydantic",
+  "SQLite",
+  "PyYAML",
+  "Claude",
+  "pytest"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/telegram-human-handoff"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "rag-over-company-docs",
+  "table-booking-agent"
+ ],
+ "panel": {
+  "type": "chat",
+  "title": {
+   "en": "Simulated day in a made-up shop",
+   "cs": "Simulovaný den ve vymyšleném obchodě"
+  },
+  "items": [
+   {
+    "who": "user",
+    "s": {
+     "en": "I sent the lamp back two weeks ago, where is my refund?",
+     "cs": "Před dvěma týdny jsem vrátil lampu, kde jsou moje peníze?"
+    }
+   },
+   {
+    "who": "bot",
+    "s": {
+     "en": "I am passing this to a colleague. Please wait here, a person will reply in this chat.",
+     "cs": "Předávám to kolegyni. Počkejte prosím tady, v tomto chatu vám odpoví člověk."
+    }
+   },
+   {
+    "who": "note",
+    "s": {
+     "en": "Case 1: no FAQ entry fits, an operator took over",
+     "cs": "Případ 1: žádná položka nesedí, převzal ho operátor"
+    }
+   },
+   {
+    "who": "person",
+    "s": {
+     "en": "Hello, I found your parcel and started the refund today.",
+     "cs": "Dobrý den, váš balík jsem našla a peníze vám dnes začínám vracet."
+    }
+   },
+   {
+    "who": "user",
+    "s": {
+     "en": "Thank you!",
+     "cs": "Děkuji!"
+    }
+   }
+  ]
+ },
+ "media": []
+}

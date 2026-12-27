@@ -1,0 +1,277 @@
+{
+ "slug": "prompt-regression-action",
+ "order": 8,
+ "chapter": false,
+ "group": "quality",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "Prompt Regression Action",
+  "cs": "Prompt Regression Action"
+ },
+ "kind": {
+  "en": "GitHub check for changed prompts",
+  "cs": "Kontrola změn promptů na GitHubu"
+ },
+ "one": {
+  "en": "Stops a change to an AI prompt from going live when it breaks answers that used to be right.",
+  "cs": "Nepustí do provozu úpravu promptu, která pokazí dosud správné odpovědi."
+ },
+ "task": {
+  "en": "Someone edits one sentence in a prompt. The usual tests stay green, but the AI starts to answer in another format or leaves out a fact, and nobody sees it before the customers do.",
+  "cs": "Někdo upraví v promptu jedinou větu. Běžné testy zůstanou zelené, ale AI začne odpovídat v jiném formátu nebo vynechá fakt a zákazníci si toho všimnou jako první."
+ },
+ "built": {
+  "en": "The team keeps example messages next to the prompt. A command on the developer's computer asks the model once for each example and saves the answers. On every pull request, GitHub checks the saved answers against rules: required words, format, length. If the prompt changed and the answers were not recorded again, the check fails as well and says how to record them.",
+  "cs": "Tým má vedle promptu uložené vzorové zprávy. Příkaz na počítači vývojáře se u každé jednou zeptá modelu a odpověď uloží. GitHub pak u každého pull requestu porovná uložené odpovědi s pravidly: povinná slova, formát, délka. Když se prompt změnil a odpovědi nikdo nenahrál znovu, kontrola také neprojde a napíše, jak je nahrát."
+ },
+ "result": {
+  "en": "On 10 made-up support messages, the good prompt passes all 10 cases. After I removed the instruction to answer in JSON, only 2 of 10 pass and the check fails. The answers come from one live recording with Claude.",
+  "cs": "Na 10 vymyšlených zprávách pro podporu projde dobrý prompt ve všech 10 případech. Když jsem odstranil pokyn odpovídat v JSON, prošly jen 2 z 10 a kontrola selhala. Odpovědi pocházejí z jednoho živého nahrávání s Claude."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Recording",
+    "cs": "Nahrání"
+   },
+   "n": {
+    "en": "On your computer, one model answer per example",
+    "cs": "Na vašem počítači, jedna odpověď modelu na příklad"
+   },
+   "ai": true,
+   "m": {
+    "en": "the answer that is recorded",
+    "cs": "odpověď, která se nahraje"
+   }
+  },
+  {
+   "t": {
+    "en": "Pull request",
+    "cs": "Pull request"
+   },
+   "n": {
+    "en": "Someone changes the prompt",
+    "cs": "Někdo změní prompt"
+   }
+  },
+  {
+   "t": {
+    "en": "Still current?",
+    "cs": "Jsou aktuální?"
+   },
+   "n": {
+    "en": "A changed prompt without new answers fails",
+    "cs": "Změněný prompt bez nových odpovědí neprojde"
+   }
+  },
+  {
+   "t": {
+    "en": "Rules",
+    "cs": "Pravidla"
+   },
+   "n": {
+    "en": "Words, format and length of each saved answer",
+    "cs": "Slova, formát a délka každé uložené odpovědi"
+   }
+  },
+  {
+   "t": {
+    "en": "Result",
+    "cs": "Výsledek"
+   },
+   "n": {
+    "en": "A table in the pull request run, pass or fail",
+    "cs": "Tabulka v běhu pull requestu, prošlo nebo ne"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "2/10",
+   "l": {
+    "en": "cases pass with the prompt I broke on purpose",
+    "cs": "případů projde s promptem, který jsem schválně pokazil"
+   },
+   "url": "https://github.com/noffybtw/prompt-regression-action/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "10/10",
+   "l": {
+    "en": "cases pass with the good prompt, after I widened one rule",
+    "cs": "případů projde s dobrým promptem po uvolnění jednoho pravidla"
+   },
+   "url": "https://github.com/noffybtw/prompt-regression-action/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "155",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/prompt-regression-action/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "No model call on GitHub",
+    "cs": "Na GitHubu se model nevolá"
+   },
+   "x": {
+    "en": "The check needs no API key, pays for no model call and gives the same result every time.",
+    "cs": "Kontrola nepotřebuje API klíč, neplatí za volání modelu a výsledek je pokaždé stejný."
+   }
+  },
+  {
+   "t": {
+    "en": "A missing answer is a failure",
+    "cs": "Chybějící odpověď je chyba"
+   },
+   "x": {
+    "en": "Any edit of the prompt makes the old answers invalid, so an untested prompt cannot pass quietly.",
+    "cs": "Každá úprava promptu staré odpovědi zneplatní, takže neověřený prompt potichu neprojde."
+   }
+  },
+  {
+   "t": {
+    "en": "Simple rules instead of an AI judge",
+    "cs": "Jednoduchá pravidla místo AI porotce"
+   },
+   "x": {
+    "en": "Everybody on the team can read why a case failed.",
+    "cs": "Každý v týmu si přečte, proč případ neprošel."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "Rules check form and facts. They cannot judge tone or meaning.",
+   "cs": "Pravidla hlídají formu a fakta. Tón ani význam posoudit neumějí."
+  },
+  {
+   "en": "Each answer was recorded once. A pass says that this answer is fine, not that every future one will be.",
+   "cs": "Každá odpověď je nahraná jednou. Úspěch znamená, že je v pořádku tato odpověď, ne každá další."
+  },
+  {
+   "en": "My first rule for one case was too strict, so the first check of the good prompt gave 9 of 10.",
+   "cs": "Jedno pravidlo jsem napoprvé napsal moc přísně, první kontrola dobrého promptu proto dala 9 z 10."
+  }
+ ],
+ "stack": [
+  "Python",
+  "GitHub Actions",
+  "JSON Schema",
+  "Claude",
+  "pytest"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/prompt-regression-action"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/prompt-regression-action/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "agent-eval-harness",
+  "lying-tests-mutation-check"
+ ],
+ "panel": {
+  "type": "checks",
+  "title": {
+   "en": "One sentence removed from the prompt",
+   "cs": "Z promptu zmizela jedna věta"
+  },
+  "cols": [
+   {
+    "en": "Before",
+    "cs": "Před"
+   },
+   {
+    "en": "After",
+    "cs": "Po"
+   }
+  ],
+  "rows": [
+   {
+    "s": {
+     "en": "Charged twice",
+     "cs": "Dvakrát stržená platba"
+    },
+    "r": [
+     "ok",
+     "bad"
+    ]
+   },
+   {
+    "s": {
+     "en": "Late parcel",
+     "cs": "Zpožděný balík"
+    },
+    "r": [
+     "ok",
+     "bad"
+    ]
+   },
+   {
+    "s": {
+     "en": "Locked account",
+     "cs": "Zablokovaný účet"
+    },
+    "r": [
+     "ok",
+     "bad"
+    ]
+   },
+   {
+    "s": {
+     "en": "Refund status",
+     "cs": "Stav vrácení peněz"
+    },
+    "r": [
+     "ok",
+     "bad"
+    ]
+   },
+   {
+    "s": {
+     "en": "Thank-you note",
+     "cs": "Poděkování"
+    },
+    "r": [
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "s": {
+     "en": "Question about size",
+     "cs": "Dotaz na velikost"
+    },
+    "r": [
+     "ok",
+     "ok"
+    ]
+   }
+  ],
+  "verdict": {
+   "k": "bad",
+   "s": {
+    "en": "2 of all 10 cases pass: the check fails",
+    "cs": "Ze všech 10 případů projdou 2: kontrola selže"
+   }
+  }
+ },
+ "media": []
+}

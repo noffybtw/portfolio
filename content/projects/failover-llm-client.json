@@ -1,0 +1,266 @@
+{
+ "slug": "failover-llm-client",
+ "order": 10,
+ "chapter": false,
+ "group": "automation",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "Failover LLM Client",
+  "cs": "Failover LLM Client"
+ },
+ "kind": {
+  "en": "Keeps an AI feature running in an outage",
+  "cs": "Udrží AI funkci v chodu i při výpadku"
+ },
+ "one": {
+  "en": "When one AI provider fails, the app gets its answer from the next one and never makes more paid calls than you allow.",
+  "cs": "Když jeden poskytovatel AI selže, aplikace dostane odpověď od dalšího a nikdy neudělá víc placených volání, než dovolíte."
+ },
+ "task": {
+  "en": "AI services have outages and limits on how often you may call them. A simple app then stops working, or keeps trying and pays again for the same mistake.",
+  "cs": "Služby AI mívají výpadky a omezují, jak často je smíte volat. Jednoduchá aplikace pak přestane fungovat, nebo to zkouší dál a za stejnou chybu platí znovu."
+ },
+ "built": {
+  "en": "The app sends one prompt and a list of providers in order. Before each paid call, the client checks a shared spending record and reserves the highest possible price. Then it calls the first provider. A temporary error is tried again after a pause, a rejected key moves the call to the next provider, and an invalid request stops at once. A provider that keeps failing is skipped for a while. Every attempt is logged.",
+  "cs": "Aplikace pošle jeden prompt a seznam poskytovatelů podle pořadí. Před každým placeným voláním klient zkontroluje společný záznam útraty a rezervuje nejvyšší možnou cenu. Pak zavolá prvního poskytovatele. Dočasnou chybu zkusí po pauze znovu, s odmítnutým klíčem přejde k dalšímu a u neplatného požadavku hned skončí. Poskytovatele, který selhává opakovaně, na čas vynechá. Každý pokus zapíše do logu."
+ },
+ "result": {
+  "en": "In one live run the first provider was a fake that always failed, and Claude answered all 10 calls instead. The next call was over the limit and was refused before it started. Real outages of a real provider have not been tested.",
+  "cs": "V jednom živém běhu byl první poskytovatel atrapa, která vždy selhala, a na všech 10 volání místo ní odpověděl Claude. Další volání už bylo nad limit a klient ho odmítl dřív, než začalo. Skutečný výpadek skutečného poskytovatele otestovaný není."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Budget",
+    "cs": "Rozpočet"
+   },
+   "n": {
+    "en": "Reserves the highest possible price, or refuses",
+    "cs": "Rezervuje nejvyšší možnou cenu, nebo odmítne"
+   }
+  },
+  {
+   "t": {
+    "en": "First provider",
+    "cs": "První poskytovatel"
+   },
+   "n": {
+    "en": "Gets the prompt",
+    "cs": "Dostane prompt"
+   },
+   "ai": true,
+   "m": {
+    "en": "the answer",
+    "cs": "odpověď"
+   }
+  },
+  {
+   "t": {
+    "en": "Kind of error",
+    "cs": "Druh chyby"
+   },
+   "n": {
+    "en": "Decides: try again, move on or stop",
+    "cs": "Rozhodne: zkusit znovu, jít dál, nebo skončit"
+   }
+  },
+  {
+   "t": {
+    "en": "Next provider",
+    "cs": "Další poskytovatel"
+   },
+   "n": {
+    "en": "Gets the same prompt if the first one cannot answer",
+    "cs": "Dostane stejný prompt, když první odpovědět nemůže"
+   },
+   "ai": true,
+   "m": {
+    "en": "the answer, if the first is down",
+    "cs": "odpověď, když první selže"
+   }
+  },
+  {
+   "t": {
+    "en": "Record",
+    "cs": "Záznam"
+   },
+   "n": {
+    "en": "Writes down the attempt and its real price",
+    "cs": "Zapíše pokus a jeho skutečnou cenu"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "10/10",
+   "l": {
+    "en": "live calls answered while a fake first provider kept failing",
+    "cs": "živých volání zodpovězeno, první poskytovatel (atrapa) selhával"
+   },
+   "url": "https://github.com/noffybtw/failover-llm-client/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "11/11",
+   "l": {
+    "en": "failure scenarios behaved as expected, simulated",
+    "cs": "scénářů selhání dopadlo podle očekávání, simulace"
+   },
+   "url": "https://github.com/noffybtw/failover-llm-client/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "159",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/failover-llm-client/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "An invalid request goes nowhere else",
+    "cs": "Neplatný požadavek nikam dál nejde"
+   },
+   "x": {
+    "en": "The next provider would refuse the same request and could charge for it.",
+    "cs": "Další poskytovatel by stejný požadavek odmítl a mohl by si za něj účtovat."
+   }
+  },
+  {
+   "t": {
+    "en": "Reserve the money before the call",
+    "cs": "Peníze rezervovat před voláním"
+   },
+   "x": {
+    "en": "A check after the call comes too late when several programs share one limit.",
+    "cs": "Když jeden limit sdílí víc programů, kontrola až po volání přichází pozdě."
+   }
+  },
+  {
+   "t": {
+    "en": "A cut-off answer is never passed on",
+    "cs": "Useknutá odpověď se nikdy nepředá dál"
+   },
+   "x": {
+    "en": "The client tries once more and then moves to the next provider.",
+    "cs": "Klient to zkusí ještě jednou a pak přejde k dalšímu poskytovateli."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "The spending limit holds only if your highest price per call is a true maximum.",
+   "cs": "Limit útraty platí jen tehdy, když je zadaná nejvyšší cena za volání opravdu maximum."
+  },
+  {
+   "en": "The connections to the Anthropic and OpenAI libraries were tested with fakes, not with the live services.",
+   "cs": "Napojení na knihovny Anthropic a OpenAI je otestované s atrapami, ne se skutečnými službami."
+  },
+  {
+   "en": "The shared limit works for programs on one computer, not across several servers.",
+   "cs": "Společný limit funguje pro programy na jednom počítači, ne pro víc serverů."
+  }
+ ],
+ "stack": [
+  "Python",
+  "Claude",
+  "Anthropic SDK",
+  "OpenAI SDK",
+  "JSONL",
+  "pytest",
+  "hypothesis"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/failover-llm-client"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/failover-llm-client/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "llm-cost-meter",
+  "durable-agent-jobs"
+ ],
+ "panel": {
+  "type": "route",
+  "ai": false,
+  "title": {
+   "en": "What happens after each error",
+   "cs": "Co se stane po každé chybě"
+  },
+  "in": [
+   {
+    "en": "Too many requests",
+    "cs": "Příliš mnoho požadavků"
+   },
+   {
+    "en": "Key rejected",
+    "cs": "Odmítnutý klíč"
+   },
+   {
+    "en": "Request is invalid",
+    "cs": "Neplatný požadavek"
+   },
+   {
+    "en": "No answer in time",
+    "cs": "Odpověď nepřišla včas"
+   }
+  ],
+  "rule": {
+   "en": "Can another try help?",
+   "cs": "Pomůže další pokus?"
+  },
+  "out": [
+   {
+    "s": {
+     "en": "Try again",
+     "cs": "Zkusit znovu"
+    },
+    "n": {
+     "en": "Same provider, after a pause",
+     "cs": "Stejný poskytovatel, po pauze"
+    }
+   },
+   {
+    "s": {
+     "en": "Move on",
+     "cs": "Jít dál"
+    },
+    "n": {
+     "en": "Next provider, at once",
+     "cs": "Další poskytovatel, hned"
+    }
+   },
+   {
+    "s": {
+     "en": "Stop",
+     "cs": "Skončit"
+    },
+    "n": {
+     "en": "Nobody else is asked or paid",
+     "cs": "Nikdo další se nevolá ani neplatí"
+    }
+   }
+  ],
+  "map": [
+   0,
+   1,
+   2,
+   0
+  ]
+ },
+ "media": []
+}

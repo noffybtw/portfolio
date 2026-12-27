@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
+<script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+<title>Telegram Human Handoff: Support bot that knows when to stop - Yaroslav Kostyk</title>
+<meta name="description" content="Answers common customer questions in Telegram and passes the chat to a person when it should not answer alone.">
+<link rel="canonical" href="https://yaroslavkostyk.space/work/telegram-human-handoff/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/work/telegram-human-handoff/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/work/telegram-human-handoff/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/work/telegram-human-handoff/">
+<link rel="alternate" type="text/markdown" href="/work/telegram-human-handoff.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Telegram Human Handoff: Support bot that knows when to stop - Yaroslav Kostyk">
+<meta property="og:description" content="Answers common customer questions in Telegram and passes the chat to a person when it should not answer alone.">
+<meta property="og:url" content="https://yaroslavkostyk.space/work/telegram-human-handoff/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/css/case.css?v=59968c3ad1">
+<script src="/js/case.js?v=7c7b8e4483" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yaroslav Kostyk","item":"https://yaroslavkostyk.space/"},{"@type":"ListItem","position":2,"name":"Telegram Human Handoff","item":"https://yaroslavkostyk.space/work/telegram-human-handoff/"}]}</script>
+</head>
+<body data-page="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/photos/me-96.webp?v=111f8a0f" width="96" height="96" alt="" decoding="async">Yaroslav Kostyk</a>
+    <nav class="nav" aria-label="Main">
+<a href="/#work">Projects</a>
+<a href="/#rules">How I work</a>
+<a href="/#experience">Experience</a>
+<a href="/#contact">Contact</a>
+
+    </nav>
+    <div class="header-actions">
+      <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/telegram-human-handoff/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
+      <a class="header-cta" href="/#contact">Write to me<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu" data-open="Open the menu" data-close="Close the menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+<a href="/#work">Projects</a>
+<a href="/#rules">How I work</a>
+<a href="/#experience">Experience</a>
+<a href="/#contact">Contact</a>
+
+    <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/telegram-human-handoff/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+  </nav>
+</header>
+<div class="rline" aria-hidden="true"><i></i><b></b></div>
+<div class="ptr" aria-hidden="true" hidden><i class="ptr-glow"></i><i class="ptr-ring"><span>Open</span></i><i class="ptr-dot"></i></div>
+<aside class="read" aria-label="Language" data-alt="/cs/work/telegram-human-handoff/" hidden>
+  <div><button type="button" data-for="en" lang="en" aria-label="English (EN)"><span>EN</span></button><i aria-hidden="true">/</i><a href="/cs/work/telegram-human-handoff/" hreflang="cs" data-for="cs" lang="cs" aria-label="Česky (CZ)"><span>CZ</span></a></div>
+  <button class="read-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</aside>
+
+<main id="main">
+<article class="case">
+  <section class="shell c-top">
+    <a class="link c-back" href="/?list=telegram-human-handoff">All projects</a>
+    <div class="c-hero is-own">
+      <header class="c-copy">
+        <h1 class="h-l">Telegram Human Handoff</h1>
+        <p class="c-lead">Answers common customer questions in Telegram and passes the chat to a person when it should not answer alone.</p>
+        <div class="c-links">
+          <a class="btn btn-light" href="https://github.com/noffybtw/telegram-human-handoff" target="_blank" rel="noopener">Code on GitHub<span class="vh"> (opens in a new tab)</span></a>
+          <a class="btn btn-line" href="https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">Measured results<span class="vh"> (opens in a new tab)</span></a>
+        </div>
+      </header>
+      <figure class="c-pic"><div style="background:#10756e"><img src="/assets/list/telegram-human-handoff-640.webp?v=81d73034" srcset="/assets/list/telegram-human-handoff-640.webp?v=81d73034 640w, /assets/list/telegram-human-handoff-1280.webp?v=8ab638fa 1280w" sizes="(min-width: 1001px) 56vw, 94vw" width="1280" height="800" alt="The bot passes the chat on and a person from support answers" decoding="async"></div></figure>
+      <dl class="c-facts">
+        <div><dt>What it is</dt><dd>Support bot that knows when to stop</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>State</dt><dd>Open code</dd></div>
+        <div><dt>Stack</dt><dd>Python, aiogram, pydantic, SQLite, PyYAML, Claude, pytest</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="shell c-sec c-real" aria-label="From the project"><figure class="ex ex-chat">
+  <div class="ex-body">
+<ol class="chat">
+  <li class="c-user"><p>I sent the lamp back two weeks ago, where is my refund?</p></li>
+  <li class="c-bot"><p>I am passing this to a colleague. Please wait here, a person will reply in this chat.</p></li>
+  <li class="c-note"><p>Case 1: no FAQ entry fits, an operator took over</p></li>
+  <li class="c-person"><p>Hello, I found your parcel and started the refund today.</p></li>
+  <li class="c-user"><p>Thank you!</p></li>
+</ol>
+
+  </div>
+  <figcaption>Simulated day in a made-up shop</figcaption>
+</figure>
+</section>
+
+  <section class="shell c-sec c-three" aria-label="The project in short">
+    <div><h2>Task</h2><p>A small shop gets the same questions about delivery and payment all day. A bot can take those, but a refund, a legal complaint or an account problem needs a person, and the bot has to recognise it.</p></div>
+    <div><h2>What I built</h2><p>The model writes an answer from a fixed FAQ and says how sure it is and which entries it used. My rules decide if the answer goes out. If it does not, the operators get a card with Take and Close buttons. One of them takes the chat and replies right in Telegram. Until the case is closed, the bot stays silent and no model is called.</p></div>
+    <div><h2>Result</h2><p>In a live run on 20 made-up messages, all 10 that needed a person were passed to a person. Of all 20 decisions 18 were right; the 2 misses were answers that cited more FAQ entries than they should.</p></div>
+  </section>
+  <section class="shell c-sec">
+    <h2>How it works</h2>
+    <ol class="flow" data-n="5">
+      <li><h3>Customer message</h3><p>Arrives in the Telegram bot</p></li>
+      <li><h3>Who has the chat?</h3><p>If a person has it, the message goes straight to them</p></li>
+      <li><h3>Answer</h3><p>From the FAQ, with confidence and the entries used</p><p class="fl-m">The model decides what to answer, how sure it is.</p></li>
+      <li><h3>Rules</h3><p>Legal, money, security or no matching entry: a person</p></li>
+      <li><h3>Operator</h3><p>Takes the case, replies in the thread, closes it</p></li>
+    </ol>
+  </section>
+  <section class="shell c-sec c-nums">
+    <h2>Numbers</h2>
+    <dl>
+      <div><dt>10/10</dt><dd><span>messages for a person passed to a person, live run</span> <a class="link" href="https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+      <div><dt>18/20</dt><dd><span>correct decisions on made-up messages, same run</span> <a class="link" href="https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+      <div><dt>1.7 s</dt><dd><span>mean time of one model call</span> <a class="link" href="https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+      <div><dt>277</dt><dd><span>automatic tests</span> <a class="link" href="https://github.com/noffybtw/telegram-human-handoff/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+    </dl>
+  </section>
+  <section class="shell c-sec c-two">
+    <div class="c-why">
+      <h2>Decisions</h2>
+      <ul>
+        <li><h3>The model does not decide alone</h3><p>It can sound sure and have no FAQ entry behind the answer. A plain check catches that every time.</p></li>
+        <li><h3>A broken answer goes to a person</h3><p>A second try would cost time and money on exactly the messages that are already unusual.</p></li>
+        <li><h3>The bot does not store what people write</h3><p>The database holds only ids, states, reasons and times. That is enough to survive a restart.</p></li>
+      </ul>
+    </div>
+
+    <div class="c-limits">
+      <h2>Limits</h2>
+      <ul>
+        <li>It has only run against a stand-in for Telegram, never against the real service.</li>
+        <li>A confident answer that cites a real but wrong FAQ entry still goes out.</li>
+        <li>The word lists in the rules are English only. Other wording is left to the model.</li>
+      </ul>
+    </div>
+
+  </section>
+
+
+  <section class="shell c-sec c-rel">
+    <h2>Related projects</h2>
+    <ul>
+      <li><a href="/work/rag-over-company-docs/"><b class="link">RAG over Company Docs</b><span>Answers from company PDFs, with the source</span></a></li>
+      <li><a href="/work/table-booking-agent/"><b class="link">Table Booking Agent</b><span>Books a restaurant table over chat</span></a></li>
+    </ul>
+  </section>
+
+  <nav class="shell c-sec c-next" aria-label="Next project">
+    <a class="c-n" href="/work/failover-llm-client/"><span>Next project:</span> <b class="link">Failover LLM Client</b></a>
+    <a class="c-pv" href="/work/prompt-regression-action/"><span>Previous:</span> <b class="link">Prompt Regression Action</b></a>
+  </nav>
+  <template data-scene="telegram-human-handoff"><style>.pc,.pc *,.pc *::before{box-sizing:border-box;margin:0;padding:0}
+.pc{position:absolute;left:0;top:0;width:1280px;height:800px;overflow:hidden;transform-origin:0 0;font:500 48px/1.2 "Mona Sans","Mona Fallback",sans-serif;font-stretch:100%;letter-spacing:-.02em;color:#fff;background:radial-gradient(1500px 1150px at 84% -8%,var(--l),var(--g) 56%,var(--d) 112%);text-align:left;-webkit-font-smoothing:antialiased}
+.pc::before{content:"";position:absolute;inset:0;background:url(/assets/list/grain.webp?v=9fbde125) 0 0/256px 256px}
+.pc :is(div,p,i,b,svg,img,ul){position:absolute;display:block;font-style:normal;max-width:none}
+.pc svg{overflow:visible;fill:none}
+.pc .f{position:static}
+.pc .t{font-size:78px;line-height:1.06;font-stretch:125%;font-weight:600;letter-spacing:-.022em}
+.pc .s{font-size:46px;line-height:1.22}
+.pc .n{font-size:190px;line-height:.9;font-stretch:125%;font-weight:600;letter-spacing:-.035em}
+.pc .dim{opacity:.72}
+.pc .pa{background:#fff;color:#10161b;border-radius:22px;box-shadow:0 50px 90px -20px rgb(0 0 0/.5),0 10px 26px rgb(0 0 0/.2)}
+.pc .ln{height:16px;border-radius:8px;background:#d5dbe0}
+.pc .ok{background:#1f9d55}.pc .no{background:#d8323a}
+.pc .di{border-radius:50%;display:grid;place-items:center}
+.pc .di svg{position:static;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pc .ph{border-radius:62px;overflow:hidden;background:#000;border:9px solid #0b0d10;box-shadow:0 0 0 2px rgb(255 255 255/.22),0 60px 100px -20px rgb(0 0 0/.6)}
+.pc .ph img{left:0;top:0;width:100%}
+.play .m{animation:pc-m 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+.play .x{animation:pc-x 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-m{0%,100%{opacity:1;transform:none}20%{opacity:var(--o,0);transform:var(--a,none);animation-timing-function:cubic-bezier(.23,1,.32,1)}}
+@keyframes pc-x{0%,100%{transform:none}20%{transform:scaleX(0)}}
+.pc .x{transform-origin:0 50%}
+.go{border-radius:50%;opacity:0;background:#43741f}
+.play .go{animation:pc-go 1.5s both cubic-bezier(.45,.05,.4,1)}
+@keyframes pc-go{0%{opacity:1;transform:translate(-1040px,0)}14%{transform:translate(-880px,0)}30%{transform:translate(-690px,190px)}72%{transform:translate(-90px,190px)}92%{opacity:1;transform:translate(74px,0)}100%{opacity:0;transform:translate(74px,0)}}
+.play .hand{animation:pc-hand 1.8s both cubic-bezier(.45,.05,.2,1)}.play .h2{animation-name:pc-hand2}
+@keyframes pc-hand{0%{transform:none}100%{transform:rotate(30deg)}}
+@keyframes pc-hand2{0%{transform:none}100%{transform:rotate(360deg)}}
+.play .bar{animation:pc-bar 1.6s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-bar{0%,100%{transform:none}28%{transform:rotate(24deg)}}
+.play .pen{animation:pc-pen 1.7s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-pen{0%,100%{transform:none}20%{transform:translateX(-300px)}}
+.play .glide{animation:pc-glide 9s .2s infinite alternate cubic-bezier(.45,0,.55,1)}
+@keyframes pc-glide{to{transform:translateY(-990px)}}
+</style><div class="pc" style="--l:#30b0a2;--g:#10756e;--d:#064240">
+  <div class="m" style="left:64px;top:70px;width:900px;height:200px;opacity:1;--o:1;--a:translate(70px,50px) scale(1.1)"><div style="left:0px;top:0px;width:116px;height:116px;border-radius:34px;background:#0c5b56"><svg style="left:22px;top:20px" width="72" height="72" viewBox="0 0 24 24" stroke="#7cc4bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="13" rx="4"/><path d="M12 3.4v4M8.8 13.2v1.4M15.2 13.2v1.4"/></svg></div>
+    <p style="left:140px;top:0px;height:116px;padding:0 40px;display:grid;align-items:center;border-radius:36px 36px 36px 12px;background:#0c5b56;color:#a3d9d2;font-size:42px;white-space:nowrap">I am passing this to a colleague.</p></div>
+  <div class="m" style="left:180px;top:250px;width:1180px;height:640px;--a:translate(150px,50px);--dl:.14s"><div class="pa" style="inset:0;border-radius:64px 0 0 12px">
+    <div class="di" style="left:56px;top:54px;width:132px;height:132px;background:#10756e;color:#fff;font-size:64px;font-weight:600"><span>M</span></div>
+    <p style="left:220px;top:90px;font-size:50px;color:#46525b;white-space:nowrap">Martina, support</p>
+    <p style="left:58px;top:230px;width:960px;font-size:82px;line-height:1.14;font-weight:600;letter-spacing:-.035em">Hello, I found your parcel and started the refund today.</p></div>
+  </div>
+</div>
+</template>
+</article>
+</main>
+
+<footer class="site-footer foot" data-ask="no">
+  <div class="ft-bar">
+    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">Yaroslav</span> <span class="ft-b">Kostyk</span></p></div>
+    <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Czech Republic</span></p>
+    <nav class="ft-links mv-up" aria-label="Pages and addresses">
+      <ul class="ft-main">
+        <li><a href="/projects/">AI agents and automation</a></li>
+        <li><a href="/how-i-work/">How I work</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <ul class="ft-more">
+        <li><a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </nav>
+    <div class="ft-set" role="group" aria-label="Settings">
+      <span class="ft-lang"><b aria-current="true">EN</b><a href="/cs/work/telegram-human-handoff/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><em>Light</em></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg><em>Dark</em></span></button>
+      <button class="pause" type="button" aria-pressed="false" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ft-stop" d="M9 6.5v11M15 6.5v11"/><path class="ft-go" d="M8.5 6.2v11.6l9-5.8z"/></svg><span>Pause motion</span></button>
+      <a class="ft-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</footer></body>
+</html>

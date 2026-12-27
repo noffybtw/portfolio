@@ -1,0 +1,299 @@
+{
+ "slug": "rag-over-company-docs",
+ "order": 11,
+ "chapter": false,
+ "group": "agents",
+ "state": "demo",
+ "year": "2026",
+ "name": {
+  "en": "RAG over Company Docs",
+  "cs": "RAG over Company Docs"
+ },
+ "kind": {
+  "en": "Answers from company PDFs, with the source",
+  "cs": "Odpovědi z firemních PDF i se zdrojem"
+ },
+ "one": {
+  "en": "Staff ask a question and get the answer from company PDFs with the document and page. If it is not there, the bot says so.",
+  "cs": "Zaměstnanec dostane odpověď z firemních PDF i s dokumentem a stránkou. Když v nich není, dozví se to."
+ },
+ "task": {
+  "en": "Staff ask how many days of leave they have or what a business trip may cost. The answer sits somewhere in a pile of policy PDFs, and a chatbot that guesses only adds wrong answers.",
+  "cs": "Zaměstnanci se ptají, kolik mají dovolené nebo kolik smí stát služební cesta. Odpověď je někde v hromadě firemních PDF a chatbot, který hádá, k tomu jen přidá chybné odpovědi."
+ },
+ "built": {
+  "en": "The PDFs are cut into short passages, each from a single page, so every source points to one place. A question is searched twice, by exact words and by meaning, and the two lists are merged. The model writes the answer from the five best passages only. Then plain code checks that every cited passage was really found. If it was not, the user gets a refusal instead of an answer.",
+  "cs": "PDF se rozdělí na krátké pasáže, každá je z jediné stránky, takže zdroj vždy ukazuje na jedno místo. Dotaz se hledá dvakrát, podle přesných slov a podle významu, a oba seznamy se spojí. Model píše odpověď jen z pěti nejlepších pasáží. Obyčejný kód pak ověří, že se každá citovaná pasáž opravdu našla. Pokud ne, uživatel místo odpovědi dostane odmítnutí."
+ },
+ "result": {
+  "en": "On 12 policies of an invented company, the right passage was among the first five for all 34 test questions that have an answer. In a live run with 15 questions, both Claude models answered 12 from the right source and refused the 3 that the documents do not cover.",
+  "cs": "Na 12 směrnicích vymyšlené firmy byla správná pasáž mezi prvními pěti u všech 34 testovacích dotazů, které odpověď mají. V živém běhu s 15 dotazy oba modely Claude odpověděly na 12 ze správného zdroje a odmítly 3, na které dokumenty odpověď nemají."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Company PDFs",
+    "cs": "Firemní PDF"
+   },
+   "n": {
+    "en": "Cut into passages, each from a single page",
+    "cs": "Rozdělené na pasáže, každá z jediné stránky"
+   }
+  },
+  {
+   "t": {
+    "en": "Two searches",
+    "cs": "Dvojí hledání"
+   },
+   "n": {
+    "en": "By exact words (BM25) and by meaning (embeddings)",
+    "cs": "Podle přesných slov (BM25) a podle významu (embeddingy)"
+   }
+  },
+  {
+   "t": {
+    "en": "Best passages",
+    "cs": "Nejlepší pasáže"
+   },
+   "n": {
+    "en": "Both lists merged by rank, the first five stay",
+    "cs": "Oba seznamy se spojí podle pořadí, zůstane prvních pět"
+   }
+  },
+  {
+   "t": {
+    "en": "Answer",
+    "cs": "Odpověď"
+   },
+   "n": {
+    "en": "Written only from these passages, with citations",
+    "cs": "Jen z těchto pasáží a s citacemi"
+   },
+   "ai": true,
+   "m": {
+    "en": "what the passages say",
+    "cs": "co z pasáží plyne"
+   }
+  },
+  {
+   "t": {
+    "en": "Source check",
+    "cs": "Kontrola zdroje"
+   },
+   "n": {
+    "en": "A source that was never found turns the answer into a refusal",
+    "cs": "Zdroj, který se nenašel, změní odpověď v odmítnutí"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "34/34",
+   "l": {
+    "en": "test questions with the right passage among the first five",
+    "cs": "testovacích dotazů se správnou pasáží mezi prvními pěti"
+   },
+   "url": "https://github.com/noffybtw/rag-over-company-docs/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "15/15",
+   "l": {
+    "en": "questions answered or refused correctly in a live run",
+    "cs": "dotazů správně zodpovězených nebo odmítnutých v živém běhu"
+   },
+   "url": "https://github.com/noffybtw/rag-over-company-docs/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "146",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/rag-over-company-docs/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "Search and answers are measured apart",
+    "cs": "Hledání a odpovědi měřím zvlášť"
+   },
+   "x": {
+    "en": "When an answer is wrong, I can see if the passage was not found or if the model misread it.",
+    "cs": "U chybné odpovědi pak vidím, jestli se pasáž nenašla, nebo ji model špatně pochopil."
+   }
+  },
+  {
+   "t": {
+    "en": "Two searches instead of one",
+    "cs": "Dvě hledání místo jednoho"
+   },
+   "x": {
+    "en": "Exact words catch codes and city names. Meaning catches \"vacation\" where the document says \"annual leave\".",
+    "cs": "Přesná slova zachytí zkratky a názvy měst. Význam zachytí „volno“ tam, kde dokument píše „dovolená“."
+   }
+  },
+  {
+   "t": {
+    "en": "Code has the last word",
+    "cs": "Poslední slovo má kód"
+   },
+   "x": {
+    "en": "An answer without a source, or with a source that was never found, does not reach the user.",
+    "cs": "Odpověď bez zdroje nebo se zdrojem, který se nenašel, se k uživateli nedostane."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "I wrote both the documents and the questions, so real company files will probably score lower.",
+   "cs": "Dokumenty i dotazy jsem psal sám, na skutečných firemních souborech tedy výsledek bude nejspíš horší."
+  },
+  {
+   "en": "The check proves that the cited passage was found, not that it supports the sentence.",
+   "cs": "Kontrola dokládá, že se citovaná pasáž našla, ne že větu opravdu podporuje."
+  },
+  {
+   "en": "Scanned PDFs and pages with several columns were not tested.",
+   "cs": "Naskenovaná PDF a stránky s více sloupci jsem netestoval."
+  }
+ ],
+ "stack": [
+  "Python",
+  "SQLite FTS5",
+  "numpy",
+  "fastembed",
+  "PyMuPDF",
+  "pydantic",
+  "Claude",
+  "pytest"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/rag-over-company-docs"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/rag-over-company-docs/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "telegram-human-handoff",
+  "agent-eval-harness"
+ ],
+ "panel": {
+  "type": "terminal",
+  "title": "python -m rag_docs demo",
+  "lines": [
+   {
+    "k": "cmd",
+    "s": "python -m rag_docs demo"
+   },
+   {
+    "k": "out",
+    "s": "Q: How much is paid per mile when I use my own car for work?"
+   },
+   {
+    "k": "ok",
+    "s": "A: Use of a private car on company business is paid at"
+   },
+   {
+    "k": "out",
+    "s": "   0.62 USD per mile, with no allowance for fuel on top."
+   },
+   {
+    "k": "dim",
+    "s": "   cites travel-expenses-p2-2"
+   },
+   {
+    "k": "out",
+    "s": "Q: What is the company's policy on bringing pets"
+   },
+   {
+    "k": "out",
+    "s": "   to the office?"
+   },
+   {
+    "k": "ok",
+    "s": "A: refused"
+   }
+  ]
+ },
+ "media": [],
+ "proof": {
+  "type": "page",
+  "cap": {
+   "en": "A question from the live run: the made-up policy with the two cited passages, and the stored answer.",
+   "cs": "Dotaz z živého běhu: smyšlená směrnice se dvěma citovanými pasážemi a uložená odpověď."
+  },
+  "doc": "Travel and Expenses Policy",
+  "file": "travel-expenses, page 1",
+  "head": "Daily allowances by city",
+  "text": "The hotel cap is the most the company pays per night, including taxes. The meal allowance is paid per full travel day; on the day of departure and the day of return, half of the meal allowance is paid. Amounts are in USD.",
+  "cols": [
+   "City",
+   "Hotel cap",
+   "Meals",
+   "Local transport"
+  ],
+  "rows": [
+   [
+    "Istanbul",
+    "140",
+    "45",
+    "taxi"
+   ],
+   [
+    "Krakow",
+    "115",
+    "38",
+    "public transport"
+   ],
+   [
+    "Lisbon",
+    "165",
+    "52",
+    "public transport"
+   ],
+   [
+    "London",
+    "280",
+    "78",
+    "public transport"
+   ],
+   [
+    "Lyon",
+    "160",
+    "52",
+    "public transport"
+   ],
+   [
+    "Madrid",
+    "170",
+    "54",
+    "public transport"
+   ]
+  ],
+  "row": 2,
+  "q": "What is the daily meal allowance for a business trip to Lisbon?",
+  "a": "The daily meal allowance for Lisbon is 52 USD per day. It is paid in full for full travel days, and half of it is paid on the day of departure and the day of return.",
+  "cites": [
+   "travel-expenses-p1-4",
+   "travel-expenses-p1-6"
+  ],
+  "check": {
+   "en": "Both sources were among the passages found.",
+   "cs": "Oba zdroje byly mezi nalezenými pasážemi."
+  }
+ },
+ "lead": "numbers"
+}

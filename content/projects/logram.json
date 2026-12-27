@@ -1,0 +1,172 @@
+{
+ "slug": "logram",
+ "order": 25,
+ "chapter": false,
+ "group": "products",
+ "state": "personal",
+ "year": "2026",
+ "name": {
+  "en": "Logram",
+  "cs": "Logram"
+ },
+ "kind": {
+  "en": "Search and export for Telegram chats",
+  "cs": "Hledání a export chatů z Telegramu"
+ },
+ "one": {
+  "en": "Finds a sentence in old Telegram chats, saves a whole chat as one file and turns voice notes into text.",
+  "cs": "Najde větu ve starých chatech v Telegramu, uloží celý chat do jednoho souboru a hlasové zprávy převede na text."
+ },
+ "task": {
+  "en": "Agreements get lost in chats. You remember that somebody wrote it, maybe in a voice note, but not where or when.",
+  "cs": "Domluva se v chatech snadno ztratí. Víte, že to někdo napsal, možná i namluvil, ale nevíte kde a kdy."
+ },
+ "built": {
+  "en": "Logram is a Telegram bot that works with my own chats. I type a word and it shows the messages with the person, the chat and the date. One command saves a whole chat as a single HTML file that opens in any browser. Voice notes become text with a speech model that runs locally, so the audio does not go to an outside service.",
+  "cs": "Logram je bot v Telegramu, který pracuje s mými vlastními chaty. Napíšu slovo a on ukáže zprávy se jménem, chatem a datem. Jedním příkazem uloží celý chat do jednoho HTML souboru, který otevře každý prohlížeč. Hlasové zprávy převede na text hlasový model, který běží lokálně, takže zvuk neodchází do cizí služby."
+ },
+ "result": {
+  "en": "I use it as my own tool, with no paid plan for transcripts. The code is private because it works with personal chats. The picture shows sample messages.",
+  "cs": "Používám ho jako vlastní nástroj a za přepisy neplatím žádný tarif. Kód není veřejný, protože pracuje s osobními chaty. Na obrázku jsou ukázkové zprávy."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Command in Telegram",
+    "cs": "Příkaz v Telegramu"
+   },
+   "n": {
+    "en": "Find a word or export a chat",
+    "cs": "Najít slovo nebo exportovat chat"
+   }
+  },
+  {
+   "t": {
+    "en": "Search",
+    "cs": "Hledání"
+   },
+   "n": {
+    "en": "Goes through the history of old chats",
+    "cs": "Projde historii starých chatů"
+   }
+  },
+  {
+   "t": {
+    "en": "Export",
+    "cs": "Export"
+   },
+   "n": {
+    "en": "A whole chat as one HTML file",
+    "cs": "Celý chat v jednom HTML souboru"
+   }
+  },
+  {
+   "t": {
+    "en": "Speech to text",
+    "cs": "Převod řeči na text"
+   },
+   "n": {
+    "en": "Whisper runs locally, no outside service",
+    "cs": "Whisper běží lokálně, bez cizí služby"
+   },
+   "ai": true,
+   "m": {
+    "en": "what was said",
+    "cs": "co zaznělo"
+   }
+  }
+ ],
+ "numbers": [],
+ "why": [
+  {
+   "t": {
+    "en": "Speech is recognised locally",
+    "cs": "Řeč se rozpoznává lokálně"
+   },
+   "x": {
+    "en": "Voice notes are personal. A local model also means no bill for every minute of audio.",
+    "cs": "Hlasové zprávy jsou osobní. Lokální model navíc znamená, že se neplatí za každou minutu zvuku."
+   }
+  },
+  {
+   "t": {
+    "en": "One HTML file per chat",
+    "cs": "Jeden HTML soubor na chat"
+   },
+   "x": {
+    "en": "It opens without Telegram and without an account, so an archive does not depend on any app.",
+    "cs": "Otevře se bez Telegramu i bez účtu, archiv tedy nezávisí na žádné aplikaci."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "Transcripts contain mistakes, and I have not measured how often.",
+   "cs": "V přepisech bývají chyby a jak často, to jsem neměřil."
+  },
+  {
+   "en": "It is made for one person and their own chats, not for a team.",
+   "cs": "Je pro jednoho člověka a jeho vlastní chaty, ne pro tým."
+  }
+ ],
+ "stack": [
+  "Python",
+  "Telethon",
+  "faster-whisper",
+  "systemd"
+ ],
+ "links": [],
+ "panel": {
+  "type": "chat",
+  "title": {
+   "en": "Search and a voice note, sample messages",
+   "cs": "Hledání a hlasová zpráva, ukázka"
+  },
+  "items": [
+   {
+    "who": "user",
+    "s": {
+     "en": "/find contract",
+     "cs": "/find smlouva"
+    }
+   },
+   {
+    "who": "bot",
+    "s": {
+     "en": "Andrey, Work chat, September: Send the contract by tonight, I already sent it to the client",
+     "cs": "Andrey, Pracovní chat, září: Pošli smlouvu do večera, klientovi už jsem ji poslal"
+    }
+   },
+   {
+    "who": "note",
+    "s": {
+     "en": "A voice note arrives",
+     "cs": "Přišla hlasová zpráva"
+    }
+   },
+   {
+    "who": "bot",
+    "s": {
+     "en": "Voice to text: Running ten minutes late, start without me",
+     "cs": "Přepis: Mám deset minut zpoždění, začněte beze mě"
+    }
+   }
+  ]
+ },
+ "media": [
+  {
+   "src": "assets/logram-440.webp",
+   "w": 440,
+   "h": 952,
+   "alt": {
+    "en": "Logram in Telegram: search results for the word contract, an exported chat file and two transcripts",
+    "cs": "Logram v Telegramu: výsledky hledání slova contract, exportovaný chat a dva přepisy"
+   },
+   "cap": {
+    "en": "Search, export and transcripts in one bot, sample messages",
+    "cs": "Hledání, export a přepisy v jednom botu, ukázkové zprávy"
+   }
+  }
+ ],
+ "lead": "media"
+}

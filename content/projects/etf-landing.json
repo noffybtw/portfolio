@@ -1,0 +1,176 @@
+{
+ "slug": "etf-landing",
+ "order": 21,
+ "chapter": false,
+ "group": "products",
+ "state": "live",
+ "year": "2026",
+ "name": {
+  "en": "ETF landing page",
+  "cs": "ETF landing page"
+ },
+ "kind": {
+  "en": "Czech landing page, a test task for a job",
+  "cs": "Česká landing page, úkol z výběrového řízení"
+ },
+ "one": {
+  "en": "Czech beginners see which European fund they can buy instead of a popular American one, and what the fees cost them.",
+  "cs": "Čeští začátečníci zjistí, který evropský fond si mohou koupit místo známého amerického a na kolik přijdou poplatky."
+ },
+ "task": {
+  "en": "Beginners hear about the American funds VOO, SPY or QQQ on YouTube, and then find out that most brokers in Europe will not sell them.",
+  "cs": "Začátečníci slyší na YouTube o amerických fondech VOO, SPY nebo QQQ a pak zjistí, že jim je většina brokerů v Evropě neprodá."
+ },
+ "built": {
+  "en": "A visitor taps the fund they know. The page shows its European twin, which follows the same or a similar index, then a calculator compares the fees with a Czech bank fund. Only after that it asks for an email and opens a 5-step guide to the first purchase. I wrote two versions of the first screen for two ads and measure every step from the visit to the form.",
+  "cs": "Návštěvník klepne na fond, který zná. Stránka ukáže evropskou obdobu se stejným nebo blízkým indexem a kalkulačka porovná poplatky s českým bankovním fondem. Teprve potom požádá o e-mail a otevře návod na první nákup v 5 krocích. Pro dvě reklamy jsem připravil dvě verze první obrazovky a měřím každý krok od návštěvy po formulář."
+ },
+ "result": {
+  "en": "The page is live and its code is open. It covers 6 pairs of funds, and every figure links to its source. It was a test task for a job, so it has had no paid traffic and no real conversion numbers.",
+  "cs": "Stránka je v provozu a její kód je otevřený. Obsahuje 6 dvojic fondů a každý údaj odkazuje na svůj zdroj. Byl to úkol z výběrového řízení, takže na stránku nevedla placená reklama a skutečná čísla o konverzi nejsou."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Pick a fund",
+    "cs": "Výběr fondu"
+   },
+   "n": {
+    "en": "One tap on a name the visitor already knows",
+    "cs": "Jedno klepnutí na název, který návštěvník zná"
+   }
+  },
+  {
+   "t": {
+    "en": "European twin",
+    "cs": "Evropská obdoba"
+   },
+   "n": {
+    "en": "Name, fees, where it trades, link to the source",
+    "cs": "Název, poplatky, kde se obchoduje, odkaz na zdroj"
+   }
+  },
+  {
+   "t": {
+    "en": "Fee calculator",
+    "cs": "Kalkulačka poplatků"
+   },
+   "n": {
+    "en": "Compares the cost with a Czech bank fund",
+    "cs": "Porovná náklady s českým bankovním fondem"
+   }
+  },
+  {
+   "t": {
+    "en": "Email form",
+    "cs": "Formulář"
+   },
+   "n": {
+    "en": "Checked on the server, saved to a Google Sheet",
+    "cs": "Ověří ho server a uloží do Google Sheets"
+   }
+  },
+  {
+   "t": {
+    "en": "Guide",
+    "cs": "Návod"
+   },
+   "n": {
+    "en": "5 steps to the first purchase, shown at once",
+    "cs": "5 kroků k prvnímu nákupu, zobrazí se hned"
+   }
+  }
+ ],
+ "numbers": [],
+ "why": [
+  {
+   "t": {
+    "en": "Value first, the form second",
+    "cs": "Nejdřív užitek, potom formulář"
+   },
+   "x": {
+    "en": "The visitor gets the answer for free. The email buys the next step: how to make the purchase.",
+    "cs": "Odpověď dostane návštěvník zdarma. Za e-mail získá další krok: jak fond opravdu koupit."
+   }
+  },
+  {
+   "t": {
+    "en": "No figure without a source",
+    "cs": "Žádný údaj bez zdroje"
+   },
+   "x": {
+    "en": "The build stops if any value on the page has no source link and date.",
+    "cs": "Sestavení se zastaví, když některé hodnotě na stránce chybí odkaz na zdroj a datum."
+   }
+  },
+  {
+   "t": {
+    "en": "Measurement without cookies",
+    "cs": "Měření bez cookies"
+   },
+   "x": {
+    "en": "Nothing is stored in the browser, so the page needs no consent banner in front of the content.",
+    "cs": "V prohlížeči se nic neukládá, takže obsah nezakrývá lišta se souhlasem."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "The fund data is a snapshot from 12 October 2026 and does not refresh by itself.",
+   "cs": "Údaje o fondech jsou z 12. října 2026 a samy se neaktualizují."
+  },
+  {
+   "en": "No email is sent. The guide opens on the page, and a real campaign would need confirmed sign-up.",
+   "cs": "Žádný e-mail se neposílá. Návod se otevře na stránce a ostrá kampaň by potřebovala potvrzení přihlášky."
+  },
+  {
+   "en": "Broker fees and currency exchange are not in the calculator, and the page says so.",
+   "cs": "Kalkulačka nepočítá s poplatky brokera ani s převodem měny a stránka na to upozorňuje."
+  }
+ ],
+ "stack": [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "Node.js",
+  "Vercel",
+  "PostHog",
+  "Google Sheets"
+ ],
+ "links": [
+  {
+   "kind": "live",
+   "l": {
+    "en": "Open the live page",
+    "cs": "Otevřít stránku"
+   },
+   "url": "https://clientelo-etf.vercel.app"
+  },
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/clientelo-etf"
+  }
+ ],
+ "panel": {
+  "type": "media"
+ },
+ "media": [
+  {
+   "src": "assets/list/etf-landing-1280.webp",
+   "w": 1280,
+   "h": 800,
+   "alt": {
+    "en": "The Czech landing page: the question which fund you know, the fund buttons and the fund pairs",
+    "cs": "Česká landing page: otázka, který fond znáte, tlačítka s fondy a dvojice fondů"
+   },
+   "cap": {
+    "en": "The live page, in Czech, from the first screen down",
+    "cs": "Stránka v češtině, od první obrazovky dolů"
+   }
+  }
+ ]
+}

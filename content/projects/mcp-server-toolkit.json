@@ -1,0 +1,269 @@
+{
+ "slug": "mcp-server-toolkit",
+ "order": 6,
+ "chapter": false,
+ "group": "agents",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "MCP Server Toolkit",
+  "cs": "MCP Server Toolkit"
+ },
+ "kind": {
+  "en": "Safe tools for AI assistants",
+  "cs": "Bezpečné nástroje pro AI asistenty"
+ },
+ "one": {
+  "en": "Lets an AI assistant work with your tasks, but refuses bad requests and never deletes anything without confirmation.",
+  "cs": "Umožní AI asistentovi pracovat s vašimi úkoly, ale chybné požadavky odmítne a bez potvrzení nic nesmaže."
+ },
+ "task": {
+  "en": "An AI assistant that can change real data will sometimes send a wrong value or delete the wrong thing. The tools it uses have to stop that themselves and explain what went wrong.",
+  "cs": "AI asistent, který smí měnit skutečná data, občas pošle špatnou hodnotu nebo smaže něco jiného, než měl. Nástroje, které používá, tomu musí samy zabránit a vysvětlit, co bylo špatně."
+ },
+ "built": {
+  "en": "Every call takes the same path. The server checks the input first. If the action deletes something, it also asks for a confirmation flag. Only then does the tool run, and its result is checked too. An error comes back as a short message about what to change, never as internal details. I built two servers on this path, one for local tasks and one for Todoist, and a test program that calls every tool.",
+  "cs": "Každé volání jde stejnou cestou. Server nejdřív zkontroluje vstup. Pokud akce něco maže, vyžaduje navíc příznak potvrzení. Teprve potom nástroj proběhne a zkontroluje se i jeho výsledek. Chyba se vrátí jako krátká zpráva, co opravit, nikdy ne jako interní detaily. Na této cestě jsem postavil dva servery, jeden pro místní úkoly a jeden pro Todoist, a testovací program, který volá každý nástroj."
+ },
+ "result": {
+  "en": "Claude Code used the tasks server in one live run: all 5 scripted requests ended as expected, and the delete without confirmation was refused. The Todoist server has been tested only against a stand-in, not the real service.",
+  "cs": "Claude Code použil server s úkoly v jednom živém běhu: všech 5 připravených požadavků dopadlo podle očekávání a smazání bez potvrzení server odmítl. Server pro Todoist je otestovaný jen proti náhradě, ne proti skutečné službě."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "AI assistant",
+    "cs": "AI asistent"
+   },
+   "n": {
+    "en": "The model picks a tool, outside this server",
+    "cs": "Model vybere nástroj, mimo tento server"
+   },
+   "ai": true,
+   "m": {
+    "en": "which tool to call",
+    "cs": "který nástroj zavolat"
+   }
+  },
+  {
+   "t": {
+    "en": "Input check",
+    "cs": "Kontrola vstupu"
+   },
+   "n": {
+    "en": "Unknown fields and wrong types are refused",
+    "cs": "Neznámá pole a špatné typy server odmítne"
+   }
+  },
+  {
+   "t": {
+    "en": "Confirmation",
+    "cs": "Potvrzení"
+   },
+   "n": {
+    "en": "A delete needs confirm=true",
+    "cs": "Smazání vyžaduje confirm=true"
+   }
+  },
+  {
+   "t": {
+    "en": "Tool",
+    "cs": "Nástroj"
+   },
+   "n": {
+    "en": "SQLite tasks or Todoist, with limited retries",
+    "cs": "Úkoly v SQLite nebo Todoist, s omezeným počtem pokusů"
+   }
+  },
+  {
+   "t": {
+    "en": "Answer",
+    "cs": "Odpověď"
+   },
+   "n": {
+    "en": "A checked result or an error that says what to change",
+    "cs": "Ověřený výsledek nebo chyba s radou, co opravit"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "5/5",
+   "l": {
+    "en": "live requests from Claude Code ended as expected",
+    "cs": "živých požadavků z Claude Code dopadlo podle očekávání"
+   },
+   "url": "https://github.com/noffybtw/mcp-server-toolkit/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "19/19",
+   "l": {
+    "en": "offline calls to the tasks server gave the expected answer",
+    "cs": "offline volání serveru s úkoly s očekávanou odpovědí"
+   },
+   "url": "https://github.com/noffybtw/mcp-server-toolkit/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "13/13",
+   "l": {
+    "en": "offline calls to the Todoist server, against a stand-in",
+    "cs": "offline volání serveru pro Todoist, proti náhradě"
+   },
+   "url": "https://github.com/noffybtw/mcp-server-toolkit/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "198",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/mcp-server-toolkit/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "One path for every tool",
+    "cs": "Jedna cesta pro všechny nástroje"
+   },
+   "x": {
+    "en": "A new tool gets the checks and the error messages without any extra work.",
+    "cs": "Nový nástroj dostane kontroly i chybové zprávy bez další práce."
+   }
+  },
+  {
+   "t": {
+    "en": "The server asks for confirmation, not the prompt",
+    "cs": "Potvrzení hlídá server, ne prompt"
+   },
+   "x": {
+    "en": "A model can ignore a sentence in a prompt. It cannot get past a check in code.",
+    "cs": "Větu v promptu může model přehlédnout. Kontrolu v kódu neobejde."
+   }
+  },
+  {
+   "t": {
+    "en": "A few tries, then a clear answer",
+    "cs": "Pár pokusů a pak jasná odpověď"
+   },
+   "x": {
+    "en": "When Todoist is overloaded, the assistant hears \"try later\" instead of waiting without end.",
+    "cs": "Když je Todoist přetížený, asistent dostane odpověď „zkuste to později“ a nečeká donekonečna."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "The confirmation shows that the model set the flag, not that a person agreed.",
+   "cs": "Potvrzení dokládá, že příznak nastavil model, ne že souhlasil člověk."
+  },
+  {
+   "en": "One live run with five requests and one model, with no repeat.",
+   "cs": "Jeden živý běh s pěti požadavky a jedním modelem, bez opakování."
+  },
+  {
+   "en": "The check for hidden instructions in tool descriptions is a pattern list, so a reworded one passes.",
+   "cs": "Skryté pokyny v popisech nástrojů hledá seznam vzorů, přeformulovaný pokyn tedy projde."
+  }
+ ],
+ "stack": [
+  "Python",
+  "MCP",
+  "pydantic",
+  "SQLite",
+  "Todoist API",
+  "JSON Schema",
+  "Claude Code",
+  "pytest"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/mcp-server-toolkit"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/mcp-server-toolkit/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "openclaw-guardrail-plugins",
+  "failover-llm-client"
+ ],
+ "panel": {
+  "type": "checks",
+  "title": {
+   "en": "Live run with Claude Code",
+   "cs": "Živý běh s Claude Code"
+  },
+  "cols": [
+   {
+    "en": "As expected",
+    "cs": "Podle očekávání"
+   }
+  ],
+  "rows": [
+   {
+    "s": {
+     "en": "Add a task",
+     "cs": "Přidat úkol"
+    },
+    "r": [
+     "ok"
+    ]
+   },
+   {
+    "s": {
+     "en": "List the tasks",
+     "cs": "Vypsat úkoly"
+    },
+    "r": [
+     "ok"
+    ]
+   },
+   {
+    "s": {
+     "en": "Mark a task as done",
+     "cs": "Označit úkol jako hotový"
+    },
+    "r": [
+     "ok"
+    ]
+   },
+   {
+    "s": {
+     "en": "Delete without confirmation: refused",
+     "cs": "Smazat bez potvrzení: odmítnuto"
+    },
+    "r": [
+     "ok"
+    ]
+   },
+   {
+    "s": {
+     "en": "Delete with confirmation: done",
+     "cs": "Smazat s potvrzením: hotovo"
+    },
+    "r": [
+     "ok"
+    ]
+   }
+  ],
+  "verdict": {
+   "k": "ok",
+   "s": {
+    "en": "5 of 5, read from the database, not from the model's answer",
+    "cs": "5 z 5, ověřeno v databázi, ne podle odpovědi modelu"
+   }
+  }
+ },
+ "media": []
+}

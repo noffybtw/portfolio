@@ -1,0 +1,120 @@
+{# panel(p): what a project shows beside its title, data = p.panel (content/SCHEMA.md).
+   A real recording or picture where there is one, otherwise the real output, table or text itself: no window around it, no icons. #}
+
+{# a picture or a silent loop; videos get their file only when they come on screen (case.js) #}
+{% macro shot(m, eager=false) %}
+{% if m.src.endswith(".mp4") %}
+<video class="loop" data-src="{{ media(m.src) }}" poster="{{ media(m.poster) }}" width="{{ m.w }}" height="{{ m.h }}" muted loop playsinline preload="none" aria-label="{{ t(m.alt) }}"></video>
+{% else %}
+<img src="{{ media(m.src) }}" width="{{ m.w }}" height="{{ m.h }}" alt="{{ t(m.alt) }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+{% endif %}
+{% endmacro %}
+
+{# the real pictures of a project that has them, for the first screen: phones first, then a recording or a page #}
+{% macro panel(p, size="case") %}
+{% set d = p.panel %}
+{% set real = {
+  "agents": {"src": "assets/proc-tasks-780.webp", "w": 780, "h": 900, "alt": ui.px_agents, "cap": ui.px_agents_cap},
+  "subtitle": {"src": "media/st-demo-1280.mp4", "poster": "media/st-demo-1280.webp", "w": 1280, "h": 720, "alt": ui.px_subtitle, "cap": ui.px_subtitle},
+  "video": {"src": "media/video-loop-540.mp4", "poster": "media/video-loop-540.webp", "w": 540, "h": 960, "alt": ui.px_video, "cap": ui.px_video}} %}
+{% set phones = p.media | selectattr("w", "lt", 700) | selectattr("h", "gt", 700) | list %}
+{% set pics = [real[d.type]] if d.type in real else (phones if phones else (p.media[:1] if d.type == "media" else [])) %}
+{% if pics %}
+<div class="ex-pics">
+{% for m in pics %}
+<figure class="ex ex-pic{{ ' is-phone' if m.h > 1.7 * m.w else '' }}" style="--w:{{ m.w }}px"><div class="ex-shot" style="aspect-ratio:{{ m.w }}/{{ m.h }}">{{ shot(m, true) }}</div><figcaption>{{ t(m.cap) }}</figcaption></figure>
+{% endfor %}
+</div>
+{% else %}
+<figure class="ex ex-{{ d.type }}">
+  <div class="ex-body">
+{% if d.type == "terminal" %}{{ terminal(d["lines"]) }}
+{% elif d.type == "chat" %}{{ chat(d) }}
+{% elif d.type == "checks" %}{{ checks(d) }}
+{% elif d.type == "bars" %}{{ bars(d) }}
+{% elif d.type == "route" %}{{ route(d) }}
+{% elif d.type == "sheet" %}{{ sheet(d) }}
+{% elif d.type == "diff" %}{{ diff(d) }}
+{% endif %}
+  </div>
+{% if d.type != "terminal" %}
+  <figcaption>{{ t(d.title) }}</figcaption>
+{% endif %}
+</figure>
+{% endif %}
+{% endmacro %}
+
+{% macro terminal(rows) %}
+<ol class="term" lang="en" translate="no">
+  {% for l in rows %}
+  {% set k, s = (l.k, l.s) if l.k is defined else (l[0], l[1]) %}
+  <li class="tl {{ k }}"><code>{% if k == "cmd" %}$ {% endif %}{{ s }}</code></li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro chat(d) %}
+<ol class="chat">
+  {% for m in d["items"] %}
+  <li class="c-{{ m.who }}"><p>{{ t(m.s) }}</p></li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro checks(d) %}
+<table class="tb ck cols-{{ d.cols | length }}">
+  <thead><tr><td></td>{% for c in d.cols %}<th scope="col">{{ t(c) }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {% for r in d.rows %}
+    <tr><th scope="row">{{ t(r.s) }}</th>{% for x in r.r %}<td class="{{ x }}">{{ ui["pn_" + x] }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="ex-say">{{ t(d.verdict.s) }}</p>
+{% endmacro %}
+
+{# the longest bar is the full width; the row with "best": true is the bright one, without it the first row #}
+{% macro bars(d) %}
+{% set top = d.rows | map(attribute="v") | max %}
+{% set has_best = d.rows | selectattr("best", "defined") | list | length > 0 %}
+<p class="ex-unit">{{ t(d.unit) }}</p>
+<ul class="bars">
+  {% for r in d.rows %}
+  <li{% if (r.best is defined and r.best) or (not has_best and loop.first) %} class="best"{% endif %} style="--v:{{ '%.4f' | format(r.v / top if top else 0) }}"><span>{{ t(r.s) }}</span><b>{{ t(r.f) }}</b><i class="bar"></i></li>
+  {% endfor %}
+</ul>
+<p class="ex-say">{{ t(d.note) }}</p>
+{% endmacro %}
+
+{# what comes in and where the rule sends it #}
+{% macro route(d) %}
+<p class="ex-say is-first">{{ t(d.rule) }}</p>
+<dl class="rt">
+  {% for x in d["in"] %}
+  {% set o = d.out[d.map[loop.index0]] %}
+  <div><dt>{{ t(x) }}</dt><dd><b>{{ t(o.s) }}</b> <span>{{ t(o.n) }}</span></dd></div>
+  {% endfor %}
+</dl>
+{% endmacro %}
+
+{% macro sheet(d) %}
+<table class="tb sheet cols-{{ d.cols | length }}">
+  <thead><tr>{% for c in d.cols %}<th scope="col">{{ t(c) }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {% for r in d.rows %}
+    <tr>{% for c in r %}<td{% if not loop.first %} data-h="{{ t(d.cols[loop.index0]) }}"{% endif %}>{{ t(c) }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro diff(d) %}
+{% for head, a, b, sign in ((ui.pn_before, d.before, d.after, "-"), (ui.pn_after, d.after, d.before, "+")) %}
+<div class="df"><p>{{ head }}</p><ol lang="en" translate="no">
+  {% for l in a %}
+  <li{% if l not in b %} class="ch"{% endif %}><span>{{ sign if l not in b }}</span><code>{{ l }}</code></li>
+  {% endfor %}
+</ol></div>
+{% endfor %}
+<p class="ex-say">{{ t(d.note) }}</p>
+{% endmacro %}

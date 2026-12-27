@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
+<script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+<title>RAG over Company Docs: Answers from company PDFs, with the source - Yaroslav Kostyk</title>
+<meta name="description" content="Staff ask a question and get the answer from company PDFs with the document and page. If it is not there, the bot says so.">
+<link rel="canonical" href="https://yaroslavkostyk.space/work/rag-over-company-docs/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/work/rag-over-company-docs/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/work/rag-over-company-docs/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/work/rag-over-company-docs/">
+<link rel="alternate" type="text/markdown" href="/work/rag-over-company-docs.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RAG over Company Docs: Answers from company PDFs, with the source - Yaroslav Kostyk">
+<meta property="og:description" content="Staff ask a question and get the answer from company PDFs with the document and page. If it is not there, the bot says so.">
+<meta property="og:url" content="https://yaroslavkostyk.space/work/rag-over-company-docs/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/css/case.css?v=59968c3ad1">
+<script src="/js/case.js?v=7c7b8e4483" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yaroslav Kostyk","item":"https://yaroslavkostyk.space/"},{"@type":"ListItem","position":2,"name":"RAG over Company Docs","item":"https://yaroslavkostyk.space/work/rag-over-company-docs/"}]}</script>
+</head>
+<body data-page="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/photos/me-96.webp?v=111f8a0f" width="96" height="96" alt="" decoding="async">Yaroslav Kostyk</a>
+    <nav class="nav" aria-label="Main">
+<a href="/#work">Projects</a>
+<a href="/#rules">How I work</a>
+<a href="/#experience">Experience</a>
+<a href="/#contact">Contact</a>
+
+    </nav>
+    <div class="header-actions">
+      <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/rag-over-company-docs/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
+      <a class="header-cta" href="/#contact">Write to me<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu" data-open="Open the menu" data-close="Close the menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+<a href="/#work">Projects</a>
+<a href="/#rules">How I work</a>
+<a href="/#experience">Experience</a>
+<a href="/#contact">Contact</a>
+
+    <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/rag-over-company-docs/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+  </nav>
+</header>
+<div class="rline" aria-hidden="true"><i></i><b></b></div>
+<div class="ptr" aria-hidden="true" hidden><i class="ptr-glow"></i><i class="ptr-ring"><span>Open</span></i><i class="ptr-dot"></i></div>
+<aside class="read" aria-label="Language" data-alt="/cs/work/rag-over-company-docs/" hidden>
+  <div><button type="button" data-for="en" lang="en" aria-label="English (EN)"><span>EN</span></button><i aria-hidden="true">/</i><a href="/cs/work/rag-over-company-docs/" hreflang="cs" data-for="cs" lang="cs" aria-label="Česky (CZ)"><span>CZ</span></a></div>
+  <button class="read-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</aside>
+
+<main id="main">
+<article class="case">
+  <section class="shell c-top">
+    <a class="link c-back" href="/?list=rag-over-company-docs">All projects</a>
+    <div class="c-hero is-own">
+      <header class="c-copy">
+        <h1 class="h-m">RAG over Company Docs</h1>
+        <p class="c-lead">Staff ask a question and get the answer from company PDFs with the document and page. If it is not there, the bot says so.</p>
+        <div class="c-links">
+          <a class="btn btn-light" href="https://github.com/noffybtw/rag-over-company-docs" target="_blank" rel="noopener">Code on GitHub<span class="vh"> (opens in a new tab)</span></a>
+          <a class="btn btn-line" href="https://github.com/noffybtw/rag-over-company-docs/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">Measured results<span class="vh"> (opens in a new tab)</span></a>
+        </div>
+      </header>
+      <figure class="c-pic"><div style="background:#0d5a64"><img src="/assets/list/rag-over-company-docs-640.webp?v=f5e37a9c" srcset="/assets/list/rag-over-company-docs-640.webp?v=f5e37a9c 640w, /assets/list/rag-over-company-docs-1280.webp?v=5117e010 1280w" sizes="(min-width: 1001px) 56vw, 94vw" width="1280" height="800" alt="Question: how much is paid per mile? The answer is marked in the document, 0.62 USD per mile" decoding="async"></div></figure>
+      <dl class="c-facts">
+        <div><dt>What it is</dt><dd>Answers from company PDFs, with the source</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>State</dt><dd>Open code, made-up data</dd></div>
+        <div><dt>Stack</dt><dd>Python, SQLite FTS5, numpy, fastembed, PyMuPDF, pydantic, Claude, pytest</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="shell c-sec c-real" aria-label="From the project"><figure class="ex ex-terminal">
+  <div class="ex-body">
+<ol class="term" lang="en" translate="no">
+  <li class="tl cmd"><code>$ python -m rag_docs demo</code></li>
+  <li class="tl out"><code>Q: How much is paid per mile when I use my own car for work?</code></li>
+  <li class="tl ok"><code>A: Use of a private car on company business is paid at</code></li>
+  <li class="tl out"><code>   0.62 USD per mile, with no allowance for fuel on top.</code></li>
+  <li class="tl dim"><code>   cites travel-expenses-p2-2</code></li>
+  <li class="tl out"><code>Q: What is the company&#39;s policy on bringing pets</code></li>
+  <li class="tl out"><code>   to the office?</code></li>
+  <li class="tl ok"><code>A: refused</code></li>
+</ol>
+
+  </div>
+</figure>
+</section>
+
+  <section class="shell c-sec c-nums">
+    <h2>Numbers</h2>
+    <dl>
+      <div><dt>34/34</dt><dd><span>test questions with the right passage among the first five</span> <a class="link" href="https://github.com/noffybtw/rag-over-company-docs/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+      <div><dt>15/15</dt><dd><span>questions answered or refused correctly in a live run</span> <a class="link" href="https://github.com/noffybtw/rag-over-company-docs/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+      <div><dt>146</dt><dd><span>automatic tests</span> <a class="link" href="https://github.com/noffybtw/rag-over-company-docs/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md<span class="vh"> (opens in a new tab)</span></a></dd></div>
+    </dl>
+  </section>
+  <section class="shell c-sec c-three" aria-label="The project in short">
+    <div><h2>Task</h2><p>Staff ask how many days of leave they have or what a business trip may cost. The answer sits somewhere in a pile of policy PDFs, and a chatbot that guesses only adds wrong answers.</p></div>
+    <div><h2>What I built</h2><p>The PDFs are cut into short passages, each from a single page, so every source points to one place. A question is searched twice, by exact words and by meaning, and the two lists are merged. The model writes the answer from the five best passages only. Then plain code checks that every cited passage was really found. If it was not, the user gets a refusal instead of an answer.</p></div>
+    <div><h2>Result</h2><p>On 12 policies of an invented company, the right passage was among the first five for all 34 test questions that have an answer. In a live run with 15 questions, both Claude models answered 12 from the right source and refused the 3 that the documents do not cover.</p></div>
+  </section>
+  <section class="shell c-sec" aria-label="From the project"><figure class="proof pf-page">
+  <div class="pf">
+<div class="pg">
+  <div class="pg-doc" lang="en">
+    <p class="pg-h"><b>Travel and Expenses Policy</b><span>travel-expenses, page 1</span></p>
+    <h3>Daily allowances by city</h3>
+    <p class="pg-c"><i class="pg-n">1</i>The hotel cap is the most the company pays per night, including taxes. The meal allowance is paid per full travel day; on the day of departure and the day of return, half of the meal allowance is paid. Amounts are in USD.</p>
+    <table>
+      <thead><tr><th scope="col">City</th><th scope="col">Hotel cap</th><th scope="col">Meals</th><th scope="col">Local transport</th></tr></thead>
+      <tbody>
+        <tr><td>Istanbul</td><td>140</td><td>45</td><td>taxi</td></tr>
+        <tr><td>Krakow</td><td>115</td><td>38</td><td>public transport</td></tr>
+        <tr class="pg-c"><td><i class="pg-n">2</i>Lisbon</td><td>165</td><td>52</td><td>public transport</td></tr>
+        <tr><td>London</td><td>280</td><td>78</td><td>public transport</td></tr>
+        <tr><td>Lyon</td><td>160</td><td>52</td><td>public transport</td></tr>
+        <tr><td>Madrid</td><td>170</td><td>54</td><td>public transport</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pg-a">
+    <p class="pg-q" lang="en">What is the daily meal allowance for a business trip to Lisbon?</p>
+    <p class="pg-t" lang="en">The daily meal allowance for Lisbon is 52 USD per day. It is paid in full for full travel days, and half of it is paid on the day of departure and the day of return.</p>
+    <div class="pg-s"><h3>Cited passages</h3>
+      <ol><li><i class="pg-n">1</i><span>travel-expenses-p1⁠-⁠4</span></li><li><i class="pg-n">2</i><span>travel-expenses-p1⁠-⁠6</span></li></ol>
+      <p>Both sources were among the passages found.</p>
+    </div>
+  </div>
+</div>
+
+  </div>
+  <figcaption>A question from the live run: the made-up policy with the two cited passages, and the stored answer.</figcaption>
+</figure>
+</section>
+  <section class="shell c-sec">
+    <h2>How it works</h2>
+    <ol class="flow" data-n="5">
+      <li><h3>Company PDFs</h3><p>Cut into passages, each from a single page</p></li>
+      <li><h3>Two searches</h3><p>By exact words (BM25) and by meaning (embeddings)</p></li>
+      <li><h3>Best passages</h3><p>Both lists merged by rank, the first five stay</p></li>
+      <li><h3>Answer</h3><p>Written only from these passages, with citations</p><p class="fl-m">The model decides what the passages say.</p></li>
+      <li><h3>Source check</h3><p>A source that was never found turns the answer into a refusal</p></li>
+    </ol>
+  </section>
+  <section class="shell c-sec c-two">
+    <div class="c-why">
+      <h2>Decisions</h2>
+      <ul>
+        <li><h3>Search and answers are measured apart</h3><p>When an answer is wrong, I can see if the passage was not found or if the model misread it.</p></li>
+        <li><h3>Two searches instead of one</h3><p>Exact words catch codes and city names. Meaning catches &#34;vacation&#34; where the document says &#34;annual leave&#34;.</p></li>
+        <li><h3>Code has the last word</h3><p>An answer without a source, or with a source that was never found, does not reach the user.</p></li>
+      </ul>
+    </div>
+
+    <div class="c-limits">
+      <h2>Limits</h2>
+      <ul>
+        <li>I wrote both the documents and the questions, so real company files will probably score lower.</li>
+        <li>The check proves that the cited passage was found, not that it supports the sentence.</li>
+        <li>Scanned PDFs and pages with several columns were not tested.</li>
+      </ul>
+    </div>
+
+  </section>
+
+
+  <section class="shell c-sec c-rel">
+    <h2>Related projects</h2>
+    <ul>
+      <li><a href="/work/telegram-human-handoff/"><b class="link">Telegram Human Handoff</b><span>Support bot that knows when to stop</span></a></li>
+      <li><a href="/work/agent-eval-harness/"><b class="link">Agent Eval Harness</b><span>Tests for AI agents</span></a></li>
+    </ul>
+  </section>
+
+  <nav class="shell c-sec c-next" aria-label="Next project">
+    <a class="c-n" href="/work/docs-agent-demo/"><span>Next project:</span> <b class="link">Docs Agent Demo</b></a>
+    <a class="c-pv" href="/work/failover-llm-client/"><span>Previous:</span> <b class="link">Failover LLM Client</b></a>
+  </nav>
+  <template data-scene="rag-over-company-docs"><style>.pc,.pc *,.pc *::before{box-sizing:border-box;margin:0;padding:0}
+.pc{position:absolute;left:0;top:0;width:1280px;height:800px;overflow:hidden;transform-origin:0 0;font:500 48px/1.2 "Mona Sans","Mona Fallback",sans-serif;font-stretch:100%;letter-spacing:-.02em;color:#fff;background:radial-gradient(1500px 1150px at 84% -8%,var(--l),var(--g) 56%,var(--d) 112%);text-align:left;-webkit-font-smoothing:antialiased}
+.pc::before{content:"";position:absolute;inset:0;background:url(/assets/list/grain.webp?v=9fbde125) 0 0/256px 256px}
+.pc :is(div,p,i,b,svg,img,ul){position:absolute;display:block;font-style:normal;max-width:none}
+.pc svg{overflow:visible;fill:none}
+.pc .f{position:static}
+.pc .t{font-size:78px;line-height:1.06;font-stretch:125%;font-weight:600;letter-spacing:-.022em}
+.pc .s{font-size:46px;line-height:1.22}
+.pc .n{font-size:190px;line-height:.9;font-stretch:125%;font-weight:600;letter-spacing:-.035em}
+.pc .dim{opacity:.72}
+.pc .pa{background:#fff;color:#10161b;border-radius:22px;box-shadow:0 50px 90px -20px rgb(0 0 0/.5),0 10px 26px rgb(0 0 0/.2)}
+.pc .ln{height:16px;border-radius:8px;background:#d5dbe0}
+.pc .ok{background:#1f9d55}.pc .no{background:#d8323a}
+.pc .di{border-radius:50%;display:grid;place-items:center}
+.pc .di svg{position:static;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pc .ph{border-radius:62px;overflow:hidden;background:#000;border:9px solid #0b0d10;box-shadow:0 0 0 2px rgb(255 255 255/.22),0 60px 100px -20px rgb(0 0 0/.6)}
+.pc .ph img{left:0;top:0;width:100%}
+.play .m{animation:pc-m 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+.play .x{animation:pc-x 1.7s var(--dl,0s) both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-m{0%,100%{opacity:1;transform:none}20%{opacity:var(--o,0);transform:var(--a,none);animation-timing-function:cubic-bezier(.23,1,.32,1)}}
+@keyframes pc-x{0%,100%{transform:none}20%{transform:scaleX(0)}}
+.pc .x{transform-origin:0 50%}
+.go{border-radius:50%;opacity:0;background:#43741f}
+.play .go{animation:pc-go 1.5s both cubic-bezier(.45,.05,.4,1)}
+@keyframes pc-go{0%{opacity:1;transform:translate(-1040px,0)}14%{transform:translate(-880px,0)}30%{transform:translate(-690px,190px)}72%{transform:translate(-90px,190px)}92%{opacity:1;transform:translate(74px,0)}100%{opacity:0;transform:translate(74px,0)}}
+.play .hand{animation:pc-hand 1.8s both cubic-bezier(.45,.05,.2,1)}.play .h2{animation-name:pc-hand2}
+@keyframes pc-hand{0%{transform:none}100%{transform:rotate(30deg)}}
+@keyframes pc-hand2{0%{transform:none}100%{transform:rotate(360deg)}}
+.play .bar{animation:pc-bar 1.6s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-bar{0%,100%{transform:none}28%{transform:rotate(24deg)}}
+.play .pen{animation:pc-pen 1.7s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-pen{0%,100%{transform:none}20%{transform:translateX(-300px)}}
+.play .glide{animation:pc-glide 9s .2s infinite alternate cubic-bezier(.45,0,.55,1)}
+@keyframes pc-glide{to{transform:translateY(-990px)}}
+</style><div class="pc" style="--l:#24959b;--g:#0d5a64;--d:#053038">
+  <div class="pa" style="left:622px;top:64px;width:760px;height:900px;transform:rotate(3deg);border-radius:14px">
+    <p class="s" style="left:64px;top:56px;font-weight:600;white-space:nowrap">Travel expenses</p>
+    <i class="ln" style="left:64px;top:150px;width:560px;"></i><i class="ln" style="left:64px;top:194px;width:600px;"></i><i class="ln" style="left:64px;top:238px;width:430px;"></i>
+    <i class="x" style="left:40px;top:300px;width:640px;height:118px;background:#ffe04a;border-radius:10px;--dl:.1s"></i>
+    <p style="left:64px;top:322px;font-size:60px;font-weight:600;letter-spacing:-.035em;white-space:nowrap">0.62 USD per mile</p>
+    <i class="ln" style="left:64px;top:466px;width:600px;"></i><i class="ln" style="left:64px;top:510px;width:520px;"></i><i class="ln" style="left:64px;top:554px;width:580px;"></i><i class="ln" style="left:64px;top:598px;width:300px;"></i><i class="ln" style="left:64px;top:642px;width:0px;"></i><i class="ln" style="left:64px;top:686px;width:560px;"></i><i class="ln" style="left:64px;top:730px;width:600px;"></i>
+  </div>
+  <div class="m" style="left:48px;top:236px;width:540px;padding:36px 40px 44px;border-radius:44px 44px 44px 12px;background:#052a31;box-shadow:0 40px 80px -20px rgb(0 0 0/.55);--a:translateX(-60px)"><p class="f t" style="font-size:62px">How much is paid per mile?</p></div>
+</div>
+</template>
+</article>
+</main>
+
+<footer class="site-footer foot" data-ask="no">
+  <div class="ft-bar">
+    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">Yaroslav</span> <span class="ft-b">Kostyk</span></p></div>
+    <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Czech Republic</span></p>
+    <nav class="ft-links mv-up" aria-label="Pages and addresses">
+      <ul class="ft-main">
+        <li><a href="/projects/">AI agents and automation</a></li>
+        <li><a href="/how-i-work/">How I work</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <ul class="ft-more">
+        <li><a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </nav>
+    <div class="ft-set" role="group" aria-label="Settings">
+      <span class="ft-lang"><b aria-current="true">EN</b><a href="/cs/work/rag-over-company-docs/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><em>Light</em></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg><em>Dark</em></span></button>
+      <button class="pause" type="button" aria-pressed="false" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ft-stop" d="M9 6.5v11M15 6.5v11"/><path class="ft-go" d="M8.5 6.2v11.6l9-5.8z"/></svg><span>Pause motion</span></button>
+      <a class="ft-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</footer></body>
+</html>

@@ -1,1152 +1,570 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>Yaroslav Kostyk - AI Engineer · LLM agents &amp; automation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
+<script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+<script>try{(function(k){var n=performance.getEntriesByType("navigation")[0];if(k&&k!=="en"&&/^(en|cs)$/.test(k)&&n&&n.type==="navigate"&&document.referrer.indexOf(location.origin+"/")!==0)location.replace("/cs/"+location.search+location.hash)})(localStorage.getItem("yk-lang"))}catch(e){}</script>
+<title>Yaroslav Kostyk, AI Engineer: LLM agents and automation</title>
+<meta name="description" content="AI Engineer in Czechia, open to remote work. 15 AI agents run every day on my own server. 26 projects, 18 of them with open code.">
 <meta name="google-site-verification" content="FYnZV4Pc5-LWBZXcgLJF8uyzJNF9k3SUbLmhLPjGYpo">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="AI Engineer · LLM agents &amp; automation. 15 AI agents I built run every day on my own server: email, tasks, code, research and documents.">
-<meta property="og:title" content="Yaroslav Kostyk - AI Engineer · LLM agents &amp; automation">
-<meta property="og:description" content="15 AI agents I built run every day on my own server, a Chrome extension with 2,000+ installs and a 4.8 rating, and 100+ documents made by my AI agent at work.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Yaroslav Kostyk">
 <link rel="canonical" href="https://yaroslavkostyk.space/">
+<link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/">
+<link rel="alternate" hreflang="cs" href="https://yaroslavkostyk.space/cs/">
+<link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/">
+<link rel="alternate" type="text/markdown" href="/profile.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yaroslav Kostyk, AI Engineer: LLM agents and automation">
+<meta property="og:description" content="AI Engineer in Czechia, open to remote work. 15 AI agents run every day on my own server. 26 projects, 18 of them with open code.">
 <meta property="og:url" content="https://yaroslavkostyk.space/">
-<meta property="og:image" content="https://yaroslavkostyk.space/assets/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://yaroslavkostyk.space/assets/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#030c12">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yaroslavkostyk.space/#website","url":"https://yaroslavkostyk.space/","name":"Yaroslav Kostyk","inLanguage":"en","publisher":{"@id":"https://yaroslavkostyk.space/#person"}},{"@type":"Person","@id":"https://yaroslavkostyk.space/#person","name":"Yaroslav Kostyk","url":"https://yaroslavkostyk.space/","jobTitle":"AI Engineer","sameAs":["https://www.linkedin.com/in/yaroslav-kostyk-73773b310/","https://github.com/noffybtw","https://t.me/noffybtw"]}]}</script>
-<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" href="assets/hero-m-800.avif" imagesrcset="assets/hero-m-800.avif 800w, assets/hero-m-1200.avif 1200w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/avif" href="assets/hero-d-1440.avif" imagesrcset="assets/hero-d-1440.avif 1440w, assets/hero-d-2400.avif 2400w" imagesizes="100vw" media="(min-width:761px)" fetchpriority="high">
-<link rel="stylesheet" href="vendor/lenis.css">
-<script>document.documentElement.classList.add('js')</script>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
-<style>
-@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Onest";font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Onest";font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-
-/* palette B (petrol night), one accent */
-:root{
-  --gx:4.5vw;                       /* side margin */
-  --name-fs:min(12.4vw,21svh);      /* Anton caps = .859em */
-  --base:5.5svh;                    /* name baseline, distance from the hero bottom edge */
-  --peek:64px;                      /* canvas band under the hero */
-  --canvas:#030c12; --canvas-2:#0e1f29;
-  --ink:#fff; --mute:#aab5bb; --line:rgba(255,255,255,.28); --hair:rgba(255,255,255,.13);
-  --accent:#d2f637; --on-accent:#0b0d12;
-  --h-mute:#b4bfc5;
-  --out:cubic-bezier(.16,1,.3,1);
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--canvas-2) linear-gradient(180deg,var(--canvas) 0,var(--canvas-2) 100%);-webkit-text-size-adjust:100%;scrollbar-width:none}
-html::-webkit-scrollbar{display:none}
-body{font:400 14px/1.5 "Onest",system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-img{display:block}
-::selection{background:var(--accent);color:var(--on-accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1560px;margin:0 auto;padding:0 var(--gx)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------- first screen (approved) ---------- */
-.hero{position:relative;height:calc(100vh - var(--peek));height:calc(100svh - var(--peek));min-height:520px;overflow:hidden;
-  background:#05080e;isolation:isolate;color:var(--ink)}
-.bg,.bg img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bg img{object-fit:cover;object-position:50% 0}
-.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(3,8,14,.55) 0,rgba(3,8,14,0) 15%),
-    linear-gradient(180deg,rgba(3,12,18,0) 44%,rgba(3,12,18,.66) 74%,rgb(3,12,18) 100%)}
-
-.top{position:absolute;z-index:5;left:var(--gx);right:var(--gx);top:28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.nav{display:flex;gap:28px;font-weight:500;font-size:13px}
-.nav a,.menu{padding:8px 0;transition:opacity .2s}
-.nav a:hover,.menu:hover{opacity:.66}
-.menu{display:none;font:500 13px/1 "Onest",sans-serif;color:inherit;background:none;border:0;cursor:pointer}
-.ico{grid-column:3;display:flex;gap:10px;justify-content:flex-end}
-.ico a{width:36px;height:36px;border:1px solid rgba(255,255,255,.34);border-radius:50%;display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
-.ico a:hover{background:#fff;border-color:#fff;color:#0b0d12}
-.ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-
-.name{position:absolute;z-index:2;left:var(--gx);right:var(--gx);bottom:var(--base);
-  display:flex;justify-content:space-between;
-  font:400 var(--name-fs)/.86 "Anton",Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase;color:var(--ink);pointer-events:none}
-.name span{display:block}
-
-.band{position:absolute;z-index:3;left:var(--gx);right:var(--gx);display:flex;justify-content:space-between;align-items:flex-end;
-  bottom:calc(var(--base) + var(--name-fs) * .859 + 24px)}
-.lead{font-size:14px;line-height:1.5;color:var(--h-mute);max-width:23em}
-.lead span{display:block}
-.lead span:first-child{color:var(--ink)}
-.lead b{font-weight:500;color:var(--accent)}
-.pill{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:999px;background:#fff;color:#0b0d12;font-weight:500;font-size:14px;white-space:nowrap;transition:box-shadow .2s,background .2s,color .2s}
-.pill:hover{box-shadow:0 10px 24px -10px rgba(0,0,0,.6);background:var(--accent)}
-.avail{display:inline-flex;align-items:center;gap:10px;height:30px;margin-bottom:14px;padding:0 13px 0 12px;border:1px solid var(--hair);border-radius:999px;background:rgba(3,12,18,.5);font-size:13px;line-height:1;color:var(--ink);white-space:nowrap;transition:border-color .2s}
-.avail:hover{border-color:var(--line)}
-.avail i{position:relative;flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.avail i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2.4s ease-out infinite}
-@keyframes ping{from{transform:scale(1);opacity:.45}to{transform:scale(2.4);opacity:0}}
-@media (prefers-reduced-motion:reduce){.avail i::after{animation:none;display:none}}
-
-.peek{height:var(--peek);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gx);font-weight:500;font-size:13px;color:var(--ink)}
-.peek a{display:inline-flex;align-items:center;gap:12px}
-.peek i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);transition:transform .2s}
-.peek a:hover i{transform:translateY(2px)}
-.peek svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-/* mobile menu overlay */
-.mnav{position:fixed;inset:0;z-index:40;background:rgba(3,12,18,.97);display:none;flex-direction:column;justify-content:center;gap:6px;padding:0 20px}
-.mnav.open{display:flex}
-.mnav a{font:500 34px/1.25 "Onest",sans-serif;letter-spacing:-.02em;padding:6px 0}
-.mnav button{position:absolute;top:16px;left:20px;background:none;border:0;font:500 13px/1 "Onest",sans-serif;padding:8px 0;cursor:pointer}
-
-/* ---------- shared section pieces ---------- */
-.sec{padding:clamp(72px,9vw,150px) 0 0}
-.h2{font-weight:500;font-size:clamp(28px,3.7vw,56px);line-height:1.08;letter-spacing:-.03em;max-width:21em;text-wrap:balance}
-.h2 span{color:var(--mute)}
-.sechead{margin-bottom:clamp(36px,4.5vw,64px)}
-
-/* pills entry to Work */
-.pills{display:flex;flex-direction:column;align-items:center;gap:.12em;font:500 clamp(18px,1.9vw,30px)/1 "Onest",sans-serif;margin-bottom:clamp(64px,8vw,130px)}
-.pills .row{display:flex;justify-content:center;gap:.12em}
-.pl{display:inline-flex;align-items:center;height:1.55em;padding:0 .45em;border-radius:999px;letter-spacing:-.01em;white-space:nowrap}
-.pl--paper{background:#fff;color:#0b0d12}
-.pl--mute{background:rgba(255,255,255,.22);color:#fff}
-.pl--accent{background:var(--accent);color:var(--on-accent)}
-
-/* work grid: 2 large + 3 small */
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4vw,64px) 20px;align-items:start}
-.case{grid-column:span 4;min-width:0}
-.case--lg{grid-column:span 6}
-.card{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:20px}
-.stage{position:relative;display:block;overflow:hidden;border-radius:20px;container-type:inline-size;
-  background:radial-gradient(90% 65% at 50% 0,rgba(255,255,255,.15),rgba(255,255,255,0) 70%),var(--c);
-  aspect-ratio:423/500;clip-path:inset(0 round 20px)}
-.case--lg .stage{aspect-ratio:645/600}
-.stage picture,.stage img{display:block;width:100%;height:auto}
-.stage img{transition:transform .6s var(--out)}
-.arrow{position:absolute;z-index:4;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#fff;color:#0b0d12;display:grid;place-items:center;
-  transition:transform .3s var(--out),background .2s}
-.arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card:hover .arrow,.card:focus-visible .arrow{background:var(--accent);transform:rotate(-45deg)}
-.card[aria-expanded="true"] .arrow{background:var(--accent);transform:rotate(90deg)}
-.card:hover .stage img{transform:scale(1.03)}
-.tag{position:absolute;z-index:4;top:18px;left:18px;height:26px;padding:0 12px;border-radius:999px;background:#0b0d12;color:#fff;font-weight:500;font-size:12px;display:inline-flex;align-items:center;gap:7px}
-.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
-
-/* phones and windows inside cards, sized in card-width units */
-.ph{position:absolute;width:var(--w);overflow:hidden;border-radius:calc(var(--w) * .125);
-  box-shadow:0 0 0 .55cqw #0a0a0c,0 2.5cqw 6cqw rgba(0,0,0,.42)}
-.win{position:absolute;width:var(--w);overflow:hidden;border-radius:1.8cqw;background:#0b0d12;padding-top:4.4cqw;
-  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 2.2cqw 5cqw rgba(0,0,0,.4)}
-.win::before{content:"";position:absolute;left:2.2cqw;top:1.55cqw;width:1.3cqw;height:1.3cqw;border-radius:50%;background:#59636b;box-shadow:2.2cqw 0 #59636b,4.4cqw 0 #59636b}
-.s-assistant .ph{--w:46.5cqw;left:calc(50% - 23.25cqw);top:6.8cqw}
-.s-igw .ph{--w:48cqw}
-.s-igw .ph:nth-of-type(1){left:3cqw;top:8cqw}
-.s-igw .ph:nth-of-type(2){right:3cqw;top:20cqw}
-.s-logram .ph{--w:52cqw;left:calc(50% - 26cqw);top:10cqw}
-.s-sub .win{--w:77.5cqw}
-.s-sub .win:nth-of-type(1){left:6cqw;top:21cqw}
-.s-sub .win:nth-of-type(2){right:6cqw;top:50cqw}
-.s-ws .win{--w:72cqw}
-.s-ws .win:nth-of-type(2){left:6cqw;top:14cqw}
-.s-ws .win:nth-of-type(3){right:6cqw;top:52cqw}
-.s-docs .ph{--w:52cqw;left:calc(50% - 26cqw);top:10cqw}
-.s-vid .win{--w:72cqw}
-.s-vid .win:nth-of-type(1){left:6cqw;top:14cqw}
-.s-vid .win:nth-of-type(2){right:6cqw;top:52cqw}
-.s-dc .ph{--w:48cqw}
-.s-dc .ph:nth-of-type(1){left:3cqw;top:8cqw}
-.s-dc .ph:nth-of-type(2){right:3cqw;top:20cqw}
-
-.cap{padding:18px 4px 0}
-.cap h3{font-weight:500;font-size:clamp(19px,1.6vw,24px);line-height:1.2;letter-spacing:-.02em}
-.cap p{margin-top:4px;font-size:14px;color:var(--mute)}
-.more{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s var(--out)}
-.js .more{grid-template-rows:0fr}
-.js .more.open{grid-template-rows:1fr}
-.more-in{overflow:hidden;min-height:0;padding:0 4px}
-.cs{margin-top:16px;max-width:66ch}
-.cs div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--hair)}
-.cs div:last-child{border-bottom:1px solid var(--hair)}
-.cs dt{font-size:13px;line-height:1.5;color:var(--mute);padding-top:2px}
-.cs dd{font-size:14.5px;line-height:1.6;color:#dbe2e6}
-.cs strong{font-weight:500;color:var(--accent)}
-.cap .res{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;line-height:1.5;color:var(--mute)}
-.cap .res b{font-weight:500;color:var(--accent)}
-.cap .res svg{flex:none;width:12px;height:12px;fill:var(--accent)}
-@media (max-width:640px){.cs div{grid-template-columns:1fr;gap:4px;padding:12px 0}}
-.more-in .lnk{display:inline-block;margin-top:14px;font-weight:500;font-size:14px;color:var(--accent);border-bottom:1px solid rgba(210,246,55,.4);transition:border-color .2s}
-.more-in .lnk:hover{border-color:var(--accent)}
-.more-in .lnks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}
-.more-in .lnks .lnk{margin-top:0}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
-.stack li{list-style:none;font-size:12px;color:var(--mute);border:1px solid var(--hair);border-radius:999px;padding:4px 11px}
-
-/* how I work */
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px)}
-.rule{border-top:1px solid var(--hair);padding-top:22px}
-.rule i{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-bottom:40px}
-.rule h3{font-weight:500;font-size:clamp(20px,1.9vw,28px);line-height:1.15;letter-spacing:-.025em}
-.rule p{margin-top:14px;font-size:15px;line-height:1.6;color:var(--mute);max-width:32em}
-
-/* process */
-.proc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pc{min-width:0}
-.pc-img{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:423/521;background:#0b1a23;box-shadow:inset 0 0 0 1px var(--hair)}
-.pc-img picture,.pc-img img{display:block;width:100%;height:100%;object-fit:cover}
-.pc figcaption{padding:16px 4px 0;font-size:14.5px;line-height:1.55;color:var(--mute);max-width:30em}
-.pc-img{container-type:inline-size}
-.touch{position:absolute;z-index:3;left:52%;top:72%;margin:-20px 0 0 -20px;display:flex;align-items:flex-start;pointer-events:none}
-.touch i{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.62),0 8px 22px rgba(0,0,0,.4)}
-.touch i:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px var(--accent);opacity:0}
-.touch b{margin:30px 0 0 -6px;padding:4px 10px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-weight:500;font-size:12px;line-height:1.3;box-shadow:0 6px 12px rgba(0,0,0,.35)}
-
-.toast{position:fixed;z-index:60;left:50%;bottom:28px;padding:12px 18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:500;font-size:14px;line-height:1.2;
-  box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.toast{transition:opacity .2s}}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,6vw,120px);align-items:end}
-.facts{margin-top:clamp(32px,4vw,56px);max-width:640px}
-.facts div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--hair)}
-.facts div:last-child{border-bottom:1px solid var(--hair)}
-.facts dt{font-size:13px;color:var(--mute);padding-top:3px}
-.facts dd{font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.015em;line-height:1.3}
-.photo{border-radius:20px;overflow:hidden;background:#0b1a23;aspect-ratio:4/5;width:100%;max-width:420px;justify-self:end}
-.photo img{width:100%;height:100%;object-fit:cover}
-
-/* certificates: numbered by a CSS counter, so a new course is one more <li> */
-.certs{list-style:none;counter-reset:cert}
-.certs li{position:relative;counter-increment:cert;display:grid;grid-template-columns:9em minmax(0,1fr) auto 4em 5.5em;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--hair)}
-.certs li:last-child{border-bottom:1px solid var(--hair)}
-.certs li::before{content:counter(cert,decimal-leading-zero);font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.certs b{font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.015em;line-height:1.3}
-.certs span,.certs time{font-size:13px;color:var(--mute)}
-.certs time{text-align:right;font-variant-numeric:tabular-nums}
-.certs .ver{justify-self:end;font-weight:500;font-size:13px;color:var(--accent);border-bottom:1px solid rgba(210,246,55,.4);transition:border-color .2s}
-.certs .ver::after{content:"";position:absolute;inset:0}
-.certs .ver i{display:inline-block;font-style:normal;transition:transform .25s var(--out)}
-.certs li:hover .ver{border-color:var(--accent)}
-.certs li:hover .ver i{transform:translate(2px,-2px)}
-.xp{list-style:none}
-.xp li{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,1.15fr) 6.5em;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--hair)}
-.xp li:last-child{border-bottom:1px solid var(--hair)}
-.xp time,.xp span,.xp em{font-size:13px;color:var(--mute);font-style:normal}
-.xp time{font-variant-numeric:tabular-nums}
-.xp em{text-align:right}
-.xp b{font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.015em;line-height:1.3}
-.sk div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--hair)}
-.sk div:last-child{border-bottom:1px solid var(--hair)}
-.sk dt{font-size:13px;color:var(--mute)}
-.sk dd{font-weight:500;font-size:clamp(16px,1.3vw,19px);letter-spacing:-.01em;line-height:1.45;max-width:48em}
-
-/* contact */
-.contact{margin-top:clamp(72px,9vw,150px);position:relative;overflow:hidden;border-radius:28px;padding:clamp(40px,6vw,96px);
-  background:radial-gradient(70% 120% at 92% 110%,#1d4a5c 0,rgba(29,74,92,0) 62%),linear-gradient(160deg,#0e2732,#0a1b24);
-  box-shadow:inset 0 0 0 1px var(--hair)}
-.contact h2{font-weight:500;font-size:clamp(28px,4.4vw,68px);line-height:1.06;letter-spacing:-.035em;max-width:16em;text-wrap:balance}
-.contact h2 span{white-space:nowrap}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,4vw,56px)}
-.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap;
-  border:1px solid rgba(255,255,255,.4);transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
-.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.btn:hover{background:#fff;border-color:#fff;color:#0b0d12}
-.btn--main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn--main:hover{background:#e3ff5c;border-color:#e3ff5c;box-shadow:0 14px 30px -14px rgba(210,246,55,.6)}
-
-footer{padding:clamp(40px,5vw,72px) 0 clamp(28px,3vw,44px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-footer b{font-weight:500;color:var(--ink);font-size:15px;letter-spacing:-.005em}
-
-/* motion states: content is visible without JS */
-.js .reveal{opacity:0;transform:translateY(24px)}
-.settled .reveal{opacity:1 !important;transform:none !important}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){
-  .bg img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes settle{from{transform:scale(1.045)}to{transform:none}}
-  .touch{animation:glide 6s cubic-bezier(.45,0,.2,1) infinite}
-  .touch i{animation:press 6s ease-out infinite}
-  .touch i:after{animation:ring 6s ease-out infinite}
-  @keyframes glide{0%,30%{transform:none}48%,80%{transform:translate(-6cqw,-34.5cqw)}98%,100%{transform:none}}
-  @keyframes press{0%,11%,21%,61%,71%,100%{transform:scale(1);background:rgba(255,255,255,.28)}15%,65%{transform:scale(.84);background:rgba(255,255,255,.45)}}
-  @keyframes ring{0%,14%,40%,64%,90%,100%{transform:scale(1);opacity:0}15%,65%{transform:scale(1);opacity:.9}30%,80%{transform:scale(2);opacity:0}}
-}
-@media (prefers-reduced-motion:reduce){.more,.arrow,.stage img{transition:none}}
-@media (hover:none){.card:hover .stage img{transform:none}}
-
-/* hero lead: word swap + counter */
-.lead-swap .static-lead{display:inline}
-.lead-swap .swap-lead,.lead-swap .swap-sr{display:none}
-.swap-on .lead-swap .static-lead{display:none}
-.swap-on .lead-swap .swap-lead{display:inline}
-.swap-on .lead-swap .swap-sr{display:inline}
-.lead-swap .word-slot{display:inline-grid;overflow:hidden;vertical-align:top}
-.word-slot .word{grid-area:1/1;color:var(--ink);white-space:nowrap;opacity:0;transform:translateY(100%);
-  transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .35s ease-out}
-.word-slot .word.active{opacity:1;transform:translateY(0)}
-.word-slot .word.leaving{opacity:0;transform:translateY(-100%)}
-.counter{font-variant-numeric:tabular-nums;display:inline-block;min-width:2ch}
-
-/* work cards: lime glow behind the mockup + rim-light */
-.s-assistant,.s-igw,.s-logram,.s-ws,.s-docs,.s-vid,.s-dc{position:relative}
-.s-assistant::before,.s-igw::before,.s-logram::before,.s-ws::before,.s-docs::before,.s-vid::before,.s-dc::before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(50% 46% at 50% 46%,rgba(210,246,55,.62),rgba(210,246,55,.18) 55%,rgba(210,246,55,0) 78%);
-  mix-blend-mode:screen;filter:blur(30px);opacity:.75;transform:scale(.94);
-  transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.card:hover .s-assistant::before,.card:hover .s-igw::before,.card:hover .s-logram::before,.card:hover .s-ws::before,.card:hover .s-docs::before,.card:hover .s-vid::before,.card:hover .s-dc::before,
-.case.in-view .s-assistant::before,.case.in-view .s-igw::before,.case.in-view .s-logram::before,.case.in-view .s-ws::before,.case.in-view .s-docs::before,.case.in-view .s-vid::before,.case.in-view .s-dc::before{opacity:1;transform:scale(1.04)}
-/* purple (IGWatch) and brown (Web Studio) cards: softer, cooler glow so the lime does not go muddy */
-.s-igw::before,.s-ws::before,.s-vid::before,.s-dc::before{background:radial-gradient(50% 46% at 50% 46%,rgba(226,252,190,.46),rgba(226,252,190,.12) 55%,rgba(226,252,190,0) 78%);opacity:.55}
-.card:hover .s-igw::before,.card:hover .s-ws::before,.card:hover .s-vid::before,.card:hover .s-dc::before,.case.in-view .s-igw::before,.case.in-view .s-ws::before,.case.in-view .s-vid::before,.case.in-view .s-dc::before{opacity:.75}
-.ph{box-shadow:0 0 0 .55cqw #0a0a0c,0 0 0 calc(.55cqw + 1px) rgba(210,246,55,.42),0 0 7cqw rgba(210,246,55,.28),0 2.5cqw 6cqw rgba(0,0,0,.42)}
-.win{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 2px rgba(210,246,55,.3),0 0 6cqw rgba(210,246,55,.24),0 2.2cqw 5cqw rgba(0,0,0,.4)}
-.s-igw .ph,.s-dc .ph{box-shadow:0 0 0 .55cqw #0a0a0c,0 0 0 calc(.55cqw + 1px) rgba(226,252,190,.34),0 0 7cqw rgba(226,252,190,.16),0 2.5cqw 6cqw rgba(0,0,0,.42)}
-.s-ws .win,.s-vid .win{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 2px rgba(226,252,190,.24),0 0 6cqw rgba(226,252,190,.14),0 2.2cqw 5cqw rgba(0,0,0,.4)}
-
-/* ambient node network, behind everything except the hero's own opaque background */
-.netbg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;display:block}
-@media (max-width:760px){.netbg{opacity:.1}}
-
-/* live island on the phone mockups: a pill over the real island of the screenshot springs into a notification.
-   Sized in phone-width units (island measured on the images: centre 50%, top 2.83%, 32.3% x 9.5% of the width) */
-.ph{container-type:inline-size}
-.isl-z{position:absolute;inset:0;z-index:2;pointer-events:none;transition:transform .6s var(--out)}
-.card:hover .isl-z{transform:scale(1.03)}
-.isl{position:absolute;left:50%;top:2.83cqw;width:32.4cqw;height:9.6cqw;border-radius:4.8cqw;background:#000;overflow:hidden;transform:translateX(-50%);
-  box-shadow:0 0 0 0 rgba(0,0,0,0);
-  transition:width .48s cubic-bezier(.34,1.32,.64,1),height .48s cubic-bezier(.34,1.32,.64,1),border-radius .48s cubic-bezier(.34,1.32,.64,1),box-shadow .3s ease;
-  transition:width .48s linear(0,.053,.181,.344,.511,.664,.792,.892,.965,1.014,1.042,1.056,1.058,1.054,1.046,1.036,1.027,1.018,1.011,1.005,1.001,.999,.997,.997,1),
-    height .48s linear(0,.053,.181,.344,.511,.664,.792,.892,.965,1.014,1.042,1.056,1.058,1.054,1.046,1.036,1.027,1.018,1.011,1.005,1.001,.999,.997,.997,1),
-    border-radius .48s linear(0,.053,.181,.344,.511,.664,.792,.892,.965,1.014,1.042,1.056,1.058,1.054,1.046,1.036,1.027,1.018,1.011,1.005,1.001,.999,.997,.997,1),box-shadow .3s ease}
-.isl.open{width:92cqw;height:24.5cqw;border-radius:9cqw;box-shadow:0 3cqw 7cqw -2cqw rgba(0,0,0,.55)}
-.isl-c{position:absolute;left:50%;top:0;width:92cqw;height:24.5cqw;margin-left:-46cqw;display:flex;align-items:center;gap:3.4cqw;padding:0 5.5cqw 0 4.2cqw;
-  font-family:"Onest",system-ui,sans-serif;color:#fff;text-align:left;opacity:0;filter:blur(6px);transition:opacity .12s ease,filter .12s ease}
-.isl.open .isl-c{opacity:1;filter:blur(0);transition:opacity .25s ease .14s,filter .25s ease .14s}
-.isl-av{flex:none;width:12.5cqw;height:12.5cqw;border-radius:50%;display:grid;place-items:center;background:var(--av,#2a2c30);color:#fff}
-.isl-av svg{width:6.6cqw;height:6.6cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.isl-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.isl-t{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;gap:.5cqw 2cqw;align-items:baseline}
-.isl-t b{font-weight:500;font-size:4.5cqw;line-height:1.15;letter-spacing:-.01em}
-.isl-t em{font-style:normal;font-size:3.7cqw;color:rgba(235,240,245,.55)}
-.isl-t span{grid-column:1/-1;font-size:4.2cqw;line-height:1.28;color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media (hover:none){.card:hover .isl-z{transform:none}}
-@media (prefers-reduced-motion:reduce){
-  .isl,.isl-z{transition:none}
-  .isl-c,.isl.open .isl-c{filter:none;transition:opacity .15s linear}
-}
-
-/* closing signature: the name filled with the hero night photo, drifting slowly with scroll.
-   Anton caps rise ~.016em above a .86 line box; the .06em padding keeps them inside the painted background (margins give it back) */
-.sig{margin-top:calc(clamp(64px,8vw,140px) - .06em);margin-bottom:-.06em;padding:.06em 0;font:400 var(--sig-fs,calc((min(100vw,1560px) - 9vw) / 6.76))/.86 "Anton",Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap;
-  color:#c9d2d6;text-align:center;user-select:none}
-.sig span{display:inline}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .sig{color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;
-    background-color:#56636a;background-repeat:no-repeat;background-size:200% auto;background-position:96% var(--sig-y,22%);
-    -webkit-text-stroke:1px rgba(235,242,245,.2);filter:brightness(1.32) saturate(1.08)}
-  .sig.lit,html:not(.js) .sig{background-image:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)),url(assets/hero-d-1440.webp);
-    background-image:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)),image-set(url(assets/hero-d-1440.avif) type("image/avif"),url(assets/hero-d-1440.webp) type("image/webp"))}
-}
-
-/* contact: soft lime horizon, three pre-blurred layers (no filter), drift only while on screen */
-.contact>:not(.hz){position:relative;z-index:1}
-.hz{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
-.hz i{position:absolute;left:-10%;width:120%;bottom:0;height:100%;will-change:transform}
-@media (max-width:760px){.hz i{left:-30%;width:160%}}
-.hz i:nth-child(1){background:radial-gradient(58% 62% at 64% 108%,rgba(210,246,55,.13),rgba(210,246,55,.05) 48%,rgba(210,246,55,0) 74%)}
-.hz i:nth-child(2){background:radial-gradient(40% 34% at 60% 104%,rgba(210,246,55,.16),rgba(210,246,55,.04) 55%,rgba(210,246,55,0) 78%);
-  animation:hz-a 11s ease-in-out infinite alternate paused}
-.hz i:nth-child(3){background:radial-gradient(26% 15% at 62% 100%,rgba(236,255,178,.2),rgba(236,255,178,0) 72%);mix-blend-mode:screen;mix-blend-mode:plus-lighter;
-  animation:hz-b 14s ease-in-out infinite alternate paused}
-.hz.run i{animation-play-state:running}
-@keyframes hz-a{to{transform:translate3d(-3%,-3%,0) scaleX(1.06)}}
-@keyframes hz-b{to{transform:translate3d(3%,-1.5%,0) scaleX(1.1)}}
-@media (prefers-reduced-motion:reduce){.hz i{animation:none!important}}
-@media (max-width:760px){
-  .sig{--sig-fs:23.8vw;white-space:normal;line-height:.98;text-align:left}
-  .sig span{display:block}
-  @supports ((-webkit-background-clip:text) or (background-clip:text)){
-    .sig{background-size:240% auto;background-position:96% var(--sig-y,22%)}
-  }
-}
-
-@media (max-width:1000px){
-  .case{grid-column:span 6}
-  .case--lg{grid-column:span 12}
-  .rules{grid-template-columns:1fr;gap:34px}
-  .rule i{margin-bottom:16px}
-  .proc{grid-template-columns:1fr 1fr}
-  .proc .pc:last-child{grid-column:span 2}
-  .proc .pc:last-child .pc-img{aspect-ratio:2/1}
-  .about{grid-template-columns:1fr}
-  .photo{justify-self:start}
-}
-@media (max-width:760px){
-  :root{--gx:20px;--name-fs:23.5vw;--base:4svh;--peek:44px}
-  .nav{display:none}
-  .menu{display:block;justify-self:start}
-  .top{top:16px}
-  .ico a:not(.tg){display:none}
-  .name{display:block;line-height:.9;left:5vw;right:5vw}
-  .band{display:block;bottom:calc(var(--base) + var(--name-fs) * 1.759 + 14px)}
-  .lead{font-size:13px;max-width:none}
-  .pill{margin-top:14px}
-  .peek{font-size:12px}
-  .peek i{width:28px;height:28px}
-  .case,.case--lg{grid-column:span 12}
-  .proc{grid-template-columns:1fr}
-  .proc .pc:last-child{grid-column:auto}
-  .proc .pc:last-child .pc-img{aspect-ratio:423/521}
-  .facts div{grid-template-columns:7.5em 1fr;gap:12px}
-  .certs li{grid-template-columns:3em minmax(0,1fr) auto auto;gap:6px 12px;padding:18px 0}
-  .certs b{grid-column:2 / -1}
-  .certs span{grid-column:2}
-  .xp li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:18px 0}
-  .xp b{grid-column:1 / -1;grid-row:2}
-  .xp span{grid-column:1 / -1;grid-row:3}
-  .xp em{grid-row:1;grid-column:2}
-  .sk div{grid-template-columns:1fr;gap:6px;padding:18px 0}
-  .btn{height:50px}
-  .contact{border-radius:22px}
-  .arrow{width:40px;height:40px;top:12px;right:12px}
-  .tag{top:14px;left:14px}
-}
-/* sticky section pill (appears once the hero has scrolled out) */
-.spill{position:fixed;z-index:30;top:14px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:2px;height:44px;padding:4px;border:1px solid var(--hair);border-radius:999px;
-  background:rgba(3,12,18,.94);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 32px -16px rgba(0,0,0,.7);
-  font:500 13px/1 "Onest",system-ui,sans-serif;white-space:nowrap;
-  opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;
-  transition:opacity .18s ease-in,transform .18s ease-in,visibility 0s linear .18s}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.spill{background:rgba(3,12,18,.72);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}}
-.spill.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .28s var(--out),transform .28s var(--out),visibility 0s}
-.spill a{position:relative;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 13px;border-radius:999px;color:#c3ccd1;transition:color .2s,box-shadow .2s,filter .2s}
-.spill a::before{content:"";position:absolute;inset:-4px -1px}
-.spill a:hover,.spill a[aria-current]{color:var(--ink)}
-.spill a[aria-current]::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent)}
-.spill a.cta{margin-left:4px;padding:0 18px;background:var(--accent);color:var(--on-accent)}
-.spill a.cta:hover{color:var(--on-accent);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);filter:brightness(1.08)}
-.spill a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:999px}
-body:has(.mnav.open) .spill{visibility:hidden;opacity:0}
-#work,#approach,#process,#about,#experience,#skills,#certs,#contact{scroll-margin-top:24px}
-@media (max-width:760px){.spill{top:10px;height:42px}.spill a{height:32px;padding:0 10px}.spill a.cta{padding:0 14px;margin-left:2px}}
-@media (prefers-reduced-motion:reduce){.spill,.spill.on{transform:none;transition:opacity .12s linear,visibility 0s linear .12s}.spill.on{transition:opacity .12s linear,visibility 0s}}
-</style>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
+<script>(function(d,m,f){var e=d.documentElement,n=navigator.connection,p=f[e.dataset.theme==="light"?"d":"n"][m("(max-width: 600px)").matches?0:1];function add(u,s,z){var l=d.createElement("link");l.rel="preload";l.as="image";l.type="image/webp";l.fetchPriority="high";l.href=u;if(s){l.imageSrcset=s;l.imageSizes=z}d.head.appendChild(l)}if(n&&n.saveData)e.classList.add("no-dust");else if(e.classList.contains("has-motion")&&!e.classList.contains("motion-off"))add(p[2]);add(p[0],p[1],p[3])})(document,matchMedia,{n:[["/assets/hero/n-tall.webp?v=4b22d7aa","/assets/hero/n-tall-780.webp?v=a08ddc59 780w, /assets/hero/n-tall.webp?v=4b22d7aa 1170w","/assets/hero/n-empty-s.webp?v=ff9698c0","100vw"],["/assets/hero/paris-1280.webp?v=34e5d032","/assets/hero/paris-1280.webp?v=34e5d032 1280w, /assets/hero/paris-1600.webp?v=3bd6de9f 1600w, /assets/hero/paris-1920.webp?v=2bbd9f06 1920w","/assets/hero/paris-empty.webp?v=390bdd30","(max-width: 900px) min(220vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)"]],d:[["/assets/hero/d-tall.webp?v=1b3c401e","/assets/hero/d-tall-780.webp?v=a59bbcc2 780w, /assets/hero/d-tall.webp?v=1b3c401e 1170w","/assets/hero/d-empty-s.webp?v=c93be069","100vw"],["/assets/hero/brussels-1280.webp?v=74d89c17","/assets/hero/brussels-1280.webp?v=74d89c17 1280w, /assets/hero/brussels-1600.webp?v=3f0fc633 1600w, /assets/hero/brussels-1920.webp?v=61378574 1920w","/assets/hero/brussels-empty.webp?v=109d4ee1","(max-width: 900px) min(173vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)"]]})</script>
+<link rel="stylesheet" href="/css/home.css?v=785f607d46">
+<script src="/js/home.js?v=08649338e1" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yaroslavkostyk.space/#website","url":"https://yaroslavkostyk.space/","name":"Yaroslav Kostyk","inLanguage":"en"},{"@type":"Person","@id":"https://yaroslavkostyk.space/#person","name":"Yaroslav Kostyk","url":"https://yaroslavkostyk.space/","jobTitle":"AI Engineer","email":"mailto:yarick2021k@gmail.com","address":{"@type":"PostalAddress","addressCountry":"CZ"},"knowsLanguage":["uk","ru","en","cs"],"sameAs":["https://www.linkedin.com/in/yaroslav-kostyk-73773b310/","https://github.com/noffybtw","https://t.me/noffybtw"]}]}</script>
 </head>
-<body>
-<canvas class="netbg" aria-hidden="true"></canvas>
-<main>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/photos/me-96.webp?v=111f8a0f" width="96" height="96" alt="" decoding="async">Yaroslav Kostyk</a>
+    <nav class="nav" aria-label="Main">
+<a href="#work">Projects</a>
+<a href="#rules">How I work</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+
+    </nav>
+    <div class="header-actions">
+      <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
+      <a class="header-cta" href="#contact">Write to me<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu" data-open="Open the menu" data-close="Close the menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+<a href="#work">Projects</a>
+<a href="#rules">How I work</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+
+    <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+  </nav>
+</header>
+<div class="rline" aria-hidden="true"><i></i><b></b></div>
+<div class="ptr" aria-hidden="true" hidden><i class="ptr-glow"></i><i class="ptr-ring"><span>Open</span></i><i class="ptr-dot"></i></div>
+<aside class="read" aria-label="Language" data-alt="/cs/" hidden>
+  <div><button type="button" data-for="en" lang="en" aria-label="English (EN)"><span>EN</span></button><i aria-hidden="true">/</i><a href="/cs/" hreflang="cs" data-for="cs" lang="cs" aria-label="Česky (CZ)"><span>CZ</span></a></div>
+  <button class="read-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</aside>
+
+<main id="main">
 <section class="hero" id="top">
-  <picture class="bg">
-    <source media="(max-width:760px)" type="image/avif" srcset="assets/hero-m-800.avif 800w, assets/hero-m-1200.avif 1200w" sizes="100vw">
-    <source media="(max-width:760px)" type="image/webp" srcset="assets/hero-m-800.webp 800w, assets/hero-m-1200.webp 1200w" sizes="100vw">
-    <source type="image/avif" srcset="assets/hero-d-1440.avif 1440w, assets/hero-d-2400.avif 2400w" sizes="100vw">
-    <source type="image/webp" srcset="assets/hero-d-1440.webp 1440w, assets/hero-d-2400.webp 2400w" sizes="100vw">
-    <img src="assets/hero-d-1440.webp" width="1440" height="900" alt="Portrait of Yaroslav Kostyk on a canal street at night" fetchpriority="high" decoding="async">
+  <script>(function(c,q,h){if(!c.contains("has-motion")||c.contains("motion-off")||h.length>1||/[?&](t|loose|agents)=/.test(q))return;c.add("intro");try{if(sessionStorage.getItem("yk-seen"))c.add("intro-again");sessionStorage.setItem("yk-seen","1")}catch(e){}})(document.documentElement.classList,location.search,location.hash)</script>
+  <div class="hero-photo" aria-hidden="true">
+    <div class="shot" data-set="n" style="--ar: 1920 / 1080; --ar-tall: 1170 / 1342; --tiny: url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAAsAPu1kqk4ppaQiMAgBMB2JYgC7ACIOBqlPw6Dv1FOAAP49AtbPO2QkGvAjg+pRkA6tb2P4QvMDCPS6BpGyjFlMWo+KjPgAAA==); --tiny-tall: url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASoUABcAPu1ur1IppiQiqAgBMB2JQBOmbIAubzqhoo2NmbNXOBupw9FrdP4AAPcexNt0bTr07RtgFp91hsEhEJP/nmGE2mg44PTewCa9hCfsCwPmR3VU1TD8A2OA+IDuLGu0V8xCnOAg7vxmUifpOWeyAAA=)" data-him="0.55 0.3139 0.6771 0.9463 0.6344" data-rows="0.3139 0.9463 0.615 0.655 0.617 0.653 0.583 0.668 0.573 0.674 0.569 0.677 0.567 0.677 0.565 0.677 0.566 0.673 0.566 0.661 0.568 0.657 0.569 0.647 0.564 0.64 0.564 0.639 0.564 0.635 0.557 0.632 0.55 0.639" data-him-s="0.2448 0.2562 0.5292 0.9276 0.4378" data-rows-s="0.2607 0.9193 0.396 0.478 0.4 0.469 0.325 0.505 0.306 0.518 0.297 0.523 0.291 0.521 0.286 0.525 0.289 0.515 0.289 0.486 0.294 0.477 0.293 0.452 0.284 0.441 0.283 0.438 0.282 0.429 0.265 0.428 0.25 0.436" data-box="0.5302 0.2787 0.6969 0.9815" data-lights="0.616 0.15 0.706 0.283 0.706 0.31 0.71 0.31 0.71 0.317 0.706 0.33 0.713 0.33 0.706 0.35 0.706 0.383 0.706 0.39 0.713 0.39 0.71 0.41 0.699 0.423 0.721 0.423 0.421 0.43 0.717 0.43 0.721 0.43 0.702 0.437 0.706 0.437 0.728 0.437 0.721 0.443 0.702 0.483 0.699 0.53 0.736 0.543 0.74 0.543 0.433 0.59 0.699 0.603 0.747 0.603 0.755 0.603 0.699 0.61 0.755 0.617 0.762 0.617 0.755 0.623 0.998 0.69 0.916 0.697 0.848 0.703 0.856 0.703 0.912 0.703 0.961 0.703 0.972 0.703 0.871 0.71 0.848 0.717 0.83 0.723 0.863 0.73" data-fill="0.364" data-grains="/assets/hero/paris-him.webp?v=2fd965dc" data-box-s="0.2052 0.2101 0.5688 0.9736" data-lights-s="0.643 -0.0442 0.223 0.0314 0.657 0.1012 0.137 0.114 0.003 0.1605 0.99 0.2116 0.563 0.2244 0.563 0.264 0.577 0.3116 0.557 0.3174 0.55 0.3279 0.57 0.3279 0.577 0.3512 0.59 0.364 0.557 0.3756 0.563 0.3756 0.57 0.3814 0.577 0.3814 0.55 0.3872 0.563 0.3872 0.563 0.393 0.57 0.3988 0.583 0.4384 0.61 0.4907 0.03 0.5267 0.05 0.5267 0.07 0.5442 0.057 0.5558 0.59 0.5558 0.65 0.5558 0.05 0.5616 0.63 0.5733 0.657 0.5733 0.643 0.5791 0.857 0.6244 0.683 0.6477 0.777 0.6547 0.79 0.6547 0.59 0.6605 0.763 0.6605 0.803 0.6663 0.837 0.6721 0.87 0.6779 0.877 0.6895" data-fill-s="0.33" data-grains-s="/assets/hero/n-him-s.webp?v=a7d5d32a">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/assets/hero/n-empty-s.webp?v=ff9698c0">
+        <img class="patch" style="--l: 53.02%; --w: 16.67%; --t: 27.87%; --h: 70.28%; --tl: 20.52%; --tw: 36.36%; --tt: 21.01%; --th: 76.35%" src="/assets/hero/paris-empty.webp?v=390bdd30" width="320" height="759" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+      <picture>
+        <source media="(max-width: 600px)" srcset="/assets/hero/n-tall-780.webp?v=a08ddc59 780w, /assets/hero/n-tall.webp?v=4b22d7aa 1170w" sizes="100vw" width="1170" height="1342">
+<img class="base" src="/assets/hero/paris-1280.webp?v=34e5d032" srcset="/assets/hero/paris-1280.webp?v=34e5d032 1280w, /assets/hero/paris-1600.webp?v=3bd6de9f 1600w, /assets/hero/paris-1920.webp?v=2bbd9f06 1920w" sizes="(max-width: 900px) min(220vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)" width="1920" height="1080" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+      <div class="veil" data-over></div>
+    </div>
+    <div class="shot" data-set="d" style="--ar: 1920 / 1080; --ar-tall: 1170 / 1341; --tiny: url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAAsAPu1iqk2ppaQiMAgBMB2JZwDCgBep+MzsZpa/poAA/RselGzdcnQVGj/achbitpt7yYL5H9If+VNHFIAFcAA=); --tiny-tall: url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoUABcAPu1qrVCppaQiqAqpMB2JZwDIXBQqZZc9bbcgV4O7Hy+7oABhZ3BpNG4v4Q4E9A/vX2tLHNfCbsFuvyP786GO24mp6tO0fQ6pioJyW0JFGqXRqJDQUqgAAA==)" data-him="0.4969 0.4741 0.7047 1.0 0.6037" data-rows="0.4741 1.0 0.569 0.638 0.568 0.639 0.577 0.633 0.567 0.643 0.542 0.668 0.526 0.682 0.515 0.692 0.505 0.7 0.499 0.701 0.497 0.702 0.498 0.705 0.498 0.704 0.503 0.703 0.508 0.694 0.528 0.679 0.541 0.673" data-him-s="0.2641 0.3148 0.7783 1.0 0.5283" data-rows-s="0.3304 1.0 0.4557 0.6157 0.4543 0.6171 0.4529 0.6114 0.4314 0.65 0.36 0.7129 0.3271 0.7357 0.2986 0.7514 0.2771 0.7629 0.2657 0.7614 0.2657 0.7671 0.2686 0.77 0.27 0.7729 0.2814 0.7657 0.3129 0.7171 0.3643 0.6986 0.37 0.7057" data-box="0.4771 0.4389 0.7245 1" data-lights="0.953 0.023 0.833 0.043 0.841 0.057 0.878 0.057 0.803 0.063 0.875 0.07 0.961 0.07 0.74 0.09 0.845 0.117 0.867 0.123 0.953 0.123 0.773 0.15 0.833 0.163 0.871 0.17 0.886 0.17 0.912 0.177 0.934 0.177 0.83 0.183 0.86 0.183 0.852 0.19 0.845 0.197 0.856 0.21 0.938 0.23 0.882 0.25 0.934 0.25 0.856 0.297 0.44 0.617 0.474 0.637 0.459 0.663 0.466 0.67 0.934 0.737 0.886 0.757 0.897 0.77 0.725 0.85 0.998 0.877 0.459 0.917 0.755 0.917 0.931 0.923 0.833 0.93 0.845 0.93 0.979 0.943 0.953 0.957 0.811 0.97 0.991 0.977" data-fill="0.524" data-grains="/assets/hero/brussels-him.webp?v=aa706f0f" data-box-s="0.2076 0.249 0.8349 1.0" data-lights-s="1.0714 -0.5997 1.2329 -0.5581 1.4143 -0.5233 1.1286 -0.5166 1.31 -0.5083 1.2329 -0.4834 1.1186 -0.4734 0.29 -0.4319 1.3 -0.3671 1.3186 -0.3488 1.1857 -0.3405 0.8329 -0.2907 1.0714 -0.2674 1.4043 -0.2591 1.0429 -0.2508 1.3671 -0.2409 1.0529 -0.2326 1.31 -0.2326 1.4243 -0.2326 1.29 -0.2159 1.0814 -0.1993 1.3286 -0.1761 1.2614 -0.1163 1.4243 -0.0847 1.2429 -0.0764 1.3286 0.0 0.0529 0.3738 1.0043 0.397 0.9671 0.4302 1.4143 0.4468 1.0329 0.6379 1.3857 0.6628 0.1286 0.6877 0.2329 0.7957 0.2043 0.8538 1.2143 0.897 1.3286 0.897 0.9757 0.9136 0.09 0.9219 0.11 0.9219 0.0429 0.9468 1.1957 0.9551 1.4243 0.9635 0.2329 0.9801" data-fill-s="0.485" data-grains-s="/assets/hero/d-him-s.webp?v=7869c672">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/assets/hero/d-empty-s.webp?v=c93be069">
+        <img class="patch" style="--l: 47.71%; --w: 24.74%; --t: 43.89%; --h: 56.11%; --tl: 20.76%; --tw: 62.73%; --tt: 24.9%; --th: 75.1%" src="/assets/hero/brussels-empty.webp?v=109d4ee1" width="475" height="606" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+      <picture>
+        <source media="(max-width: 600px)" srcset="/assets/hero/d-tall-780.webp?v=a59bbcc2 780w, /assets/hero/d-tall.webp?v=1b3c401e 1170w" sizes="100vw" width="1170" height="1341">
+<img class="base" src="/assets/hero/brussels-1280.webp?v=74d89c17" srcset="/assets/hero/brussels-1280.webp?v=74d89c17 1280w, /assets/hero/brussels-1600.webp?v=3f0fc633 1600w, /assets/hero/brussels-1920.webp?v=61378574 1920w" sizes="(max-width: 900px) min(173vw, 1920px), max(100vw, min(112vw, 1920px), 178vh)" width="1920" height="1080" alt="" loading="lazy" decoding="async" fetchpriority="high">
+      </picture>
+      <div class="veil" data-over></div>
+    </div>
+    <div class="fade"></div>
+    <div class="him-spot" data-cursor="none"></div>
+  </div>
+
+  <div class="hero-copy">
+    <h1 aria-label="Agents that do real work."><span aria-hidden="true"><span class="w"><i style="--i:0">A</i><i style="--i:1">g</i><i style="--i:2">e</i><i style="--i:3">n</i><i style="--i:4">t</i><i style="--i:5">s</i></span> <span class="w"><i style="--i:6">t</i><i style="--i:7">h</i><i style="--i:8">a</i><i style="--i:9">t</i></span></span><br> <span class="g" aria-hidden="true"><span class="w"><i style="--i:0">d</i><i style="--i:1">o</i></span> <span class="w"><i style="--i:2">r</i><i style="--i:3">e</i><i style="--i:4">a</i><i style="--i:5">l</i></span> <span class="w"><i style="--i:6">w</i><i style="--i:7">o</i><i style="--i:8">r</i><i style="--i:9">k</i><i style="--i:10">.</i></span></span></h1>
+    <p class="hero-lead">I am an AI Engineer in Czechia. I design LLM agents and automations, test them and keep their cost in check. 15 of them run on my own server every day.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#contact">Write to me</a>
+      <a class="btn btn-line" href="#work">See the projects</a>
+    </div>
+  </div>
+
+  <div class="meet">
+    <p class="meet-cap" aria-live="off" data-rest="Ten of them, by role">Ten of them, by role</p>
+    <button class="btn btn-line meet-btn" type="button" aria-expanded="false" aria-controls="agents" data-open="Meet the agents" data-close="Close">Meet the agents</button>
+  </div>
+  <div class="agents" id="agents" role="group" aria-label="Ten of them, by role">
+    <div class="agents-in">
+      <p class="agents-h">Ten of them, by role</p>
+      <ul>
+        <li data-sign="M12 9.2a2.8 2.8 0 1 0 .01 0M12 9.2V5.6M12 1.6a2 2 0 1 0 .01 0M9.6 13.4 6 16.4M4.4 16a2 2 0 1 0 .01 0M14.4 13.4 18 16.4M19.6 16a2 2 0 1 0 .01 0"><b>Coordinator</b> <span>Takes my message and hands the task to the right agent</span></li>
+        <li data-sign="M7.5 6 1.8 12l5.7 6M16.5 6l5.7 6-5.7 6M13.8 4l-3.6 16"><b>Coder</b> <span>Writes code and tests, waits for review before release</span></li>
+        <li data-sign="M2.5 4.5h19v15h-19zM2.5 9h19M5 6.8h1.6M8.4 6.8H10M6 12.5h5.5v4H6zM14.5 12.5h4M14.5 16.5h4"><b>Web</b> <span>Builds sites and checks them on every screen size</span></li>
+        <li data-sign="M5.5 2h8.6l4.9 5v15H5.5zM14 2v5.2h5M8.6 11.5h7M8.6 14.8h7M8.6 18.1h4"><b>Documents</b> <span>Fills contracts from templates in 2⁠-⁠3 minutes</span></li>
+        <li data-sign="M10 2.8a7.2 7.2 0 1 0 .01 0M15.2 15.2l6 6M6.6 10a3.4 3.4 0 0 1 3.4-3.4"><b>Research</b> <span>Finds companies and checks their contacts</span></li>
+        <li data-sign="M2 5h20v14H2zM2.4 5.6 12 13l9.6-7.4"><b>Sales</b> <span>Drafts letters to clients, a person sends them</span></li>
+        <li data-sign="M4.5 6.2a7.5 2.9 0 1 0 15 0a7.5 2.9 0 1 0-15 0M4.5 6.2v5.6a7.5 2.9 0 0 0 15 0V6.2M4.5 11.8v5.6a7.5 2.9 0 0 0 15 0v-5.6"><b>Finance</b> <span>Reads bank data and shows the month on one screen</span></li>
+        <li data-sign="M2 4.5h20v15H2zM9.8 8.4v7.2l6-3.6z"><b>Video</b> <span>Turns a script into scenes, voice and a finished MP4</span></li>
+        <li data-sign="M3 9.6v4.8h3.6L15 19V5L6.6 9.6zM18 9.2a4 4 0 0 1 0 5.6M20 6.6a8 8 0 0 1 0 10.8"><b>Promotion</b> <span>Prepares posts and store texts for my extension</span></li>
+        <li data-sign="M12 6C9 4.2 5.6 4 2 4.9v13.6c3.6-.9 7-.7 10 1.1c3-1.8 6.4-2 10-1.1V4.9C18.4 4 15 4.2 12 6zM12 6v13.6"><b>Curator</b> <span>Reads about new tools and passes on what is useful</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <p class="status">Open to full-time remote work</p>
+    <p class="local" data-text="It is {t} in Czechia now"></p>
+    <button class="pause" type="button" aria-pressed="false" data-pause="Pause motion" data-play="Play motion"><span>Pause motion</span></button>
+  </div>
+</section>
+<section class="band has-photo" data-photo="band" aria-labelledby="h-band">
+  <picture class="ph mv-pic" style="--tiny: url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JYwC7ABnT61VF9gy+oAD+6/8++rPQzdUbFv3RGyKOdVZCain7e52uE2CXWr6owLIzgAAA); --tiny-tall: url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASoUABkAPu1wr1KppiQiqAgBMB2JQBjeghrQ8gSESAMT0leDejfFAAD+6Nsyz/uZx4fgdgzVHV8T2+uz3ea3ZGkStbUO4UcZoRLqmVtnNbHbYsWr+ZKiFcUr4PVvwv/eQKpDBAAAAAA=)">
+    <source media="(max-width: 600px)" srcset="/assets/photos/band-900.webp?v=b01bac45" width="900" height="1125">
+    <img src="/assets/photos/band-paris-1100.webp?v=2cfdac62" srcset="/assets/photos/band-paris-1672.webp?v=34c6f0ae 1672w, /assets/photos/band-paris-1100.webp?v=2cfdac62 1100w" sizes="max(970px, min(93vw, 2000px))" width="1672" height="941" alt="Yaroslav Kostyk at the Eiffel Tower at night" decoding="async" loading="lazy">
   </picture>
-  <div class="scrim" aria-hidden="true"></div>
-  <header class="top">
-    <nav class="nav" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">Menu</button>
-    <div class="ico">
-      <a class="tg" href="https://t.me/noffybtw" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M20.5 4 3.5 10.6l5.6 2.2L11.3 20l2.7-4.2 4.2 3.2z"/><path d="m9.1 12.8 11.4-8.8"/></svg></a>
-      <a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.2 10.5V16M8.2 7.9v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.2-2.6 1.3 0 1.9.9 1.9 2.3V16"/></svg></a>
-      <a href="https://github.com/noffybtw" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <a href="mailto:yarick2021k@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 8.5 7.5 5.5 7.5-5.5"/></svg></a>
-    </div>
-  </header>
-
-  <h1 class="name" aria-label="Yaroslav Kostyk"><span aria-hidden="true">Yaroslav</span><span aria-hidden="true">Kostyk</span></h1>
-
-  <div class="band">
-    <div class="who"><a class="avail" href="#contact"><i aria-hidden="true"></i>Open to remote work</a>
-    <p class="lead"><span>AI Engineer · LLM agents &amp; automation. Czechia.</span><span class="lead-swap"><span class="static-lead">I build agents that do real work end to end.</span><span class="swap-sr sr">I build agents that do real work end to end.</span><span class="swap-lead" aria-hidden="true">I build agents that handle <span class="word-slot"><span class="word active">email.</span><span class="word">tasks.</span><span class="word">code.</span><span class="word">documents.</span></span></span></span><span><b class="counter" data-target="15">15</b> of them run on my own server right now.</span></p></div>
-    <a class="pill pill-cta" href="https://t.me/noffybtw" target="_blank" rel="noopener">Hire me</a>
+  <div class="fade" aria-hidden="true"></div>
+  <div class="shell">
+    <h2 id="h-band" data-words>I use what I build.</h2>
+    <p class="mv-up">My agents handle my own mail, tasks and documents every day. When something breaks, it breaks for me first.</p>
   </div>
 </section>
 
-<div class="peek">
-  <a href="#work"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>Selected work</a>
+<section class="work" id="work" aria-labelledby="h-work">
+  <div class="shell">
+    <h2 id="h-work" data-words>What I have built</h2>
+    <div class="route" style="--grain: url(/assets/list/grain.webp?v=9fbde125)">
+      <div class="rt" aria-hidden="true"></div>
+      <p class="rt-word"><i class="rt-dot"></i>Start: an idea</p>
+
+    <article class="p p-chat" id="nick">
+      <span class="disc" aria-hidden="true">1</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="nick" data-cursor="open">
+        <h3 class="mv-h">nick!</h3>
+        <p class="one mv-up">A team of AI agents for my mail, tasks, research and documents.</p>
+        <p class="proof mv-up"><span class="turn"><b>15 agents</b></span> each with its own job, every day</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/work/nick/" data-open="nick" aria-label="See how it works: nick!">See how it works</a></p>
+        <template><img src="/assets/list/nick-640.webp?v=17def148" srcset="/assets/list/nick-640.webp?v=17def148 640w, /assets/list/nick-1280.webp?v=c569138c 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
+
+      <div class="p-scene mv-up">
+        <div class="sce talk">
+          <i class="flood" aria-hidden="true"></i>
+          <div class="tg" role="group" aria-label="Telegram chat with nick! on three days: a voice message about today’s tasks, a PC to turn off once another agent is done with it, a reminder call to move">
+  <div class="tg-top" aria-hidden="true">
+    <span class="tg-clock"></span><i class="tg-island"></i>
+    <svg class="tg-back" width="14" height="22" viewBox="0 0 14 22"><path d="M11.5 2 3 11l8.5 9"/></svg>
+    <p><b>nick!</b><span>bot</span></p>
+    <img src="/assets/nick-av-96.webp?v=ba2d4c10" width="37" height="37" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="tg-log" tabindex="0">
+    <ol lang="en">
+      <li class="tg-day">September 26</li>
+      <li class="tg-me tg-end" data-p>
+        <div class="tg-voice" aria-hidden="true">
+          <span class="tg-play"><svg width="16" height="18" viewBox="0 0 16 18"><path class="is-play" d="M2.5 1.8c0-1 1.1-1.6 2-1.1l10 6.7c.8.5.8 1.7 0 2.2l-10 6.7c-.9.5-2-.1-2-1.1z"/><path class="is-stop" d="M2.5 1.5h3.6v15H2.5zM9.9 1.5h3.6v15H9.9z"/></svg></span>
+          <span><svg class="tg-wave" width="239" height="22" viewBox="0 0 239 22"><path d="M1 7.5v7M4 8.0v6M7 6.5v9M10 8.5v5M13 8.5v5M16 8.5v5M19 7.5v7M22 3.0v16M25 8.5v5M28 3.5v15M31 7.0v8M34 8.5v5M37 8.0v6M40 5.5v11M43 5.5v11M46 8.0v6M49 7.0v8M52 8.0v6M55 3.5v15M58 5.5v11M61 8.5v5M64 3.0v16M67 8.0v6M70 7.0v8M73 2.5v17M76 2.5v17M79 3.0v16M82 8.5v5M85 3.0v16M88 3.0v16M91 5.5v11M94 8.5v5M97 7.0v8M100 8.5v5M103 3.5v15M106 7.5v7M109 6.5v9M112 5.5v11M115 7.5v7M118 3.5v15M121 8.0v6M124 3.0v16M127 6.5v9M130 3.5v15M133 2.5v17M136 7.5v7M139 8.0v6M142 3.0v16M145 3.0v16M148 2.5v17M151 7.0v8M154 6.0v10M157 8.0v6M160 3.5v15M163 8.0v6M166 3.0v16M169 8.5v5M172 3.0v16M175 7.0v8M178 4.5v13M181 2.5v17M184 3.5v15M187 5.5v11M190 6.0v10M193 4.5v13M196 3.0v16M199 4.5v13M202 6.0v10M205 6.5v9M208 7.0v8M211 7.5v7M214 7.0v8M217 8.0v6M220 3.0v16M223 6.5v9M226 3.5v15M229 4.5v13M232 6.0v10M235 4.5v13M238 6.5v9"/><path class="tg-run" d="M1 7.5v7M4 8.0v6M7 6.5v9M10 8.5v5M13 8.5v5M16 8.5v5M19 7.5v7M22 3.0v16M25 8.5v5M28 3.5v15M31 7.0v8M34 8.5v5M37 8.0v6M40 5.5v11M43 5.5v11M46 8.0v6M49 7.0v8M52 8.0v6M55 3.5v15M58 5.5v11M61 8.5v5M64 3.0v16M67 8.0v6M70 7.0v8M73 2.5v17M76 2.5v17M79 3.0v16M82 8.5v5M85 3.0v16M88 3.0v16M91 5.5v11M94 8.5v5M97 7.0v8M100 8.5v5M103 3.5v15M106 7.5v7M109 6.5v9M112 5.5v11M115 7.5v7M118 3.5v15M121 8.0v6M124 3.0v16M127 6.5v9M130 3.5v15M133 2.5v17M136 7.5v7M139 8.0v6M142 3.0v16M145 3.0v16M148 2.5v17M151 7.0v8M154 6.0v10M157 8.0v6M160 3.5v15M163 8.0v6M166 3.0v16M169 8.5v5M172 3.0v16M175 7.0v8M178 4.5v13M181 2.5v17M184 3.5v15M187 5.5v11M190 6.0v10M193 4.5v13M196 3.0v16M199 4.5v13M202 6.0v10M205 6.5v9M208 7.0v8M211 7.5v7M214 7.0v8M217 8.0v6M220 3.0v16M223 6.5v9M226 3.5v15M229 4.5v13M232 6.0v10M235 4.5v13M238 6.5v9"/></svg><span class="tg-dur">0:04</span></span>
+        </div>
+        <p class="tg-said"><span data-w>Let’s</span> <span data-w>go</span> <span data-w>through</span> <span data-w>the</span> <span data-w>Todoist</span> <span data-w>list.</span> <span data-w>What</span> <span data-w>tasks</span> <span data-w>do</span> <span data-w>we</span> <span data-w>have</span> <span data-w>for</span> <span data-w>today?</span></p><time>09:38<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M.8 5.9 3.9 9 9.7 1.6M5 5.9 8.1 9 13.9 1.6"/></svg></time>
+      </li>
+      <li class="tg-answer tg-last" data-p>
+        <p>Today and overdue in Todoist: 7 tasks:</p>
+        <p data-p>1. <b>P1</b> Compare three CRM tools for the studio (since 23.09)</p>
+        <p data-p>2. Draft a landing page brief for a new client</p>
+        <p data-p>3. Find a text-to-speech model that runs locally</p>
+        <p data-p>4. Check which bot hosting is cheapest</p>
+        <p data-p>5. Summarise the OpenClaw release notes (since 23.09)</p>
+        <p data-p>6. “Reply to emails” and 7. “Update CV” (since 23.09)</p>
+        <p data-p>My suggestion: I’ll research 1, 3, 4 and 5 myself and send one file with the findings.<time>09:39</time></p>
+      </li>
+      <li class="tg-file tg-first tg-last" data-p>
+        <span class="tg-doc" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M6.5 2.5h7.2L19.5 8.3V19a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M13.7 2.5v4.2a1.6 1.6 0 0 0 1.6 1.6h4.2z" fill="#3e88f7" fill-opacity=".45"/></svg></span>
+        <p><b>tasks-breakdown.md</b><span>3.2 KB</span></p><time>09:40</time>
+      </li>
+      <li class="tg-first tg-end" data-p><p>Sent the breakdown of the 7 tasks as a file above.<time>09:40</time></p></li>
+      <li class="tg-day" data-p>October 18</li>
+      <li class="tg-me tg-end" data-p><p>turn off the PC once the Video agent allows it and is done with its stuff there (how much longer?)<time>14:15<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M.8 5.9 3.9 9 9.7 1.6M5 5.9 8.1 9 13.9 1.6"/></svg></time></p></li>
+      <li class="tg-end" data-p><p>I turned off your PC. It no longer responds, so it has shut down. No need to wait: the Video agent finished at 14:16 and told me itself that the PC could be turned off. Its video of October 18 is on the PC, and the file size matches the copy on the server.<time>14:19</time></p></li>
+      <li class="tg-day" data-p>December 3</li>
+      <li class="tg-me tg-end" data-p><p>move the reminder call to 9 20<time>08:32<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M.8 5.9 3.9 9 9.7 1.6M5 5.9 8.1 9 13.9 1.6"/></svg></time></p></li>
+      <li class="tg-end" data-p>
+        <p>Moved the reminder call to 9:20 and removed the one at 9:00. If you don’t pick up, I’ll call 2 more times, a minute apart, the last attempt no later than 9:29. The test run passed without errors.</p>
+        <p data-p>Needed from you: nothing.<time>08:33</time></p>
+      </li>
+      <li class="tg-dots tg-last" aria-hidden="true" hidden><i></i><i></i><i></i></li>
+    </ol>
+  </div>
 </div>
 
-<nav class="mnav" id="mnav" aria-label="Menu">
-  <button type="button" data-close>Close</button>
-  <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
-</nav>
+          <div class="p-side">
+            <div class="team" aria-hidden="true">
+<i class="tm is-named" data-agent="1"><svg viewBox="0 0 24 24"><path d="M7.5 6 1.8 12l5.7 6M16.5 6l5.7 6-5.7 6M13.8 4l-3.6 16"/></svg><b>Coder</b></i><i class="tm"></i><i class="tm is-named" data-agent="4"><svg viewBox="0 0 24 24"><path d="M10 2.8a7.2 7.2 0 1 0 .01 0M15.2 15.2l6 6M6.6 10a3.4 3.4 0 0 1 3.4-3.4"/></svg><b>Research</b></i><i class="tm is-named" data-agent="2"><svg viewBox="0 0 24 24"><path d="M2.5 4.5h19v15h-19zM2.5 9h19M5 6.8h1.6M8.4 6.8H10M6 12.5h5.5v4H6zM14.5 12.5h4M14.5 16.5h4"/></svg><b>Web</b></i><i class="tm"></i><i class="tm is-named on" data-agent="7"><svg viewBox="0 0 24 24"><path d="M2 4.5h20v15H2zM9.8 8.4v7.2l6-3.6z"/></svg><b>Video</b></i><i class="tm is-named" data-agent="0"><svg viewBox="0 0 24 24"><path d="M12 9.2a2.8 2.8 0 1 0 .01 0M12 9.2V5.6M12 1.6a2 2 0 1 0 .01 0M9.6 13.4 6 16.4M4.4 16a2 2 0 1 0 .01 0M14.4 13.4 18 16.4M19.6 16a2 2 0 1 0 .01 0"/></svg><b>Coordinator</b></i><i class="tm is-named" data-agent="3"><svg viewBox="0 0 24 24"><path d="M5.5 2h8.6l4.9 5v15H5.5zM14 2v5.2h5M8.6 11.5h7M8.6 14.8h7M8.6 18.1h4"/></svg><b>Documents</b></i><i class="tm"></i><i class="tm is-named" data-agent="6"><svg viewBox="0 0 24 24"><path d="M4.5 6.2a7.5 2.9 0 1 0 15 0a7.5 2.9 0 1 0-15 0M4.5 6.2v5.6a7.5 2.9 0 0 0 15 0V6.2M4.5 11.8v5.6a7.5 2.9 0 0 0 15 0v-5.6"/></svg><b>Finance</b></i><i class="tm is-named" data-agent="5"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2.4 5.6 12 13l9.6-7.4"/></svg><b>Sales</b></i><i class="tm"></i><i class="tm is-named" data-agent="9"><svg viewBox="0 0 24 24"><path d="M12 6C9 4.2 5.6 4 2 4.9v13.6c3.6-.9 7-.7 10 1.1c3-1.8 6.4-2 10-1.1V4.9C18.4 4 15 4.2 12 6zM12 6v13.6"/></svg><b>Curator</b></i><i class="tm is-named" data-agent="8"><svg viewBox="0 0 24 24"><path d="M3 9.6v4.8h3.6L15 19V5L6.6 9.6zM18 9.2a4 4 0 0 1 0 5.6M20 6.6a8 8 0 0 1 0 10.8"/></svg><b>Promotion</b></i><i class="tm"></i></div>
 
-<!-- WORK -->
-<section class="sec" id="work">
-  <div class="wrap">
-    <p class="pills reveal"><span class="sr">Agents that keep running without me.</span>
-      <span class="row" aria-hidden="true"><span class="pl pl--paper">agents</span><span class="pl pl--mute">that</span><span class="pl pl--paper">keep</span></span>
-      <span class="row" aria-hidden="true"><span class="pl pl--accent">running</span><span class="pl pl--mute">without</span><span class="pl pl--paper">me</span></span>
-    </p>
-    <div class="sechead reveal"><h2 class="h2">Selected work <span>Eight projects from 2025-2026: the task, what I built and the result.</span></h2></div>
+            <div class="asks" role="group" aria-label="Play a conversation"><button type="button" aria-pressed="false" data-day="1">Turn off my PC</button><button type="button" aria-pressed="false" data-day="0">What is on today?</button><button type="button" aria-pressed="false" data-day="2">Move my reminder</button></div>
+            <p class="note">Real chats, translated. The task list is an example.</p>
+          </div>
+        </div>
+        <p class="steps mv-up"><span>I write</span><span>The right agent takes it</span><span>The answer comes back</span></p>
+      </div>
+    </article>
 
-    <div class="grid">
+    <article class="p p-film" id="subtitle-translator">
+      <span class="disc" aria-hidden="true">2</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="subtitle-translator" data-cursor="open">
+        <h3 class="mv-h">Subtitle Translator</h3>
+        <p class="one mv-up">Point at a word you do not know in a film, and its meaning appears.</p>
+        <p class="proof mv-up"><span class="turn"><b>2,000+ installs</b></span> rated 4.8 in the Chrome Web Store</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/work/subtitle-translator/" data-open="subtitle-translator" aria-label="See how it works: Subtitle Translator">See how it works</a></p><p class="p-store"><a class="link" href="https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf" target="_blank" rel="noopener">Chrome Web Store</a><a class="mark" href="https://polyglotscout.com/resources/subtitle-translator/" target="_blank" rel="noopener"><img class="is-night" src="/assets/polyglotscout-listed-dark.webp?v=d17c395e" width="440" height="120" alt="Listed on PolyglotScout, opens in a new tab" loading="lazy" decoding="async"><img class="is-day" src="/assets/polyglotscout-listed-light.webp?v=bee5fbf0" width="440" height="120" alt="Listed on PolyglotScout, opens in a new tab" loading="lazy" decoding="async"></a></p>
+        <template><img src="/assets/list/subtitle-translator-640.webp?v=2e49ad89" srcset="/assets/list/subtitle-translator-640.webp?v=2e49ad89 640w, /assets/list/subtitle-translator-1280.webp?v=03899488 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
 
-      <article class="case case--lg" style="--c:#3e4a8f">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-assistant">
-          <span class="stage s-assistant">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/assistant-300.avif 300w, assets/assistant-600.avif 600w" sizes="(max-width:760px) 44vw, 300px">
-              <source type="image/webp" srcset="assets/assistant-300.webp 300w, assets/assistant-600.webp 600w" sizes="(max-width:760px) 44vw, 300px">
-              <img src="assets/assistant-300.webp" width="300" height="649" loading="lazy" decoding="async" alt="Telegram chat with the nick! assistant: a task list and a voice note">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#fff"><img src="assets/nick-av-96.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="isl-t"><b>nick!</b><em>now</em><span>Sent the breakdown of the 7 tasks as a file.</span></span></span></span></span></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">nick! Personal AI Assistant, show details</span>
-        </button>
-        <div class="cap"><h3>nick! · Personal AI Assistant</h3><p>Multi-agent system in Telegram</p><p class="res"><span><b>15</b> agents on my own server</span></p></div>
-        <div class="more" id="d-assistant"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Run my day-to-day work without a team: email, tasks, code, research and documents.</dd></div>
-            <div><dt>What I built</dt><dd>15 agents in Telegram on my own Linux server, each with its own role: coordinator, coder, web, video, sales, research, finance, documents. When one Claude account hits its usage limit, the work moves to another of 3 accounts, and failed jobs run again after the reset. Memory is hybrid search (embeddings + BM25) in SQLite with a local EmbeddingGemma model.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-assistant">In daily use: <strong>15 agents</strong> and their scheduled jobs, from mail and lead watchers to digests, job search, bank sync and remote control of my Windows PC. A daily check keeps the memory index healthy, and test cases check the agents&#8217; answers.</dd></div>
-          </dl>
-          <ul class="stack"><li>openclaw</li><li>claude code</li><li>python</li><li>mcp</li><li>telegram bot api</li><li>rest apis</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case case--lg" style="--c:#2e3d63">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-subtitle">
-          <span class="stage s-sub">
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/sub-hover-500.avif 500w, assets/sub-hover-1000.avif 1000w" sizes="(max-width:760px) 78vw, 500px">
-              <source type="image/webp" srcset="assets/sub-hover-500.webp 500w, assets/sub-hover-1000.webp 1000w" sizes="(max-width:760px) 78vw, 500px">
-              <img src="assets/sub-hover-500.webp" width="500" height="184" loading="lazy" decoding="async" alt="Hovering a word in a video subtitle shows its translation">
-            </picture></span>
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/sub-explain-500.avif 500w, assets/sub-explain-1000.avif 1000w" sizes="(max-width:760px) 78vw, 500px">
-              <source type="image/webp" srcset="assets/sub-explain-500.webp 500w, assets/sub-explain-1000.webp 1000w" sizes="(max-width:760px) 78vw, 500px">
-              <img src="assets/sub-explain-500.webp" width="500" height="184" loading="lazy" decoding="async" alt="The extension explaining a subtitle phrase">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Subtitle Translator, show details</span>
-        </button>
-        <div class="cap"><h3>Subtitle Translator</h3><p>Chrome extension for learning languages</p><p class="res"><span><b>2,000+</b> installs · 4.8 rating · 2 articles on Habr</span></p></div>
-        <div class="more" id="d-subtitle"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Learning a language from videos means pausing every few seconds to look a word up.</dd></div>
-            <div><dt>What I built</dt><dd>Hover a word in the subtitles and its translation appears, made by AI right on the device. Saved words become flashcards and export to Anki.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-subtitle">Published in the Chrome Web Store: <strong>2,000+ installs</strong>, 4.8 rating (December 2026). I wrote 2 articles about it on Habr.</dd></div>
-          </dl>
-          <p class="lnks"><a class="lnk" href="https://chromewebstore.google.com/detail/subtitle-translator-learn/floomboamhlmkalghefpabefhciknllf" target="_blank" rel="noopener">View in the Chrome Web Store</a><a class="lnk" href="https://habr.com/ru/articles/1087092/" target="_blank" rel="noopener" hreflang="ru">Article on Habr</a><a class="lnk" href="https://habr.com/ru/articles/1092872/" target="_blank" rel="noopener" hreflang="ru">Second article on Habr</a></p>
-          <ul class="stack"><li>javascript</li><li>chrome extensions</li><li>on-device ai</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#2c5752">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-docs">
-          <span class="stage s-docs">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/docs-220.avif 220w, assets/docs-440.avif 440w" sizes="(max-width:760px) 50vw, 220px">
-              <source type="image/webp" srcset="assets/docs-220.webp 220w, assets/docs-440.webp 440w" sizes="(max-width:760px) 50vw, 220px">
-              <img src="assets/docs-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="Telegram chat with the documents agent: a contract, an act and a confirmation made from templates">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#1f9a85"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="isl-t"><b>Docs</b><em>now</em><span>Contract, act and confirmation are ready to sign.</span></span></span></span></span></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Documents agent, show details</span>
-        </button>
-        <div class="cap"><h3>Documents agent</h3><p>Recruitment agency, part-time since 09/2026</p><p class="res"><span><b>2-3 min</b> per document instead of about 1 hour</span></p></div>
-        <div class="more" id="d-docs"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>A recruitment agency (Ukraine - Netherlands) made every contract, act and confirmation by hand: about an hour per document.</dd></div>
-            <div><dt>What I built</dt><dd>An AI agent that makes contracts, acts and confirmation files from templates.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-docs"><strong>100+ documents</strong> since 09/2026, 2-3 minutes per document instead of about an hour by hand.</dd></div>
-          </dl>
-          <ul class="stack"><li>ai agents</li><li>workflow automation</li><li>document templates</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#24475a">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-video">
-          <span class="stage s-vid">
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/vid-board-305.avif 305w, assets/vid-board-610.avif 610w" sizes="(max-width:760px) 72vw, 305px">
-              <source type="image/webp" srcset="assets/vid-board-305.webp 305w, assets/vid-board-610.webp 610w" sizes="(max-width:760px) 72vw, 305px">
-              <img src="assets/vid-board-305.webp" width="305" height="190" loading="lazy" decoding="async" alt="Storyboard of a generated video: an image for every scene and the voice-over track">
-            </picture></span>
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/vid-player-305.avif 305w, assets/vid-player-610.avif 610w" sizes="(max-width:760px) 72vw, 305px">
-              <source type="image/webp" srcset="assets/vid-player-305.webp 305w, assets/vid-player-610.webp 610w" sizes="(max-width:760px) 72vw, 305px">
-              <img src="assets/vid-player-305.webp" width="305" height="190" loading="lazy" decoding="async" alt="The finished MP4 with music playing">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Video pipeline, show details</span>
-        </button>
-        <div class="cap"><h3>Video pipeline</h3><p>From a script to an MP4 for YouTube</p><p class="res"><span><b>25+</b> finished videos for 3 channels</span></p></div>
-        <div class="more" id="d-video"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Turn a script into a finished YouTube video with as little of my own time as possible.</dd></div>
-            <div><dt>What I built</dt><dd>A pipeline that splits the script into scenes, records a voice-over with timing, makes an image for every scene in ComfyUI (Flux, LTX-Video) on my own GPU and puts it all into an MP4 with music.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-video"><strong>25+ finished videos</strong> for 3 YouTube channels, about 15-20 minutes of my time per video.</dd></div>
-          </dl>
-          <ul class="stack"><li>python</li><li>comfyui</li><li>flux</li><li>ltx-video</li><li>ffmpeg</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#433d7c">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-discord">
-          <span class="stage s-dc">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/dc-tickets-220.avif 220w, assets/dc-tickets-440.avif 440w" sizes="(max-width:760px) 46vw, 220px">
-              <source type="image/webp" srcset="assets/dc-tickets-220.webp 220w, assets/dc-tickets-440.webp 440w" sizes="(max-width:760px) 46vw, 220px">
-              <img src="assets/dc-tickets-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="Discord channel with the community bot: a support ticket answered and closed">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#3ec7b0"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01"/></svg></span><span class="isl-t"><b>Community bot</b><em>now</em><span>Ticket #142 opened: can&#8217;t see the news channel</span></span></span></span></span></span>
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/dc-roles-220.avif 220w, assets/dc-roles-440.avif 440w" sizes="(max-width:760px) 46vw, 220px">
-              <source type="image/webp" srcset="assets/dc-roles-220.webp 220w, assets/dc-roles-440.webp 440w" sizes="(max-width:760px) 46vw, 220px">
-              <img src="assets/dc-roles-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="Discord channel with role buttons and the weekly leaderboard">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Discord community, show details</span>
-        </button>
-        <div class="cap"><h3>Discord community</h3><p>Co-founder, 2025</p><p class="res"><span>about <b>200</b> members</span></p></div>
-        <div class="more" id="d-discord"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Give a new community its own tools: support, roles and news in one place.</dd></div>
-            <div><dt>What I built</dt><dd>Our own bot with tickets, roles and a leaderboard, a news parser and the branding. I also helped members in the Discord and Telegram chats.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-discord">A community of <strong>about 200 members</strong> that I co-founded in 2025.</dd></div>
-          </dl>
-          <ul class="stack"><li>discord bots</li><li>discord api</li><li>parsers</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#7e4c4f">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-studio">
-          <span class="stage s-ws">
-            <span class="tag">concept</span>
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/ws-flame-305.avif 305w, assets/ws-flame-610.avif 610w" sizes="(max-width:760px) 72vw, 305px">
-              <source type="image/webp" srcset="assets/ws-flame-305.webp 305w, assets/ws-flame-610.webp 610w" sizes="(max-width:760px) 72vw, 305px">
-              <img src="assets/ws-flame-305.webp" width="305" height="191" loading="lazy" decoding="async" alt="Concept demo website for a kebab restaurant">
-            </picture></span>
-            <span class="win"><picture>
-              <source type="image/avif" srcset="assets/ws-flame2-305.avif 305w, assets/ws-flame2-610.avif 610w" sizes="(max-width:760px) 72vw, 305px">
-              <source type="image/webp" srcset="assets/ws-flame2-305.webp 305w, assets/ws-flame2-610.webp 610w" sizes="(max-width:760px) 72vw, 305px">
-              <img src="assets/ws-flame2-305.webp" width="305" height="191" loading="lazy" decoding="async" alt="Concept demo website for a kebab restaurant, menu section">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Web Studio, show details</span>
-        </button>
-        <div class="cap"><h3>Web Studio</h3><p>Agent-run production line</p></div>
-        <div class="more" id="d-studio"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Small businesses in my region need websites, and finding, writing to and building for each one is too much for one person.</dd></div>
-            <div><dt>What I built</dt><dd>A small studio where the production line is agents I trained and supervise. One finds the companies worth writing to, the other keeps the client table, writes the drafts and prepares the site.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-studio">The agents collect local businesses into a CRM, draft the first letters and build <strong>demo sites</strong>. I check their work before anything goes out.</dd></div>
-          </dl>
-          <ul class="stack"><li>claude code</li><li>html</li><li>css</li><li>javascript</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#5f3a8a">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-igwatch">
-          <span class="stage s-igw">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/igw-overview-220.avif 220w, assets/igw-overview-440.avif 440w" sizes="(max-width:760px) 46vw, 220px">
-              <source type="image/webp" srcset="assets/igw-overview-220.webp 220w, assets/igw-overview-440.webp 440w" sizes="(max-width:760px) 46vw, 220px">
-              <img src="assets/igw-overview-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="IGWatch overview screen with follower counts and a growth chart">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#6c4bd8"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><span class="isl-t"><b>IGWatch</b><em>now</em><span>New report: who followed and who unfollowed since yesterday</span></span></span></span></span></span>
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/igw-events-220.avif 220w, assets/igw-events-440.avif 440w" sizes="(max-width:760px) 46vw, 220px">
-              <source type="image/webp" srcset="assets/igw-events-220.webp 220w, assets/igw-events-440.webp 440w" sizes="(max-width:760px) 46vw, 220px">
-              <img src="assets/igw-events-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="IGWatch events screen listing follows and unfollows">
-            </picture></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">IGWatch, show details</span>
-        </button>
-        <div class="cap"><h3>IGWatch</h3><p>Follower analytics in Telegram</p></div>
-        <div class="more" id="d-igwatch"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Instagram does not show who unfollowed you or when.</dd></div>
-            <div><dt>What I built</dt><dd>Tracks one Instagram account: who followed, who unfollowed, who stayed mutual, with full history. A diff engine turns two snapshots into events and a push.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-igwatch">Every report shows <strong>who followed and who unfollowed</strong>. Read only by design: it never likes, follows or marks stories as seen.</dd></div>
-          </dl>
-          <ul class="stack"><li>python 3.12</li><li>aiogram</li><li>docker</li><li>sqlite</li><li>instagrapi</li></ul>
-        </div></div>
-      </article>
-
-      <article class="case" style="--c:#3d5a69">
-        <button class="card" type="button" aria-expanded="false" aria-controls="d-logram">
-          <span class="stage s-logram">
-            <span class="ph"><picture>
-              <source type="image/avif" srcset="assets/logram-220.avif 220w, assets/logram-440.avif 440w" sizes="(max-width:760px) 50vw, 220px">
-              <source type="image/webp" srcset="assets/logram-220.webp 220w, assets/logram-440.webp 440w" sizes="(max-width:760px) 50vw, 220px">
-              <img src="assets/logram-220.webp" width="220" height="476" loading="lazy" decoding="async" alt="Logram chat view: search across chats, a chat export and voice transcripts">
-            </picture><span class="isl-z" aria-hidden="true"><span class="isl"><span class="isl-c"><span class="isl-av" style="--av:#3d8ff0"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1"/><path d="M5.5 9v8.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/></svg></span><span class="isl-t"><b>Logram</b><em>now</em><span>Round video transcribed: “Found the place, see you at the entrance”</span></span></span></span></span></span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </span>
-          <span class="sr">Logram, show details</span>
-        </button>
-        <div class="cap"><h3>Logram</h3><p>Personal Telegram utility</p></div>
-        <div class="more" id="d-logram"><div class="more-in">
-          <dl class="cs">
-            <div><dt>Task</dt><dd>Voice notes, round videos and long chats are hard to search and read later.</dd></div>
-            <div><dt>What I built</dt><dd>Fast access to earlier chat history, a full chat export into a single HTML file and local speech to text with Whisper.</dd></div>
-            <div><dt>Result</dt><dd data-result="d-logram"><strong>Voice notes and round videos</strong> turn into text locally, with no paid plan.</dd></div>
-          </dl>
-          <ul class="stack"><li>python</li><li>telethon</li><li>whisper</li><li>systemd</li></ul>
-        </div></div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- HOW I WORK -->
-<section class="sec" id="approach">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">How I work <span>Three rules that decide almost every technical call I make.</span></h2></div>
-    <div class="rules">
-      <div class="rule reveal"><i>01</i><h3>Cheap by default</h3><p>If a task can run as a plain script on a schedule, it runs as a script. The model is expensive, and it gets called only where understanding is actually required.</p></div>
-      <div class="rule reveal"><i>02</i><h3>Checked, not claimed</h3><p>Every "done" is backed by a command output, a file or a screenshot. If something could not be verified, that is said out loud instead of being rounded up.</p></div>
-      <div class="rule reveal"><i>03</i><h3>Self-taught, built the hard way</h3><p>HTML, CSS, JavaScript, Python and my own Linux server, all learned on my own. What I take into my hands, I get running.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="sec" id="process">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">Process <span>Agents hand work to each other by a written protocol.</span></h2></div>
-    <div class="proc">
-      <figure class="pc reveal">
-        <div class="pc-img"><picture>
-          <source type="image/avif" srcset="assets/proc-tasks-423.avif 423w, assets/proc-tasks-780.avif 780w" sizes="(max-width:760px) 90vw, 423px">
-          <source type="image/webp" srcset="assets/proc-tasks-423.webp 423w, assets/proc-tasks-780.webp 780w" sizes="(max-width:760px) 90vw, 423px">
-          <img src="assets/proc-tasks-423.webp" width="423" height="521" loading="lazy" decoding="async" alt="Close-up of the assistant chat: a numbered task list with a suggested order">
-        </picture></div>
-        <figcaption>Each agent has its own role: coordinator, coder, web, video, sales, research, finance, documents.</figcaption>
-      </figure>
-      <figure class="pc reveal">
-        <div class="pc-img"><picture>
-          <source type="image/avif" srcset="assets/proc-events-423.avif 423w, assets/proc-events-780.avif 780w" sizes="(max-width:760px) 90vw, 423px">
-          <source type="image/webp" srcset="assets/proc-events-423.webp 423w, assets/proc-events-780.webp 780w" sizes="(max-width:760px) 90vw, 423px">
-          <img src="assets/proc-events-423.webp" width="423" height="521" loading="lazy" decoding="async" alt="Close-up of IGWatch: a list of follower events">
+      <div class="p-scene mv-up">
+      <div class="sce film">
+        <picture>
+          <source media="(max-width: 600px)" type="image/avif" srcset="/media/st-film-poster-740.avif?v=d681dbba" width="740" height="896">
+          <source media="(max-width: 600px)" srcset="/media/st-film-poster-740.webp?v=3287053a" width="740" height="896">
+          <source type="image/avif" srcset="/media/st-film-poster-1600.avif?v=531d0ec5">
+          <img src="/media/st-film-poster-1600.webp?v=c414745d" width="1600" height="896" alt="" loading="lazy" decoding="async">
         </picture>
-        <span class="touch" aria-hidden="true"><i></i><b>Yaroslav</b></span></div>
-        <figcaption>A diff engine turns two snapshots into events and a push.</figcaption>
-      </figure>
-      <figure class="pc reveal">
-        <div class="pc-img"><picture>
-          <source type="image/avif" srcset="assets/proc-voice-423.avif 423w, assets/proc-voice-780.avif 780w" sizes="(max-width:760px) 90vw, 423px">
-          <source type="image/webp" srcset="assets/proc-voice-423.webp 423w, assets/proc-voice-780.webp 780w" sizes="(max-width:760px) 90vw, 423px">
-          <img src="assets/proc-voice-423.webp" width="423" height="521" loading="lazy" decoding="async" alt="Close-up of Logram: a voice note with its transcript">
-        </picture></div>
-        <figcaption>Local speech to text for voice notes and round videos, without any paid plan.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="sec" id="about">
-  <div class="wrap about">
-    <div>
-      <div class="reveal"><h2 class="h2">About</h2></div>
-      <dl class="facts reveal">
-        <div><dt>Role</dt><dd>AI Engineer · LLM agents &amp; automation</dd></div>
-        <div><dt>Work</dt><dd>Full-time, remote, available now</dd></div>
-        <div><dt>Based in</dt><dd>Czechia</dd></div>
-        <div><dt>Languages</dt><dd>Ukrainian and Russian (native) · English B2 · Czech B1+</dd></div>
-        <div><dt>Education</dt><dd>Lyceum No. 98, Ukraine · code self-taught</dd></div>
-      </dl>
-    </div>
-    <div class="photo reveal"><picture>
-      <source type="image/avif" srcset="assets/about-420.avif 420w, assets/about-840.avif 840w" sizes="(max-width:760px) 90vw, 420px">
-      <source type="image/webp" srcset="assets/about-420.webp 420w, assets/about-840.webp 840w" sizes="(max-width:760px) 90vw, 420px">
-      <img src="assets/about-420.webp" width="420" height="525" loading="lazy" decoding="async" alt="Night on Charles Bridge in Prague, a figure in a hoodie with hands at the face">
-    </picture></div>
-  </div>
-</section>
-
-<!-- EXPERIENCE (CV 18.11, section 02) -->
-<section class="sec" id="experience">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">Experience <span>Jobs and my own projects, newest first.</span></h2></div>
-    <ol class="xp">
-      <li class="reveal"><time>2026 - now</time><b>AI Engineer</b><span>Own projects, remote</span><em>independent</em></li>
-      <li class="reveal"><time>09/2026 - now</time><b>Documents and Process Automation</b><span>Recruitment agency, Ukraine - Netherlands, remote</span><em>part-time</em></li>
-      <li class="reveal"><time>11/2024 - 01/2026</time><b>Electromechanic</b><span>Assembly and testing of electromechanical units, Czechia</span><em></em></li>
-    </ol>
-  </div>
-</section>
-
-<!-- SKILLS (CV 18.11, section 04) -->
-<section class="sec" id="skills">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">Skills <span>Python first, JavaScript for the web.</span></h2></div>
-    <dl class="sk">
-      <div class="reveal"><dt>AI and agents</dt><dd>LLM, AI agents, Claude API, OpenAI API, Claude Code, agent skills, subagents, MCP, tool use, prompt engineering, embeddings, RAG, semantic search, Whisper</dd></div>
-      <div class="reveal"><dt>Code</dt><dd>Python, Node.js, JavaScript, React, HTML, CSS</dd></div>
-      <div class="reveal"><dt>Automation</dt><dd>Workflow automation, lead generation, API integrations, Telegram bots, Discord bots, Telethon, Playwright, parsers, Chrome extensions, webhooks</dd></div>
-      <div class="reveal"><dt>Infrastructure and data</dt><dd>Linux VPS, cron, Git, PostgreSQL, SQLite, ffmpeg, ComfyUI</dd></div>
-      <div class="reveal"><dt>Integrations</dt><dd>REST API, Telegram Bot API, Notion API, Gmail API, Google Sheets API, Discord API, bank APIs</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- CERTIFICATES: to add a course, copy the last <li> and put its verify.skilljar.com link into href -->
-<section class="sec" id="certs">
-  <div class="wrap">
-    <div class="sechead reveal"><h2 class="h2">Certificates <span>Completed courses on Claude and AI agents.</span></h2></div>
-    <ol class="certs">
-      <li class="reveal"><b>Building with the Claude API</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/j3q6e3t993bj" target="_blank" rel="noopener" aria-label="Verify certificate: Building with the Claude API">Verify <i aria-hidden="true">↗</i></a></li>
-      <li class="reveal"><b>Claude Code in Action</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/3nb77b7k2ymx" target="_blank" rel="noopener" aria-label="Verify certificate: Claude Code in Action">Verify <i aria-hidden="true">↗</i></a></li>
-      <li class="reveal"><b>Introduction to agent skills</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/ommhpnmihexv" target="_blank" rel="noopener" aria-label="Verify certificate: Introduction to agent skills">Verify <i aria-hidden="true">↗</i></a></li>
-      <li class="reveal"><b>Introduction to subagents</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/t85m5go648e4" target="_blank" rel="noopener" aria-label="Verify certificate: Introduction to subagents">Verify <i aria-hidden="true">↗</i></a></li>
-      <li class="reveal"><b>Introduction to Model Context Protocol</b><span>Anthropic Academy</span><time>2026</time><a class="ver" href="https://verify.skilljar.com/c/223n4396ve37" target="_blank" rel="noopener" aria-label="Verify certificate: Introduction to Model Context Protocol">Verify <i aria-hidden="true">↗</i></a></li>
-    </ol>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="wrap" id="contact">
-  <div class="contact reveal">
-    <div class="hz" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h2>Available now for <span>full-time</span> remote work in AI automation and AI agents.</h2>
-    <div class="btns">
-      <a class="btn btn--main pill-cta" href="https://t.me/noffybtw" target="_blank" rel="noopener">Telegram
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a class="btn" href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/noffybtw" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</section>
-</main>
-
-<div class="wrap">
-  <p class="sig" aria-hidden="true"><span>Yaroslav</span> <span>Kostyk</span></p>
-  <footer><b>© 2026</b><span>Built with my own agents</span></footer>
+        <div class="flood">
+        <picture>
+          <source media="(max-width: 600px)" type="image/avif" srcset="/media/st-film-poster-740.avif?v=d681dbba" width="740" height="896">
+          <source media="(max-width: 600px)" srcset="/media/st-film-poster-740.webp?v=3287053a" width="740" height="896">
+          <source type="image/avif" srcset="/media/st-film-poster-1600.avif?v=531d0ec5">
+          <img src="/media/st-film-poster-1600.webp?v=c414745d" width="1600" height="896" alt="A film scene: a woman by the window of an evening train, with a subtitle below her" loading="lazy" decoding="async">
+        </picture>
+        <video width="1920" height="1056" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/st-film.webm?v=f5f80300" data-mp4="/media/st-film.mp4?v=ea20bce2"></video>
+        </div>
+        <div class="subs">
+  <p class="sub" lang="en" role="group" aria-label="Subtitle: choose a word to see its Czech translation"><span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="ona">She</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="má">has</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="byla">been</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="pracuje">working</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="na">on</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="tomto">this</span> <span class="sw on" role="button" tabindex="0" aria-pressed="false" data-t="zapeklitý">stubborn</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="problém">problem</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="po dobu">for</span> <span class="sw" role="button" tabindex="-1" aria-pressed="false" data-t="týdnů">weeks</span>.</p>
+  <div class="tip on"><span class="tip-w" lang="en">stubborn</span><b lang="cs">zapeklitý</b><span class="tip-s" lang="cs">Na tom zapeklitém problému pracuje už několik týdnů.</span><span class="tip-n" data-save="Click to save" data-save-m="Tap to save" data-drop="Saved, click to remove" data-drop-m="Saved, tap to remove">Click to save</span></div>
 </div>
+<p class="shelf" aria-hidden="true"><span>Saved words</span><i><b lang="en">stubborn</b><em lang="cs">zapeklitý</em></i></p>
+<svg class="cur" data-audit-pointer viewBox="-1 -1 16 22" aria-hidden="true"><path d="M0 0V16.6L3.9 12.9 6.5 19 9.2 17.9 6.6 11.9H12Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
 
-<nav class="spill" id="spill" aria-label="Sections" inert>
-  <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
-  <a class="cta" href="https://t.me/noffybtw" target="_blank" rel="noopener">Hire me</a>
-</nav>
+        <button class="film-btn" type="button" data-pause="Pause" data-play="Play" hidden>Play</button>
+      </div>
+      </div>
+    </article>
 
-<script>
-(function () {
-  var pill = document.getElementById('spill'), hero = document.querySelector('.hero');
-  if (!pill || !hero || !('IntersectionObserver' in window)) return;
-  function set(on) { pill.classList.toggle('on', on); if (on) pill.removeAttribute('inert'); else pill.setAttribute('inert', ''); }
-  new IntersectionObserver(function (e) { set(!e[0].isIntersecting); }, { rootMargin: '-6% 0px 0px 0px' }).observe(hero);
-  var map = { work: 'work', approach: 'work', process: 'work', about: 'about', experience: 'about', skills: 'about', certs: 'about', contact: 'contact' };
-  var links = {}; [].forEach.call(pill.querySelectorAll('a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  var spy = new IntersectionObserver(function (es) {
-    es.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      for (var k in links) links[k].removeAttribute('aria-current');
-      links[map[en.target.id]].setAttribute('aria-current', 'true');
-    });
-  }, { rootMargin: '-45% 0px -54% 0px' });
-  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
-})();
-</script>
+    <article class="p p-deal" id="documents-agent">
+      <span class="disc" aria-hidden="true">3</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="documents-agent" data-cursor="open">
+        <h3 class="mv-h">Documents agent</h3>
+        <p class="one mv-up">One chat message becomes a finished contract, ready to be read and signed.</p>
+        <p class="proof mv-up"><span class="turn"><s>about an hour</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15.5 1.5 20 6l-4.5 4.5"/></svg><b>2⁠-⁠3 minutes</b></span> per document, 100+ so far</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/work/documents-agent/" data-open="documents-agent" aria-label="See how it works: Documents agent">See how it works</a></p>
+        <template><img src="/assets/list/documents-agent-640.webp?v=8ac35e9c" srcset="/assets/list/documents-agent-640.webp?v=8ac35e9c 640w, /assets/list/documents-agent-1280.webp?v=0bde881a 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
 
-<script>
-(function () {
-  var root = document.documentElement;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      <div class="p-scene mv-up"><div class="sce deal" data-cursor="open" role="img" aria-label="A chat message with the details of a rental goes in, the details fill the contract, a person presses OK. Names and details are made up.">
+  <i class="flood"></i>
+  <div class="dl-doc" data-deep="-14">
+    <p class="dl-t">Rental agreement</p>
+<p class="dl-r"><span>Customer</span><b>Varnholt Stagecraft</b></p><p class="dl-r"><span>Equipment</span><b>1 x scissor lift</b></p><p class="dl-r"><span>Period</span><b>1 to 7 January 2027</b></p><p class="dl-r"><span>Rent</span><b>350 EUR</b></p><p class="dl-r"><span>Contact</span><b>Ada Wrenley</b></p>    <p class="dl-ok"><em class="dl-end">Ready</em><i>OK<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6 10 17l8.5-9.6"/></svg></i></p>
+  </div>
+  <div class="dl-say" data-deep="16">
+    <p class="dl-msg">Rental agreement for <b>Varnholt Stagecraft</b>: <b>1 x scissor lift</b>, <b>1 to 7 January 2027</b>, <b>350 EUR</b>. Contact: <b>Ada Wrenley</b>.</p>
+    <p class="dl-back"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.5 2.5h7.2L19.5 8.3V19a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5z"/></svg></span><b>Rental agreement</b></p>
+  </div>
+  <p class="note">Made-up names and data.</p>
+  <svg class="cur" data-audit-pointer viewBox="-1 -1 16 22"><path d="M0 0V16.6L3.9 12.9 6.5 19 9.2 17.9 6.6 11.9H12Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
+</div>
+<p class="steps mv-up"><span>One message</span><span>The agent fills the contract</span><span>A person presses OK</span></p></div>
+    </article>
 
-  /* safety net: if the libraries never load, nothing stays hidden */
-  setTimeout(function () { if (!window.gsap || !window.ScrollTrigger) root.classList.add('settled'); }, 2500);
+    <article class="p p-exam" id="agent-eval-harness">
+      <span class="disc" aria-hidden="true">4</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="agent-eval-harness" data-cursor="open">
+        <h3 class="mv-h">Agent Eval Harness</h3>
+        <p class="one mv-up">An exam for an AI agent: a worse version is not let out.</p>
+        <p class="proof mv-up"><span class="turn"><s>4 of 20</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15.5 1.5 20 6l-4.5 4.5"/></svg><b>18 of 20</b></span> test questions passed</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/work/agent-eval-harness/" data-open="agent-eval-harness" aria-label="See how it works: Agent Eval Harness">See how it works</a></p>
+        <template><img src="/assets/list/agent-eval-harness-640.webp?v=76c6a537" srcset="/assets/list/agent-eval-harness-640.webp?v=76c6a537 640w, /assets/list/agent-eval-harness-1280.webp?v=a5289f7d 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
 
-  /* mobile menu */
-  var menu = document.querySelector('.menu'), mnav = document.getElementById('mnav');
-  function closeMenu() { mnav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
-  menu.addEventListener('click', function () { mnav.classList.add('open'); menu.setAttribute('aria-expanded', 'true'); });
-  mnav.addEventListener('click', function (e) { if (e.target.closest('a,[data-close]')) closeMenu(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+      <div class="p-scene mv-up"><div class="sce exam" data-cursor="open" role="img" aria-label="Two versions of an agent answer the same 20 questions. The first one passes 4 and is stopped, the reworked one passes 18 and is let out.">
+  <i class="flood"></i>
+  <p class="xm-t"><span>First version</span><span class="on">Reworked version</span></p>
+  <p class="xm-n"><b>18</b>/20</p>
+  <div class="xm-d"><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="11"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in" data-ok="00"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="11"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="11"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in" data-ok="00"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="11"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i><i class="in ok" data-ok="01"><em></em><svg viewBox="0 0 24 24"><path class="is-ok" d="M5.5 12.6 10 17l8.5-9.6"/><path class="is-no" d="M7 7l10 10M17 7 7 17"/></svg></i></div>
+  <div class="xm-g"><i class="xm-way"></i><i class="xm-up"></i><i class="xm-low"></i><i class="xm-ball"><svg viewBox="0 0 24 24"><path d="M8.6 10.4v3M15.4 10.4v3"/></svg></i></div>
+  <p class="xm-r"><span>Stopped</span><span class="on">Passed</span></p>
+</div>
+</div>
+    </article>
 
-  /* work cards: expand / collapse */
-  var refresh = function () { if (window.ScrollTrigger) ScrollTrigger.refresh(); };
-  [].forEach.call(document.querySelectorAll('.card'), function (b) {
-    b.addEventListener('click', function () {
-      var open = b.getAttribute('aria-expanded') === 'true';
-      var m = document.getElementById(b.getAttribute('aria-controls'));
-      b.setAttribute('aria-expanded', String(!open));
-      m.classList.toggle('open', !open);
-      setTimeout(refresh, 620);
-    });
-  });
+    <article class="p p-movie" id="video-pipeline">
+      <span class="disc" aria-hidden="true">5</span><i class="rt-out" aria-hidden="true"></i>
+      <div class="p-copy" data-card="video-pipeline" data-cursor="open">
+        <h3 class="mv-h">Video pipeline</h3>
+        <p class="one mv-up">Give it a script and it makes the whole video: voice, pictures, music and cut.</p>
+        <p class="proof mv-up"><span class="turn"><b>15⁠-⁠20 minutes</b></span> of my time per video, 25+ finished</p>
+        <p class="p-links mv-up"><a class="btn btn-line p-open" href="/work/video-pipeline/" data-open="video-pipeline" aria-label="See how it works: Video pipeline">See how it works</a></p>
+        <template><img src="/assets/list/video-pipeline-640.webp?v=72cf63f3" srcset="/assets/list/video-pipeline-640.webp?v=72cf63f3 640w, /assets/list/video-pipeline-1280.webp?v=a0dd1362 1280w" sizes="92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></template>
+      </div>
 
-  function init() {
-    if (reduce || !window.gsap || !window.ScrollTrigger) { root.classList.add('settled'); return; }
-    gsap.registerPlugin(ScrollTrigger);
+      <div class="p-scene mv-up"><div class="sce movie" data-cursor="open" role="img" aria-label="A sentence of the script is read aloud, six pictures are made for it, and they become a finished film with the sentence as its subtitle">
+  <i class="flood"></i>
+  <div class="mo-track" lang="en">
+    <div class="mo-say">
+      <svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M2.5 17.9v24.3M7.5 19.2v21.6M12.5 15.1v29.7M17.5 20.5v18.9M22.5 20.5v18.9M27.5 20.5v18.9M32.5 17.9v24.3M37.5 5.7v48.6M42.5 20.5v18.9M47.5 7.0v45.9M52.5 16.5v27.0M57.5 20.5v18.9M62.5 19.2v21.6M67.5 12.4v35.1M72.5 12.4v35.1M77.5 19.2v21.6M82.5 16.5v27.0M87.5 19.2v21.6M92.5 7.0v45.9M97.5 12.4v35.1M102.5 20.5v18.9M107.5 5.7v48.6M112.5 19.2v21.6M117.5 16.5v27.0M122.5 4.3v51.3M127.5 4.3v51.3M132.5 5.7v48.6M137.5 20.5v18.9M142.5 5.7v48.6M147.5 5.7v48.6M152.5 12.4v35.1M157.5 20.5v18.9M162.5 16.5v27.0M167.5 20.5v18.9M172.5 7.0v45.9M177.5 17.9v24.3M182.5 15.1v29.7M187.5 12.4v35.1M192.5 17.9v24.3M197.5 7.0v45.9M202.5 19.2v21.6M207.5 5.7v48.6M212.5 15.1v29.7M217.5 7.0v45.9M222.5 4.3v51.3M227.5 17.9v24.3M232.5 19.2v21.6M237.5 5.7v48.6M242.5 5.7v48.6M247.5 4.3v51.3M252.5 16.5v27.0M257.5 13.8v32.4M262.5 19.2v21.6M267.5 7.0v45.9M272.5 19.2v21.6M277.5 5.7v48.6M282.5 20.5v18.9M287.5 5.7v48.6M292.5 16.5v27.0M297.5 9.8v40.5M302.5 4.3v51.3M307.5 7.0v45.9M312.5 12.4v35.1M317.5 13.8v32.4M322.5 9.8v40.5M327.5 5.7v48.6M332.5 9.8v40.5M337.5 13.8v32.4M342.5 15.1v29.7M347.5 16.5v27.0M352.5 17.9v24.3M357.5 16.5v27.0M362.5 19.2v21.6M367.5 5.7v48.6M372.5 15.1v29.7M377.5 7.0v45.9M382.5 9.8v40.5M387.5 13.8v32.4M392.5 9.8v40.5M397.5 15.1v29.7"/><path class="mo-run" d="M2.5 17.9v24.3M7.5 19.2v21.6M12.5 15.1v29.7M17.5 20.5v18.9M22.5 20.5v18.9M27.5 20.5v18.9M32.5 17.9v24.3M37.5 5.7v48.6M42.5 20.5v18.9M47.5 7.0v45.9M52.5 16.5v27.0M57.5 20.5v18.9M62.5 19.2v21.6M67.5 12.4v35.1M72.5 12.4v35.1M77.5 19.2v21.6M82.5 16.5v27.0M87.5 19.2v21.6M92.5 7.0v45.9M97.5 12.4v35.1M102.5 20.5v18.9M107.5 5.7v48.6M112.5 19.2v21.6M117.5 16.5v27.0M122.5 4.3v51.3M127.5 4.3v51.3M132.5 5.7v48.6M137.5 20.5v18.9M142.5 5.7v48.6M147.5 5.7v48.6M152.5 12.4v35.1M157.5 20.5v18.9M162.5 16.5v27.0M167.5 20.5v18.9M172.5 7.0v45.9M177.5 17.9v24.3M182.5 15.1v29.7M187.5 12.4v35.1M192.5 17.9v24.3M197.5 7.0v45.9M202.5 19.2v21.6M207.5 5.7v48.6M212.5 15.1v29.7M217.5 7.0v45.9M222.5 4.3v51.3M227.5 17.9v24.3M232.5 19.2v21.6M237.5 5.7v48.6M242.5 5.7v48.6M247.5 4.3v51.3M252.5 16.5v27.0M257.5 13.8v32.4M262.5 19.2v21.6M267.5 7.0v45.9M272.5 19.2v21.6M277.5 5.7v48.6M282.5 20.5v18.9M287.5 5.7v48.6M292.5 16.5v27.0M297.5 9.8v40.5M302.5 4.3v51.3M307.5 7.0v45.9M312.5 12.4v35.1M317.5 13.8v32.4M322.5 9.8v40.5M327.5 5.7v48.6M332.5 9.8v40.5M337.5 13.8v32.4M342.5 15.1v29.7M347.5 16.5v27.0M352.5 17.9v24.3M357.5 16.5v27.0M362.5 19.2v21.6M367.5 5.7v48.6M372.5 15.1v29.7M377.5 7.0v45.9M382.5 9.8v40.5M387.5 13.8v32.4M392.5 9.8v40.5M397.5 15.1v29.7"/></svg>
+      <p><span>At</span> <span>night</span> <span>the</span> <span>river</span> <span>is</span> <span>quiet,</span> <span>and</span> <span>the</span> <span>last</span> <span>train</span> <span>still</span> <span>runs.</span></p>
+    </div>
+    <div class="mo-pics"><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-9.76%;top:-64.39%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-114.91%;top:-64.39%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-220.6%;top:-64.39%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-9.76%;top:-174.63%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-114.91%;top:-174.63%"></span><span><img src="/assets/list/m-vid-board.webp?v=2f690311" width="1220" height="762" alt="" loading="lazy" decoding="async" style="left:-220.6%;top:-174.63%"></span></div>
+    <div class="mo-film"><img src="/assets/list/m-vid-player.webp?v=912caec9" width="1220" height="762" alt="" loading="lazy" decoding="async"><p><span>At</span> <span>night</span> <span>the</span> <span>river</span> <span>is</span> <span>quiet,</span> <span>and</span> <span>the</span> <span>last</span> <span>train</span> <span>still</span> <span>runs.</span></p><i class="mo-bar"><i></i></i></div>
+  </div>
+</div>
+<p class="steps mv-up"><span>A voice reads the script</span><span>Every scene gets its picture</span><span>The film is ready</span></p></div>
+    </article>
 
-    /* smooth scroll (touch stays native) */
-    var lenis = null;
-    if (window.Lenis) {
-      lenis = new Lenis({ lerp: 0.1 });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-      gsap.ticker.lagSmoothing(0);
-      [].forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) {
-        a.addEventListener('click', function (e) {
-          var id = a.getAttribute('href'), t = id === '#top' ? 0 : document.querySelector(id);
-          if (t === null) return;
-          e.preventDefault(); lenis.scrollTo(t, { duration: 1.2, offset: t === 0 ? 0 : -(parseFloat(getComputedStyle(t).scrollMarginTop) || 0) });
-        });
-      });
-    }
+      <p class="rt-word rt-end"><i class="rt-dot"></i><a class="link" href="#contact">Next: yours?</a></p>
+    </div>
+  </div>
+</section>
 
-    var mm = gsap.matchMedia();
+<section class="list" id="projects" aria-labelledby="h-list">
+  <div class="shell">
+    <h2 id="h-list" data-words>More projects</h2>
+    <div class="filters" role="group" aria-label="Show projects by type">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="agents" aria-pressed="false">Agents</button>
+      <button type="button" data-filter="quality" aria-pressed="false">Testing and evaluation</button>
+      <button type="button" data-filter="automation" aria-pressed="false">Automation and tools</button>
+      <button type="button" data-filter="products" aria-pressed="false">Products and sites</button>
+    </div>
+    <p class="vh" aria-live="polite" data-shown="Projects shown:"></p>
+    <ul class="rows" id="rows">
+<li data-group="agents" data-slug="rag-over-company-docs" data-card="rag-over-company-docs"><a href="/work/rag-over-company-docs/" data-open="rag-over-company-docs"><span class="mini" style="background:#0d5a64" aria-hidden="true"><img src="/assets/list/rag-over-company-docs-640.webp?v=f5e37a9c" srcset="/assets/list/rag-over-company-docs-640.webp?v=f5e37a9c 640w, /assets/list/rag-over-company-docs-1280.webp?v=5117e010 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>RAG over Company Docs</b> <span class="say">Answers from company PDFs, with the document and page</span></a></li>
+<li data-group="agents" data-slug="mcp-server-toolkit" data-card="mcp-server-toolkit"><a href="/work/mcp-server-toolkit/" data-open="mcp-server-toolkit"><span class="mini" style="background:#1b479f" aria-hidden="true"><img src="/assets/list/mcp-server-toolkit-640.webp?v=e9339de1" srcset="/assets/list/mcp-server-toolkit-640.webp?v=e9339de1 640w, /assets/list/mcp-server-toolkit-1280.webp?v=0fbd22cc 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>MCP Server Toolkit</b> <span class="say">AI works with your tasks and deletes nothing without a yes</span></a></li>
+<li data-group="automation" data-slug="n8n-plus-python-agent" data-card="n8n-plus-python-agent"><a href="/work/n8n-plus-python-agent/" data-open="n8n-plus-python-agent"><span class="mini" style="background:#1a6a3f" aria-hidden="true"><img src="/assets/list/n8n-plus-python-agent-640.webp?v=fd7aaaf6" srcset="/assets/list/n8n-plus-python-agent-640.webp?v=fd7aaaf6 640w, /assets/list/n8n-plus-python-agent-1280.webp?v=a514fb21 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>n8n + Python Lead Agent</b> <span class="say">Every new lead gets a score, the good ones a draft reply</span></a></li>
+<li data-group="products" data-slug="igwatch" data-card="igwatch"><a href="/work/igwatch/" data-open="igwatch"><span class="mini" style="background:#852343" aria-hidden="true"><img src="/assets/list/igwatch-640.webp?v=bd07e310" srcset="/assets/list/igwatch-640.webp?v=bd07e310 640w, /assets/list/igwatch-1280.webp?v=19ec0485 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>IGWatch</b> <span class="say">Tells me in Telegram who followed and who unfollowed</span></a></li>
+<li data-group="automation" data-slug="llm-cost-meter" data-card="llm-cost-meter"><a href="/work/llm-cost-meter/" data-open="llm-cost-meter"><span class="mini" style="background:#5a7518" aria-hidden="true"><img src="/assets/list/llm-cost-meter-640.webp?v=7462efa5" srcset="/assets/list/llm-cost-meter-640.webp?v=7462efa5 640w, /assets/list/llm-cost-meter-1280.webp?v=2d852582 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>LLM Cost Meter</b> <span class="say">What each AI model, day and project cost</span></a></li>
+<li data-group="products" data-slug="etf-landing" data-card="etf-landing"><a href="/work/etf-landing/" data-open="etf-landing"><span class="mini" style="background:#2277b0" aria-hidden="true"><img src="/assets/list/etf-landing-640.webp?v=c34c8a05" srcset="/assets/list/etf-landing-640.webp?v=c34c8a05 640w, /assets/list/etf-landing-1280.webp?v=6dd100ed 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>ETF landing page</b> <span class="say">The European twin of a popular American fund, and its fees</span></a></li>
+<li data-group="quality" data-slug="prompt-regression-action" data-card="prompt-regression-action" data-more><a href="/work/prompt-regression-action/" data-open="prompt-regression-action"><span class="mini" style="background:#7c2138" aria-hidden="true"><img src="/assets/list/prompt-regression-action-640.webp?v=1eb99eda" srcset="/assets/list/prompt-regression-action-640.webp?v=1eb99eda 640w, /assets/list/prompt-regression-action-1280.webp?v=ad7b18be 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Prompt Regression Action</b> <span class="say">Stops a prompt change that breaks good answers</span></a></li>
+<li data-group="agents" data-slug="telegram-human-handoff" data-card="telegram-human-handoff" data-more><a href="/work/telegram-human-handoff/" data-open="telegram-human-handoff"><span class="mini" style="background:#10756e" aria-hidden="true"><img src="/assets/list/telegram-human-handoff-640.webp?v=81d73034" srcset="/assets/list/telegram-human-handoff-640.webp?v=81d73034 640w, /assets/list/telegram-human-handoff-1280.webp?v=8ab638fa 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Telegram Human Handoff</b> <span class="say">The bot answers, and a person takes over when needed</span></a></li>
+<li data-group="automation" data-slug="failover-llm-client" data-card="failover-llm-client" data-more><a href="/work/failover-llm-client/" data-open="failover-llm-client"><span class="mini" style="background:#43741f" aria-hidden="true"><img src="/assets/list/failover-llm-client-640.webp?v=b876de9d" srcset="/assets/list/failover-llm-client-640.webp?v=b876de9d 640w, /assets/list/failover-llm-client-1280.webp?v=d755c39b 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Failover LLM Client</b> <span class="say">One AI provider fails, the next one answers</span></a></li>
+<li data-group="agents" data-slug="docs-agent-demo" data-card="docs-agent-demo" data-more><a href="/work/docs-agent-demo/" data-open="docs-agent-demo"><span class="mini" style="background:#264683" aria-hidden="true"><img src="/assets/list/docs-agent-demo-640.webp?v=7a25569b" srcset="/assets/list/docs-agent-demo-640.webp?v=7a25569b 640w, /assets/list/docs-agent-demo-1280.webp?v=373169a4 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Docs Agent Demo</b> <span class="say">A plain request becomes a contract with checked values</span></a></li>
+<li data-group="automation" data-slug="durable-agent-jobs" data-card="durable-agent-jobs" data-more><a href="/work/durable-agent-jobs/" data-open="durable-agent-jobs"><span class="mini" style="background:#0f6146" aria-hidden="true"><img src="/assets/list/durable-agent-jobs-640.webp?v=0ba3b9ab" srcset="/assets/list/durable-agent-jobs-640.webp?v=0ba3b9ab 640w, /assets/list/durable-agent-jobs-1280.webp?v=5fbbbe47 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Durable Agent Jobs</b> <span class="say">Long jobs go on when the agent stops</span></a></li>
+<li data-group="agents" data-slug="openclaw-guardrail-plugins" data-card="openclaw-guardrail-plugins" data-more><a href="/work/openclaw-guardrail-plugins/" data-open="openclaw-guardrail-plugins"><span class="mini" style="background:#98162c" aria-hidden="true"><img src="/assets/list/openclaw-guardrail-plugins-640.webp?v=695f4cff" srcset="/assets/list/openclaw-guardrail-plugins-640.webp?v=695f4cff 640w, /assets/list/openclaw-guardrail-plugins-1280.webp?v=c1fb34a4 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>OpenClaw Guardrail Plugins</b> <span class="say">Catches a bad message before the agent sends it</span></a></li>
+<li data-group="quality" data-slug="ad-traffic-quality-scoring" data-card="ad-traffic-quality-scoring" data-more><a href="/work/ad-traffic-quality-scoring/" data-open="ad-traffic-quality-scoring"><span class="mini" style="background:#12589a" aria-hidden="true"><img src="/assets/list/ad-traffic-quality-scoring-640.webp?v=5706d6f2" srcset="/assets/list/ad-traffic-quality-scoring-640.webp?v=5706d6f2 640w, /assets/list/ad-traffic-quality-scoring-1280.webp?v=32704fac 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Ad Traffic Quality Scoring</b> <span class="say">Shows which ad sources send fake clicks</span></a></li>
+<li data-group="agents" data-slug="table-booking-agent" data-card="table-booking-agent" data-more><a href="/work/table-booking-agent/" data-open="table-booking-agent"><span class="mini" style="background:#1a6234" aria-hidden="true"><img src="/assets/list/table-booking-agent-640.webp?v=b9048e28" srcset="/assets/list/table-booking-agent-640.webp?v=b9048e28 640w, /assets/list/table-booking-agent-1280.webp?v=9cf74e03 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Table Booking Agent</b> <span class="say">The agent agrees on a table with a restaurant in Telegram</span></a></li>
+<li data-group="automation" data-slug="feedback-to-crm-automation-demo" data-card="feedback-to-crm-automation-demo" data-more><a href="/work/feedback-to-crm-automation-demo/" data-open="feedback-to-crm-automation-demo"><span class="mini" style="background:#2446a5" aria-hidden="true"><img src="/assets/list/feedback-to-crm-automation-demo-640.webp?v=e9292a7c" srcset="/assets/list/feedback-to-crm-automation-demo-640.webp?v=e9292a7c 640w, /assets/list/feedback-to-crm-automation-demo-1280.webp?v=3a3fcce7 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Feedback to CRM</b> <span class="say">Every review gets an owner, a deadline and a next step</span></a></li>
+<li data-group="quality" data-slug="whisper-stt-benchmark" data-card="whisper-stt-benchmark" data-more><a href="/work/whisper-stt-benchmark/" data-open="whisper-stt-benchmark"><span class="mini" style="background:#a02440" aria-hidden="true"><img src="/assets/list/whisper-stt-benchmark-640.webp?v=1689cd10" srcset="/assets/list/whisper-stt-benchmark-640.webp?v=1689cd10 640w, /assets/list/whisper-stt-benchmark-1280.webp?v=8540f3d6 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Whisper Speech Benchmark</b> <span class="say">Measures which model writes speech down with fewer mistakes</span></a></li>
+<li data-group="quality" data-slug="lying-tests-mutation-check" data-card="lying-tests-mutation-check" data-more><a href="/work/lying-tests-mutation-check/" data-open="lying-tests-mutation-check"><span class="mini" style="background:#193d6d" aria-hidden="true"><img src="/assets/list/lying-tests-mutation-check-640.webp?v=da94954c" srcset="/assets/list/lying-tests-mutation-check-640.webp?v=da94954c 640w, /assets/list/lying-tests-mutation-check-1280.webp?v=fca57a1b 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Tests That Lie</b> <span class="say">Two green tests hid broken code, the new ones catch it</span></a></li>
+<li data-group="agents" data-slug="polymarket-agent" data-card="polymarket-agent" data-more><a href="/work/polymarket-agent/" data-open="polymarket-agent"><span class="mini" style="background:#566e1f" aria-hidden="true"><img src="/assets/list/polymarket-agent-640.webp?v=4d731e3c" srcset="/assets/list/polymarket-agent-640.webp?v=4d731e3c 640w, /assets/list/polymarket-agent-1280.webp?v=175852a9 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Polymarket Trading Agent</b> <span class="say">Trades on its own and writes down every reason</span></a></li>
+<li data-group="products" data-slug="discord-community" data-card="discord-community" data-more><a href="/work/discord-community/" data-open="discord-community"><span class="mini" style="background:#1c6070" aria-hidden="true"><img src="/assets/list/discord-community-640.webp?v=2153fa1e" srcset="/assets/list/discord-community-640.webp?v=2153fa1e 640w, /assets/list/discord-community-1280.webp?v=8e27a0df 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Discord trading community</b> <span class="say">A community I co-founded, with a bot of its own</span></a></li>
+<li data-group="products" data-slug="logram" data-card="logram" data-more><a href="/work/logram/" data-open="logram"><span class="mini" style="background:#13704f" aria-hidden="true"><img src="/assets/list/logram-640.webp?v=7e3f4ad6" srcset="/assets/list/logram-640.webp?v=7e3f4ad6 640w, /assets/list/logram-1280.webp?v=049a7cc9 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Logram</b> <span class="say">Finds a sentence in old Telegram chats</span></a></li>
+<li data-group="automation" data-slug="web-studio" data-card="web-studio" data-more><a href="/work/web-studio/" data-open="web-studio"><span class="mini" style="background:#1f5bb0" aria-hidden="true"><img src="/assets/list/web-studio-640.webp?v=d0d8eaa0" srcset="/assets/list/web-studio-640.webp?v=d0d8eaa0 640w, /assets/list/web-studio-1280.webp?v=6ea21476 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Agent-run web studio</b> <span class="say">Agents find a weak website and build a demo of a new one</span></a></li>
+<li data-group="agents" data-slug="nick" data-card="nick" data-more><a href="/work/nick/" data-open="nick"><span class="mini" style="background:#4a7a22" aria-hidden="true"><img src="/assets/list/nick-640.webp?v=17def148" srcset="/assets/list/nick-640.webp?v=17def148 640w, /assets/list/nick-1280.webp?v=c569138c 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>nick!</b> <span class="say">My team of 15 AI agents for everyday work</span></a></li>
+<li data-group="products" data-slug="subtitle-translator" data-card="subtitle-translator" data-more><a href="/work/subtitle-translator/" data-open="subtitle-translator"><span class="mini" style="background:#14395a" aria-hidden="true"><img src="/assets/list/subtitle-translator-640.webp?v=2e49ad89" srcset="/assets/list/subtitle-translator-640.webp?v=2e49ad89 640w, /assets/list/subtitle-translator-1280.webp?v=03899488 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Subtitle Translator</b> <span class="say">What a word in the subtitles means, while the video plays</span></a></li>
+<li data-group="automation" data-slug="documents-agent" data-card="documents-agent" data-more><a href="/work/documents-agent/" data-open="documents-agent"><span class="mini" style="background:#0f6c64" aria-hidden="true"><img src="/assets/list/documents-agent-640.webp?v=8ac35e9c" srcset="/assets/list/documents-agent-640.webp?v=8ac35e9c 640w, /assets/list/documents-agent-1280.webp?v=0bde881a 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Documents agent</b> <span class="say">A chat message becomes a finished contract</span></a></li>
+<li data-group="quality" data-slug="agent-eval-harness" data-card="agent-eval-harness" data-more><a href="/work/agent-eval-harness/" data-open="agent-eval-harness"><span class="mini" style="background:#22692b" aria-hidden="true"><img src="/assets/list/agent-eval-harness-640.webp?v=76c6a537" srcset="/assets/list/agent-eval-harness-640.webp?v=76c6a537 640w, /assets/list/agent-eval-harness-1280.webp?v=a5289f7d 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Agent Eval Harness</b> <span class="say">Stops a release when the agent&#39;s answers get worse</span></a></li>
+<li data-group="automation" data-slug="video-pipeline" data-card="video-pipeline" data-more><a href="/work/video-pipeline/" data-open="video-pipeline"><span class="mini" style="background:#0b5a6b" aria-hidden="true"><img src="/assets/list/video-pipeline-640.webp?v=72cf63f3" srcset="/assets/list/video-pipeline-640.webp?v=72cf63f3 640w, /assets/list/video-pipeline-1280.webp?v=a0dd1362 1280w" sizes="(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span><b>Video pipeline</b> <span class="say">A script becomes a finished YouTube video</span></a></li>
+    </ul>
+    <button class="btn btn-line more" type="button" aria-expanded="false" aria-controls="rows" data-more-t="See all 26 projects" data-fewer-t="Show fewer">See all 26 projects</button>
+    <div class="look" aria-hidden="true"><div><div class="lk"></div></div></div>
+  </div>
+</section>
+<dialog class="pj" aria-labelledby="pj-t" data-wait="Loading the project" data-page="Open its own page" data-built="What it is built with" data-task="Task" data-flow="How it works" data-result="Result">
+  <div class="pj-back"></div>
+  <div class="pj-skin"></div>
+  <div class="pj-box" tabindex="-1">
+    <div class="pj-bar"><i class="pj-grip" aria-hidden="true"></i><button class="pj-x" type="button" aria-label="Close the project"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button></div>
+    <h2 id="pj-t"></h2>
+    <p class="pj-one"></p>
+    <div class="pj-pic" hidden></div>
+    <div class="pj-in"></div>
+  </div>
+</dialog>
 
-    /* generic reveals */
-    var show = function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, overwrite: true }); };
-    ScrollTrigger.batch('.reveal', { start: 'top 90%', once: true, onEnter: show, onEnterBack: show, onLeave: show });
+<section class="rules has-photo" id="rules" data-photo="rules" aria-labelledby="h-rules">
+  <picture class="ph" style="--tiny: url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAA0APu1mqk2ppaQiMAgBMB2JYwB33gRD5DIUtu3pJiHgAP70Ke2sXgtI1R+KwhBH1uJpJPt8lnNIabC/R7npcXOifVEST0AAAA==); --tiny-tall: url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBACdASoUABkAPu1qrFEppaQiqAqpMB2JYwC+SAuetCwHnBv1sAmudHhTO/AA/YkOgFKGoq+B/sjF74voxPD8JtV/zFPaOICKLXZjXEh6A+J1biI6cHhoHY7aevNFH9BttdFN5Z6r3JilzueYUAAA)">
+  <img src="/assets/photos/rules-900.webp?v=79250f62" width="900" height="1125" alt="Yaroslav Kostyk in front of a cathedral at night" decoding="async" loading="lazy">
+</picture>
 
-    /* cards: clip reveal + image settle */
-    gsap.utils.toArray('.case').forEach(function (c) {
-      var st = { trigger: c, start: 'top 88%', once: true };
-      var stage = c.querySelector('.stage');
-      gsap.from(stage, { clipPath: 'inset(100% 0% 0% 0% round 20px)', duration: 1.1, ease: 'expo.out', scrollTrigger: st });
-      gsap.from(stage.querySelectorAll('.ph,.win'), { scale: 1.08, y: 30, duration: 1.4, ease: 'expo.out', stagger: 0.08, scrollTrigger: st });
-      gsap.from(c.querySelector('.cap'), { opacity: 0, y: 14, duration: 0.8, delay: 0.25, ease: 'expo.out', scrollTrigger: st });
-    });
+  <div class="stage">
+    <div class="view">
+<div class="sc" role="img" aria-label="Yaroslav Kostyk in front of a cathedral at night" style="--bx0: 27.865%; --by0: 41.523%; --bw0: 20.365%; --bh0: 47.852%; --fx0: 37.58%; --fy0: 89.02%; --tiny0: url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABQAwCdASoUABsAPu1kqU2ppaOiMAgBMB2JaQAAfC6swbbgAAD+8K/1IvcNLlReUmt0YoAAAAA=); --bx1: 69.479%; --by1: 42.5%; --bw1: 9.479%; --bh1: 48.611%; --fx1: 73.42%; --fy1: 90.65%; --tiny1: url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAAAwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JaQAAetHmSxwAAP7wsja9tCNYQAAA); ">
+  <div class="bk"><div class="wide"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-low-900.avif?v=2ac3ddbc 900w, /assets/photos/rules-low-1350.avif?v=2eb39765 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-low-1280.avif?v=5a9fb947 1280w, /assets/photos/vienna-low-1920.avif?v=987eddfb 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-low-900.webp?v=07a00444 900w, /assets/photos/rules-low-1350.webp?v=60b81b62 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-low-1280.webp?v=bc177b85 1280w, /assets/photos/vienna-low-1920.webp?v=811c0dae 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-low-1280.webp?v=bc177b85" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div><div class="post"><div><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-back-900.avif?v=ddb22be9 900w, /assets/photos/rules-back-1350.avif?v=b2d4cd80 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-back-1280.avif?v=aaea31d1 1280w, /assets/photos/vienna-back-1920.avif?v=12e43791 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-back-900.webp?v=2a23038c 900w, /assets/photos/rules-back-1350.webp?v=d3957527 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4 1280w, /assets/photos/vienna-back-1920.webp?v=7f9f9201 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div><div class="gr"><div><div class="wide"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-back-900.avif?v=ddb22be9 900w, /assets/photos/rules-back-1350.avif?v=b2d4cd80 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-back-1280.avif?v=aaea31d1 1280w, /assets/photos/vienna-back-1920.avif?v=12e43791 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-back-900.webp?v=2a23038c 900w, /assets/photos/rules-back-1350.webp?v=d3957527 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4 1280w, /assets/photos/vienna-back-1920.webp?v=7f9f9201 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div></div><div class="fl"><div><div class="wide"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-back-900.avif?v=ddb22be9 900w, /assets/photos/rules-back-1350.avif?v=b2d4cd80 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-back-1280.avif?v=aaea31d1 1280w, /assets/photos/vienna-back-1920.avif?v=12e43791 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-back-900.webp?v=2a23038c 900w, /assets/photos/rules-back-1350.webp?v=d3957527 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4 1280w, /assets/photos/vienna-back-1920.webp?v=7f9f9201 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div></div><picture class="rim"><source media="(max-width: 600px)" srcset="/assets/photos/rules-rim.webp?v=703918eb"><img width="1920" height="670" src="/assets/photos/vienna-rim.webp?v=f9f7d1d6" alt="" loading="lazy" decoding="async"></picture><div class="pool"></div></div>
+  <div class="lamp"><div><div class="bk"><div class="wide"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/rules-back-900.avif?v=ddb22be9 900w, /assets/photos/rules-back-1350.avif?v=b2d4cd80 1350w" sizes="max(100vw, 66vh)"><source type="image/avif" srcset="/assets/photos/vienna-back-1280.avif?v=aaea31d1 1280w, /assets/photos/vienna-back-1920.avif?v=12e43791 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/rules-back-900.webp?v=2a23038c 900w, /assets/photos/rules-back-1350.webp?v=d3957527 1350w" sizes="max(100vw, 66vh)"><source type="image/webp" srcset="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4 1280w, /assets/photos/vienna-back-1920.webp?v=7f9f9201 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)"><img src="/assets/photos/vienna-back-1280.webp?v=c0c7c0a4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div></div></div>
+  <div class="sky"><div class="moon-pic"><img src="/assets/photos/moon.webp?v=b7558212" width="480" height="480" alt="" loading="lazy" decoding="async"></div><img class="cloud" src="/assets/photos/cloud.webp?v=4d2025b3" width="640" height="256" alt="" loading="lazy" decoding="async"></div>
+  <picture class="him dim"><source media="(max-width: 600px)" srcset="/assets/photos/rules-him-900.webp?v=d9b9f210 900w, /assets/photos/rules-him-1350.webp?v=f2af83e1 1350w" sizes="max(100vw, 66vh)"><img width="121" height="350" src="/assets/photos/vienna-him-1280.webp?v=2d22a612" srcset="/assets/photos/vienna-him-1280.webp?v=2d22a612 1280w, /assets/photos/vienna-him-1920.webp?v=cf12211e 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)" alt="" loading="lazy" decoding="async"></picture><picture class="him lit"><source media="(max-width: 600px)" srcset="/assets/photos/rules-him-900.webp?v=d9b9f210 900w, /assets/photos/rules-him-1350.webp?v=f2af83e1 1350w" sizes="max(100vw, 66vh)"><img width="121" height="350" src="/assets/photos/vienna-him-1280.webp?v=2d22a612" srcset="/assets/photos/vienna-him-1280.webp?v=2d22a612 1280w, /assets/photos/vienna-him-1920.webp?v=cf12211e 1920w" sizes="max(100vw, min(112vw, 1920px), 178vh)" alt="" loading="lazy" decoding="async"></picture><picture class="him rim"><source media="(max-width: 600px)" srcset="/assets/photos/rules-him-rim.webp?v=740b82ee"><img width="182" height="525" src="/assets/photos/vienna-him-rim.webp?v=458057b0" alt="" loading="lazy" decoding="async"></picture>
+  <div class="lamp edge"><div><picture class="him"><source media="(max-width: 600px)" srcset="/assets/photos/rules-him-edge.webp?v=c63f40f8"><img width="182" height="525" src="/assets/photos/vienna-him-edge.webp?v=4da54630" alt="" loading="lazy" decoding="async"></picture></div></div>
+</div>
+<div class="ink"></div>
+</div>
+<div class="melt"></div>
 
-    mm.add('(min-width: 768px)', function () {
-      /* hero scroll: photo drifts, name words part */
-      gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } })
-        .to('.bg', { scale: 1.06, yPercent: 3, ease: 'none' }, 0)
-        .to('.name span:first-child', { x: '-3vw', ease: 'none' }, 0)
-        .to('.name span:last-child', { x: '3vw', ease: 'none' }, 0)
-        .to('.band', { autoAlpha: 0, y: -20, ease: 'none' }, 0);
+    <div class="shell">
+      <h2 id="h-rules" data-words>How I work</h2>
+      <ul>
+        <li><h3>Cheap by default</h3><p>If a task can run as a plain script on a schedule, it runs as a script. The model is called only where something has to be understood.</p></li>
+        <li><h3>Done means proven</h3><p>Every &#34;done&#34; comes with a command output, a file or a screenshot. If something could not be checked, I say so.</p></li>
+        <li><h3>Agents write, I review</h3><p>I design the architecture, the acceptance tests and the cost limits. Claude Code agents write the code, and I review it before it ships.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-      /* slow drift of devices inside the cards */
-      gsap.utils.toArray('.stage').forEach(function (s) {
-        gsap.fromTo(s.querySelectorAll('.ph,.win'), { yPercent: 2.5 }, { yPercent: -2.5, ease: 'none',
-          scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
-      });
+<div class="about">
+  <section class="shell ab" id="experience" aria-labelledby="h-exp">
+    <h2 id="h-exp" class="mv-h">Experience</h2>
+    <ul class="xp">
+      <li class="is-now">
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <p class="xp-year mv-h" aria-hidden="true">2026</p>
+        <div class="mv-up"><h3>Documents and process automation, part-time</h3><p>Recruitment agency, Ukraine - Netherlands, remote.</p></div>
+        <p class="when mv-up"><i aria-hidden="true"></i>09/2026 - now</p>
+      </li>
+      <li class="is-now">
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <p class="xp-year mv-h" aria-hidden="true">2025</p>
+        <div class="mv-up"><h3>AI Engineer, independent</h3><p>My system of agents in Telegram on my own Linux server: roles, memory search, failover between accounts, test cases for answers.</p></div>
+        <p class="when mv-up"><i aria-hidden="true"></i>01/2025 - now</p>
+      </li>
+      <li>
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <p class="xp-year mv-h" aria-hidden="true">2024</p>
+        <div class="mv-up"><h3>Electromechanic, Czechia</h3><p>Assembly and testing of electromechanical units from technical documentation.</p></div>
+        <p class="when mv-up">11/2024 - 01/2026</p>
+      </li>
+    </ul>
+    <div class="xp edu">
+      <div class="xp-row">
+        <i class="xp-line mv-line" aria-hidden="true"></i>
+        <h3 class="xp-year mv-h">Education</h3>
+        <div class="mv-up"><p class="edu-name">Lyceum No. 98, Ukraine</p><p>Secondary education</p></div>
+      </div>
+    </div>
+  </section>
 
-      /* magnetic pills */
-      if (matchMedia('(pointer:fine)').matches) {
-        [].forEach.call(document.querySelectorAll('.pill-cta'), function (b) {
-          var xTo = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'expo.out' }), yTo = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'expo.out' });
-          b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35); });
-          b.addEventListener('pointerleave', function () { xTo(0); yTo(0); });
-        });
-      }
-    });
+  <section class="shell ab" id="certificates" aria-labelledby="h-cert">
+    <div class="ab-head"><h2 id="h-cert" class="mv-h">Certificates</h2><p class="mv-up">Anthropic Academy, 10/2026</p></div>
+    <ul class="certs">
+      <li class="mv-up" data-sign="api"><a href="https://verify.skilljar.com/c/j3q6e3t993bj" target="_blank" rel="noopener" data-cursor="open" aria-label="Verify: Building with the Claude API, opens in a new tab"><b lang="en">Building with the Claude API</b><span class="link">Verify</span></a></li>
+      <li class="mv-up" data-sign="code"><a href="https://verify.skilljar.com/c/3nb77b7k2ymx" target="_blank" rel="noopener" data-cursor="open" aria-label="Verify: Claude Code in Action, opens in a new tab"><b lang="en">Claude Code in Action</b><span class="link">Verify</span></a></li>
+      <li class="mv-up" data-sign="mcp"><a href="https://verify.skilljar.com/c/223n4396ve37" target="_blank" rel="noopener" data-cursor="open" aria-label="Verify: Introduction to Model Context Protocol, opens in a new tab"><b lang="en">Introduction to Model Context Protocol</b><span class="link">Verify</span></a></li>
+      <li class="mv-up" data-sign="skills"><a href="https://verify.skilljar.com/c/ommhpnmihexv" target="_blank" rel="noopener" data-cursor="open" aria-label="Verify: Introduction to agent skills, opens in a new tab"><b lang="en">Introduction to agent skills</b><span class="link">Verify</span></a></li>
+      <li class="mv-up" data-sign="sub"><a href="https://verify.skilljar.com/c/t85m5go648e4" target="_blank" rel="noopener" data-cursor="open" aria-label="Verify: Introduction to subagents, opens in a new tab"><b lang="en">Introduction to subagents</b><span class="link">Verify</span></a></li>
+    </ul>
+  </section>
 
-    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
-  }
-  window.addEventListener('DOMContentLoaded', init);
-})();
-</script>
-<script>
-/* mailto does nothing without a mail app (Windows browsers): copy the address too and say so */
-(function () {
-  var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
-  document.body.appendChild(t); var h;
-  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var mail = a.getAttribute('href').slice(7);
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(mail).then(function () {
-        t.textContent = mail + ' copied'; t.classList.add('on');
-        clearTimeout(h); h = setTimeout(function () { t.classList.remove('on'); }, 2400);
-      }).catch(function () {});
-    });
-  });
-})();
-</script>
-<script>
-/* hero: word swap + counter, both paused/skipped under reduced motion */
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
+  <section class="shell ab" id="tools" aria-labelledby="h-tools">
+    <h2 id="h-tools" class="mv-h">What I work with</h2>
+    <dl class="tools">
+      <div><dt class="mv-up">Models and agents</dt><dd class="mv-up"><ul><li>Claude API</li><li>OpenAI API</li><li>Claude Code</li><li>MCP</li><li>RAG</li><li>evals</li><li>Whisper</li></ul></dd><i class="xp-line mv-line" aria-hidden="true"></i></div>
+      <div><dt class="mv-up">Code</dt><dd class="mv-up"><ul><li>Python</li><li>JavaScript</li><li>Node.js</li><li>FastAPI</li><li>pytest</li></ul></dd><i class="xp-line mv-line" aria-hidden="true"></i></div>
+      <div><dt class="mv-up">Automation</dt><dd class="mv-up"><ul><li>n8n</li><li>Telegram bots</li><li>Playwright</li><li>REST APIs</li><li>Chrome extensions</li></ul></dd><i class="xp-line mv-line" aria-hidden="true"></i></div>
+      <div><dt class="mv-up">Infrastructure</dt><dd class="mv-up"><ul><li>Linux VPS</li><li>systemd</li><li>SQLite</li><li>GitHub Actions</li><li>ComfyUI</li></ul></dd><i class="xp-line mv-line" aria-hidden="true"></i></div>
+    </dl>
+  </section>
 
-  var words = document.querySelectorAll('.word-slot .word');
-  if (words.length) {
-    document.documentElement.classList.add('swap-on');
-    var wi = 0, wTimer;
-    function nextWord() {
-      var cur = words[wi];
-      wi = (wi + 1) % words.length;
-      var nxt = words[wi];
-      cur.classList.remove('active'); cur.classList.add('leaving');
-      nxt.classList.add('active');
-      setTimeout(function () { cur.classList.remove('leaving'); }, 450);
-    }
-    function startWords() { wTimer = setInterval(nextWord, 2400); }
-    function stopWords() { clearInterval(wTimer); }
-    document.addEventListener('visibilitychange', function () { document.hidden ? stopWords() : startWords(); });
-    startWords();
-  }
+  <section class="shell ab ab-langs" id="languages" aria-labelledby="h-langs">
+    <h2 id="h-langs" class="mv-h">Languages</h2>
+    <ul class="langs">
+      <li style="--v: 6" data-to="6"><b>Ukrainian</b><span>native</span><i class="track" aria-hidden="true"><i></i><s style="--k: 0" class="in"></s><s style="--k: 1" class="in"></s><s style="--k: 2" class="in"></s><s style="--k: 3" class="in"></s><s style="--k: 4" class="in"></s><s style="--k: 5" class="in"></s><em></em></i></li>
+      <li style="--v: 6" data-to="6"><b>Russian</b><span>native</span><i class="track" aria-hidden="true"><i></i><s style="--k: 0" class="in"></s><s style="--k: 1" class="in"></s><s style="--k: 2" class="in"></s><s style="--k: 3" class="in"></s><s style="--k: 4" class="in"></s><s style="--k: 5" class="in"></s><em></em></i></li>
+      <li style="--v: 4" data-to="4"><b>English</b><span>B2, upper intermediate</span><i class="track" aria-hidden="true"><i></i><s style="--k: 0" class="in"></s><s style="--k: 1" class="in"></s><s style="--k: 2" class="in"></s><s style="--k: 3" class="in"></s><s style="--k: 4"></s><s style="--k: 5"></s><em></em></i></li>
+      <li style="--v: 3.5" data-to="3"><b>Czech</b><span>B1+, intermediate</span><i class="track" aria-hidden="true"><i></i><s style="--k: 0" class="in"></s><s style="--k: 1" class="in"></s><s style="--k: 2" class="in"></s><s style="--k: 3"></s><s style="--k: 4"></s><s style="--k: 5"></s><em></em></i></li>
+      <li class="langs-key" aria-hidden="true"><i class="track"><span style="--k: 0">A1</span><span style="--k: 1">A2</span><span style="--k: 2">B1</span><span style="--k: 3">B2</span><span style="--k: 4">C1</span><span style="--k: 5">C2</span></i></li>
+    </ul>
+  </section>
+</div>
+<section class="contact has-photo" id="contact" data-photo="contact" data-cursor="none" aria-labelledby="h-contact">
+  <div class="ct-pic">
+    <div class="st" style="--tiny0: url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwBACdASoUABsAPu1iqE2ppaOiMBgMATAdiWUAAC50AV6kpviCPvGQnKD/geMgAP6dUEFPm/AIMAVkZXr2yKAt2l9QSNmWj2dLDsdbHCJkVClnN9g+PWmpmYAAAA==); --tiny1: url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAwAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JZQAASnZWI2qAAP6gxD0+p7+33/JueFfv2RwfFhfpBsAAAAA=)">
+      <picture class="ph"><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/contact-street-900.avif?v=4fb71489"><source type="image/avif" srcset="/assets/photos/antwerp-street-1280.avif?v=5522d4e4 1280w, /assets/photos/antwerp-street-1920.avif?v=66dcdc91 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/contact-street-900.webp?v=04cfa7dd"><source type="image/webp" srcset="/assets/photos/antwerp-street-1280.webp?v=f44790c5 1280w, /assets/photos/antwerp-street-1920.webp?v=7fe77958 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><img src="/assets/photos/antwerp-street-1280.webp?v=f44790c5" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+      <template><div class="street"><div class="dusk"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/contact-dusk-900.avif?v=32dd6bbf"><source type="image/avif" srcset="/assets/photos/antwerp-dusk-1280.avif?v=f99a2b0b 1280w, /assets/photos/antwerp-dusk-1920.avif?v=b2e8ef14 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/contact-dusk-900.webp?v=defeae5c"><source type="image/webp" srcset="/assets/photos/antwerp-dusk-1280.webp?v=4716e8d4 1280w, /assets/photos/antwerp-dusk-1920.webp?v=7d217d03 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><img src="/assets/photos/antwerp-dusk-1280.webp?v=4716e8d4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div>
+        <picture class="lp lp-1 lp-a" style="--l1: 53.111%; --l2: 42.333%; --l3: 13.63%; --l4: 7.833%; --k1: 26.667%; --k2: 43.519%; --k3: 10.0%; --k4: 9.537%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-1a.webp?v=4148e7b9"><img width="192" height="103" src="/assets/photos/antwerp-lamp-1a.webp?v=087a1c8b" alt="" decoding="async"></picture>
+        <picture class="lp lp-1 lp-b" style="--l1: 49.481%; --l2: 43.389%; --l3: 17.778%; --l4: 8.833%; --k1: 26.667%; --k2: 46.759%; --k3: 8.802%; --k4: 7.222%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-1b.webp?v=accd5643"><img width="169" height="78" src="/assets/photos/antwerp-lamp-1b.webp?v=580a5b2c" alt="" decoding="async"></picture>
+        <picture class="lp lp-1 lp-c" style="--l1: 45.333%; --l2: 46.389%; --l3: 22.074%; --l4: 9.722%; --k1: 24.844%; --k2: 47.685%; --k3: 7.24%; --k4: 9.074%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-1c.webp?v=dc5b28e8"><img width="139" height="98" src="/assets/photos/antwerp-lamp-1c.webp?v=b8b202bd" alt="" decoding="async"></picture>
+        <picture class="lp lp-2 lp-a" style="--l1: 0.0%; --l2: 21.611%; --l3: 35.407%; --l4: 27.278%; --k1: 0.0%; --k2: 20.185%; --k3: 17.812%; --k4: 31.111%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-2a.webp?v=b5d0c75d"><img width="342" height="336" src="/assets/photos/antwerp-lamp-2a.webp?v=f0ba8fdc" alt="" decoding="async"></picture>
+        <picture class="lp lp-2 lp-b" style="--l1: 11.852%; --l2: 23.889%; --l3: 26.0%; --l4: 23.722%; --k1: 5.677%; --k2: 22.685%; --k3: 12.708%; --k4: 26.852%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-2b.webp?v=e09a85bc"><img width="244" height="290" src="/assets/photos/antwerp-lamp-2b.webp?v=8ac0a6e3" alt="" decoding="async"></picture>
+        <picture class="lp lp-2 lp-c" style="--l1: 32.222%; --l2: 26.222%; --l3: 22.074%; --l4: 32.444%; --k1: 14.948%; --k2: 25.463%; --k3: 10.0%; --k4: 36.481%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-2c.webp?v=a483528b"><img width="192" height="394" src="/assets/photos/antwerp-lamp-2c.webp?v=a9809927" alt="" decoding="async"></picture>
+        <picture class="lp lp-3 lp-a" style="--l1: 84.963%; --l2: 58.389%; --l3: 2.0%; --l4: 0.333%; --k1: 31.146%; --k2: 42.222%; --k3: 11.875%; --k4: 19.63%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-3a.webp?v=036cb8e8"><img width="228" height="212" src="/assets/photos/antwerp-lamp-3a.webp?v=499893db" alt="" decoding="async"></picture>
+        <picture class="lp lp-3 lp-b" style="--l1: 55.556%; --l2: 47.333%; --l3: 18.37%; --l4: 12.667%; --k1: 24.323%; --k2: 50.648%; --k3: 8.229%; --k4: 11.019%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-3b.webp?v=2c69b3c4"><img width="158" height="119" src="/assets/photos/antwerp-lamp-3b.webp?v=744d9f9c" alt="" decoding="async"></picture>
+        <picture class="lp lp-3 lp-c" style="--l1: 46.741%; --l2: 33.222%; --l3: 12.519%; --l4: 14.111%; --k1: 25.365%; --k2: 34.352%; --k3: 6.354%; --k4: 14.815%; "><source media="(max-width: 600px)" srcset="/assets/photos/contact-lamp-3c.webp?v=dea5e330"><img width="122" height="160" src="/assets/photos/antwerp-lamp-3c.webp?v=bf10579d" alt="" decoding="async"></picture>
+      </div>
+      <div class="lamp"><div><div class="bk"><picture><source media="(max-width: 600px)" type="image/avif" srcset="/assets/photos/contact-street-900.avif?v=4fb71489"><source type="image/avif" srcset="/assets/photos/antwerp-street-1280.avif?v=5522d4e4 1280w, /assets/photos/antwerp-street-1920.avif?v=66dcdc91 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><source media="(max-width: 600px)" type="image/webp" srcset="/assets/photos/contact-street-900.webp?v=04cfa7dd"><source type="image/webp" srcset="/assets/photos/antwerp-street-1280.webp?v=f44790c5 1280w, /assets/photos/antwerp-street-1920.webp?v=7fe77958 1920w" sizes="max(100vw, min(118vw, 1920px), 1690px)"><img src="/assets/photos/antwerp-street-1280.webp?v=f44790c5" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></div></div></div>
+      <div class="spill" style="background-image: url(data:image/webp;base64,UklGRpwBAABXRUJQVlA4IJABAABwDgCdASo8AHgAPm0wkkWkIyGXjmS0QAbEsYBoREukrpMV4eFlU+KC8yCuNUWNKpL1Bd5ZeiDUsfTt5C62NEQ1ab3ZNMHeSPvrttANFdhtF5fUNhIrJ/rplJYuY13ROAOJjXWn90YVmvQvpAMR+cLAd0pOqJELzO3IZAkAAP780n/hTfxNujnFeZ8PO0d99zL6na/BJGKS1s8vKMr+zcLtp79CJa07YQe2k6Dy5hRW/hAtU3IiK7Gp3lUdYyFizMTzw2SXAVdjhP/obX61iwPp44BkabV/L2FFOupFOwmSgEgW8dkaVyfcdwPtzcisVJOP85OvfgbJPQ/VB4mxc7D0gq71LSoVygIzgVXQnfwwoLu52GQGhjdq8aSxrXHnorEnSNGSBppH1koEDqGY8oeSOO7IlzFqamgqtyNlWfvm0xUqUs5Gtbaw1dyLQXE5+Q35hbf+KQt8o2TgtJrlULaVqFuqbGX/J4+/DVm711VfRbFMyyY5JqRYj884Wt9s1QhyVzMPeWCDINFcvIoAAAAA)"></div></template>
+    </div>
+    <div class="ink"></div>
+  </div>
+  <div class="shell ct">
+    <div class="ct-head" data-cursor="none">
+      <h2 id="h-contact" data-words>Write to me</h2>
+      <p class="ct-lead mv-up">I am available now for full-time remote work as an AI Engineer.</p>
+    </div>
+    <div class="ct-form mv-up" data-cursor="none">
+      <p class="ct-sent" id="sent" tabindex="-1" data-text="Thank you, {name}. I have your message and will answer by email.">Thank you. I have your message and will answer by email.</p>
+      <form name="portfolio" method="POST" data-netlify="true" netlify-honeypot="website" action="/?sent=1#sent">
+        <input type="hidden" name="form-name" value="portfolio">
+        <input type="hidden" name="subject" value="Portfolio form">
+        <input type="hidden" name="lang" value="en">
+        <p class="ct-trap" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <p class="fd"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" required aria-describedby="e-name"><span class="fd-e" id="e-name" data-bad="Enter your name."></span></p>
+        <p class="fd"><label for="f-company">Company (you can leave it empty)</label><input id="f-company" name="company" type="text" autocomplete="organization"></p>
+        <p class="fd"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="e-email"><span class="fd-e" id="e-email" data-bad="Enter an email I can answer to."></span></p>
+        <p class="fd"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="2" required aria-describedby="e-message"></textarea><span class="fd-e" id="e-message" data-bad="Write a few words."></span></p>
+        <p class="ct-failed" role="alert"></p>
+        <template><span>It did not go through. Try again or write to <a class="link" href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a>.</span></template>
+        <button class="btn btn-light" type="submit" data-busy="Sending">Send</button>
+      </form>
+    </div>
+    <ul class="ct-links mv-up" data-cursor="none" aria-label="Other ways to reach me">
+      <li><a class="link" href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a><button class="ct-copy link" type="button" data-copy="yarick2021k@gmail.com" data-done="Copied">Copy</button></li>
+      <li><a class="link" href="https://t.me/noffybtw" target="_blank" rel="noopener">Telegram<span class="vh"> (opens in a new tab)</span></a></li>
+      <li><a class="link" href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a></li>
+      <li><a class="link" href="https://github.com/noffybtw" target="_blank" rel="noopener">GitHub<span class="vh"> (opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</section></main>
 
-  var counter = document.querySelector('.counter');
-  if (counter) {
-    var target = parseInt(counter.getAttribute('data-target'), 10) || 0;
-    var dur = 900, t0;
-    function tick(ts) {
-      if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / dur);
-      counter.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
-      if (p < 1) requestAnimationFrame(tick); else counter.textContent = target;
-    }
-    requestAnimationFrame(tick);
-  }
-})();
-</script>
-<script>
-/* work cards: lime glow brightens once a card enters the viewport (touch/no-hover) */
-(function () {
-  if (!window.IntersectionObserver) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in-view'); });
-  }, { threshold: 0.35 });
-  [].forEach.call(document.querySelectorAll('.case'), function (c) { io.observe(c); });
-})();
-</script>
-<script>
-/* ambient node network behind Work/About/Process/Contact, fixed full-viewport canvas at z-index -1 */
-(function () {
-  var cv = document.querySelector('.netbg');
-  if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext('2d');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var W, H, nodes, raf;
-
-  function build() {
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = W < 760 ? 16 : 32;
-    var brightN = Math.max(1, Math.round(n * 12 / 32));
-    nodes = [];
-    for (var i = 0; i < n; i++) {
-      nodes.push({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.05, vy: (Math.random() - 0.5) * 0.05,
-        bright: i < brightN
-      });
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    var R = 140;
-    for (var i = 0; i < nodes.length; i++) {
-      for (var j = i + 1; j < nodes.length; j++) {
-        var a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
-        if (d < R) {
-          ctx.strokeStyle = 'rgba(224,241,199,' + (0.35 * (1 - d / R)) + ')';
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-    }
-    for (var k = 0; k < nodes.length; k++) {
-      var nd = nodes[k];
-      ctx.fillStyle = nd.bright ? 'rgba(210,246,55,.55)' : 'rgba(224,241,199,.3)';
-      ctx.beginPath(); ctx.arc(nd.x, nd.y, nd.bright ? 1.7 : 1.1, 0, Math.PI * 2); ctx.fill();
-    }
-  }
-
-  function update() {
-    for (var i = 0; i < nodes.length; i++) {
-      var nd = nodes[i];
-      nd.x += nd.vx; nd.y += nd.vy;
-      if (nd.x < 0 || nd.x > W) nd.vx *= -1;
-      if (nd.y < 0 || nd.y > H) nd.vy *= -1;
-    }
-  }
-
-  function step() { update(); draw(); raf = requestAnimationFrame(step); }
-  function start() { if (!raf) raf = requestAnimationFrame(step); }
-  function stop() { cancelAnimationFrame(raf); raf = null; }
-
-  build();
-  if (reduce) {
-    draw();
-  } else {
-    start();
-    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    var rt;
-    window.addEventListener('resize', function () {
-      clearTimeout(rt);
-      rt = setTimeout(function () { build(); }, 200);
-    });
-  }
-})();
-</script>
-<script>
-/* live island on the phone mockups: opens when the card first comes into view, replays on hover/tap/focus */
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [].forEach.call(document.querySelectorAll('.case'), function (c) {
-    var isl = c.querySelector('.isl'); if (!isl) return;
-    var card = c.querySelector('.card'), t1, t2;
-    function play(delay) {
-      clearTimeout(t1); clearTimeout(t2);
-      t1 = setTimeout(function () {
-        isl.classList.add('open');
-        t2 = setTimeout(function () { isl.classList.remove('open'); }, 2600);
-      }, delay || 0);
-    }
-    card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') play(); });
-    card.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') play(); });
-    card.addEventListener('focus', function () { if (card.matches(':focus-visible')) play(); });
-    if (reduce || !window.IntersectionObserver) return;
-    var io = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { io.disconnect(); play(700); }
-    }, { threshold: 0.6 });
-    io.observe(c.querySelector('.stage'));
-  });
-})();
-/* closing signature: load the photo fill near the end of the page, drift it with scroll */
-(function () {
-  var sig = document.querySelector('.sig'); if (!sig) return;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, raf = 0, on = false;
-  function paint() {
-    raf = 0;
-    var r = sig.getBoundingClientRect(), vh = innerHeight;
-    var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-    sig.style.setProperty('--sig-y', (12 + p * 26).toFixed(2) + '%');
-  }
-  function kick() { if (on && !raf) raf = requestAnimationFrame(paint); }
-  if (!window.IntersectionObserver) { sig.classList.add('lit'); return; }
-  new IntersectionObserver(function (es) {
-    if (es[0].isIntersecting) sig.classList.add('lit');
-  }, { rootMargin: '900px 0px' }).observe(sig);
-  if (reduce) return;
-  new IntersectionObserver(function (es) { on = es[0].isIntersecting; kick(); }).observe(sig);
-  addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', kick);
-})();
-/* contact horizon: drift only while on screen */
-(function () {
-  var hz = document.querySelector('.hz'); if (!hz || !window.IntersectionObserver) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  new IntersectionObserver(function (es) { hz.classList.toggle('run', es[0].isIntersecting); }).observe(hz);
-})();
-</script>
-</body>
+<footer class="site-footer foot" data-ask="yes">
+  <div class="ft-bar">
+    <div class="ft-name" aria-hidden="true"><p><span class="ft-a">Yaroslav</span> <span class="ft-b">Kostyk</span></p></div>
+    <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Czech Republic</span></p>
+    <nav class="ft-links mv-up" aria-label="Pages and addresses">
+      <ul class="ft-main">
+        <li><a href="/projects/">AI agents and automation</a></li>
+        <li><a href="/how-i-work/">How I work</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <ul class="ft-more">
+        <li><a href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yaroslav-kostyk-73773b310/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </nav>
+    <div class="ft-set" role="group" aria-label="Settings">
+      <span class="ft-lang"><b aria-current="true">EN</b><a href="/cs/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><em>Light</em></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg><em>Dark</em></span></button>
+      <button class="pause" type="button" aria-pressed="false" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ft-stop" d="M9 6.5v11M15 6.5v11"/><path class="ft-go" d="M8.5 6.2v11.6l9-5.8z"/></svg><span>Pause motion</span></button>
+      <a class="ft-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</footer><aside class="ask-at" data-ask="" data-panel="/assets/ask/panel.js?v=c49c0e06" data-texts="/assets/ask/en.json?v=f134fd39" aria-label="Ask my assistant">
+  <div class="ask-tip" hidden><button type="button">Any questions?<span class="vh"> Ask my assistant</span></button><button class="ask-tip-x" type="button" aria-label="Close this message"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
+  <button class="ask-btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-cursor="native"><span class="ask-word">Ask<span class="vh"> my assistant</span></span><canvas aria-hidden="true"></canvas></button>
+</aside></body>
 </html>

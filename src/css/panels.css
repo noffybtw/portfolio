@@ -1,0 +1,81 @@
+/* panels.css - what a project shows beside its title: a real picture or recording, or the real output, table or text itself. Data in content, markup in panels.html */
+.ex { min-width: 0; }
+.ex figcaption, .case figcaption { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 70ch; }
+
+/* pictures: never larger than the file, their own colour while they load */
+.ex-shot, .c-img { overflow: hidden; border-radius: var(--r-frame); background: var(--line); }
+.ex-shot > *, .c-img > * { width: 100%; height: 100%; object-fit: cover; }
+.ex-shot > * { object-position: 50% 100%; }
+.ex-pics { display: flex; gap: 24px; }
+.ex-pic { flex: 0 1 var(--w); }
+.is-phone { flex-basis: 340px; }
+
+/* output, tables, texts: one quiet surface, no window around them */
+.ex-body { padding: 28px 32px; border-radius: var(--r-frame); background: var(--raise); }
+.ex-say { margin-top: 20px; line-height: 1.55; color: var(--text); }
+.ex-say.is-first { margin: 0 0 8px; }
+.ex-unit { margin-bottom: 18px; font-size: 16px; color: var(--muted); }
+
+/* terminal output */
+.term { display: grid; gap: 6px; font-size: 15px; line-height: 1.6; color: var(--body); }
+.term code, .df code, .ru-c code { font-family: var(--mono); font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tl:is(.cmd, .ok, .bad) { color: var(--text); }
+.tl.dim { color: var(--muted); }
+.tl.cmd:not(:first-child) { margin-top: 12px; }
+
+/* a conversation */
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.chat li { max-width: 86%; padding: 11px 16px 12px; border-radius: 16px; background: var(--bubble); font-size: 16px; line-height: 1.5; }
+.chat .c-bot { align-self: flex-start; }
+.chat .c-user { align-self: flex-end; background: var(--bubble-me); }
+.chat .c-note { padding: 0 16px 6px; background: none; color: var(--muted); }
+
+/* tables */
+.tb { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.tb :is(th, td) { padding: 12px 20px 12px 0; text-align: left; vertical-align: top; font-weight: 400; }
+.tb :is(th, td):last-child { padding-right: 0; }
+.tb thead :is(th, td) { padding-top: 0; color: var(--muted); }
+.tb tbody tr { border-top: 1px solid var(--line); }
+.tb tbody th { color: var(--text); }
+.tb td { color: var(--body); }
+.tb.sheet td:first-child, .ck .bad { color: var(--text); font-weight: 500; }
+.ck td, .ck thead th { white-space: nowrap; }
+
+/* bars */
+.bars { display: grid; gap: 18px; }
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; font-size: 16px; line-height: 1.4; color: var(--body); }
+.bars b { font-weight: 500; color: var(--text); }
+.bars .bar { grid-column: 1 / -1; height: 10px; background: linear-gradient(var(--muted), var(--muted)) 0 0 / calc(var(--v) * 100%) 100% no-repeat; }
+.bars .best .bar { background-image: linear-gradient(var(--text), var(--text)); }
+.bars .best span { color: var(--text); }
+
+/* what comes in and where it goes */
+.rt > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 28px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
+.rt > div:last-child { padding-bottom: 0; }
+.rt dt { color: var(--body); }
+.rt b { display: block; font-weight: 500; }
+.rt span { color: var(--muted); }
+
+/* before and after */
+.df + .df { margin-top: 22px; }
+.df p { margin-bottom: 8px; font-size: 16px; color: var(--muted); }
+.df ol { display: grid; gap: 4px; font-size: 15px; line-height: 1.6; color: var(--body); }
+.df li { display: grid; grid-template-columns: 1.2em minmax(0, 1fr); }
+.df li span { font-family: var(--mono); }
+.df .ch { color: var(--text); font-weight: 500; }
+
+@media (max-width: 600px) {
+  .ex-body { padding: 20px 18px; }
+  .ex-pics:has(> :nth-child(2)) { overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); gap: 14px; }
+  .ex-pics > :is(:nth-child(2), :nth-last-child(2)) { flex: none; width: 74%; scroll-snap-align: start; }
+  .term, .df ol { font-size: 14px; }
+  .tb :is(th, td) { padding-right: 12px; }
+  .rt > div { grid-template-columns: minmax(0, 1fr); }
+  /* a table with four columns or more reads as a list */
+  .sheet:is(.cols-4, .cols-5) thead { display: none; }
+  .sheet:is(.cols-4, .cols-5) :is(tbody, tr, td) { display: block; }
+  .sheet:is(.cols-4, .cols-5) tr { padding: 14px 0; }
+  .sheet:is(.cols-4, .cols-5) tr:first-child { border-top: 0; padding-top: 0; }
+  .sheet:is(.cols-4, .cols-5) td { padding: 1px 0; }
+  .sheet:is(.cols-4, .cols-5) td[data-h]::before { content: attr(data-h) ": "; color: var(--muted); }
+}

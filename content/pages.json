@@ -1,0 +1,78 @@
+{
+ "pages": [
+  {
+   "slug": "projects",
+   "name": {"en": "AI agents and automation", "cs": "AI agenti a automatizace"},
+   "desc": {"en": "{n} projects by Yaroslav Kostyk: AI agents for everyday work, tests that check them, automation and small tools. Every project has a page of its own.", "cs": "{n} projektů Jaroslava Kostyka: AI agenti pro každodenní práci, testy, které je hlídají, automatizace a malé nástroje. Každý projekt má vlastní stránku."},
+   "lead": {"en": "Agents that do everyday work, tests that check them, and small tools around them. Every picture leads to a project.", "cs": "Agenti pro každodenní práci, testy, které je hlídají, a malé nástroje kolem nich. Každý obrázek vede k projektu."},
+   "five": {"en": "Start with these five", "cs": "Začněte těmito pěti"},
+   "all": {"en": "All {n} projects", "cs": "Všech {n} projektů"},
+   "all_lead": {"en": "What each one does, in one line.", "cs": "Co který umí, jednou větou."},
+   "way": {"en": "The three rules I work by", "cs": "Tři pravidla, podle kterých pracuji"}
+  },
+  {
+   "slug": "how-i-work",
+   "name": {"en": "How I work", "cs": "Jak pracuji"},
+   "desc": {"en": "Three rules of Yaroslav Kostyk, AI Engineer: a script before a model, proof with every done, and a review before anything ships. With the projects that use them.", "cs": "Tři pravidla Jaroslava Kostyka, AI Engineer: skript dřív než model, důkaz ke každé hotové věci a kontrola, než jde cokoli ven. S projekty, kde je používám."},
+   "lead": {"en": "Three rules I work by. Below you can watch each one at work and open the projects that use it.", "cs": "Tři pravidla, podle kterých pracuji. Níže uvidíte každé v akci a můžete otevřít projekty, kde ho používám."},
+   "where": {"en": "Where I use it", "cs": "Kde ho používám"},
+   "again": {"en": "Play again", "cs": "Přehrát znovu"},
+   "chapters": [
+    {
+     "id": "script-first",
+     "proofs": [["nick", 0], ["igwatch", 1], ["prompt-regression-action", 0]],
+     "alt": {"en": "Four tasks of nick!: checks, backups and data collection go to plain scripts, only a message in plain words goes to the model.", "cs": "Čtyři úkoly pro nick!: kontroly, zálohy a sběr dat jdou do obyčejných skriptů, jen zpráva psaná běžnou řečí jde k modelu."},
+     "scene": {
+      "in": {"en": "Tasks", "cs": "Úkoly"},
+      "script": {"en": "Script", "cs": "Skript"},
+      "script_x": {"en": "Runs on a schedule", "cs": "Běží podle plánu"},
+      "model": {"en": "Model", "cs": "Model"},
+      "model_x": {"en": "Sleeps until something has to be understood", "cs": "Spí, dokud není potřeba něčemu porozumět"},
+      "tasks": [{"en": "Checks", "cs": "Kontroly"}, {"en": "Backups", "cs": "Zálohy"}, {"en": "Data collection", "cs": "Sběr dat"}],
+      "say": {"en": "A message in plain words", "cs": "Zpráva běžnou řečí"}
+     },
+     "note": {"en": "This is how nick!, my team of agents, divides its work.", "cs": "Takhle si práci dělí nick!, můj tým agentů."}
+    },
+    {
+     "id": "proof",
+     "proofs": [["agent-eval-harness", 0], ["lying-tests-mutation-check", 0], ["docs-agent-demo", 2]],
+     "alt": {"en": "Two runs of the same checks. In the first one dates, sums and IDs pass, reading the finished file back fails and the contract is stopped. After the fix all four pass and it goes on.", "cs": "Dva běhy stejných kontrol. V prvním projdou data, částky a identifikátory, zpětné načtení hotového souboru selže a smlouva se zastaví. Po opravě projdou všechny čtyři a smlouva pokračuje."},
+     "scene": {
+      "runs": [{"en": "First run", "cs": "První běh"}, {"en": "After the fix", "cs": "Po opravě"}],
+      "checks": [{"en": "Dates", "cs": "Data"}, {"en": "Sums", "cs": "Částky"}, {"en": "IDs", "cs": "Identifikátory"}, {"en": "Finished file read back", "cs": "Zpětné načtení souboru"}],
+      "ok": {"en": "passed", "cs": "prošlo"},
+      "no": {"en": "failed", "cs": "neprošlo"},
+      "end": [{"en": "Stopped", "cs": "Zastaveno"}, {"en": "Ready to sign", "cs": "Jde k podpisu"}]
+     },
+     "note": {"en": "The checks of Docs Agent Demo. A value can get lost in a PDF, so the finished file is read back.", "cs": "Kontroly z Docs Agent Demo. Údaj se v PDF může ztratit, proto se hotový soubor načte zpátky."}
+    },
+    {
+     "id": "review",
+     "proofs": [["web-studio", 0], ["mcp-server-toolkit", 1], ["failover-llm-client", 1]],
+     "alt": {"en": "Three sheets: an agent writes the code, I read it and mark one line, the corrected version ships.", "cs": "Tři listy: agent napíše kód, já ho přečtu a označím jeden řádek, opravená verze jde ven."},
+     "scene": {
+      "steps": [{"en": "An agent writes", "cs": "Agent píše"}, {"en": "I review", "cs": "Já kontroluji"}, {"en": "It ships", "cs": "Jde to ven"}]
+     },
+     "note": {"en": "The marked line comes back corrected. Only then does the code ship.", "cs": "Označený řádek se vrátí opravený a teprve pak jde kód ven."}
+    }
+   ],
+   "way": {"en": "Where I have worked so far", "cs": "Kde jsem zatím pracoval"}
+  },
+  {
+   "slug": "experience",
+   "name": {"en": "Experience", "cs": "Praxe"},
+   "desc": {"en": "Yaroslav Kostyk, AI Engineer in the Czech Republic: roles since 11/2024, education, Anthropic Academy certificates, languages and tools.", "cs": "Jaroslav Kostyk, AI Engineer v České republice: praxe od 11/2024, vzdělání, certifikáty Anthropic Academy, jazyky a nástroje."},
+   "lead": {"en": "From electromechanical units to AI agents. The bars are drawn to scale: each one begins and ends in its real month.", "cs": "Od elektromechanických celků k AI agentům. Pruhy jsou v měřítku: každý začíná a končí ve svém skutečném měsíci."},
+   "today": {"en": "now", "cs": "dnes"},
+   "roles": {"en": "What I did, and when", "cs": "Co jsem dělal a kdy"},
+   "links": ["nick", "documents-agent", null],
+   "seen": {"en": "See the project", "cs": "Zobrazit projekt"},
+   "tools": {"en": "Tools", "cs": "Nástroje"},
+   "tools_lead": {"en": "Pick one in bold to see the projects built with it.", "cs": "Vyberte tučně psaný nástroj a uvidíte projekty, ve kterých je."},
+   "used": {"en": "Built with", "cs": "Použito:"},
+   "cv": {"en": "Download CV", "cs": "Stáhnout CV"},
+   "cv_file": {"en": "/assets/cv/Yaroslav_Kostyk_CV_EN.pdf", "cs": "/assets/cv/Yaroslav_Kostyk_CV_CS.pdf"},
+   "end": {"en": "Have a task that repeats every week?", "cs": "Máte úkol, který se každý týden opakuje?"}
+  }
+ ]
+}

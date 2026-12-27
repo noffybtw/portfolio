@@ -1,0 +1,285 @@
+{
+ "slug": "feedback-to-crm-automation-demo",
+ "order": 17,
+ "chapter": false,
+ "group": "automation",
+ "state": "demo",
+ "year": "2026",
+ "name": {
+  "en": "Feedback to CRM",
+  "cs": "Feedback to CRM"
+ },
+ "kind": {
+  "en": "Turns customer reviews into tasks",
+  "cs": "Mění recenze zákazníků v úkoly"
+ },
+ "one": {
+  "en": "Every customer review gets an owner, a deadline and a prepared next step.",
+  "cs": "Každá recenze zákazníka dostane řešitele, termín a připravený další krok."
+ },
+ "task": {
+  "en": "A shop gets reviews from a review portal, Google, its own e-shop and QR codes in its stores, and nobody owns them. An unhappy customer waits and the same fault comes back.",
+  "cs": "Obchod dostává recenze z recenzního portálu, z Googlu, z vlastního e-shopu a přes QR kódy na prodejnách a nikdo je nemá na starosti. Nespokojený zákazník čeká a stejná závada se vrací."
+ },
+ "built": {
+  "en": "All reviews are read in one format. One model call finds the mood, the topic and the urgency of each and drafts a reply. A settings file then decides which team gets the case and by when. The program prepares an Asana task, a Teams alert, an e-mail draft or a CRM note. At the end there is a one-page report for management: code counts the numbers, the model only words the findings.",
+  "cs": "Všechny recenze se načtou v jednom formátu. Jedno volání modelu u každé určí náladu, téma a naléhavost a navrhne odpověď. Soubor s nastavením pak rozhodne, který tým případ dostane a do kdy. Program připraví úkol v Asaně, upozornění v Teams, návrh e-mailu nebo poznámku do CRM. Na konci je jednostránkový report pro vedení: čísla počítá kód, model jen formuluje zjištění."
+ },
+ "result": {
+  "en": "In 5 live runs on the same 15 made-up reviews, every review got the same team and the same urgency each time. The connections to other systems are simulated as files, so nothing is sent.",
+  "cs": "V 5 živých bězích na stejných 15 vymyšlených recenzích dostala každá recenze pokaždé stejný tým i stejnou naléhavost. Napojení na další systémy je simulované pomocí souborů, takže se nic neodesílá."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Reviews",
+    "cs": "Recenze"
+   },
+   "n": {
+    "en": "From four sources, turned into one format",
+    "cs": "Ze čtyř zdrojů, převedené do jednoho formátu"
+   }
+  },
+  {
+   "t": {
+    "en": "Analysis",
+    "cs": "Analýza"
+   },
+   "n": {
+    "en": "Mood, topic, urgency and a draft reply in one call",
+    "cs": "Nálada, téma, naléhavost a návrh odpovědi v jednom volání"
+   },
+   "ai": true,
+   "m": {
+    "en": "mood, topic and urgency",
+    "cs": "náladu, téma a naléhavost"
+   }
+  },
+  {
+   "t": {
+    "en": "Check",
+    "cs": "Kontrola"
+   },
+   "n": {
+    "en": "A broken answer is replaced by rules and flagged",
+    "cs": "Vadnou odpověď nahradí pravidla a report ji označí"
+   }
+  },
+  {
+   "t": {
+    "en": "Routing",
+    "cs": "Přidělení"
+   },
+   "n": {
+    "en": "A settings file maps the topic to a team and a deadline",
+    "cs": "Soubor s nastavením přiřadí tématu tým a termín"
+   }
+  },
+  {
+   "t": {
+    "en": "Actions",
+    "cs": "Akce"
+   },
+   "n": {
+    "en": "Task, alert, e-mail draft or CRM note, saved as files",
+    "cs": "Úkol, upozornění, e-mail nebo poznámka do CRM jako soubory"
+   }
+  },
+  {
+   "t": {
+    "en": "Summary",
+    "cs": "Shrnutí"
+   },
+   "n": {
+    "en": "The model words the findings on numbers from code",
+    "cs": "Model formuluje zjištění nad čísly z kódu"
+   },
+   "ai": true,
+   "m": {
+    "en": "the wording, not the numbers",
+    "cs": "slova, ne čísla"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "15/15",
+   "l": {
+    "en": "made-up reviews sent to the same team in all 5 live runs",
+    "cs": "vymyšlených recenzí u stejného týmu ve všech 5 živých bězích"
+   },
+   "url": "https://github.com/noffybtw/feedback-to-crm-automation-demo/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "5/5",
+   "l": {
+    "en": "live analyses that passed the format check",
+    "cs": "živých analýz prošlo kontrolou formátu"
+   },
+   "url": "https://github.com/noffybtw/feedback-to-crm-automation-demo/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "16",
+   "l": {
+    "en": "tasks prepared in the demo with scripted model answers",
+    "cs": "úkolů připravených v ukázce s předem danými odpověďmi modelu"
+   },
+   "url": "https://github.com/noffybtw/feedback-to-crm-automation-demo/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "215",
+   "l": {
+    "en": "automatic tests",
+    "cs": "automatických testů"
+   },
+   "url": "https://github.com/noffybtw/feedback-to-crm-automation-demo/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "The model sorts, the rules assign",
+    "cs": "Model třídí, pravidla přidělují"
+   },
+   "x": {
+    "en": "The business changes a settings file, not a prompt. A review cannot name its own owner or deadline.",
+    "cs": "Firma upravuje soubor s nastavením, ne prompt. Recenze si nemůže sama určit řešitele ani termín."
+   }
+  },
+  {
+   "t": {
+    "en": "One or two stars always make a task",
+    "cs": "Jedna nebo dvě hvězdy vždy znamenají úkol"
+   },
+   "x": {
+    "en": "Even a review that tells the AI to mark it as resolved ends up with a person.",
+    "cs": "I recenze, která AI přikazuje, aby ji označila za vyřízenou, skončí u člověka."
+   }
+  },
+  {
+   "t": {
+    "en": "Everything is saved as a file first",
+    "cs": "Všechno se nejdřív uloží do souboru"
+   },
+   "x": {
+    "en": "Each request can be read and tested before anybody connects a real system.",
+    "cs": "Každý požadavek se dá přečíst a otestovat dřív, než se připojí skutečný systém."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "Stable does not mean correct: nobody has compared the sorting with a person's.",
+   "cs": "Stabilní neznamená správné: třídění zatím nikdo neporovnal s hodnocením člověka."
+  },
+  {
+   "en": "The requests follow the public documentation and were never sent to a real Asana, Teams or CRM.",
+   "cs": "Požadavky odpovídají veřejné dokumentaci, do skutečné Asany, Teams ani CRM se ale nikdy neposlaly."
+  },
+  {
+   "en": "Hidden instructions in a review are caught by a phrase list, so other wording can slip through.",
+   "cs": "Skryté pokyny v recenzi zachytí seznam frází, jiná formulace tedy může projít."
+  }
+ ],
+ "stack": [
+  "Python",
+  "Claude",
+  "JSON Schema",
+  "HTML",
+  "Asana API",
+  "Microsoft Graph",
+  "Teams",
+  "pytest"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/feedback-to-crm-automation-demo"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Measured results",
+    "cs": "Naměřené výsledky"
+   },
+   "url": "https://github.com/noffybtw/feedback-to-crm-automation-demo/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "related": [
+  "n8n-plus-python-agent",
+  "ad-traffic-quality-scoring"
+ ],
+ "panel": {
+  "type": "route",
+  "ai": false,
+  "title": {
+   "en": "Reviews of a made-up sports shop",
+   "cs": "Recenze vymyšleného sportovního obchodu"
+  },
+  "in": [
+   {
+    "en": "The card was charged twice",
+    "cs": "Platba kartou se strhla dvakrát"
+   },
+   {
+    "en": "Ski boots claim open for 5 weeks",
+    "cs": "Reklamace lyžařských bot stojí 5 týdnů"
+   },
+   {
+    "en": "The jacket zip broke after 3 weeks",
+    "cs": "Zip na bundě praskl po 3 týdnech"
+   },
+   {
+    "en": "Parcel stuck at the depot for 4 days",
+    "cs": "Balík leží 4 dny na depu"
+   }
+  ],
+  "rule": {
+   "en": "Topic decides the team",
+   "cs": "O týmu rozhoduje téma"
+  },
+  "out": [
+   {
+    "s": {
+     "en": "Warranty claims",
+     "cs": "Reklamace"
+    },
+    "n": {
+     "en": "Task, e-mail draft, CRM note",
+     "cs": "Úkol, návrh e-mailu, poznámka do CRM"
+    }
+   },
+   {
+    "s": {
+     "en": "Finance",
+     "cs": "Finance"
+    },
+    "n": {
+     "en": "Urgent: due in 1 working day",
+     "cs": "Naléhavé: do 1 pracovního dne"
+    }
+   },
+   {
+    "s": {
+     "en": "Logistics",
+     "cs": "Logistika"
+    },
+    "n": {
+     "en": "Task and a reply draft",
+     "cs": "Úkol a návrh odpovědi"
+    }
+   }
+  ],
+  "map": [
+   1,
+   0,
+   0,
+   2
+  ]
+ },
+ "media": []
+}

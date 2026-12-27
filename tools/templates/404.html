@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block head %}
+<style>.nf{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.nf h1{font-size:var(--h2);line-height:1.1;letter-spacing:var(--ls-h2)}.nf p{margin:20px 0 32px;max-width:440px;color:var(--body)}</style>
+{% endblock %}
+{% block main %}
+<section class="shell nf">
+  <h1>{{ ui.nf_title }}</h1>
+  <p>{{ ui.nf_text }}</p>
+  <a class="btn btn-light" href="/">{{ ui.nf_home }}</a>
+</section>
+{% endblock %}

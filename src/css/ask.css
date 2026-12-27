@@ -1,0 +1,26 @@
+/* ask.css - the button of the assistant at the bottom right. Near-black glass in both themes; the short line that speaks first stands in src/ask/panel.css.
+   The disc stands in the margin of the page, the word beside it shows where nothing lies under it; up to 1000 px both are one button. ask.js: data-at out | away, --up = how much higher than its place */
+:root { --ask-room: 88px; --ask-d: 48px; --ask-x: max(8px, min(24px, (var(--gutter) - var(--ask-d)) / 2)); }
+.ask-at { display: none; position: fixed; z-index: 38; right: 0; bottom: 0; width: 100%; height: 100%; overflow: clip; pointer-events: none; }
+.js .ask-at { display: block; }
+.menu-open .ask-at { visibility: hidden; }
+.ask-btn { position: absolute; right: var(--ask-x); bottom: calc(16px + var(--up, 0px) + env(safe-area-inset-bottom)); width: var(--ask-d); height: var(--ask-d); border-radius: 50%; color: #eceff2; outline-color: var(--text); pointer-events: auto; transition: transform .45s var(--ease), opacity .25s; }
+.ask-btn canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; background: #0b0d10; box-shadow: inset 0 0 0 1px #3a4048, 0 6px 24px rgba(0, 0, 0, .28); transition: box-shadow .2s; }
+.ask-btn:hover canvas { box-shadow: inset 0 0 0 1px #a7afb9, 0 6px 24px rgba(0, 0, 0, .28); }
+.ask-word { position: absolute; right: 0; top: 0; height: 100%; display: flex; align-items: center; padding: 0 calc(var(--ask-d) + 10px) 0 18px; border-radius: 999px; background: rgba(11, 13, 16, .94); box-shadow: inset 0 0 0 1px #3a4048; font-size: 15px; font-weight: 500; white-space: nowrap; transition: transform .45s var(--ease), opacity .25s, visibility .25s; }
+.ask-at:not(.has-word) .ask-word { opacity: 0; visibility: hidden; transform: translateX(28px); }
+.ask-at[data-at="away"] .ask-btn { transform: translateY(10px); opacity: 0; visibility: hidden; transition: transform .45s var(--ease), opacity .25s, visibility .25s; }      /* only on its way out: when it comes back it can take the focus at once */
+
+@media (max-width: 1000px) {
+  :root { --ask-x: 14px; }
+  .ask-word { padding: 0 calc(var(--ask-d) + 4px) 0 17px; }
+  .ask-at:not(.has-word) .ask-word { transform: none; transition: opacity .15s, visibility .15s; }
+  .ask-at[data-at="away"] .ask-word { transition: none; opacity: 1; visibility: inherit; }
+  .ask-at .ask-btn canvas { background: none; box-shadow: none; }
+  .ask-at:not(.has-word) .ask-btn canvas { background: #0b0d10; box-shadow: inset 0 0 0 1px #3a4048; }
+}
+html:is(:not(.has-motion), .motion-off) .ask-at.ask-at * { transition: none; }      /* twice .ask-at: it has to win over [data-at="away"] */
+@media print { .js .ask-at { display: none; } }
+
+/* the language pill of the home page on a phone: at the bottom, in line with the button of the assistant (shell.css has it under the menu) */
+@media (max-width: 600px) { html .read { top: auto; right: auto; left: var(--ask-x) !important; bottom: calc(16px + (var(--ask-d) - 36px) / 2 + env(safe-area-inset-bottom)); transform: translateY(10px); } }

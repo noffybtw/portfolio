@@ -1,0 +1,111 @@
+/* contact.css - the last section of the home page: a real form, his other addresses, the street at dusk behind them */
+.contact { position: relative; overflow: clip; }
+.ct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); grid-template-rows: auto 1fr; gap: 40px clamp(48px, 8vw, 140px); align-items: start; }
+.ct-form { grid-column: 2; grid-row: 1 / 3; }
+.ct-lead { margin-top: 20px; max-width: 30ch; font-size: var(--lead); line-height: 1.5; color: var(--body); }
+.ct-links { display: grid; gap: 4px; }
+.ct-links li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.ct-links a, .ct-copy { min-height: 44px; display: inline-flex; align-items: center; }
+.ct-copy { min-width: 6em; font-size: var(--fs-2); color: var(--body); }
+
+/* .ct-pic is the ground of the section, .st in it the frame of the photo, every layer lies in it by percent: one wide photo of the street, he on the left of it. Under the form it sinks into the page:
+   .ink is the page with the mask of shade.css: a long way into the dark on the right, a short one between the left edge and him. Never drawn larger than it is up to a window of 1920 px; over 2560 px it stops and stands at the right */
+.ct-pic { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.photos-off .ct-pic { display: none; }
+.st { position: absolute; bottom: 0; --fw: max(min(100cqw, 2560px), min(118cqw, 1920px), 177.78cqh); --fh: calc(var(--fw) * .5625); left: max(0px, 100cqw - var(--fw)); width: var(--fw); height: var(--fh); background: var(--tiny1) 0 0 / 100% 100%; }
+.st, .st * { pointer-events: none; }
+.st img, .st picture { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.contact .ph { background: none; }
+.contact .ink { left: auto; width: min(100cqw, max(2560px, 177.78cqh)); --l: 7.8%; --l-soft: 1.5%; --r: calc(var(--form) - 7.4%); --r-soft: 7.8%; --form: 56%; --t: 5.7%; --t-soft: 1.1%; --b: 91.7%; --b-soft: 1.6%; }
+/* --form = the place where the dark under the form has half of its strength. The form begins further to the left there, and so does the dark under it */
+@media (min-width: 901px) and (max-width: 1400px) { .contact .ink { --form: 53%; } }
+/* up to the wider shell of 1920 px it begins at 50 % + 109 px: with 56 % its labels lay beside the dark, 2.7 : 1 over the lit lamps at 1760 px */
+@media (min-width: 1400.02px) and (max-width: 1919.98px) { .contact .ink { --form: calc(50% + 16px); } }
+/* a large window: the form keeps its distance from the middle of the window (it begins at 50 % + 200 px), the dark goes with it; with 56 % the line over the lit lamps had 3 : 1 at 2560 px */
+@media (min-width: 2000px) { .contact .ink { --form: calc(100% - 50cqw + 77px); } }
+@media (min-width: 901px) {
+  html:not(.photos-off) .contact .ct { grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, 600px)); grid-template-rows: none; gap: 40px 0; position: relative; }
+  html:not(.photos-off) .contact .ct > * { grid-column: 2; grid-row: auto; }
+  html:not(.photos-off) .contact .ct-links { grid-template-columns: repeat(3, max-content); gap: 0 28px; }
+  html:not(.photos-off) .contact .ct-links li:first-child { grid-column: 1 / -1; }
+}
+
+/* the street lights up while the form is being filled: over the photo lies the same street with its lamps low, over that the lamps themselves, cut out of the photo.
+   data-lit = how many fields are filled: every one brings on a part of the lamps, from near to far, and a part of the evening light. With all four only the photo is left.
+   The lamp of the visitor lies over everything here, he stands in its light too (his wish of 26.12.2026; in How I work he stays before it) */
+.street { position: absolute; inset: 0; opacity: 0; }
+.street.on { opacity: 1; }
+.dusk { position: absolute; inset: 0; }
+.st .lp { inset: var(--k2) auto auto var(--k1); width: var(--k3); height: var(--k4); }
+.st .lp { opacity: 0; }
+[data-lit="1"] .dusk { opacity: .74; }
+[data-lit="2"] .dusk { opacity: .48; }
+[data-lit="3"] .dusk { opacity: .2; }
+[data-lit="4"] .dusk { opacity: 0; }
+.st .street:is([data-lit="1"], [data-lit="2"], [data-lit="3"], [data-lit="4"]) .lp-1, .st .street:is([data-lit="2"], [data-lit="3"], [data-lit="4"]) .lp-2, .st .street:is([data-lit="3"], [data-lit="4"]) .lp-3 { opacity: 1; }
+.has-motion:not(.motion-off) .street { transition: opacity .9s; }
+.has-motion:not(.motion-off) .dusk { transition: opacity .9s cubic-bezier(.4, 0, .2, 1); }
+.has-motion:not(.motion-off) .lp { transition: opacity .34s ease-out; }
+.has-motion:not(.motion-off) .lp-b { transition-delay: .13s; }
+.has-motion:not(.motion-off) .lp-c { transition-delay: .26s; }
+/* sent: a brighter light runs through the lamps once, from the front to the tower */
+.street.run .lp { animation: lamp-run .52s calc(var(--n) * .115s) ease-in-out; }
+@keyframes lamp-run { 45% { filter: brightness(1.9) saturate(1.15); } }
+@media (max-width: 900px) {
+  /* on a phone the photo is above the window while someone types: its lamps leave their reflection on the wet ground behind the fields */
+  .spill { position: absolute; inset: min(84vw, 480px) 0 0; background: 0 0 / 100% 100%; opacity: 0; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); }
+  .has-motion:not(.motion-off) .spill { transition: opacity .9s cubic-bezier(.4, 0, .2, 1); }
+  .spill[data-lit="1"] { opacity: .1; }
+  .spill[data-lit="2"] { opacity: .18; }
+  .spill[data-lit="3"] { opacity: .26; }
+  .spill[data-lit="4"] { opacity: .34; }
+  .photos-off .spill { display: none; }
+  .ct { position: relative; }
+}
+@media (min-width: 901px) { .spill { display: none; } }
+
+/* ---------- fields: the label above, the field is only a line ---------- */
+.fd { display: grid; }
+.fd + .fd { margin-top: 22px; }
+.fd label { font-size: var(--fs-2); line-height: 1.4; color: var(--body); }
+.fd :is(input, textarea) { width: 100%; min-height: 48px; padding: 9px 0; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: none; color: var(--text); font: inherit; font-size: 18px; line-height: 30px; appearance: none; outline: none; transition: border-color .15s, box-shadow .15s; }
+.fd textarea { display: block; min-height: 78px; max-height: 60vh; resize: none; overflow-y: auto; field-sizing: content; }
+.fd :is(input, textarea):hover { border-color: var(--text); }
+.fd :is(input, textarea):is(:focus, [aria-invalid="true"]) { border-color: var(--text); box-shadow: 0 1px 0 var(--text); }
+.fd :is(input, textarea):-webkit-autofill { -webkit-text-fill-color: var(--text); caret-color: var(--text); transition: background-color 99999s; }
+.fd-e, .ct-failed { font-size: var(--fs-2); line-height: 1.5; font-weight: 500; color: var(--text); }
+.fd-e:not(:empty) { padding-top: 8px; }
+.ct-failed:not(:empty) { margin-top: 28px; }
+.ct-form .btn { min-width: 168px; margin-top: 32px; }
+.ct-form .btn[aria-disabled="true"] { opacity: .7; cursor: default; }
+.ct-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* the answer takes the place of the form; :target shows it without JS after a normal post */
+.ct-sent { display: none; outline: none; max-width: 24ch; font-size: var(--h3); font-weight: 500; font-stretch: var(--wide); line-height: 1.3; letter-spacing: var(--ls-h3); scroll-margin-top: 240px; }
+.ct-form.is-sent .ct-sent, .ct-sent:target { display: block; }
+.ct-form.is-sent form, .ct-sent:target + form { display: none; }
+
+@media (max-width: 900px) {
+  .ct { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 32px; }
+  .ct-form { grid-column: 1; grid-row: auto; }
+  .ct-lead { max-width: 40ch; }
+  .ct-sent { max-width: none; }
+  .ct-links { grid-template-columns: repeat(3, max-content); gap: 0 26px; }
+  .ct-links li:first-child { grid-column: 1 / -1; gap: 0 18px; }
+  /* the photo is a picture above the words and melts into the ground under them */
+  .ct-pic { position: relative; height: min(112vw, 640px); }
+  /* he stands where he stands in the upright photo, whose frame would be --w wide */
+  .st { --w: max(100cqw, 84cqh); --fw: max(100cqw, min(2.2 * var(--w), 1920px)); bottom: auto; left: min(0px, 34.3cqw - .183 * var(--fw)); top: calc(50cqh - .0096 * var(--w) - .287 * var(--fw)); }
+  .contact .ink { --l: 7.3%; --l-soft: 1.4%; --r: 92.7%; --r-soft: 1.4%; --b: 75.1%; --b-soft: 4.4%; }
+  html:not(.photos-off) .contact .ct { padding-top: 0; margin-top: -64px; }
+}
+@media (max-width: 600px) {
+  .st { --fw: var(--w); --fh: calc(var(--w) * 4 / 3); left: calc((100cqw - var(--w)) * .5); top: calc((100cqh - var(--w) * 4 / 3) * .5); background-image: var(--tiny0); }
+  .st .lp { inset: var(--l2) auto auto var(--l1); width: var(--l3); height: var(--l4); }
+  .contact .ink { width: 100%; --t: 37px; --t-soft: 7.2px; }
+  .contact .ink::before, .contact .ink::after { --corner: #000, rgb(0 0 0 / .74) 48px, rgb(0 0 0 / .24) 89px, transparent 120px; --masks: radial-gradient(circle at 0 0, var(--corner)), radial-gradient(circle at 100% 0, var(--corner)), var(--lo-y), var(--noise), var(--up-y); -webkit-mask-image: var(--masks); mask-image: var(--masks);
+    -webkit-mask-size: auto, auto, auto, var(--tile) var(--tile), auto; mask-size: auto, auto, auto, var(--tile) var(--tile), auto; -webkit-mask-position: 0 0, 0 0, 0 0, var(--move), 0 0; mask-position: 0 0, 0 0, 0 0, var(--move), 0 0; -webkit-mask-composite: source-over, source-over, source-over, source-in; mask-composite: add, add, add, intersect; }
+  .ct { gap: 28px; }
+  .fd + .fd { margin-top: 18px; }
+  .ct-form .btn { width: 100%; margin-top: 26px; }
+}

@@ -1,0 +1,5 @@
+{# the picture of a project, made by tools/list_pics.py: in the list, on its own page and in the panel. A Czech version exists where the picture has words of its own #}
+{% macro still(slug, sizes, alt="", lazy=true) %}
+{% set f = "assets/list/" ~ slug ~ ("-cs" if lang == "cs" and has("assets/list/" ~ slug ~ "-cs-1280.webp") else "") %}
+<img src="{{ media(f ~ '-640.webp') }}" srcset="{{ media(f ~ '-640.webp') }} 640w, {{ media(f ~ '-1280.webp') }} 1280w" sizes="{{ sizes }}" width="1280" height="800" alt="{{ alt }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}

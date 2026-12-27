@@ -1,0 +1,262 @@
+{
+ "slug": "lying-tests-mutation-check",
+ "order": 20,
+ "chapter": false,
+ "group": "quality",
+ "state": "repo",
+ "year": "2026",
+ "name": {
+  "en": "Tests That Lie",
+  "cs": "Tests That Lie"
+ },
+ "kind": {
+  "en": "Finds tests that check nothing",
+  "cs": "Odhalí testy, které nic nehlídají"
+ },
+ "one": {
+  "en": "Two tests stayed green on broken code. I rewrote them and proved that the new ones catch the bugs.",
+  "cs": "Dva testy procházely i na rozbitém kódu. Přepsal jsem je a doložil, že nové verze chyby zachytí."
+ },
+ "task": {
+  "en": "Green tests calm the whole team. These two stayed green after the code stopped returning the phone number and stopped saving the name.",
+  "cs": "Zelené testy uklidní celý tým. Tyhle dva zůstaly zelené, i když kód přestal vracet telefonní číslo a přestal ukládat jméno."
+ },
+ "built": {
+  "en": "I worked out why the two tests miss the bugs and rewrote them. Now every field has its own value, and the saved record is read back and compared as a whole. A script then breaks a copy of the code on purpose, once for each bug, and runs the old and the new tests against it.",
+  "cs": "Zjistil jsem, proč oba testy chyby přehlédnou, a přepsal je. Každé pole má teď vlastní hodnotu a uložený záznam se přečte zpátky a porovná celý. Skript pak v kopii kódu schválně udělá jednu a potom druhou chybu a pokaždé pustí staré i nové testy."
+ },
+ "result": {
+  "en": "With either bug in the code, both old tests still pass and one of the two new ones fails, so the bug is caught. From this comes the rule I give an agent: a test that still passes on broken code does not count.",
+  "cs": "S kteroukoli z obou chyb staré testy dál procházejí, ale jeden ze dvou nových selže, takže se na chybu přijde. Z toho mám pravidlo pro agenty: test, který projde i na rozbitém kódu, se nepočítá."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Working code",
+    "cs": "Funkční kód"
+   },
+   "n": {
+    "en": "Old and new tests both pass",
+    "cs": "Staré i nové testy projdou"
+   }
+  },
+  {
+   "t": {
+    "en": "Break it on purpose",
+    "cs": "Záměrná chyba"
+   },
+   "n": {
+    "en": "A script removes one line in a fresh copy",
+    "cs": "Skript v čerstvé kopii odstraní jeden řádek"
+   }
+  },
+  {
+   "t": {
+    "en": "Old tests",
+    "cs": "Staré testy"
+   },
+   "n": {
+    "en": "Still pass, the bug goes unnoticed",
+    "cs": "Dál procházejí, chyby si nikdo nevšimne"
+   }
+  },
+  {
+   "t": {
+    "en": "New tests",
+    "cs": "Nové testy"
+   },
+   "n": {
+    "en": "Fail and name the missing field",
+    "cs": "Selžou a ukážou, které pole chybí"
+   }
+  },
+  {
+   "t": {
+    "en": "Report",
+    "cs": "Report"
+   },
+   "n": {
+    "en": "The full output of both runs is saved",
+    "cs": "Uloží se celý výstup obou běhů"
+   }
+  }
+ ],
+ "numbers": [],
+ "why": [
+  {
+   "t": {
+    "en": "Break the code to test the test",
+    "cs": "Rozbít kód a tím prověřit test"
+   },
+   "x": {
+    "en": "It is the only direct proof that a test can fail at all.",
+    "cs": "Je to jediný přímý důkaz, že test vůbec umí selhat."
+   }
+  },
+  {
+   "t": {
+    "en": "Give every field a real value",
+    "cs": "Dát každému poli skutečnou hodnotu"
+   },
+   "x": {
+    "en": "The old test had no phone in its sample, so losing the phone looked the same as copying it.",
+    "cs": "Starý test neměl ve vzorku telefon, takže jeho ztráta vypadala stejně jako správné zkopírování."
+   }
+  },
+  {
+   "t": {
+    "en": "Read back what was saved",
+    "cs": "Přečíst zpátky, co se uložilo"
+   },
+   "x": {
+    "en": "The old test only asked if the save function was called, not what was in the record.",
+    "cs": "Starý test se ptal jen na to, jestli se ukládání zavolalo, ne co v záznamu bylo."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "Two functions and two bugs: it demonstrates the method and is not a tool for a whole project.",
+   "cs": "Dvě funkce a dvě chyby: je to ukázka postupu, ne nástroj pro celý projekt."
+  },
+  {
+   "en": "I chose the bugs by hand. The script does not look for others.",
+   "cs": "Chyby jsem vybral ručně. Další skript nehledá."
+  }
+ ],
+ "stack": [
+  "JavaScript",
+  "Node.js",
+  "Vitest"
+ ],
+ "links": [
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/lying-tests-mutation-check"
+  },
+  {
+   "kind": "results",
+   "l": {
+    "en": "Full output of the check",
+    "cs": "Celý výstup kontroly"
+   },
+   "url": "https://github.com/noffybtw/lying-tests-mutation-check/blob/main/MUTATION.md"
+  }
+ ],
+ "related": [
+  "agent-eval-harness",
+  "prompt-regression-action"
+ ],
+ "panel": {
+  "type": "diff",
+  "title": {
+   "en": "The test for saving a client",
+   "cs": "Test na uložení klienta"
+  },
+  "before": [
+   "await saveClient(c);",
+   "expect(db.save).toHaveBeenCalled();"
+  ],
+  "after": [
+   "await saveClient(client, db);",
+   "expect(await db.findById('c-42')).toStrictEqual({",
+   "  id: 'c-42',",
+   "  name: 'Olena Koval',",
+   "  // ...and the phone",
+   "});"
+  ],
+  "note": {
+   "en": "Before: was it called? After: what was really saved?",
+   "cs": "Předtím: zavolalo se to? Potom: co se opravdu uložilo?"
+  }
+ },
+ "media": [],
+ "proof": {
+  "type": "runs",
+  "cap": {
+   "en": "Real output of both suites on the same broken code: one line removed.",
+   "cs": "Skutečný výstup obou sad na stejném rozbitém kódu: chybí v něm jeden řádek."
+  },
+  "file": "src/clientView.js",
+  "change": "phone: client.phone,",
+  "runs": [
+   {
+    "t": {
+     "en": "Original tests",
+     "cs": "Původní testy"
+    },
+    "k": "ok",
+    "big": "2 passed",
+    "lines": [
+     [
+      "dim",
+      "RUN  v5.1.1 /tmp/mutation-A-ZHhJ5e"
+     ],
+     [
+      "ok",
+      "test/old.test.js (2 tests) 19ms"
+     ],
+     [
+      "dim",
+      "Test Files  1 passed (1)"
+     ],
+     [
+      "out",
+      "     Tests  2 passed (2)"
+     ]
+    ],
+    "say": {
+     "en": "The phone number is gone and nobody hears about it.",
+     "cs": "Telefon zmizel a nikdo se to nedozví."
+    }
+   },
+   {
+    "t": {
+     "en": "New tests",
+     "cs": "Nové testy"
+    },
+    "k": "bad",
+    "big": "1 failed",
+    "lines": [
+     [
+      "dim",
+      "RUN  v5.1.1 /tmp/mutation-A-ZHhJ5e"
+     ],
+     [
+      "bad",
+      "returns the id, name and phone 22ms"
+     ],
+     [
+      "ok",
+      "saves the id, name and phone 3ms"
+     ],
+     [
+      "dim",
+      "AssertionError: expected { id: 'c-42', name: 'Olena Koval' }"
+     ],
+     [
+      "out",
+      "    \"id\": \"c-42\","
+     ],
+     [
+      "out",
+      "    \"name\": \"Olena Koval\","
+     ],
+     [
+      "bad",
+      "    \"phone\": \"+380001234567\","
+     ]
+    ],
+    "say": {
+     "en": "The missing line is named in the report.",
+     "cs": "Chybějící řádek je v hlášení přímo vidět."
+    }
+   }
+  ]
+ },
+ "lead": "why"
+}

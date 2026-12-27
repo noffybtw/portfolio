@@ -1,0 +1,11 @@
+{# what the three pages of the foot share: the small picture of a project from the one sheet of tools/wall.py, and the quiet way on at the end of a page #}
+{% set order = projects | map(attribute="slug") | list %}
+{% set lines = (projects | length + 6) // 7 %}
+{% macro spot(slug) %}{% set i = order.index(slug) %}--at:{{ (i % 7 * 100 / 6) | round(3) }}% {{ (i // 7 * 100 / (lines - 1)) | round(3) }}%{% endmacro %}
+{% macro small(slug) %}<svg class="sp-pic" style="{{ spot(slug) }}" aria-hidden="true"></svg>{% endmacro %}
+{% macro file(slug) %}{{ media("assets/list/" ~ slug ~ ("-cs" if lang == "cs" and has("assets/list/" ~ slug ~ "-cs-640.webp") else "") ~ "-640.webp") }}{% endmacro %}
+{% macro sheet() %}<style>.sp{--wall:url({{ media("assets/pages/wall-" ~ lang ~ ".webp") }});--wall-size:700% {{ lines * 100 }}%}</style>{% endmacro %}
+{% macro arrow() %}<svg class="sp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg>{% endmacro %}
+{% macro way(href, say, name) %}
+<nav class="shell sp-way" aria-label="{{ say }}"><a href="{{ href }}"><span>{{ say }}</span><b>{{ name }}{{ arrow() }}</b></a></nav>
+{% endmacro %}

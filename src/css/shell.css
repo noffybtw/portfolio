@@ -1,0 +1,43 @@
+/* shell.css - what lies round every page: the reading line, the pointer, the offer of the language */
+
+/* ---------- reading line: 2 px at the very top, with a small light at its head; shell.js moves it, only with transforms ---------- */
+.rline { position: fixed; z-index: 41; left: 0; top: 0; width: 100%; height: 2px; color: var(--text); pointer-events: none; opacity: 0; transition: opacity .25s; }
+.rline.on { opacity: 1; }
+.rline i { position: absolute; inset: 0; background: currentColor; transform: scaleX(var(--p, 0)); transform-origin: 0 0; }
+.rline b { position: absolute; left: -44px; top: -5px; width: 48px; height: 12px; background: radial-gradient(closest-side, currentColor, transparent) 38px 0 / 10px 12px no-repeat, linear-gradient(90deg, transparent, color-mix(in srgb, currentColor 34%, transparent)) 0 4px / 44px 4px no-repeat; transform: translateX(calc(var(--p, 0) * 100vw)); }
+
+/* ---------- pointer: a point without delay, a ring on a spring. While .ptr-on is set the pointer of the system is hidden, so there are never two ---------- */
+html.ptr-on, html.ptr-on * { cursor: none !important; }
+.ptr { position: fixed; z-index: 2147483000; inset: 0; contain: strict; pointer-events: none; color: #f4f6f8; --ink: #060709; opacity: 0; transition: opacity .15s; }
+.ptr.dark { color: #060709; --ink: #f4f6f8; }
+html.ptr-on .ptr { opacity: 1; }
+.ptr > i { position: absolute; left: 0; top: 0; display: block; }
+.ptr-dot { width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px var(--ink); transition: box-shadow .15s; }      /* the thin rim keeps it apart from letters */
+.ptr-ring { display: grid !important; place-items: center; box-sizing: border-box; width: 36px; height: 36px; border: 1.5px solid; border-radius: 18px; color: #f4f6f8; opacity: .8; transition: opacity .2s, background-color .2s, color .2s; }
+.ptr-ring.dark { color: #060709; }
+.ptr-ring span { font: 500 16px/1 "Mona Sans", sans-serif; white-space: nowrap; color: var(--ink); opacity: 0; transition: opacity .15s; }
+.ptr[data-as="open"] .ptr-ring { opacity: 1; background: currentColor; }
+.ptr[data-as="open"] .ptr-ring span { opacity: 1; }
+.ptr[data-as="lamp"] .ptr-ring, .ptr[data-as="none"] .ptr-ring { opacity: 0; }
+.ptr-glow { width: 220px; height: 220px; margin: -110px; border-radius: 50%; background: radial-gradient(closest-side, currentColor, color-mix(in srgb, currentColor 34%, transparent) 38%, transparent); opacity: 0; transition: opacity .35s; }
+.ptr[data-as="lamp"] .ptr-glow { opacity: .16; }
+/* moved fast the point is the head of a comet: shell.js stretches it, folds the ring in and draws the tail on a canvas that exists only as long as something of it is left */
+.ptr.fast .ptr-dot { box-shadow: 0 0 0 0 var(--ink); }
+.ptr canvas { position: absolute; left: 0; top: 0; }
+.ptr > i.ptr-grain { width: 3px; height: 3px; margin: -1.5px; background: currentColor; }
+
+/* ---------- the offer of the language: one short line, as small as the switch in the header it hangs from (shell.js puts it right under it); on a phone, where that switch lies in the menu,
+   at the bottom in one line with the button of the assistant. Drawn 36 px high, pressed on 44 ---------- */
+.read { position: fixed; z-index: 39; top: calc(var(--head-h) + 6px); left: 0; display: flex; align-items: center; height: 36px; padding: 0 2px 0 4px; border-radius: 999px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--text); font-size: 14px; line-height: 1; opacity: 0; transform: translateY(-10px); visibility: hidden; transition: opacity .25s, transform .4s var(--ease), visibility 0s .4s; }
+.read.on { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.menu-open .read { visibility: hidden; }
+.read div { display: flex; align-items: center; }
+.read i { width: 8px; font-style: normal; text-align: center; color: var(--line-2); }
+.read :is(a, button) { position: relative; display: grid; place-items: center; width: 44px; height: 44px; font-weight: 500; }
+.read span { display: grid; place-items: center; width: 36px; height: 26px; border-radius: 999px; color: var(--body); transition: background-color .15s, color .15s; }
+.read[data-likely="en"] [data-for="en"] span, .read[data-likely="cs"] [data-for="cs"] span { background: var(--btn); color: var(--btn-text); }
+.read :focus-visible { border-radius: 999px; outline-offset: -4px; }
+.read svg { width: 17px; height: 17px; fill: none; stroke: var(--body); stroke-width: 1.5; stroke-linecap: round; transition: stroke .15s; }
+@media (hover: hover) { .read div > :hover span { background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); } .read[data-likely="en"] [data-for="en"]:hover span, .read[data-likely="cs"] [data-for="cs"]:hover span { background: var(--btn-hover); color: var(--btn-text); } .read-x:hover svg { stroke: var(--text); } }
+@media (max-width: 600px) { .read { top: calc(var(--head-h) + 4px); left: auto !important; right: var(--gutter); } }      /* under the menu: on the left of an inner page stands «All projects». The home page has its own place for it, in line with the assistant (ask.css) */
+@media print { .rline, .ptr, .read { display: none !important; } }

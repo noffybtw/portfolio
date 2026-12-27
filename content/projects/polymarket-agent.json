@@ -1,0 +1,240 @@
+{
+ "slug": "polymarket-agent",
+ "order": 22,
+ "chapter": false,
+ "group": "agents",
+ "state": "personal",
+ "year": "2026",
+ "name": {
+  "en": "Polymarket Trading Agent",
+  "cs": "Polymarket Trading Agent"
+ },
+ "kind": {
+  "en": "Agent that trades on prediction markets",
+  "cs": "Agent, který obchoduje na predikčních trzích"
+ },
+ "one": {
+  "en": "Researches world events, trades on a prediction market on its own and writes down the reason for every trade.",
+  "cs": "Zkoumá dění ve světě, sám obchoduje na predikčním trhu a ke každému obchodu zapíše důvod."
+ },
+ "task": {
+  "en": "On a prediction market people trade on how real events will end. Following the news and open trades every day takes hours, and in a hurry nobody writes down why they decided.",
+  "cs": "Na predikčním trhu lidé obchodují s odhady, jak dopadnou skutečné události. Sledovat každý den zprávy i otevřené obchody zabere hodiny a ve spěchu si nikdo nezapíše, proč se tak rozhodl."
+ },
+ "built": {
+  "en": "The agent starts on a schedule. It reads its past lessons, checks open trades, researches the news and decides whether there is a good reason to trade. Often there is none, and it skips. Scripts place the orders and refuse any trade over a fixed size. Every trade goes into a journal in Notion with its reason, and when it closes, the agent writes down what it got right or wrong.",
+  "cs": "Agent se spouští podle plánu. Přečte si svá dřívější poučení, zkontroluje otevřené obchody, projde zprávy a rozhodne, jestli má k obchodu dobrý důvod. Často ho nemá a obchod vynechá. Pokyny zadávají skripty, které odmítnou každý obchod nad pevně danou velikost. Každý obchod se i s důvodem zapíše do deníku v Notionu a po uzavření agent doplní, v čem měl pravdu a v čem ne."
+ },
+ "result": {
+  "en": "The agent started on paper trading and now runs on a live deposit, without my approval for each trade. I publish no results here and do not claim that it makes money.",
+  "cs": "Agent začínal na obchodování nanečisto a teď pracuje se skutečným vkladem, jednotlivé obchody neschvaluji. Výsledky tu nezveřejňuji a netvrdím, že vydělává."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Scheduled start",
+    "cs": "Spuštění podle plánu"
+   },
+   "n": {
+    "en": "Several runs a day, no message from me",
+    "cs": "Několikrát denně, bez zprávy ode mě"
+   }
+  },
+  {
+   "t": {
+    "en": "Open trades",
+    "cs": "Otevřené obchody"
+   },
+   "n": {
+    "en": "Scripts compare the account with the journal",
+    "cs": "Skripty porovnají účet s deníkem"
+   }
+  },
+  {
+   "t": {
+    "en": "Research",
+    "cs": "Rešerše"
+   },
+   "n": {
+    "en": "The agent reads news and compares sources",
+    "cs": "Agent čte zprávy a porovnává zdroje"
+   },
+   "ai": true,
+   "m": {
+    "en": "which sources agree",
+    "cs": "které zdroje se shodují"
+   }
+  },
+  {
+   "t": {
+    "en": "Decision",
+    "cs": "Rozhodnutí"
+   },
+   "n": {
+    "en": "Trade or skip, with a written reason",
+    "cs": "Obchodovat, nebo vynechat, vždy s důvodem"
+   },
+   "ai": true,
+   "m": {
+    "en": "trade or skip",
+    "cs": "obchodovat, nebo vynechat"
+   }
+  },
+  {
+   "t": {
+    "en": "Order",
+    "cs": "Pokyn"
+   },
+   "n": {
+    "en": "A script places it within fixed limits",
+    "cs": "Zadá ho skript v pevných limitech"
+   }
+  },
+  {
+   "t": {
+    "en": "Journal in Notion",
+    "cs": "Deník v Notionu"
+   },
+   "n": {
+    "en": "Reason, outcome and the lesson from it",
+    "cs": "Důvod, výsledek a poučení"
+   }
+  }
+ ],
+ "numbers": [],
+ "why": [
+  {
+   "t": {
+    "en": "Paper first, a live deposit later",
+    "cs": "Nejdřív nanečisto, potom se skutečným vkladem"
+   },
+   "x": {
+    "en": "I could watch how the agent works while a mistake cost nothing.",
+    "cs": "Mohl jsem sledovat, jak agent pracuje, v době, kdy chyba nic nestála."
+   }
+  },
+  {
+   "t": {
+    "en": "Limits live in scripts",
+    "cs": "Limity hlídají skripty"
+   },
+   "x": {
+    "en": "The model may argue itself into a trade. It cannot argue with a script that caps the size of a trade.",
+    "cs": "Model si může obchod sám zdůvodnit. Skript, který omezuje velikost obchodu, ale nepřemluví."
+   }
+  },
+  {
+   "t": {
+    "en": "Every trade has a written reason",
+    "cs": "Každý obchod má zapsaný důvod"
+   },
+   "x": {
+    "en": "Without it, a lucky guess and a good decision look the same afterwards.",
+    "cs": "Bez něj vypadá šťastný tip zpětně stejně jako dobré rozhodnutí."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "It is an experiment of my own, not a product and not investment advice.",
+   "cs": "Je to můj vlastní experiment, ne produkt ani investiční doporučení."
+  },
+  {
+   "en": "A model can be wrong and sound sure. A size limit makes a mistake smaller, it does not prevent it.",
+   "cs": "Model se může mýlit a znít přesvědčivě. Limit velikosti chybu zmenší, ale nezabrání jí."
+  },
+  {
+   "en": "It depends on outside services. When the market changes its API, the scripts have to be fixed first.",
+   "cs": "Závisí na cizích službách. Když trh změní své API, musí se nejdřív opravit skripty."
+  }
+ ],
+ "stack": [
+  "Claude",
+  "OpenClaw",
+  "Python",
+  "Polymarket API",
+  "Notion API",
+  "cron"
+ ],
+ "links": [],
+ "panel": {
+  "type": "route",
+  "ai": true,
+  "title": {
+   "en": "What the agent does with a finding",
+   "cs": "Co agent udělá s tím, co zjistí"
+  },
+  "in": [
+   {
+    "en": "A clear reason to trade",
+    "cs": "Jasný důvod k obchodu"
+   },
+   {
+    "en": "Not enough evidence",
+    "cs": "Málo podkladů"
+   },
+   {
+    "en": "A trade has closed",
+    "cs": "Obchod se uzavřel"
+   },
+   {
+    "en": "I have paused trading",
+    "cs": "Pozastavil jsem obchody"
+   }
+  ],
+  "rule": {
+   "en": "The agent decides, scripts hold limits",
+   "cs": "Rozhoduje agent, limity drží skripty"
+  },
+  "out": [
+   {
+    "s": {
+     "en": "Trade",
+     "cs": "Obchod"
+    },
+    "n": {
+     "en": "With the reason in the journal",
+     "cs": "S důvodem zapsaným v deníku"
+    }
+   },
+   {
+    "s": {
+     "en": "Skip",
+     "cs": "Vynechat"
+    },
+    "n": {
+     "en": "No trade is a normal answer",
+     "cs": "Neobchodovat je běžná odpověď"
+    }
+   },
+   {
+    "s": {
+     "en": "Review",
+     "cs": "Vyhodnocení"
+    },
+    "n": {
+     "en": "What was right, what was wrong",
+     "cs": "Co vyšlo a co ne"
+    }
+   },
+   {
+    "s": {
+     "en": "Stop",
+     "cs": "Zastavit"
+    },
+    "n": {
+     "en": "No new trades until I resume it",
+     "cs": "Žádné nové obchody, dokud to nezruším"
+    }
+   }
+  ],
+  "map": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "media": [],
+ "lead": "why"
+}

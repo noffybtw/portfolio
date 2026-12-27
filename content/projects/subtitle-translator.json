@@ -1,0 +1,298 @@
+{
+ "slug": "subtitle-translator",
+ "order": 2,
+ "chapter": true,
+ "group": "products",
+ "state": "store",
+ "year": "2026",
+ "name": {
+  "en": "Subtitle Translator",
+  "cs": "Subtitle Translator"
+ },
+ "kind": {
+  "en": "Chrome extension for learning languages",
+  "cs": "Rozšíření pro Chrome k učení jazyků"
+ },
+ "one": {
+  "en": "Point at a word in video subtitles and see what it means, without pausing the video or opening a dictionary.",
+  "cs": "Najeďte myší na slovo v titulcích a hned uvidíte, co znamená. Bez zastavování videa a bez slovníku."
+ },
+ "task": {
+  "en": "People who learn a language from videos keep stopping to look words up. After a few minutes they are reading a dictionary, not watching.",
+  "cs": "Kdo se učí jazyk z videí, pořád zastavuje a hledá slovíčka. Po pár minutách už čte slovník a na video se nedívá."
+ },
+ "built": {
+  "en": "The extension draws the subtitles again so that every word reacts to the mouse. Hover a word and its translation appears, taken from the meaning of the whole sentence. One key explains an idiom. A click saves the word with its sentence, and saved words become flashcards or go to Anki. Translation runs inside Chrome on the device, so there is no account and no server of mine.",
+  "cs": "Rozšíření vykreslí titulky znovu tak, aby každé slovo reagovalo na myš. Po najetí se ukáže překlad podle smyslu celé věty. Jedna klávesa vysvětlí idiom. Kliknutím se slovo uloží i s větou a z uložených slov vzniknou kartičky, které můžete přenést i do Anki. Překlad běží přímo v Chromu na zařízení, takže není potřeba účet ani můj server."
+ },
+ "result": {
+  "en": "It is my own product, live in the Chrome Web Store with a 4.8 rating. The code is open, and I described how it works in two articles on Habr (in Russian).",
+  "cs": "Je to můj vlastní produkt, dostupný v Chrome Web Store s hodnocením 4,8. Kód je otevřený a jak rozšíření funguje, popisuji ve dvou článcích na Habru (v ruštině)."
+ },
+ "flow": [
+  {
+   "t": {
+    "en": "Video subtitles",
+    "cs": "Titulky videa"
+   },
+   "n": {
+    "en": "The extension reads the line and splits it into words",
+    "cs": "Rozšíření načte řádek a rozdělí ho na slova"
+   }
+  },
+  {
+   "t": {
+    "en": "Hover a word",
+    "cs": "Najetí na slovo"
+   },
+   "n": {
+    "en": "The word is picked up together with its sentence",
+    "cs": "Slovo se zachytí i s celou větou"
+   }
+  },
+  {
+   "t": {
+    "en": "Translation",
+    "cs": "Překlad"
+   },
+   "n": {
+    "en": "Chrome's built-in translator, on the device",
+    "cs": "Překladač vestavěný v Chromu, přímo v zařízení"
+   },
+   "ai": true,
+   "m": {
+    "en": "the word that fits the sentence",
+    "cs": "slovo, které sedí do věty"
+   }
+  },
+  {
+   "t": {
+    "en": "Explanation",
+    "cs": "Vysvětlení"
+   },
+   "n": {
+    "en": "On request: what an idiom or slang means",
+    "cs": "Na vyžádání: co znamená idiom nebo slang"
+   },
+   "ai": true,
+   "m": {
+    "en": "what the phrase means here",
+    "cs": "co tu fráze znamená"
+   }
+  },
+  {
+   "t": {
+    "en": "Saved word",
+    "cs": "Uložené slovo"
+   },
+   "n": {
+    "en": "One click keeps it with the sentence",
+    "cs": "Jedním kliknutím se uloží i s větou"
+   }
+  },
+  {
+   "t": {
+    "en": "Flashcards",
+    "cs": "Kartičky"
+   },
+   "n": {
+    "en": "Spaced repetition, export to Anki",
+    "cs": "Rozložené opakování, export do Anki"
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "v": "4.8",
+   "v_cs": "4,8",
+   "l": {
+    "en": "rating in the Chrome Web Store, out of 5",
+    "cs": "hodnocení v Chrome Web Store, z 5"
+   },
+   "url": "https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf"
+  },
+  {
+   "v": "16",
+   "l": {
+    "en": "languages of the interface",
+    "cs": "jazyků rozhraní"
+   },
+   "url": "https://github.com/noffybtw/subtitle-translator-extension/blob/main/docs/RESULTS.md"
+  },
+  {
+   "v": "1,342",
+   "v_cs": "1 342",
+   "l": {
+    "en": "automatic checks of the extension's logic",
+    "cs": "automatických kontrol logiky rozšíření"
+   },
+   "url": "https://github.com/noffybtw/subtitle-translator-extension/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "why": [
+  {
+   "t": {
+    "en": "Translation on the device",
+    "cs": "Překlad přímo v zařízení"
+   },
+   "x": {
+    "en": "Free, no account, and the subtitles do not leave the computer. DeepL works only if you add your own key.",
+    "cs": "Zdarma, bez účtu a titulky neopustí počítač. DeepL se použije, jen když si přidáte vlastní klíč."
+   }
+  },
+  {
+   "t": {
+    "en": "A word is translated inside its sentence",
+    "cs": "Slovo se překládá uvnitř věty"
+   },
+   "x": {
+    "en": "The same word means different things in different lines, so the translator always gets the whole line first.",
+    "cs": "Totéž slovo znamená v různých větách něco jiného, proto překladač nejdřív dostane celý řádek."
+   }
+  },
+  {
+   "t": {
+    "en": "Subtitles are drawn again, not patched",
+    "cs": "Titulky kreslím znovu, neupravuji původní"
+   },
+   "x": {
+    "en": "Every player styles its own subtitles differently. My own layer makes each word a target for the mouse.",
+    "cs": "Každý přehrávač má titulky jinak. Ve vlastní vrstvě může myš zachytit každé slovo."
+   }
+  }
+ ],
+ "limits": [
+  {
+   "en": "It needs Chrome 138 or later on a computer, and the first download of a language takes minutes.",
+   "cs": "Potřebuje Chrome 138 nebo novější na počítači a první stažení jazyka trvá minuty."
+  },
+  {
+   "en": "The automatic tests do not start a browser. Real video sites I check by hand.",
+   "cs": "Automatické testy nespouštějí prohlížeč. Skutečné weby s videi kontroluji ručně."
+  },
+  {
+   "en": "Reading a word aloud can use a Google voice, and then that one word is sent to Google.",
+   "cs": "Předčítání slova může použít hlas od Googlu a to jedno slovo se pak odešle Googlu."
+  }
+ ],
+ "stack": [
+  "JavaScript",
+  "Chrome Extensions MV3",
+  "Translator API",
+  "Prompt API",
+  "Gemini Nano",
+  "Node.js",
+  "Python"
+ ],
+ "links": [
+  {
+   "kind": "store",
+   "l": {
+    "en": "Open in the Chrome Web Store",
+    "cs": "Otevřít v Chrome Web Store"
+   },
+   "url": "https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf"
+  },
+  {
+   "kind": "code",
+   "l": {
+    "en": "Code on GitHub",
+    "cs": "Kód na GitHubu"
+   },
+   "url": "https://github.com/noffybtw/subtitle-translator-extension"
+  },
+  {
+   "kind": "article",
+   "l": {
+    "en": "How it works, Habr (in Russian)",
+    "cs": "Jak funguje, Habr (rusky)"
+   },
+   "url": "https://habr.com/ru/articles/1087092/"
+  },
+  {
+   "kind": "article",
+   "l": {
+    "en": "A Chrome bug, Habr (in Russian)",
+    "cs": "Chyba v Chromu, Habr (rusky)"
+   },
+   "url": "https://habr.com/ru/articles/1092872/"
+  }
+ ],
+ "badge": {
+  "img": "assets/polyglotscout-listed-dark.webp",
+  "url": "https://polyglotscout.com/resources/subtitle-translator/"
+ },
+ "panel": {
+  "type": "subtitle",
+  "film": "media/st-scene-860.mp4",
+  "poster": "media/st-scene-860.webp",
+  "line": "My normal work flow was not an option.",
+  "word": "work flow",
+  "to": "pracovní postup",
+  "phrase": "not an option",
+  "means": {
+   "en": "Phrase: impossible, you cannot choose it",
+   "cs": "Fráze: nepřichází v úvahu"
+  },
+  "card": {
+   "en": "Saved with its sentence",
+   "cs": "Uloženo i s větou"
+  }
+ },
+ "media": [
+  {
+   "src": "media/st-loop-960.mp4",
+   "poster": "media/st-loop-960.webp",
+   "w": 960,
+   "h": 540,
+   "alt": {
+    "en": "A subtitle word is hovered on a video and a small card with its translation opens",
+    "cs": "Kurzor najede na slovo v titulcích videa a otevře se kartička s překladem"
+   },
+   "cap": {
+    "en": "Hovering a word on a real video, here with Spanish as the target language",
+    "cs": "Najetí na slovo u skutečného videa, tady s překladem do španělštiny"
+   }
+  },
+  {
+   "src": "media/st-crop-explain.webp",
+   "w": 1632,
+   "h": 978,
+   "alt": {
+    "en": "The subtitle line about a piece of cake with a card that explains the idiom in Russian",
+    "cs": "Titulek s idiomem „a piece of cake“ a kartička, která ho vysvětluje v ruštině"
+   },
+   "cap": {
+    "en": "An idiom explained on the device, shown here in Russian",
+    "cs": "Idiom vysvětlený přímo v zařízení, tady v ruštině"
+   }
+  },
+  {
+   "src": "media/st-crop-dual.webp",
+   "w": 900,
+   "h": 450,
+   "alt": {
+    "en": "Two subtitle lines, English on top and a Russian translation below",
+    "cs": "Dva řádky titulků, nahoře anglicky a pod nimi ruský překlad"
+   },
+   "cap": {
+    "en": "Dual subtitles: the original line and its translation",
+    "cs": "Dvojité titulky: původní řádek a jeho překlad"
+   }
+  },
+  {
+   "src": "media/st-crop-study.webp",
+   "w": 880,
+   "h": 440,
+   "alt": {
+    "en": "Flashcard with the word stubborn, its translation and the sentence it came from",
+    "cs": "Kartička se slovem stubborn, jeho překladem a větou, ze které pochází"
+   },
+   "cap": {
+    "en": "The trainer: a saved word with its sentence",
+    "cs": "Procvičování: uložené slovo i s větou"
+   }
+  }
+ ],
+ "lead": "media"
+}
