@@ -1,58 +1,54 @@
-{# AI agents and automation: a wall of all projects that builds itself, the five main ones large, then the index of all with filters. The picture of a row stands in the row on a phone, with a mouse it comes along beside the pointer (pages.js) #}
+{# AI agents and automation: a gallery. Six large pictures that move (pages.js), then all the others smaller, the last place is for the next one. The filters are for the whole page #}
 {% extends "base.html" %}
 {% import "pages.html" as G with context %}
 {% import "pic.html" as pic with context %}
 {% import "list_pics.html" as Q with context %}
-{% block head %}{{ G.sheet() }}{% endblock %}
+{% macro frame(slug, sizes, lazy=true, small=false) %}<span class="pp-frame"><span class="pp-in" style="background:{{ Q.grounds[slug][1] }}{% if small %};{{ Q.zoom(slug) }}{% endif %}">{{ pic.still(slug, sizes, "", lazy, small) }}</span>{% if caller is defined %}{{ caller() }}{% endif %}</span>{% endmacro %}
+{% macro big(x, i) %}
+{% set p = by[x.slug] %}
+<li class="pp-card" data-group="{{ p.group }}" data-slug="{{ p.slug }}"><a href="{{ case(p.slug) }}">
+  {% set pic_ %}{{ frame(p.slug, "(min-width: 761px) 52vw, 94vw", i > 1) }}{% endset %}
+  {{ pic_ | replace("<img " | safe, '<img fetchpriority="high" ' | safe) if i == 0 else pic_ }}
+  <div class="pp-txt">
+    <h2>{{ t(p.name) }}</h2>
+    <span class="pp-go" aria-hidden="true"><span>{{ ui.pj_open }}</span>{{ G.arrow() }}</span>
+    <p class="pp-what">{{ t(x.one) if x.one is defined else t(S.list.lines[p.slug]) }}</p>
+    <p class="pp-num">{% if x.was is defined %}<s>{{ t(x.was_short if x.was_short is defined else x.was) }}</s> {% endif %}<b>{{ t(x.v) }}</b> <span>{{ t(x.now) }}</span></p>
+  </div>
+</a></li>
+{% endmacro %}
 {% block main %}
-{% set n = n_projects | string %}
+{% set large = S.work["items"] + [d.sixth] %}
+{% set others = projects | rejectattr("slug", "in", large | map(attribute="slug") | list) | list %}
 <div class="sp pp">
 <section class="shell pp-top">
-  <h1>{{ t(d.name) }}</h1>
-  <p class="sp-lead">{{ t(d.lead) }}</p>
-  <div class="pp-wall">
-    {# the pictures are a second way to the same pages, the index below is the first: a keyboard and a screen reader are spared 26 links without words #}
-    <div class="pp-tiles" aria-hidden="true">
-      {% for p in projects %}
-      <a href="{{ case(p.slug) }}" tabindex="-1" data-name="{{ t(p.name) }}" style="--i:{{ loop.index0 }}">{{ G.small(p.slug) }}</a>
-      {% endfor %}
-    </div>
-    <a class="pp-yours" href="{{ home }}#contact"><span>{{ t(S.work.end) }}</span></a>
-  </div>
-  <p class="pp-say" aria-hidden="true"></p>
-</section>
-
-<section class="shell pp-five" aria-labelledby="h-five">
-  <h2 id="h-five" data-words>{{ t(d.five) }}</h2>
-  {% for x in S.work["items"] %}
-  {% set p = by[x.slug] %}
-  <article class="pp-one" data-slug="{{ x.slug }}">
-    <a class="pp-pic" href="{{ case(x.slug) }}" tabindex="-1" aria-hidden="true"><span class="pp-frame"><span class="pp-in" style="background:{{ Q.grounds[x.slug][1] }}">{{ pic.still(x.slug, "(min-width: 1001px) 62vw, 94vw") }}</span></span></a>
-    <div class="pp-txt">
-      <h3><a href="{{ case(x.slug) }}">{{ t(p.name) }}</a></h3>
-      <p class="pp-what">{{ t(x.one) }}</p>
-      <p class="pp-num">{% if x.was is defined %}<span class="pp-was">{{ t(x.was) }}</span> {% endif %}<b>{{ t(x.v) }}</b> <span>{{ t(x.now) }}</span></p>
-      <a class="btn btn-line" href="{{ case(x.slug) }}">{{ ui.pj_open }}<span class="vh">: {{ t(p.name) }}</span></a>
-    </div>
-  </article>
-  {% endfor %}
-</section>
-
-<section class="shell pp-all" id="all" aria-labelledby="h-all">
   <div class="pp-head">
-    <h2 id="h-all" data-words>{{ t(d.all).replace("{n}", n) }}</h2>
-    <p>{{ t(d.all_lead) }}</p>
+    <h1>{{ t(d.name) }}</h1>
+    <p class="sp-lead">{{ t(d.lead) }}</p>
   </div>
   <div class="pp-filters" role="group" aria-label="{{ ui.filter_label }}">
     {% for f in S.list.filters %}
-    <button type="button" data-filter="{{ f.id }}" aria-pressed="{{ 'true' if f.id == 'all' else 'false' }}">{{ t(f.t) }}</button>
+    <button type="button" data-filter="{{ f.id }}" aria-pressed="{{ 'true' if f.id == 'all' else 'false' }}">{{ t(f.t) }} <small>{{ projects | length if f.id == "all" else projects | selectattr("group", "equalto", f.id) | list | length }}</small></button>
     {% endfor %}
   </div>
   <p class="vh" aria-live="polite" data-shown="{{ ui.shown }}"></p>
-  <ul class="pp-rows">
-    {% for p in projects %}
-    <li data-group="{{ p.group }}" data-slug="{{ p.slug }}" data-pic="{{ G.file(p.slug) }}"><a href="{{ case(p.slug) }}">{{ G.small(p.slug) }}<b>{{ t(p.name) }}</b> <span class="pp-line">{{ t(S.list.lines[p.slug]) }}</span> <span class="pp-state">{{ t(S.states[p.state]) }}{% if p.year | string not in t(S.states[p.state]) %}, {{ p.year }}{% endif %}</span></a></li>
+  <ul class="pp-big">
+    {% for x in large %}
+    {{ big(x, loop.index0) }}
     {% endfor %}
+  </ul>
+</section>
+
+<section class="shell pp-rest">
+  <div class="pp-more">
+    <h2 data-words>{{ t(d.more).replace("{n}", others | length | string) }}</h2>
+    <p>{{ t(d.all_lead) }}</p>
+  </div>
+  <ul class="pp-small">
+    {% for p in others %}
+    <li class="pp-card" data-group="{{ p.group }}" data-slug="{{ p.slug }}"><a href="{{ case(p.slug) }}">{{ frame(p.slug, "(min-width: 1001px) 30vw, 46vw", true, true) }}<h3>{{ t(p.name) }}</h3> <p class="pp-line">{{ t(S.list.lines[p.slug]) }}</p> <p class="pp-state">{{ t(S.states[p.state]) }}{% if p.year | string not in t(S.states[p.state]) %}, {{ p.year }}{% endif %}</p></a></li>
+    {% endfor %}
+    <li class="pp-yours"><a href="{{ home }}#contact"><b>{{ t(S.work.end) }}</b> <span>{{ ui.write }} {{ G.arrow() }}</span></a></li>
   </ul>
 </section>
 {{ G.way(doc("how-i-work"), t(d.way), t(sites[1].name)) }}

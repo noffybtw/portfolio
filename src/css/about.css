@@ -1,8 +1,10 @@
-/* about.css - experience, certificates, tools, languages: the light moment of the dark page. A sheet of cool grey paper, in the day theme a sheet of night; only the tokens turn round.
+/* about.css - experience, certificates, tools, languages: a sheet of cool grey paper, the light moment of the dark page; by day it is the same sheet.
    Everything stands complete without JS. What arrives does it by the classes mv-* of base.css; about.js draws the signs of the certificates and starts the lines of the languages. */
 :root .about { --bg: #dfe2e5; --raise: #eceef0; --line: #b9bfc6; --line-2: #6a727b; --text: #0e1114; --body: #343a41; --muted: #4c545c; --grey-h: #5b636c; --btn: #0e1114; --btn-text: #ffffff; --btn-hover: #2b3138; --metal: 34%; color-scheme: light; }
-:root[data-theme="light"] .about { --bg: #0b0d10; --raise: #14181d; --line: #2c333b; --line-2: #68717c; --text: #eceff2; --body: #b3b9c2; --muted: #8b929c; --grey-h: #7a828c; --btn: #eceff2; --btn-text: #0e1114; --btn-hover: #ffffff; --metal: 44%; color-scheme: dark; }
 .about { --left: calc((100% - 32px) * .29); --col: var(--left) minmax(0, 1fr); position: relative; z-index: 1; padding-block: 24px; border-radius: 36px; background: var(--bg); color: var(--text); }
+/* by day the page is light, but the sheet lies between two dark photos: what its round corners leave free is their dark, painted into the corners themselves */
+:root[data-theme="light"] { --sheet-top: #060709; --sheet-foot: #060709; }
+html[data-theme="light"]:not(.photos-off) .about { border-radius: 0; background-image: radial-gradient(circle at 100% 100%, transparent 35.5px, var(--sheet-top) 36px), radial-gradient(circle at 0 100%, transparent 35.5px, var(--sheet-top) 36px), radial-gradient(circle at 100% 0, transparent 35.5px, var(--sheet-foot) 36px), radial-gradient(circle at 0 0, transparent 35.5px, var(--sheet-foot) 36px); background-position: 0 0, 100% 0, 0 100%, 100% 100%; background-size: 36px 36px; background-repeat: no-repeat; }
 .ab { padding-block: 42px; }
 .ab-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; }
 .ab-head p { color: var(--body); }
@@ -68,9 +70,9 @@
 .langs-key .track { grid-column: 3; height: 20px; font-style: normal; } .langs-key .track::before { content: none; }
 .langs-key span { position: absolute; left: calc(var(--k) * 20%); transform: translateX(-50%); color: var(--muted); transition: color .2s; }
 @media (hover: hover) { .langs:has([data-to="6"]:hover) span:nth-child(6), .langs:has([data-to="4"]:hover) .langs-key span:nth-child(4), .langs:has([data-to="3"]:hover) .langs-key span:is(:nth-child(3), :nth-child(4)) { color: var(--text); } }
-.has-motion:not(.motion-off) .langs .track > i { transition: transform .7s calc(var(--n, 0) * .07s) cubic-bezier(.5, 0, .1, 1); }
-.has-motion:not(.motion-off) .langs .track em { transition: transform .3s calc(.42s + var(--n, 0) * .07s) var(--ease); }
-.has-motion:not(.motion-off) .langs .track s.in { transition: transform .3s calc(var(--k) * .07s + var(--n, 0) * .07s) var(--ease); }
+.has-motion:not(.motion-off) .langs .track > i { transition: transform .4s calc(var(--n, 0) * .03s) cubic-bezier(.5, 0, .1, 1); }
+.has-motion:not(.motion-off) .langs .track em { transition: transform .2s calc(.2s + var(--n, 0) * .03s) var(--ease); }
+.has-motion:not(.motion-off) .langs .track s.in { transition: transform .2s calc(var(--k) * .04s + var(--n, 0) * .03s) var(--ease); }
 .has-motion:not(.motion-off) .langs.wait .track > i { transform: scaleX(0); }
 .has-motion:not(.motion-off) .langs.wait .track :is(em, .in) { transform: scale(0); }
 
@@ -86,6 +88,7 @@
 }
 @media (max-width: 600px) {
   .about { padding-block: 12px; border-radius: 24px; }
+  html[data-theme="light"]:not(.photos-off) .about { border-radius: 0; background-image: radial-gradient(circle at 100% 100%, transparent 23.5px, var(--sheet-top) 24px), radial-gradient(circle at 0 100%, transparent 23.5px, var(--sheet-top) 24px), radial-gradient(circle at 100% 0, transparent 23.5px, var(--sheet-foot) 24px), radial-gradient(circle at 0 0, transparent 23.5px, var(--sheet-foot) 24px); background-size: 24px 24px; }
   .ab { padding-block: 32px; }
   .xp, .tools, .certs { margin-top: 18px; } .edu { margin-top: 0; }
   .xp > * { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 16px 0 22px; } .edu > * { padding-bottom: 0; }

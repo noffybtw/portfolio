@@ -16,10 +16,19 @@ html[lang="cs"] .hero h1 { font-size: clamp(38px, 4.7vw, 74px); }
 .hero h1 .w { display: inline-block; white-space: nowrap; }
 .hero h1 i { display: inline-block; font-style: normal; }
 .hero-lead { max-width: min(26em, 34vw); margin-top: 30px; font-size: var(--lead); line-height: 1.6; color: var(--body); }
+/* the living line (pulse.js): a sentence that belongs to the lead. Its room is there from the first paint, filled or not: nothing below it ever moves. A digit that changes rolls in a clip of its own */
+.hero-live { position: relative; min-width: 24.5em; min-height: 1.6em; margin-top: 8px; font-size: var(--lead); line-height: 1.6; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lv-p { display: inline-block; white-space: nowrap; }
+.lv-d { position: relative; display: inline-block; clip-path: inset(0 -.06em); }
+.lv-d b { display: inline-block; font-weight: inherit; }
+.lv-d i { position: absolute; left: 0; top: 0; font-style: normal; }
+html:not(.js) .hero-live { display: none; }
+/* a narrow desktop window (a tablet on its side): the sentence in one line stuck out 40 px past the lead and its reserved room 100 px, the agents' names gave way to it and their ways crossed (light, 1024 and 1081 x 768). Two lines there, after the comma, as on a small phone */
+@media (min-width: 900.1px) and (max-width: 1199.9px) { .hero-live { min-width: 15em; min-height: 3em; margin-top: 4px; line-height: 1.5; } .lv-p { display: block; } .hero-copy .hero-actions { margin-top: 24px; } }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 
 /* ---------- the photo ----------
-   A phone shows the upright frame. From 601 px on it is one wide picture of 1920 x 1080, never larger than its own pixels up to a window of 1920 px, there nearly the whole of it is seen (his wish of 26.12.2026):
+   A phone shows the upright frame. From 601 px on it is one wide picture of 1920 x 1080, never larger than its own pixels up to a window of 1920 px, there nearly the whole of it is seen:
    --pw its width, --from its left edge in the box --view (a window over 2560 px: photo and shade stay in it at the right), --at the place in the window where his middle (--him, a part of the picture) stands.
    .fade lies over it: the page with one mask (shade.css). On the left the photo leaves under the words over nearly half of the window, on the right it begins to go behind the tower and is gone where the picture ends */
 .hero-photo { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
@@ -40,14 +49,23 @@ html[data-theme="light"] .hero .fade { --l: 44.5%; }
   /* the fine grain of his file, which the compression has taken out of the dark places */
   .hero-photo::before { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--grain-tile) 0 0 / var(--tile); }
 }
+/* light: the end of the headline stood on windows and arches. The spot behind it is stronger and wider and dies before his shoulder; a wider side shade would have washed him as well */
+@media (min-width: 900.1px) {
+  html[data-theme="light"] .hero h1::before { inset: -70% -38% -60% -16%; --m: radial-gradient(closest-side, rgb(0 0 0 / .86) 40%, rgb(0 0 0 / .78) 53%, rgb(0 0 0 / .59) 66%, rgb(0 0 0 / .36) 77%, rgb(0 0 0 / .17) 87%, rgb(0 0 0 / .045) 95%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
+}
 html[data-theme="light"] .hero h1 .g { color: #434a53; }
 @media (min-width: 900.1px) and (max-width: 1439.9px) { html[lang="cs"][data-theme="light"] .hero h1 .g { color: #3a4149; } }      /* the end of the Czech line stands on the dark arches there: 2.93 : 1 before, 3 needed */
+html[data-theme="light"] .hero-copy .hero-lead { color: #262c33; }      /* the ends of its lines stand on the arches: 4 : 1 with the usual grey at 1440 px */
 html[data-theme="light"] .hero-bottom { color: #1f252b; }
-html[data-theme="light"] .hero-copy .hero-lead { text-shadow: 0 0 18px var(--bg), 0 0 6px rgb(238 240 242 / .7); }
+html[data-theme="light"] .hero-copy :is(.hero-lead, .hero-live) { text-shadow: 0 0 18px var(--bg), 0 0 6px rgb(238 240 242 / .7); }
 /* the same breath of the page behind the ends of the lines in the light theme: on a laptop a dark lamp post of the square stands right there, "day." had 3.3 : 1 at 1280 px, 4.5 are needed. Wide and soft on every side, a smaller one was seen as a patch on the arch. From 1440 to 1920 px the lines end before the post, in a wider window one cell of them had 4.4 again */
 @media (min-width: 900.1px) and (max-width: 1439.9px), (min-width: 1920.1px) {
   html[data-theme="light"] .hero-lead { position: relative; }
   html[data-theme="light"] .hero-lead::before { content: ""; position: absolute; z-index: -1; inset: -120% -30% -100% 34%; background: var(--bg); pointer-events: none; --m: radial-gradient(closest-side, rgb(0 0 0 / .5), rgb(0 0 0 / .488) 9%, rgb(0 0 0 / .452) 18%, rgb(0 0 0 / .399) 27%, rgb(0 0 0 / .334) 36%, rgb(0 0 0 / .265) 45%, rgb(0 0 0 / .197) 55%, rgb(0 0 0 / .137) 64%, rgb(0 0 0 / .087) 73%, rgb(0 0 0 / .048) 82%, rgb(0 0 0 / .02) 91%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
+}
+/* the living line is longer than the lines of the lead: on a tablet on its side its last word stood on the post, 2.85 : 1 in Czech at 1024 px. The breath belongs to the lead, the line itself comes in with a movement */
+@media (min-width: 900.1px) and (max-width: 1099.9px) {
+  html[data-theme="light"] .hero-lead::after { content: ""; position: absolute; z-index: -1; left: 6em; top: calc(100% - 5.7em); width: 28em; height: 14em; background: var(--bg); pointer-events: none; --m: radial-gradient(closest-side, rgb(0 0 0 / .36), rgb(0 0 0 / .351) 9%, rgb(0 0 0 / .325) 18%, rgb(0 0 0 / .287) 27%, rgb(0 0 0 / .24) 36%, rgb(0 0 0 / .191) 45%, rgb(0 0 0 / .142) 55%, rgb(0 0 0 / .099) 64%, rgb(0 0 0 / .063) 73%, rgb(0 0 0 / .035) 82%, rgb(0 0 0 / .014) 91%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
 }
 /* at 1024 px, a tablet on its side, the Czech clock ends on his sleeve: up to 1060 px it stands under the first line, as in the narrower windows (the rule for all of them stands with .hero-bottom) */
 @media (min-width: 1023.02px) and (max-width: 1060px) {
@@ -96,7 +114,9 @@ html[data-theme="light"] .hero { --back: .64; }
 /* ---------- the line under it ---------- */
 .hero-bottom { position: absolute; z-index: 2; left: max(var(--gutter), calc((100% - var(--shell)) / 2)); right: max(var(--gutter), calc((100% - var(--shell)) / 2)); bottom: 22px; display: flex; align-items: center; gap: 4px 28px; font-size: 16px; line-height: 1.5; color: var(--body); }
 .status { color: var(--text); }
+.hero-status { display: none; }
 .local:empty { display: none; }
+.js .local:empty { display: block; min-height: 1.5em; }      /* the time comes a moment later: its line is kept, the page does not grow */
 .pause { min-height: 44px; margin-left: auto; white-space: nowrap; transition: color .18s; }
 .pause:hover { color: var(--text); }
 /* a narrow window: beside the first line the Czech clock would run over his sleeve and the lit grass, so it stands under it, as on a phone */
@@ -152,7 +172,7 @@ html[data-theme="light"] .one li:not(.on) .who { opacity: .74; }
   .hero:not(:has(.hero-bottom)) .hero-photo { visibility: hidden; }      /* the photo comes first in the file and stands under the text: on a slow line it was shown at the top and then jumped down when the text came */
   .hero .fade { inset: -1px 0; width: auto; --l: 7.3%; --l-soft: 1.4%; --r: 92.7%; --r-soft: 1.4%; --b: 85.8%; --b-soft: 2.6%; }      /* a phone with 1.5 or 2.6 pixels to one: without the pixel more half a row of the photo stands bare over its edge, a thin line */
   html[data-theme="light"] .hero .fade { --l: 7.3%; --b: 93.2%; --b-soft: 1.3%; }
-  html[data-theme="light"] .hero-copy .hero-lead { text-shadow: none; }
+  html[data-theme="light"] .hero-copy :is(.hero-lead, .hero-live) { text-shadow: none; }
   .shot[data-set="s"] { --pw: 100%; margin-top: 0; top: -10%; }
   .shot { transition: transform .5s var(--ease); }
   .is-open .shot { transform: var(--open, none); }
@@ -174,6 +194,7 @@ html[data-theme="light"] .one li:not(.on) .who { opacity: .74; }
 @media (max-width: 600px) {
   .hero { padding-top: calc(var(--head-h) + 22px); }
   .hero-lead { font-size: 17px; line-height: 1.5; margin-top: 16px; }
+  .hero-live { min-width: 0; line-height: 1.5; min-height: 1.5em; white-space: normal; }
   .hero-actions { gap: 10px; margin-top: 22px; }
   .hero-photo { margin-top: 6px; aspect-ratio: auto; }
   .patch { left: var(--tl); top: var(--tt); width: var(--tw); height: var(--th); }
@@ -190,4 +211,11 @@ html[data-theme="light"] .one li:not(.on) .who { opacity: .74; }
   .hero-bottom .local { grid-row: 2; }
   .hero-bottom .pause { grid-row: 1 / 3; grid-column: 2; }
 }
+/* a phone: what an employer looks for stands under the buttons; the switch of the movement stays in the foot */
+@media (max-width: 600px) {
+  .hero-status { display: block; margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--text); }
+  .hero-bottom :is(.status, .pause) { display: none; }
+  .hero-bottom .local { grid-row: 1; }
+}
+@media (max-width: 480px) { .hero-live { min-height: 3em; } .lv-p { display: block; } }      /* the whole sentence needs two lines there: always two, after the comma, otherwise the English one left an empty line over the buttons */
 @media (max-width: 380px) { .js .agents b { font-size: 15px; } }

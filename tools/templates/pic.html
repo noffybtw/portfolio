@@ -1,5 +1,8 @@
 {# the picture of a project, made by tools/list_pics.py: in the list, on its own page and in the panel. A Czech version exists where the picture has words of its own #}
-{% macro still(slug, sizes, alt="", lazy=true) %}
+{# phone: up to 600 px the small card of the gallery shows its close-up (-m), its words would be 6 px high in the whole drawing #}
+{# large: also the file of 1920 px, for the places that are wider than 640 px on a sharp screen #}
+{% macro still(slug, sizes, alt="", lazy=true, phone=false, large=false) %}
 {% set f = "assets/list/" ~ slug ~ ("-cs" if lang == "cs" and has("assets/list/" ~ slug ~ "-cs-1280.webp") else "") %}
-<img src="{{ media(f ~ '-640.webp') }}" srcset="{{ media(f ~ '-640.webp') }} 640w, {{ media(f ~ '-1280.webp') }} 1280w" sizes="{{ sizes }}" width="1280" height="800" alt="{{ alt }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">
+{% if phone %}<picture><source media="(max-width: 600px)" srcset="{{ media('assets/list/' ~ slug ~ ('-cs' if lang == 'cs' and has('assets/list/' ~ slug ~ '-cs-m.webp') else '') ~ '-m.webp') }}" width="576" height="360">{% endif %}
+<img src="{{ media(f ~ '-640.webp') }}" srcset="{{ media(f ~ '-640.webp') }} 640w, {{ media(f ~ '-1280.webp') }} 1280w{% if large %}, {{ media(f ~ '-1920.webp') }} 1920w{% endif %}" sizes="{{ sizes }}" width="1280" height="800" alt="{{ alt }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">{% if phone %}</picture>{% endif %}
 {%- endmacro %}

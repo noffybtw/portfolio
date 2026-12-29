@@ -88,7 +88,7 @@ def edge(b, url, broken=""):
             steep = max(abs(soft[i + k] - soft[i]) for i in range(n - k)) / v.max(); under = c[int(n * .5)] / whole
             print(f"  edge {theme:5} {w}: step of the shade {step:.1f} levels (x {where}), on the photo {line:.1f} over its own lines (x {spot}, those up to {own.max():.1f}), steepest twentieth {100 * steep:.0f} % of the whole, at 30 % of the screen {100 * under:.0f} %, at the page edge {c[:2].max():.1f}", flush=True)
             # 26.12.2026: the step is measured on the flat picture (like the steepness), because the photos of version 12 have no painted side any more and the arches of Brussels are lines of up to 60 levels themselves; that the photo is still
-            # to be seen at 30 % of the screen is no condition any more: his wish of 25.12 was that it melts away earlier and stronger, from the words «do real work» on. check_f12 shade measures the same shade as a gaussian step
+            # to be seen at 30 % of the screen is no condition any more: it has to melt away earlier and stronger, from the words «do real work» on. check_f12 shade measures the same shade as a gaussian step
             # the limit of the step is 2 levels of 255 on a white photo (1.2 before): the stops of the gaussian themselves bend the slope by up to 1.8 at its steepest place when the window is 1280 wide; what is left of the photo at a real end shows from 1 % on
             ok(step <= 2 and steep <= .38 and c[:2].max() <= 2, f"edge: {theme} {w}: the end of the photo can be seen (step {step:.1f}, steep {100 * steep:.0f} %, under the text {100 * under:.0f} %)")
 

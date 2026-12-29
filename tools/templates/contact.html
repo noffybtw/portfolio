@@ -23,7 +23,10 @@
   <div class="shell ct">
     <div class="ct-head" data-cursor="none">
       <h2 id="h-contact" data-words>{{ t(C.title) }}</h2>
-      <p class="ct-lead mv-up">{{ t(C.lead) }}</p>
+      {# two doors: the sentence and the hint of the message answer who has come (contact.js). The three sentences lie on each other, so nothing below moves #}
+      <div class="ct-say mv-up"><p class="ct-lead is-on">{% set me, firms = t(C.lead).split(". ", 1) %}{{ me }}. <span class="ct-firm">{{ firms }}</span></p>{% for d in C.doors %}<p class="ct-lead">{{ t(d.lead) }}</p>{% endfor %}</div>
+      <p class="vh ct-told" aria-live="polite"></p>
+      <div class="ct-doors mv-up" role="group" aria-label="{{ t(C.doors_label) }}">{% for d in C.doors %}<button type="button" aria-pressed="false" data-ph="{{ t(d.ph) }}">{{ t(d.b) }}</button>{% endfor %}</div>
     </div>
     <div class="ct-form mv-up" data-cursor="none">
       <p class="ct-sent" id="sent" tabindex="-1" data-text="{{ t(C.sent) }}">{{ t(C.sent_plain) }}</p>
@@ -42,7 +45,7 @@
         <button class="btn btn-light" type="submit" data-busy="{{ t(C.sending) }}">{{ t(C.send) }}</button>
       </form>
     </div>
-    <ul class="ct-links mv-up" data-cursor="none" aria-label="{{ t(C.elsewhere) }}">
+    <ul class="ct-links" data-cursor="none" aria-label="{{ t(C.elsewhere) }}">
       <li><a class="link" href="mailto:{{ I.email }}">{{ I.email }}</a><button class="ct-copy link" type="button" data-copy="{{ I.email }}" data-done="{{ ui.copied }}">{{ ui["copy"] }}</button></li>
       {% for name, url in (("Telegram", I.telegram), ("LinkedIn", I.linkedin), ("GitHub", I.github)) %}
       <li><a class="link" href="{{ url }}" target="_blank" rel="noopener">{{ name }}<span class="vh"> ({{ ui.new_tab }})</span></a></li>

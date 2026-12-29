@@ -183,7 +183,7 @@ async def rows(p):
     await p.open()
     total, first = await p.js("document.querySelectorAll('.rows li').length"), await p.js(seen + ".length")
     p.ok(0 < first < total, f"{first} of {total} rows show at first")
-    # version 13 (his words of 26.12.2026): the filters always stand under the heading, one of the groups opens the closed list, Show fewer closes it again
+    # version 13: the filters always stand under the heading, one of the groups opens the closed list, Show fewer closes it again
     p.ok(await p.pg.is_visible(".filters"), "the filters do not stand there before the list is open")
     g = await p.js("(n => [...document.querySelectorAll('.filters button')].map(b => b.dataset.filter).slice(1).sort((a, b) => n(b) - n(a))[0])(g => document.querySelectorAll(`.rows li[data-more][data-group='${g}']`).length)")      # the group with the most rows in the closed part
     want = await p.js("g => document.querySelectorAll(`.rows li[data-group='${g}']`).length", g)

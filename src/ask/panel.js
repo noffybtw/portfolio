@@ -99,7 +99,7 @@
     U = T.ui; document.head.append(el("style", "", "@panel.css")); map = el("canvas", "ask-map"); c = map.getContext("2d"); map.setAttribute("aria-hidden", "true"); map.hidden = true;
     box = el("section", "ask"); box.hidden = true; box.tabIndex = -1; box.id = "ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-labelledby", "ask-name"); btn.setAttribute("aria-controls", "ask");
     var head = el("div", "ask-head"), who = el("div"), name = el("p", "ask-name", U.name), x = button("ask-x", "", function () { close(); });
-    inner = el("div", "ask-in"); name.id = "ask-name"; truth = el("p", "ask-true", U.prepared); who.append(name, truth);
+    inner = el("div", "ask-in"); name.id = "ask-name"; truth = el("p", "ask-true", at.dataset.ask ? U.live : U.prepared); who.append(name, truth);
     x.setAttribute("aria-label", U.close); x.innerHTML = $(".ask-tip-x", at).innerHTML;
     head.append(el("canvas", "ask-face"), who, x); head.firstChild.setAttribute("aria-hidden", "true");
     log = el("div", "ask-log"); live = el("p", "vh"); live.setAttribute("role", "status");
@@ -427,13 +427,15 @@
   var tip = $(".ask-tip", at), KEY = "yk-ask", spoke = YK.params.get("ask") !== null, undo = null, over = function () {}, tries = 0, seen = "";
   try { spoke = spoke || !!sessionStorage.getItem(KEY); } catch (e) {}
   function drop() { spoke = true; tip.classList.remove("on"); setTimeout(function () { tip.hidden = true; }, 300); over(); }
+  /* a project's picture and its words are not free ground, even while they are still coming in */
+  function onArt(r) { return [].some.call(document.querySelectorAll(".sce, .p-copy"), function (e) { var c = e.getBoundingClientRect(); return c.width && c.right > r.left && c.left < r.right && c.bottom > r.top && c.top < r.bottom; }); }
   function speak(done) {
     over = done || over; if (spoke || A.open) { over(); return; }
     var s = A.side(), w = at.classList.contains("has-word") ? s.w : s.d, ok = false, ways, r, here; tip.hidden = false;
     /* its place at rest: it comes in from 14 px beside it, getBoundingClientRect would name that one */
     function box() { var q = at.getBoundingClientRect(), x = q.left + tip.offsetLeft, y = q.top + tip.offsetTop; return { left: x, top: y, right: x + tip.offsetWidth, bottom: y + tip.offsetHeight }; }
     ways = [[w + 8, (s.d - tip.offsetHeight) / 2], [0, 8], [0, 20], [0, 32], [0, 44], [0, 60], [0, 76]].map(function (g, i) { return i ? [0, s.d + g[1]] : g; });
-    if (at.dataset.at === "out") ok = ways.some(function (g, i) { tip.style.setProperty("--x", g[0] + "px"); tip.style.setProperty("--y", s.up + g[1] + "px"); r = box(); here = i + " " + Math.round(window.scrollY); return r.left > 8 && r.top > 90 && A.clear(r.left - 4, r.top - 2, r.right + 4, r.bottom + 2); });
+    if (at.dataset.at === "out") ok = ways.some(function (g, i) { tip.style.setProperty("--x", g[0] + "px"); tip.style.setProperty("--y", s.up + g[1] + "px"); r = box(); here = i + " " + Math.round(window.scrollY); return r.left > 8 && r.top > 90 && !onArt(r) && A.clear(r.left - 4, r.top - 2, r.right + 4, r.bottom + 2); });
     /* a sentence that is only coming in is not there yet (the rules of How I work): the same place has to be free at two looks, .9 s apart, and while the line stands, words that come under it send it away */
     if (!ok || here !== seen) { seen = ok ? here : ""; tip.hidden = true; if (++tries < 60) setTimeout(speak, ok ? 900 : 1000); else over(); return; }
     spoke = true; try { sessionStorage.setItem(KEY, "1"); } catch (e) {}

@@ -11,7 +11,7 @@
     <nav class="ft-links mv-up" aria-label="{{ ui.ft_site }}">
       <ul class="ft-main">
         {% for s in sites %}
-        {{ to(doc(s.slug), t(s.name)) }}
+        {{ to(doc(s.slug), t(S.nav[0].t) if s.slug == "projects" else t(s.name)) }}
         {% endfor %}
         <li><a href="{{ home if page != 'home' else '' }}#contact">{{ ui.ft_contact }}</a></li>
       </ul>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
 <script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
-<title>Video pipeline: From a script to a finished YouTube video - Yaroslav Kostyk</title>
+<title>Video pipeline - Yaroslav Kostyk, AI Engineer</title>
 <meta name="description" content="Turns a script into a finished YouTube video with voice, pictures and music, for 15-20 minutes of my time.">
 <link rel="canonical" href="https://yaroslavkostyk.space/work/video-pipeline/">
 <link rel="alternate" hreflang="en" href="https://yaroslavkostyk.space/work/video-pipeline/">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://yaroslavkostyk.space/work/video-pipeline/">
 <link rel="alternate" type="text/markdown" href="/work/video-pipeline.md">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Video pipeline: From a script to a finished YouTube video - Yaroslav Kostyk">
+<meta property="og:title" content="Video pipeline - Yaroslav Kostyk, AI Engineer">
 <meta property="og:description" content="Turns a script into a finished YouTube video with voice, pictures and music, for 15-20 minutes of my time.">
 <meta property="og:url" content="https://yaroslavkostyk.space/work/video-pipeline/">
 <meta property="og:locale" content="en_US">
@@ -21,12 +21,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=10" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=10" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png?v=10" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=10">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/css/case.css?v=d71f95df34">
-<script src="/js/case.js?v=7c7b8e4483" defer></script>
+<link rel="stylesheet" href="/css/case.css?v=fa67f9ec6f">
+<script src="/js/case.js?v=110e664fdf" defer></script>
+<script>try{if(sessionStorage.getItem("yk-pic")&&"onpagereveal"in window)document.write('<script type="module" blocking="render">0<\/script>')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yaroslav Kostyk","item":"https://yaroslavkostyk.space/"},{"@type":"ListItem","position":2,"name":"Video pipeline","item":"https://yaroslavkostyk.space/work/video-pipeline/"}]}</script>
 </head>
 <body data-page="case">
@@ -42,7 +44,7 @@
 
     </nav>
     <div class="header-actions">
-      <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/video-pipeline/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <span class="lang" role="group" aria-label="Language"><em aria-hidden="true">Language</em><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/video-pipeline/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
       <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
       <a class="header-cta" href="/#contact">Write to me<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu" data-open="Open the menu" data-close="Close the menu"><i></i><i></i></button>
@@ -54,7 +56,7 @@
 <a href="/#experience">Experience</a>
 <a href="/#contact">Contact</a>
 
-    <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/video-pipeline/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+    <span class="lang" role="group" aria-label="Language"><em aria-hidden="true">Language</em><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/work/video-pipeline/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
   </nav>
 </header>
 <div class="rline" aria-hidden="true"><i></i><b></b></div>
@@ -131,14 +133,20 @@
 
   </section>
   <section class="shell c-sec" aria-label="From the project">
-    <div class="c-pics" data-n="1"><figure style="--w:610px"><div class="c-img" style="aspect-ratio:610/381"><img src="/assets/vid-board-610.webp?v=9c993654" width="610" height="381" alt="Storyboard with six numbered night scenes, their start times and the voice-over track below" loading="lazy" decoding="async">
+    <div class="c-pics" data-n="1"><figure style="--w:610px"><div class="c-img" style="aspect-ratio:610/381"><img src="/assets/vid-board-1220.webp?v=aed12563" width="610" height="381" alt="Storyboard with six numbered night scenes, their start times and the voice-over track below" loading="lazy" decoding="async">
 </div><figcaption>Storyboard: a picture, a start time and the voice-over for every scene</figcaption></figure></div>
   </section>
 
 
 
+<section class="shell yr-end">
+  <h2 data-words>Have a task that repeats every week?</h2>
+  <p><a class="btn btn-light" href="/#contact">Write to me</a><a class="btn btn-line yr-cv" href="/assets/cv/Yaroslav_Kostyk_CV_EN.pdf?v=d23d1636" download>Download CV<small>PDF</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg></a><a class="link" href="mailto:yarick2021k@gmail.com">yarick2021k@gmail.com</a></p>
+</section>
+
+
   <nav class="shell c-sec c-next" aria-label="Next project">
-    <a class="c-n" href="/work/mcp-server-toolkit/"><span>Next project:</span> <b class="link">MCP Server Toolkit</b></a>
+    <a class="c-n" href="/work/mcp-server-toolkit/" data-slug="mcp-server-toolkit"><span class="c-nw"><span>Next project</span> <b class="link">MCP Server Toolkit</b></span><span class="c-np" style="background:#1b479f"><img src="/assets/list/mcp-server-toolkit-640.webp?v=e9339de1" srcset="/assets/list/mcp-server-toolkit-640.webp?v=e9339de1 640w, /assets/list/mcp-server-toolkit-1280.webp?v=0fbd22cc 1280w, /assets/list/mcp-server-toolkit-1920.webp?v=88a751e9 1920w" sizes="(min-width: 1001px) 62vw, 94vw" width="1280" height="800" alt="" loading="lazy" decoding="async"></span></a>
     <a class="c-pv" href="/work/agent-eval-harness/"><span>Previous:</span> <b class="link">Agent Eval Harness</b></a>
   </nav>
   <template data-scene="video-pipeline"><style>.pc,.pc *,.pc *::before{box-sizing:border-box;margin:0;padding:0}
@@ -163,7 +171,35 @@
 @keyframes pc-m{0%,100%{opacity:1;transform:none}20%{opacity:var(--o,0);transform:var(--a,none);animation-timing-function:cubic-bezier(.23,1,.32,1)}}
 @keyframes pc-x{0%,100%{transform:none}20%{transform:scaleX(0)}}
 .pc .x{transform-origin:0 50%}
+@media (max-width:600px){:host{--zf:var(--m-zf);--zc:var(--m-zc);--zh:var(--m-zh);--zs:var(--m-zs);transform-origin:0 0;transform:var(--m-zm,none)}}
+.play .in{animation:pc-out .3s both,pc-in .55s var(--dl) forwards cubic-bezier(.23,1,.32,1)}
+@keyframes pc-out{to{opacity:var(--o,0)}}
+@keyframes pc-in{0%{opacity:var(--o,0);transform:var(--a,none)}100%{opacity:1;transform:none}}
+.play .wf{animation:pc-mute .3s both,pc-voice var(--t,2s) var(--dl,.9s) forwards linear}
+@keyframes pc-mute{0%,99%{clip-path:inset(0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes pc-voice{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
+.play .rest{animation:pc-rest 1.1s .7s}.play .runs{animation:pc-runs 1.1s .7s}
+@keyframes pc-rest{0%,100%{opacity:1}6%,94%{opacity:0}}
+@keyframes pc-runs{0%,100%{opacity:0}6%,94%{opacity:1}}
+.play .dots{animation:pc-dots .55s 1.6s}.play .dots i{animation:pc-dot .24s 2 alternate both cubic-bezier(.45,.05,.55,.95)}
+@keyframes pc-dots{0%,100%{opacity:0;transform:translateY(20px)}16%,92%{opacity:1;transform:none}}
+@keyframes pc-dot{to{transform:translateY(-9px)}}
+.play .log{animation:pc-log 4.4s both cubic-bezier(.23,1,.32,1)}.play .l-files{animation:pc-files 4.5s both cubic-bezier(.23,1,.32,1)}
+@keyframes pc-log{0%{transform:translateY(942px);animation-timing-function:cubic-bezier(.4,0,.15,1)}17%,34%{transform:translateY(437px)}42%,56%{transform:translateY(326px)}67%,70%{transform:translateY(215px)}80%,83%{transform:translateY(104px)}95%,100%{transform:none}}
+@keyframes pc-files{0%{transform:translateY(744px);animation-timing-function:cubic-bezier(.4,0,.15,1)}15%,21%{transform:translateY(602px)}30%,41%{transform:translateY(486px)}49%,56%{transform:translateY(404px)}65%,69%{transform:translateY(288px)}78%,84%{transform:translateY(172px)}95%,100%{transform:none}}
+.old{opacity:0}.play .old{animation:pc-old 4.4s both}
+@keyframes pc-old{0%,90%{opacity:1}100%{opacity:0}}
+.play .bar-f{animation:pc-empty .3s both,pc-run 2.6s 2.9s forwards linear}.play .bar-k{animation:pc-back .3s both,pc-knob 2.6s 2.9s forwards linear}
+@keyframes pc-empty{0%,99%{transform:none}100%{transform:scaleX(0)}}
+@keyframes pc-run{0%{transform:scaleX(0)}100%{transform:none}}
+@keyframes pc-back{0%,99%{transform:none}100%{transform:translateX(-238px)}}
+@keyframes pc-knob{0%{transform:translateX(-238px)}100%{transform:none}}
 .go{border-radius:50%;opacity:0;background:#43741f}
+.st-w{color:#ffe04a;text-decoration:underline 5px #ffe04a;text-underline-offset:12px}.st-p{filter:drop-shadow(0 8px 12px rgb(0 0 0/.5))}
+.play .st-p{animation:pc-point 4.6s both}.play .st-w{animation:pc-word 4.6s both}.play .st-b{animation:pc-open 4.6s both}
+@keyframes pc-point{0%,3%{transform:none;animation-timing-function:cubic-bezier(.5,0,.8,.5)}15%,22%{transform:translate(236px,170px);animation-timing-function:cubic-bezier(.3,.1,.2,1)}44%,100%{transform:none}}
+@keyframes pc-word{0%,5%{color:#ffe04a;text-decoration-color:#ffe04a}9%,42%{color:#fff;text-decoration-color:rgb(255 224 74/0)}46%,100%{color:#ffe04a;text-decoration-color:#ffe04a}}
+@keyframes pc-open{0%,6%{opacity:1;transform:none}13%,50%{opacity:0;transform:translateY(26px) scale(.96);animation-timing-function:cubic-bezier(.23,1,.32,1)}64%,100%{opacity:1;transform:none}}
 .play .go{animation:pc-go 1.5s both cubic-bezier(.45,.05,.4,1)}
 @keyframes pc-go{0%{opacity:1;transform:translate(-1040px,0)}14%{transform:translate(-880px,0)}30%{transform:translate(-690px,190px)}72%{transform:translate(-90px,190px)}92%{opacity:1;transform:translate(74px,0)}100%{opacity:0;transform:translate(74px,0)}}
 .play .hand{animation:pc-hand 1.8s both cubic-bezier(.45,.05,.2,1)}.play .h2{animation-name:pc-hand2}
@@ -176,8 +212,28 @@
 .play .glide{animation:pc-glide 9s .2s infinite alternate cubic-bezier(.45,0,.55,1)}
 @keyframes pc-glide{to{transform:translateY(-990px)}}
 </style><div class="pc" style="--l:#1f93a6;--g:#0b5a6b;--d:#032c38">
-  <div class="m" style="left:-40px;top:60px;width:900px;height:562px;--a:translateX(-70px);--o:1"><div style="inset:0;border-radius:26px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 50px 90px -20px rgb(0 0 0/.6)"><img src="/assets/list/m-vid-board.webp?v=2f690311" style="left:0;top:0;width:900px" alt=""></div></div>
-  <div class="m" style="left:420px;top:180px;width:960px;height:600px;--a:translateX(110px);--dl:.1s;--o:1"><div style="inset:0;border-radius:26px;overflow:hidden;transform:rotate(2deg);box-shadow:0 50px 90px -20px rgb(0 0 0/.7)"><img src="/assets/list/m-vid-player.webp?v=912caec9" style="left:0;top:0;width:960px" alt=""></div></div>
+  <div style="left:26px;top:36px;width:900px;height:654px;transform:rotate(-3deg)"><div style="inset:0;border-radius:26px;overflow:hidden;background:#0a0e11;box-shadow:0 50px 90px -20px rgb(0 0 0/.6)">
+  <p style="left:32px;top:24px;font-size:52px;font-weight:600">Storyboard</p>
+  <p style="left:32px;top:98px;font-size:40px;color:#c9d0d6;white-space:nowrap"><span style="display:inline-block;margin-right:30px;--a:translateY(16px);--dl:0s"><svg class="f" style="display:inline-block;vertical-align:-5px;margin-right:8px;stroke:#d3f53c;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" width="36" height="36" viewBox="0 0 24 24"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg>Script</span><span class="in" style="display:inline-block;margin-right:30px;--a:translateY(16px);--dl:0.4s"><svg class="f" style="display:inline-block;vertical-align:-5px;margin-right:8px;stroke:#d3f53c;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" width="36" height="36" viewBox="0 0 24 24"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg>Voice</span><span class="in" style="display:inline-block;margin-right:30px;--a:translateY(16px);--dl:0.5s"><svg class="f" style="display:inline-block;vertical-align:-5px;margin-right:8px;stroke:#d3f53c;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" width="36" height="36" viewBox="0 0 24 24"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg>Images</span><span class="in" style="display:inline-block;margin-right:30px;--a:translateY(16px);--dl:1.9s"><svg class="f" style="display:inline-block;vertical-align:-5px;margin-right:8px;stroke:#d3f53c;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" width="36" height="36" viewBox="0 0 24 24"><path d="M5.5 12.6l4.4 4.4L18.8 7.6"/></svg>Music</span></p>
+  <div style="left:32px;top:170px;width:270px;height:172px;border-radius:14px;overflow:hidden;--o:.3;--dl:0.36s"><img src="/assets/list/m-vid-board.webp?v=2f690311" style="left:-33.3px;top:-126.0px;width:1098px" alt=""><p style="left:8px;top:118px;width:72px;height:46px;border-radius:12px;background:#0a0e11;font-size:32px;line-height:46px;text-align:center">01</p><p style="right:14px;top:122px;font-size:30px;text-shadow:0 1px 6px #000">0:00</p></div>
+  <div class="in" style="left:315px;top:170px;width:270px;height:172px;border-radius:14px;overflow:hidden;--o:.3;--dl:0.50s"><img src="/assets/list/m-vid-board.webp?v=2f690311" style="left:-382.5px;top:-126.0px;width:1098px" alt=""><p style="left:8px;top:118px;width:72px;height:46px;border-radius:12px;background:#0a0e11;font-size:32px;line-height:46px;text-align:center">02</p><p style="right:14px;top:122px;font-size:30px;text-shadow:0 1px 6px #000">0:41</p></div>
+  <div class="in" style="left:598px;top:170px;width:270px;height:172px;border-radius:14px;overflow:hidden;--o:.3;--dl:0.64s"><img src="/assets/list/m-vid-board.webp?v=2f690311" style="left:-733.5px;top:-126.0px;width:1098px" alt=""><p style="left:8px;top:118px;width:72px;height:46px;border-radius:12px;background:#0a0e11;font-size:32px;line-height:46px;text-align:center">03</p><p style="right:14px;top:122px;font-size:30px;text-shadow:0 1px 6px #000">1:26</p></div>
+  <div class="in" style="left:32px;top:354px;width:270px;height:172px;border-radius:14px;overflow:hidden;--o:.3;--dl:0.78s"><img src="/assets/list/m-vid-board.webp?v=2f690311" style="left:-33.3px;top:-330.3px;width:1098px" alt=""><p style="left:8px;top:118px;width:72px;height:46px;border-radius:12px;background:#0a0e11;font-size:32px;line-height:46px;text-align:center">04</p><p style="right:14px;top:122px;font-size:30px;text-shadow:0 1px 6px #000">2:05</p></div>
+  <div class="in" style="left:315px;top:354px;width:270px;height:172px;border-radius:14px;overflow:hidden;--o:.3;--dl:0.92s"><img src="/assets/list/m-vid-board.webp?v=2f690311" style="left:-382.5px;top:-330.3px;width:1098px" alt=""><p style="left:8px;top:118px;width:72px;height:46px;border-radius:12px;background:#0a0e11;font-size:32px;line-height:46px;text-align:center">05</p><p style="right:14px;top:122px;font-size:30px;text-shadow:0 1px 6px #000">2:52</p></div>
+  <div class="in" style="left:598px;top:354px;width:270px;height:172px;border-radius:14px;overflow:hidden;--o:.3;--dl:1.06s"><img src="/assets/list/m-vid-board.webp?v=2f690311" style="left:-733.5px;top:-330.3px;width:1098px" alt=""><p style="left:8px;top:118px;width:72px;height:46px;border-radius:12px;background:#0a0e11;font-size:32px;line-height:46px;text-align:center">06</p><p style="right:14px;top:122px;font-size:30px;text-shadow:0 1px 6px #000">3:30</p></div>
+  <div style="left:32px;top:542px;width:836px;height:84px;border-radius:18px;background:#14181c"><p style="left:22px;top:20px;font-size:36px;color:#c9d0d6;white-space:nowrap">Voice-over</p>
+    <svg style="left:214px;top:10px;width:600px;height:64px;" viewBox="0 0 600 64" stroke="#3b4248"><path d="M3.0 24.0v16M14.6 17.0v30M26.2 21.0v22M37.8 10.0v44M49.4 15.0v34M61.0 3.0v58M72.6 12.0v40M84.2 19.0v26M95.8 6.0v52M107.39999999999999 1.0v62M119.0 14.0v36M130.6 8.0v48M142.2 18.0v28M153.79999999999998 23.0v18M165.4 13.0v38M177.0 2.0v60M188.6 7.0v50M200.2 17.0v30M211.79999999999998 11.0v42M223.4 4.0v56M235.0 20.0v24M246.6 15.0v34M258.2 1.0v62M269.8 9.0v46M281.4 18.0v28M293.0 5.0v54M304.59999999999997 13.0v38M316.2 22.0v20M327.8 16.0v32M339.4 8.0v48M351.0 3.0v58M362.59999999999997 14.0v36M374.2 20.0v24M385.8 10.0v44M397.4 17.0v30M409.0 23.0v18M420.59999999999997 19.0v26M432.2 25.0v14M443.8 24.0v16M455.4 17.0v30M467.0 21.0v22M478.59999999999997 10.0v44M490.2 15.0v34M501.8 3.0v58M513.4 12.0v40M525.0 19.0v26M536.6 6.0v52M548.1999999999999 1.0v62M559.8 14.0v36M571.4 8.0v48M583.0 18.0v28M594.6 23.0v18" stroke-width="6" stroke-linecap="round"/></svg><svg class="wf" style="left:214px;top:10px;width:600px;height:64px;--dl:.8s;--t:1.1s" viewBox="0 0 600 64" stroke="#d3f53c"><path d="M3.0 24.0v16M14.6 17.0v30M26.2 21.0v22M37.8 10.0v44M49.4 15.0v34M61.0 3.0v58M72.6 12.0v40M84.2 19.0v26M95.8 6.0v52M107.39999999999999 1.0v62M119.0 14.0v36M130.6 8.0v48M142.2 18.0v28M153.79999999999998 23.0v18M165.4 13.0v38M177.0 2.0v60M188.6 7.0v50M200.2 17.0v30M211.79999999999998 11.0v42M223.4 4.0v56M235.0 20.0v24M246.6 15.0v34M258.2 1.0v62M269.8 9.0v46M281.4 18.0v28M293.0 5.0v54M304.59999999999997 13.0v38M316.2 22.0v20M327.8 16.0v32M339.4 8.0v48M351.0 3.0v58M362.59999999999997 14.0v36M374.2 20.0v24M385.8 10.0v44M397.4 17.0v30M409.0 23.0v18M420.59999999999997 19.0v26M432.2 25.0v14M443.8 24.0v16M455.4 17.0v30M467.0 21.0v22M478.59999999999997 10.0v44M490.2 15.0v34M501.8 3.0v58M513.4 12.0v40M525.0 19.0v26M536.6 6.0v52M548.1999999999999 1.0v62M559.8 14.0v36M571.4 8.0v48M583.0 18.0v28M594.6 23.0v18" stroke-width="6" stroke-linecap="round"/></svg></div>
+</div>
+</div>
+  <div class="in" style="left:446px;top:222px;width:940px;height:560px;--a:translateX(150px);--dl:2.5s"><div style="inset:0;transform:rotate(2deg)"><div style="inset:0;border-radius:26px;overflow:hidden;background:#021118;box-shadow:0 50px 90px -20px rgb(0 0 0/.7)">
+  <img src="/assets/list/m-vid-player.webp?v=912caec9" style="left:-118px;top:-83px;width:1098px" alt=""><i style="left:0px;top:210px;width:940px;height:350px;background:linear-gradient(rgb(2 17 24/0),rgb(2 17 24/.5) 24%,#021118 44%)"></i>
+  <p style="left:26px;top:24px;height:62px;padding:0 26px 0 54px;border-radius:31px;background:#061219;font-size:36px;line-height:60px;white-space:nowrap"><i style="left:24px;top:23px;width:16px;height:16px;border-radius:50%;background:#d3f53c"></i>MP4 with music</p>
+  <p style="left:0;width:840px;top:318px;text-align:center;font-size:50px;line-height:60px;font-weight:600;white-space:nowrap"><span class="in" style="--o:.34;--dl:3.10s">At</span> <span class="in" style="--o:.34;--dl:3.25s">night</span> <span class="in" style="--o:.34;--dl:3.40s">the</span> <span class="in" style="--o:.34;--dl:3.55s">river</span> <span class="in" style="--o:.34;--dl:3.70s">is</span> <span class="in" style="--o:.34;--dl:3.85s">quiet,</span> <span class="in" style="--o:.34;--dl:4.00s">and</span><br><span class="in" style="--o:.34;--dl:4.10s">the</span> <span class="in" style="--o:.34;--dl:4.25s">last</span> <span class="in" style="--o:.34;--dl:4.40s">train</span> <span class="in" style="--o:.34;--dl:4.55s">still</span> <span class="in" style="--o:.34;--dl:4.70s">runs.</span></p>
+  <div class="di" style="left:30px;top:462px;width:72px;height:72px;background:#fff"><svg width="72" height="72" viewBox="0 0 72 72"><path d="M29 24v24l20-12z" style="fill:#021118;stroke:#021118;stroke-width:4"/></svg></div>
+  <i style="left:130px;top:493px;width:580px;height:10px;border-radius:5px;background:#3d4a51"></i><i class="bar-f" style="left:130px;top:493px;width:238px;height:10px;border-radius:5px;background:#d3f53c;transform-origin:0 50%"></i><i class="bar-k" style="left:354px;top:484px;width:28px;height:28px;border-radius:50%;background:#fff"></i>
+  <p style="left:736px;top:474px;font-size:36px">1:26</p>
+</div>
+</div></div>
 </div>
 </template>
 </article>
@@ -190,7 +246,7 @@
     <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Czech Republic</span></p>
     <nav class="ft-links mv-up" aria-label="Pages and addresses">
       <ul class="ft-main">
-        <li><a href="/projects/">AI agents and automation</a></li>
+        <li><a href="/projects/">Projects</a></li>
         <li><a href="/how-i-work/">How I work</a></li>
         <li><a href="/experience/">Experience</a></li>
         <li><a href="/#contact">Contact</a></li>

@@ -10,11 +10,11 @@ I run several projects alone. Mail, code, research, documents and finance all ne
 
 ## What I built
 
-I send a text or a voice note in Telegram. The coordinator, nick!, decides which agent should take it: the coder, web, video, sales, research, finance or documents. Each has its own role, rules and memory. Long tasks run in the background and report when they end. Scripts watch the mail and prepare digests on a schedule. When a Claude account reaches its limit, work moves to another one.
+I send a text or a voice note in Telegram, and the coordinator, nick!, hands it to the agent whose job it is; each has its own role, rules and memory. Long tasks run in the background and report when they end.
 
 ## Result
 
-All 15 agents run every day on my own Linux server. The system works with my private accounts, so its code is closed. Two parts of it are open: durable-agent-jobs and openclaw-guardrail-plugins.
+Mail and tasks now come to me every day in one chat, with a whole team behind it, and a finished video takes 15-20 minutes of my time. The system works with my private accounts, so its code is closed.
 
 ## How it works
 
@@ -33,9 +33,8 @@ All 15 agents run every day on my own Linux server. The system works with my pri
 
 ## Decisions
 
-- A script first, a model second: Checks, backups and data collection are plain scripts on a schedule. A model is called only when something has to be understood.
+- A script first, a model second: Scripts watch the mail and prepare digests on a schedule; checks, backups and data collection run the same way, without a model.
 - Memory search stays on the server: It combines meaning and exact words (embeddings and BM25) in SQLite with a local model, so searching needs no paid service.
-- Limits are part of the design: Work moves to another Claude account, and jobs that failed on a limit run again after the reset.
 
 ## Limits
 
@@ -49,6 +48,6 @@ Claude, OpenClaw, Claude Code, Python, MCP, SQLite, Telegram Bot API, Linux
 
 ## Links
 
-- durable-agent-jobs on GitHub: https://github.com/noffybtw/durable-agent-jobs
-- Guardrail plugins on GitHub: https://github.com/noffybtw/openclaw-guardrail-plugins
+- Long jobs on GitHub: https://github.com/noffybtw/durable-agent-jobs
+- Guardrails on GitHub: https://github.com/noffybtw/openclaw-guardrail-plugins
 - Page: https://yaroslavkostyk.space/work/nick/

@@ -78,11 +78,12 @@
     must = must === true || f === btn && btn.matches(":focus-visible");
     if (ask.open || f && f.matches(FIELD) && !at.contains(f)) { set("away"); return; }
     all = ground(s.r - s.w - 8, window.innerHeight * .5, s.r + 2, window.innerHeight);
+    var high = window.scrollY < window.innerHeight / 2; if (!high) first = s.d;      // the word stands on the first screen only, further down the round face alone keeps to the margin
     function slot(w) { for (var v = 0; s.b - v - s.d - 4 > window.innerHeight * .5; v += 4) if (free(all, s.r - w - 4, s.b - v - s.d - 4, s.r + 2, s.b - v + 4)) return v; return -1; }
     u = slot(first); if (u < 0 && small.matches) u = slot(first = s.d); if (u < 0) { if (!must) { set("away"); return; } u = 0; first = s.d; }
     if (u !== up && was === "out") { set("away"); clearTimeout(rest); rest = setTimeout(place, 260); if (!must) return; }      // it goes as a whole and comes back as a whole, it never flies over the page
     if (u !== up) { up = u; at.style.setProperty("--up", u + "px"); btn.getBoundingClientRect(); }
-    set("out", first === s.w || free(all, s.r - s.w - 8, s.b - u - s.d - 4, s.r - s.d, s.b - u + 4));
+    set("out", high && (first === s.w || free(all, s.r - s.w - 8, s.b - u - s.d - 4, s.r - s.d, s.b - u + 4)));
   }
   function soon() { clearTimeout(rest); rest = setTimeout(function () { place(); rest = setTimeout(place, 900); }, 280); }      // twice: words that come in with the scroll stand still a little later
   var busy = 0, from = window.scrollY;

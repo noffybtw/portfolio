@@ -1,6 +1,6 @@
 # Experience
 
-From electromechanical units to AI agents. The bars are drawn to scale: each one begins and ends in its real month.
+From electromechanical units to AI agents.
 
 - 01/2025 - now: AI Engineer, independent. My system of agents in Telegram on my own Linux server: roles, memory search, failover between accounts, test cases for answers.
 - 09/2026 - now: Documents and process automation, part-time. Recruitment agency, Ukraine - Netherlands, remote.

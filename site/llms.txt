@@ -9,7 +9,7 @@
 
 ## Pages
 
-- [AI agents and automation](https://yaroslavkostyk.space/projects.md): 26 projects by Yaroslav Kostyk: AI agents for everyday work, tests that check them, automation and small tools. Every project has a page of its own.
+- [AI agents and automation](https://yaroslavkostyk.space/projects.md): 26 projects by Yaroslav Kostyk, AI Engineer: AI agents for everyday work, tests that check them, automation and small tools. Every project has its own page.
 - [How I work](https://yaroslavkostyk.space/how-i-work.md): Three rules of Yaroslav Kostyk, AI Engineer: a script before a model, proof with every done, and a review before anything ships. With the projects that use them.
 - [Experience](https://yaroslavkostyk.space/experience.md): Yaroslav Kostyk, AI Engineer in the Czech Republic: roles since 11/2024, education, Anthropic Academy certificates, languages and tools.
 

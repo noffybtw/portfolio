@@ -215,7 +215,7 @@ async def model(t):
         elif v == "empty": await route.fulfill(json={"text": "", "place": "tools"})
         elif v == "silent": await asyncio.sleep(16); await route.abort()
     pg = await t.new("/?ask=1", api=api); await t.until(pg, OPEN, "?ask=1"); own = next(a for a in ASK["answers"] if a["id"] == "certs")
-    t.ok(await pg.inner_text(".ask-true") == ASK["ui"]["prepared"]["en"], "the honest line at the start")
+    t.ok(await pg.inner_text(".ask-true") == ASK["ui"]["live"]["en"], "the honest line at the start")
     got = await ask(pg, "What certificates are there?"); t.ok(got == "First line.\n<img src=x onerror=alert(1)>" and await pg.evaluate("!document.querySelector('.ask img')"), f"the answer of the model: {got[:80]}")
     t.ok(await pg.inner_text(".ask-true") == ASK["ui"]["live"]["en"], "the honest line does not say that a model answers")
     t.ok(await pg.evaluate("[document.querySelectorAll('.ask-ex:last-child .ask-next button').length, document.querySelectorAll('.ask-ex:last-child .ask-did button').length].join()") == "1,1", "a foreign place or question is not dropped")
@@ -236,7 +236,7 @@ async def form(t):
         pg = await t.new("/?ask=1", w, h, motion=motion); sent = []; pg.on("request", lambda r: sent.append(r.url) if r.method == "POST" else None); await t.until(pg, OPEN, "?ask=1")
         await ask(pg, "Does he like football?"); await pg.click(".ask-put")
         await t.until(pg, "document.querySelector('#f-message').value === 'Does he like football?' && document.activeElement === document.querySelector('#f-email')", f"{w}: the question is not in the form", 25000)
-        await pg.wait_for_timeout(500); t.ok(not sent, f"{w}: something was sent: {sent}"); t.ok(not await pg.evaluate("!!document.querySelector('.ct-form.is-sent')"), "the form went off")
+        await pg.wait_for_timeout(500); t.ok(len(sent) == 1 and sent[0].endswith("/api/ask"), f"{w}: something else than the question to the assistant was sent: {sent}"); t.ok(not await pg.evaluate("!!document.querySelector('.ct-form.is-sent')"), "the form went off")
         t.ok(await pg.evaluate(f"!document.querySelector('.ask').hidden || !!({FOLDED}) && document.querySelector('.ask-says').textContent.length > 20"), f"{w}: the panel is gone before it has said what to do"); await pg.context.close()
 
 
@@ -245,7 +245,7 @@ async def plain(t):
     for name in ("reduced motion", "Pause motion"):
         if name == "Pause motion":
             await pg.context.close(); pg = await t.new("/", motion=True); await pg.evaluate("document.querySelector('button.pause').click()"); await pg.evaluate("YK.ask.show ? 0 : document.querySelector('.ask-btn').click()"); await t.until(pg, OPEN, name)
-        at_once = await pg.evaluate("(done) => { document.querySelector('.ask-form input').value = 'Which certificates does he have?'; document.querySelector('.ask-form').requestSubmit(); return new Promise(ok => setTimeout(() => ok(!!eval(done)), 80)) }", DONE)
+        at_once = await pg.evaluate("(done) => { document.querySelector('.ask-form input').value = 'Which certificates does he have?'; document.querySelector('.ask-form').requestSubmit(); return new Promise(ok => { const t0 = performance.now(), look = () => { const e = document.querySelector('.ask-ex:last-child'); if (e && e.querySelector('.ask-q')?.textContent.includes('certificates') && e.querySelector('.ask-a:not(.ask-wait)')) setTimeout(() => ok(!!eval(done)), 80); else if (performance.now() - t0 > 9000) ok(false); else requestAnimationFrame(look); }; look(); }) }", DONE)
         t.ok(at_once, f"{name}: the answer comes word by word")
         await pg.wait_for_timeout(300); n = await pg.evaluate("[...document.querySelectorAll('.ask, .ask-at')].flatMap(e => e.getAnimations({ subtree: true })).filter(a => a.playState === 'running').length"); t.ok(n == 0, f"{name}: {n} things move")
     await pg.context.close()

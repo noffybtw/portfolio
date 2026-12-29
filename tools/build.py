@@ -19,8 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 STATIC = ROOT / "site"
 LANGS = ("en", "cs")
 BUNDLES = {"css/home.css": ["base", "shade", "hero", "home", "list", "live", "route", "light", "about", "contact", "foot", "shell", "ask"], "css/case.css": ["base", "panels", "list", "case", "legal", "foot", "shell"],
-           "js/home.js": ["core", "shell", "dust", "hero", "list", "subs", "live", "route", "light", "about", "contact", "foot", "ask"], "js/case.js": ["core", "shell", "foot", "list", "case"],
-           "css/pages.css": ["pages"], "js/pages.js": ["pages"]}
+           "js/home.js": ["core", "shell", "dust", "hero", "pulse", "list", "subs", "live", "route", "light", "signs", "about", "contact", "foot", "ask"], "js/case.js": ["core", "shell", "foot", "list", "case"],
+           "css/pages.css": ["pages"], "js/pages.js": ["signs", "pages"]}
 SITES = ("projects", "how-i-work", "experience")
 
 
@@ -64,13 +64,13 @@ def json_ld(o):
 
 
 NBSP = "\u00a0"
-KEEP = ("script", "style", "code", "pre", "textarea")
+KEEP = ("code", "pre", "textarea")
 
 
 def bind(html, lang):
     """visible text: a range such as 2-3 and e-mail are never split; on a Czech page a one-letter preposition or conjunction and a number stay on the line of the next word"""
     out, keep = [], 0
-    for part in re.split(r"(<!--.*?-->|<[^>]+>)", html, flags=re.S):
+    for part in re.split(r"(<!--.*?-->|<(?:script|style)\b.*?</(?:script|style)>|<[^>]+>)", html, flags=re.S):      # a script or a style is one piece: a "<script" written inside a script was counted as a second one, the rest of the page stayed unbound
         if part.startswith("<"):
             m = re.match(r"<(/?)([a-z0-9]+)", part)
             if m and m[2] in KEEP:
@@ -108,7 +108,7 @@ def main():
     BASE = S["seo"]["base_url"]
 
     if out != STATIC:
-        for name in ("fonts", "assets", "media", "subtitle-translator", "favicon.ico", "favicon-192.png", "apple-touch-icon.png"):
+        for name in ("fonts", "assets", "media", "subtitle-translator", "favicon.ico", "favicon-192.png", "icon.svg", "apple-touch-icon.png"):
             if not (out / name).exists():
                 os.symlink(STATIC / name, out / name)
     for d in ("work", "cs", *SITES, *(d["slug"] for d in docs)):
@@ -195,7 +195,7 @@ def main():
             crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": t(ident["name"]), "item": BASE + home_url(lang)},
                 {"@type": "ListItem", "position": 2, "name": name, "item": BASE + u}]}
-            html = render("case.html", lang, "case", u, case_url(p["slug"], "cs" if lang == "en" else "en"), u.rstrip("/") + ".md", f"{name}: {t(p['kind'])} - {t(ident['name'])}", t(p["one"]), crumbs,
+            html = render("case.html", lang, "case", u, case_url(p["slug"], "cs" if lang == "en" else "en"), u.rstrip("/") + ".md", f"{name} - {t(ident['name'])}, AI Engineer", t(p["one"]), crumbs,
                           p=p, i=i, nxt=projects[(i + 1) % len(projects)], prv=projects[i - 1])
             write(u.strip("/") + "/index.html", html)
             pages.append((case_url(p["slug"], "en"), case_url(p["slug"], "cs")))
@@ -204,7 +204,7 @@ def main():
             u, name, n = doc_url(s["slug"], lang), t(s["name"]), str(len(projects))
             crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": t(ident["name"]), "item": BASE + home_url(lang)}, {"@type": "ListItem", "position": 2, "name": name, "item": BASE + u}]}
-            write(u.strip("/") + "/index.html", render(f"{s['slug']}.html", lang, s["slug"], u, doc_url(s["slug"], "cs" if lang == "en" else "en"), u.rstrip("/") + ".md", f"{name} - {t(ident['name'])}",
+            write(u.strip("/") + "/index.html", render(f"{s['slug']}.html", lang, s["slug"], u, doc_url(s["slug"], "cs" if lang == "en" else "en"), u.rstrip("/") + ".md", f"{name} - {t(ident['name'])}, AI Engineer",
                                                        t(s["desc"]).replace("{n}", n), crumbs, d=s, axis=axis(S["background"]["experience"]) if s["slug"] == "experience" else None))
             pages.append((doc_url(s["slug"], "en"), doc_url(s["slug"], "cs")))
             write(u.strip("/") + ".md", site_md(s, projects, lang, S, BASE + u, lambda x: BASE + case_url(x, lang)))
@@ -283,7 +283,7 @@ def site_md(s, projects, lang, S, url, case):
         L += ["", f"## {t(s['all'])}", ""] + [f"- {link(p['slug'])}: {t(S['list']['lines'][p['slug']])}. {t(p['kind'])}, {p['year']}, {t(S['states'][p['state']])}" for p in projects]
     elif s["slug"] == "how-i-work":
         for r, c in zip(S["rules"]["items"], s["chapters"], strict=True):
-            L += ["", f"## {t(r['t'])}", "", t(r["x"]), "", t(c["alt"]), "", f"{t(s['where'])}:", ""] + [f"- {link(k)}: {t(by[k]['why'][i]['t'])}. {t(by[k]['why'][i]['x'])}" for k, i in c["proofs"]]
+            L += ["", f"## {t(r['t'])}", "", t(r["x"]), "", t(c["alt"]), "", t(c["also"]), ""] + [f"- {link(k)}: {t(w['t'])}. {t(w['x'])}" for k, i in c["proofs"] for w in [c.get("own", {}).get(k) or by[k]["why"][i]]]
     else:
         B = S["background"]
         L += [""] + [f"- {t(x['when'])}: {t(x['what'])}. {t(x['text'])}" for x in B["experience"]] + ["", f"## {u('education')}", "", t(B["education"]), "", f"## {u('certificates')}", "", t(B["cert_issuer"])]

@@ -20,12 +20,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=10" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=10" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png?v=10" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=10">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/css/case.css?v=d71f95df34">
-<script src="/js/case.js?v=7c7b8e4483" defer></script>
+<link rel="stylesheet" href="/css/case.css?v=fa67f9ec6f">
+<script src="/js/case.js?v=110e664fdf" defer></script>
+<script>try{if(sessionStorage.getItem("yk-pic")&&"onpagereveal"in window)document.write('<script type="module" blocking="render">0<\/script>')}catch(e){}</script>
 </head>
 <body data-page="legal">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +42,7 @@
 
     </nav>
     <div class="header-actions">
-      <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/privacy/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+      <span class="lang" role="group" aria-label="Language"><em aria-hidden="true">Language</em><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/privacy/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
       <button class="theme" type="button" aria-label="Switch to the light theme" data-light="Switch to the light theme" data-dark="Switch to the dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>
       <a class="header-cta" href="/#contact">Write to me<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11l9-9M4 2h7v7"/></svg></a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu" data-open="Open the menu" data-close="Close the menu"><i></i><i></i></button>
@@ -52,7 +54,7 @@
 <a href="/#experience">Experience</a>
 <a href="/#contact">Contact</a>
 
-    <span class="lang" role="group" aria-label="Language"><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/privacy/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
+    <span class="lang" role="group" aria-label="Language"><em aria-hidden="true">Language</em><b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="/cs/privacy/" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a></span>
   </nav>
 </header>
 <div class="rline" aria-hidden="true"><i></i><b></b></div>
@@ -81,9 +83,10 @@
     <p>Its button is on the home page. The line under its name says in which of two ways it answers.</p>
     <ul>
       <li>Prepared answers: your question is compared with them in your browser and is sent nowhere.</li>
-      <li>Answers of an AI model, from 27 December 2026: your question (up to 500 characters), the language of the page and up to six earlier questions with their answers go through a function at Netlify to Claude, a model of the company Anthropic. Your name or address goes along only if you type it in.</li>
+      <li>Answers of an AI model: your question (up to 500 characters), the language of the page and up to six earlier questions with their answers go through a function at Netlify to Claude, a model of the company Anthropic. Your name or address goes along only if you type it in.</li>
     </ul>
     <p>This site keeps no copy of the conversation. It is gone when you leave or reload the page. Anthropic says it deletes questions and answers within 30 days, with exceptions such as misuse, and does not train its models on them by default: <a class="link" href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener">how long Anthropic keeps data<span class="vh"> (opens in a new tab)</span></a>.</p>
+    <p>So that one visitor cannot use up the answers of all, the function holds your IP address in its working memory for a short time. It stores only how many questions all visitors asked together, without addresses.</p>
     <p>The assistant can also write your question into the contact form. Sending it is left to you.</p>
   </section>
   <section>
@@ -95,6 +98,8 @@
       <div><dt><code>yk-lang</code></dt><dd>The language you chose, so that the next visit opens in it.</dd></div>
       <div><dt><code>yk-lang-seen</code></dt><dd>That the choice of language was offered once.</dd></div>
       <div><dt><code>yk-seen</code></dt><dd>That you have seen the opening of the home page. Only until you close the tab.</dd></div>
+      <div><dt><code>yk-place</code></dt><dd>The page you opened a project from and how far down it you were, so that you come back to the same place. Only until you close the tab.</dd></div>
+      <div><dt><code>yk-pic</code></dt><dd>Which project picture moves along to the next page. Cleared as soon as that page opens.</dd></div>
       <div><dt><code>yk-ask</code></dt><dd>That the assistant has said its first line. Only until you close the tab.</dd></div>
     </dl>
   </section>
@@ -128,7 +133,7 @@
     <p class="ft-copy mv-up"><span>© 2026</span> <i aria-hidden="true"></i><span>Czech Republic</span></p>
     <nav class="ft-links mv-up" aria-label="Pages and addresses">
       <ul class="ft-main">
-        <li><a href="/projects/">AI agents and automation</a></li>
+        <li><a href="/projects/">Projects</a></li>
         <li><a href="/how-i-work/">How I work</a></li>
         <li><a href="/experience/">Experience</a></li>
         <li><a href="/#contact">Contact</a></li>

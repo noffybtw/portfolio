@@ -129,6 +129,31 @@
    "url": "https://github.com/noffybtw/subtitle-translator-extension/blob/main/docs/RESULTS.md"
   }
  ],
+ "voices": [
+  {
+   "q": {
+    "en": "Really useful extension for learning English while watching movies and TV shows. I like that you can translate words without switching tabs and save them for later. …",
+    "cs": "Opravdu užitečné rozšíření k učení angličtiny při sledování filmů a seriálů. Líbí se mi, že slova můžu překládat bez přepínání karet a ukládat si je na později. …"
+   },
+   "who": "Vlad B.",
+   "date": {
+    "en": "29 November 2026",
+    "cs": "29. listopadu 2026"
+   }
+  },
+  {
+   "q": {
+    "en": "very good extension. I use it every day. its very useful",
+    "cs": "Velmi dobré rozšíření. Používám ho každý den. Je moc užitečné."
+   },
+   "who": "egorkazabey",
+   "date": {
+    "en": "13 September 2026",
+    "cs": "13. září 2026"
+   }
+  }
+ ],
+ "voices_url": "https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf/reviews",
  "why": [
   {
    "t": {

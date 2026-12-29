@@ -27,6 +27,12 @@
     <p class="mv-up">{{ t(S.band.text) }}</p>
   </div>
 </section>
+{# the day of the agents, in both themes: pulse.js fills it from /api/pulse.json. Its room is kept from the first layout (.waits), so the projects under it do not jump when the numbers arrive; without numbers it closes #}
+<figure class="day shell waits"{% for k in ("run", "runs", "busy_today", "busy_yesterday", "at", "on_today", "on_yesterday") %} data-{{ k|replace("_", "-") }}="{{ t(S.band[k]) }}"{% endfor %}>
+  <canvas aria-hidden="true"></canvas>
+  <div class="day-h" aria-hidden="true">{% for h in S.band.hours %}<span>{{ h }}</span>{% endfor %}</div>
+  <figcaption><span class="day-now"></span> <span class="day-key"><span class="day-two">{{ t(S.band.two) }} </span>{{ t(S.band.grain) }}</span></figcaption>
+</figure>
 
 {# five projects, five compositions (home.css). The words of a project are one group everywhere: the name, one sentence, one number, the way in. Everything else is in the panel.
    The whole group is the way in (route.js opens the project in place, without JS the link leads to its page). x.was: the number before, it turns into the new one in the scene.
@@ -37,7 +43,7 @@
       <div class="p-copy" data-card="{{ x.slug }}" data-cursor="open">
         <h3 class="mv-h">{{ name }}</h3>
         <p class="one mv-up">{{ t(x.one) }}</p>
-        <p class="proof mv-up"><span class="turn">{% if x.was is defined %}<s>{{ t(x.was) }}</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15.5 1.5 20 6l-4.5 4.5"/></svg>{% endif %}<b>{{ t(x.v) }}</b></span> {{ t(x.now) }}</p>
+        <p class="proof mv-up"><span class="turn{{ ' turn-2' if x.slug == 'documents-agent' }}">{% if x.was is defined %}<s>{{ t(x.was) }}</s><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15.5 1.5 20 6l-4.5 4.5"/></svg>{% endif %}<b>{{ t(x.v) }}</b></span> {{ t(x.now) }}</p>
         <p class="p-links mv-up"><a class="btn btn-line p-open" href="{{ case(x.slug) }}" data-open="{{ x.slug }}" aria-label="{{ ui.pj_open }}: {{ name }}">{{ ui.pj_open }}</a></p>{{ extra }}
         <template>{{ pic.still(x.slug, "92vw") }}</template>
       </div>

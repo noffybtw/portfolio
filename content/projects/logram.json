@@ -156,6 +156,7 @@
  "media": [
   {
    "src": "assets/logram-440.webp",
+   "large": ["assets/logram-1170.webp", 1170],
    "w": 440,
    "h": 952,
    "alt": {

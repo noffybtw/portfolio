@@ -3,7 +3,7 @@
 
 hair   the lights that travel over the stones and up the wall do not show the edge of their box; a ledge that is bright in the photo itself (seen while the edge is far away) is no edge of a light
 rise   the light rises with every one of 20 places of the scroll and falls by the same way back
-lamp   the lamp of the visitor lights what is behind him: the wall beside him gets clearly brighter, he does not (version 11; before it lit him); on the street it lights him too (his wish of 26.12.2026)
+lamp   the lamp of the visitor lights what is behind him: the wall beside him gets clearly brighter, he does not (version 11; before it lit him); on the street it lights him too
 words  every text of the three rules and of the form has 4.5:1 against what really lies behind it, a title from 24 px on 4:1 (the norm asks 3:1 of letters that large; 4.39 is the least of version 13, a dim Czech title of 35 px at 1919 px), also at 1512, 1728 and 1919 px (26.12.2026: between 1440 and 1920 nobody had looked, «Email» had 2.7:1 at 1760). Measured is the place of the letters: a title that is a button is as wide as the list, the empty part on its right lies over the bright wall and is nobody's ground (26.12.2026, version 13 with its longer fade: 3.61 for the box, 4.9 for the words)
 (seams is gone since version 12: it looked for the joint between a photo and its painted side. There are no painted sides any more, its columns lay on him and on the tree; the one shade is measured by check_f12 shade.)
 --break puts a line, a jump of light and a dead lamp into the page on purpose: every part has to fail then. --width 1440 or 390,768 takes only the cases of these widths: a long part in pieces, side by side."""

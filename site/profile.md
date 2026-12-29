@@ -34,9 +34,9 @@ AI Engineer focused on LLM agents and automation. I design and run 15 AI agents 
 
 My team of 15 AI agents in Telegram: they handle email, tasks, code, research and documents for me every day.
 
-What I built: I send a text or a voice note in Telegram. The coordinator, nick!, decides which agent should take it: the coder, web, video, sales, research, finance or documents. Each has its own role, rules and memory. Long tasks run in the background and report when they end. Scripts watch the mail and prepare digests on a schedule. When a Claude account reaches its limit, work moves to another one.
+What I built: I send a text or a voice note in Telegram, and the coordinator, nick!, hands it to the agent whose job it is; each has its own role, rules and memory. Long tasks run in the background and report when they end.
 
-Result: All 15 agents run every day on my own Linux server. The system works with my private accounts, so its code is closed. Two parts of it are open: durable-agent-jobs and openclaw-guardrail-plugins.
+Result: Mail and tasks now come to me every day in one chat, with a whole team behind it, and a finished video takes 15-20 minutes of my time. The system works with my private accounts, so its code is closed.
 
 Stack: Claude, OpenClaw, Claude Code, Python, MCP, SQLite, Telegram Bot API, Linux
 
@@ -403,8 +403,8 @@ Page: https://yaroslavkostyk.space/work/web-studio/
 
 ## How I work
 
-- Cheap by default: If a task can run as a plain script on a schedule, it runs as a script. The model is called only where something has to be understood.
-- Done means proven: Every "done" comes with a command output, a file or a screenshot. If something could not be checked, I say so.
+- Low cost by default: If a task can run as a plain script on a schedule, it runs as a script. The model is called only where something has to be understood.
+- Done means proven: Every “done” comes with a command output, a file or a screenshot. If something could not be checked, I say so.
 - Agents write, I review: I design the architecture, the acceptance tests and the cost limits. Claude Code agents write the code, and I review it before it ships.
 
 ## Stack

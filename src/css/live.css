@@ -41,7 +41,7 @@
 /* the team: a loose honeycomb. The agent that takes the message turns white and says its name */
 .team { display: grid; grid-template-columns: repeat(5, 42px); gap: 28px 18px; } 
 .tm { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgb(8 24 2 / .36); color: #dff0d0; font-style: normal; transition: background-color .3s, color .3s, transform .5s var(--ease); }
-.tm:not(.is-named)::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgb(223 240 208 / .6); }
+.tm.is-lock { color: rgb(223 240 208 / .62); }
 .tm svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .tm b { position: absolute; top: calc(100% + 2px); font-size: var(--fs-3); font-weight: 600; line-height: 1.4; color: #fff; opacity: 0; transition: opacity .25s; }
 .tm.on { background: #fff; color: #17300a; transform: scale(1.14); } .tm.on b { opacity: 1; }
@@ -112,7 +112,7 @@ html:not(.js) .asks { display: none; }
 .dl-back { display: inline-flex; align-items: center; gap: 12px; margin-top: 1.6cqw; padding: 10px 18px 10px 10px; border-radius: .7cqw 2.2cqw 2.2cqw 2.2cqw; background: #212121; font-size: max(15px, 2cqw); line-height: 1.3; box-shadow: 0 1.2cqw 3cqw rgb(0 24 22 / .3); transition: opacity .3s, transform .5s var(--ease); }
 .dl-back span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #3e88f7; } .dl-back svg { width: 22px; height: 22px; } .dl-back b { font-weight: 500; }
 .dl-doc { position: absolute; right: 6cqw; top: -28px; bottom: 5cqw; width: 45cqw; display: flex; flex-direction: column; padding: 5cqw 4.6cqw 4cqw; border-radius: 4px; background: #fff; color: #14191f; box-shadow: 0 2.4cqw 6cqw rgb(0 24 22 / .38), 0 1px 3px rgb(0 24 22 / .3); }
-.dl-t { padding-bottom: 3cqw; font-size: max(20px, 3.5cqw); font-weight: 600; font-stretch: var(--wide); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.dl-t { padding-bottom: 3cqw; font-size: max(20px, 3.5cqw); font-weight: 600; font-stretch: var(--wide); line-height: 1.15; letter-spacing: var(--ls-h3); text-wrap: balance; }
 .dl-r { flex: 1; display: grid; align-content: center; border-top: 1px solid #dde2e6; line-height: 1.35; }
 .dl-r span { font-size: 14px; color: #59626b; } .dl-r b { justify-self: start; font-size: max(15px, 2.2cqw); font-weight: 600; }
 .dl-ok { display: flex; justify-content: space-between; align-items: center; padding-top: 2.6cqw; border-top: 1px solid #dde2e6; }
@@ -125,6 +125,14 @@ html:not(.js) .asks { display: none; }
 .deal.plays:not(.is-done) .dl-ok i { background: #14191f; } .deal.plays:not(.is-done) .dl-ok svg { display: none; }
 .deal.plays:not(.is-ready) .dl-ok i { background: #c5ccd2; }
 .deal.press .dl-ok i { transform: scale(.94); }
+/* the filled paper waits for the visitor: a real button over the OK, and a quiet ring around it */
+.dl-go { position: relative; display: inline-flex; }
+.dl-btn { position: absolute; left: 50%; top: 50%; width: calc(100% + 6px); height: max(44px, 100% + 6px); border-radius: 99px; transform: translate(-50%, -50%); cursor: pointer; }
+.dl-btn:focus-visible { outline: 2px solid #14191f; outline-offset: 2px; border-radius: 99px; }
+.deal.waits .dl-btn::after { content: ""; position: absolute; inset: 0; border: 2px solid #167a3a; border-radius: inherit; opacity: 0; animation: dl-ring 1.8s var(--ease) infinite; pointer-events: none; }
+@keyframes dl-ring { from { opacity: .85; transform: scale(.94); } to { opacity: 0; transform: scale(1.18, 1.4); } }
+.dl-doc { transition: transform .5s var(--ease); }
+.deal.is-sent .dl-doc { transform: translate(2.6cqw, .4cqw) rotate(1.2deg); }
 .deal.plays:not(.is-done) .dl-end { opacity: 0; }
 .deal.plays:not(.is-back) .dl-back { opacity: 0; transform: translate(6cqw, 0) scale(.9); }
 
@@ -210,7 +218,8 @@ html:not(.js) .asks { display: none; }
   .deal { height: auto; display: grid; grid-template-columns: minmax(0, 1fr); padding: 26px 20px 24px; }
   .deal > :is(.dl-say, .dl-doc, .note) { position: relative; inset: auto; width: auto; }
   .dl-say { order: -1; display: grid; } .dl-msg { justify-self: start; max-width: 92%; padding: 12px 16px 14px; border-radius: 18px 18px 18px 4px; font-size: 16px; line-height: 1.5; }
-  .dl-back { position: absolute; right: 0; bottom: -52px; margin: 0; display: none; }
+  .dl-back { position: absolute; right: 0; top: calc(100% - 8px); gap: 8px; margin: 0; padding: 6px 14px 6px 6px; display: none; }
+  .dl-back span { width: 30px; height: 30px; } .deal.is-sent .dl-back { display: inline-flex; }
   .deal > .dl-doc { margin: 18px 0 0 auto; width: 90%; padding: 20px 20px 18px; } .dl-r { padding: 6px 0; } .dl-t { padding-bottom: 12px; } .dl-ok { padding-top: 14px; }
   .deal .note { margin-top: 18px; }
   .exam { height: 132cqw; grid-template: "t r" auto "n r" auto "d d" 1fr "g g" 116px / 1fr auto; gap: 0 12px; padding: 26px 20px 24px; }

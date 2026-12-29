@@ -6,7 +6,7 @@ pages   the six pages at six widths: title, description, canonical, hreflang, si
 links   the three links of the foot open pages of their own (from the home page, from a project, in Czech), the menu of the head still leads to the blocks of the home page, every link of the foot and of the pages answers and the place it names is there
 cv      both buttons of the experience page load the CV, the English page the English file, the Czech page the Czech one, by mouse and by keyboard; no search engine keeps it
 up      the way up by mouse and by keyboard
-motion  with movement: the grains of the name give way to the pointer, close exactly and are the plain name once "Pause motion" is pressed, the wall answers the pointer, each scene starts hidden and ends whole, the line of the roles grows, nothing runs outside the window; the filters, the tools and "Play again" work by keyboard; with "Pause motion", with reduced motion and without JS every word stands there
+motion  with movement: the grains of the name give way to the pointer, close exactly and are the plain name once "Pause motion" is pressed, a picture of the gallery answers the pointer, each scene starts hidden and ends whole, the line of the roles grows, nothing runs outside the window; the filters, the tools and "Play again" work by keyboard; with "Pause motion", with reduced motion and without JS every word stands there
 The window of 1920 x 907 with a scrollbar that takes its 15 px is his own: every computer case is measured with a real scrollbar.
 --break takes the page apart on purpose: every part has to fail then. --width takes only the cases of that width."""
 import argparse, asyncio, json, re, sys, urllib.request
@@ -17,12 +17,18 @@ from check_l12 import LOW, answers, settled
 
 SITES = json.loads((ROOT / "content/pages.json").read_text(encoding="utf-8"))["pages"]
 PATHS = [f"{l}/{s['slug']}/" for l in ("", "/cs") for s in SITES]
+FOOT = {"projects": json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))["nav"][0]["t"]}      # the foot calls this page as the menu of the head does, the page itself has a longer title
 BROKEN = """.foot { min-height: 62vh; } .foot a { color: #5a5f66 !important; min-height: 20px !important; font-size: 12px !important; } .sp { width: 130vw; } .sp p { color: #5a5f66 !important; font-size: 12px !important; }
-  .sp :is(.hw-task, .yr-when, .pp-line) { opacity: .1 !important; } .pp-wall { pointer-events: none; } .ft-name p { font-size: 130px !important; } .ft-name { visibility: hidden; }"""
+  .sp :is(.hw-task, .yr-when, .pp-line) { opacity: .1 !important; } .pp-card a { pointer-events: none; } .ft-name p { font-size: 130px !important; } .ft-name { visibility: hidden; }
+  .hw-code button { min-height: 0 !important; height: 20px !important; padding-block: 0 !important; } .hw-sign { display: none !important; } .yr-grip { width: 12px !important; height: 12px !important; } .yr-drawn { display: none !important; }
+  section.yr-end p .btn { align-self: flex-start !important; margin-top: 9px !important; }"""
+# a copy has none of the listeners: what answered a press is deaf now
+DEAF = "q => document.querySelectorAll(q).forEach(e => e.replaceWith(e.cloneNode(true)))"
 GO = "y => scrollTo({ top: y, behavior: 'instant' })"
 # words that cannot be read: too light by the opacity of everything around them, or outside the window to the side
-DIM = """() => { const bad = []; for (const e of document.querySelectorAll('main *, .foot *')) { if (e.closest('.vh, [hidden], [aria-hidden], template, .pp-say, [role=status]') || ![...e.childNodes].some(t => t.nodeType === 3 && t.data.trim())) continue; const r = e.getBoundingClientRect(); if (!r.width) continue; let o = 1; for (let b = e; b; b = b.parentElement) o *= +getComputedStyle(b).opacity;
-  if (o < .99 || r.left < -1 || r.right > document.documentElement.clientWidth + 1) bad.push(e.textContent.trim().slice(0, 24) + ' ' + o.toFixed(2)); } return bad; }"""
+# the line of filters of /projects/ and, since 29.12.2026, the three projects of a rule may go on under the edge of a phone: they scroll sideways, and only as far as they really scroll
+DIM = """() => { const bad = []; const slides = e => { const u = e.closest('.pp-filters, .hw-where ul'); return !!u && getComputedStyle(u).overflowX === 'auto' && u.scrollWidth > u.clientWidth + 8 && e.getBoundingClientRect().right + u.scrollLeft <= u.scrollWidth + 1; }; for (const e of document.querySelectorAll('main *, .foot *')) { if (e.closest('.vh, [hidden], [aria-hidden], template, [role=status]') || ![...e.childNodes].some(t => t.nodeType === 3 && t.data.trim())) continue; const r = e.getBoundingClientRect(); if (!r.width) continue; let o = 1; for (let b = e; b; b = b.parentElement) o *= +getComputedStyle(b).opacity;
+  if (o < .99 || !slides(e) && (r.left < -1 || r.right > document.documentElement.clientWidth + 1)) bad.push(e.textContent.trim().slice(0, 24) + ' ' + o.toFixed(2)); } return bad; }"""
 SMALL = """q => { let s = [99, '']; for (const e of document.querySelectorAll(q)) { if (e.closest('.vh, [aria-hidden]') || !e.getClientRects().length || ![...e.childNodes].some(t => t.nodeType === 3 && t.data.trim())) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f < s[0]) s = [f, e.textContent.trim().slice(0, 24)]; } return s; }"""
 
 PLAIN = "() => { const n = document.querySelector('.ft-name'), s = getComputedStyle(n.querySelector('p')); return !n.classList.contains('on') && s.visibility === 'visible' && !/, 0\\)$/.test(s.color); }"
@@ -76,9 +82,9 @@ async def pages(b, url, broken, w, h):
         for y in range(0, high, int(h * .8)):
             await p.evaluate(GO, y); await p.wait_for_timeout(110)
         await down(p)
-        v = await p.evaluate("""() => { const h = q => (document.querySelector(q) || {}).href; return { title: document.title, desc: (document.querySelector('meta[name=description]') || {}).content || '', canon: h('link[rel=canonical]'), en: h('link[hreflang=en]'), cs: h('link[hreflang=cs]'), h1: [...document.querySelectorAll('h1')].map(e => e.textContent.trim()), lang: document.documentElement.lang, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, now: [...document.querySelectorAll('.foot [aria-current=page]')].map(e => e.textContent), bare: [...document.querySelectorAll('main img')].filter(i => !i.getAttribute('width') || !i.getAttribute('height') || i.alt === null).length, cls: __cls }; }""")
+        v = await p.evaluate("""() => { const h = q => (document.querySelector(q) || {}).href; return { title: document.title, desc: (document.querySelector('meta[name=description]') || {}).content || '', canon: h('link[rel=canonical]'), en: h('link[hreflang=en]'), cs: h('link[hreflang=cs]'), h1: [...document.querySelectorAll('h1')].map(e => e.textContent.trim()), lang: document.documentElement.lang, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, now: [...document.querySelectorAll('.foot [aria-current=page]')].map(e => e.textContent), marks: [...document.querySelectorAll('.foot [aria-current=page]')].map(e => e.pathname), menu: [...document.querySelectorAll('.site-header .nav a')].map(a => a.textContent.trim()), bare: [...document.querySelectorAll('main img')].filter(i => !i.getAttribute('width') || !i.getAttribute('height') || i.alt === null).length, cls: __cls }; }""")
         tail = path.replace("/cs", ""); name = d["name"][lang].replace("\xa0", " "); one = [x.replace("\xa0", " ") for x in v["h1"]]; clean = lambda x: x.replace("\xa0", " ")
-        ok(v["canon"] == root + path and v["en"] == root + tail and v["cs"] == root + "/cs" + tail and f"<loc>{root}{path}</loc>" in site and v["lang"] == lang and one == [name] and clean(v["title"]).startswith(name) and 50 <= len(v["desc"]) <= 165 and [clean(x) for x in v["now"]] == [name], f"{n}: canonical, hreflang, sitemap, language, the foot marks {v['now']}; title {v['title']!r}, description of {len(v['desc'])} characters")
+        ok(v["canon"] == root + path and v["en"] == root + tail and v["cs"] == root + "/cs" + tail and f"<loc>{root}{path}</loc>" in site and v["lang"] == lang and one == [name] and clean(v["title"]).startswith(name) and 50 <= len(v["desc"]) <= 165 and v["marks"] == [path] and v["now"][0].strip() in v["menu"], f"{n}: canonical, hreflang, sitemap, language, the foot marks {v['now']} {v['marks']}, words of the menu {v['menu']}; title {v['title']!r}, description of {len(v['desc'])} characters")          # 29.12.2026: the headline of a page may say more than its word in the menu («AI agents and automation» stands behind «Projects»), so the foot has to mark the link to this very page, in the words of the menu
         if d['slug'] == 'experience':
             await p.wait_for_function("[...document.querySelectorAll('.yr-bar')].every(e => !e.getAnimations().length || e.getAnimations().every(a => a.playState === 'finished'))", timeout=40000)
             ends = await p.evaluate("() => { const x = e => e.getBoundingClientRect(), now = x(document.querySelector('.yr-year.is-now')).left; return [...document.querySelectorAll('.yr-bar.is-on')].map(e => +(x(e).right - now).toFixed(1)); }")
@@ -95,7 +101,7 @@ async def links(b, url, broken):
             p = await page(b, url + start, 1440, 900, False, lang); to = f"{'/cs' if lang == 'cs' else ''}/{s['slug']}/"
             if broken:
                 await p.evaluate("document.querySelectorAll('.foot .ft-main a').forEach(a => a.href = '#projects')")
-            await down(p); await p.locator(".foot").get_by_role("link", name=s["name"][lang].replace("\xa0", " "), exact=True).click(); await p.wait_for_timeout(200)
+            await down(p); await p.locator(".foot").get_by_role("link", name=FOOT.get(s["slug"], s["name"])[lang].replace("\xa0", " "), exact=True).click(); await p.wait_for_timeout(200)
             try:
                 await p.wait_for_function("t => location.pathname === t && document.readyState === 'complete'", arg=to, timeout=6000 if broken else 40000)
             except Exception:
@@ -181,35 +187,163 @@ async def motion(b, url, broken, w, h, lang):
     # /projects/
     p = await page(b, f"{url}{pre}/projects/", w, h, broken, lang); await p.wait_for_timeout(1500)
     if w > 1000:
-        r = await p.locator(".pp-tiles a").nth(12).bounding_box(); await p.mouse.move(r["x"] - 90, r["y"] + 10); await p.mouse.move(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2, steps=6); await p.wait_for_timeout(700)
-        v = await p.evaluate("() => { const t = [...document.querySelectorAll('.pp-tiles a')], k = e => new DOMMatrix(getComputedStyle(e).transform).a; return [k(t[12]), k(t[13]), k(t[25]), document.querySelector('.pp-say').textContent, t[12].dataset.name]; }")
-        ok(v[0] > 1.2 and 1.02 < v[1] < v[0] and v[2] == 1 and v[3] == v[4], f"{w} {lang}: the wall under the pointer: {v[0]:.2f}, beside it {v[1]:.2f}, far away {v[2]:.2f}, it says {v[3]!r}"); await p.mouse.move(5, 5)
-    await to(p, ".pp-all", .1); await p.wait_for_timeout(600); say = []
+        r = await p.locator(".pp-big .pp-frame").nth(1).bounding_box(); await p.mouse.move(r["x"] - 9, r["y"] + 10); await p.mouse.move(r["x"] + r["width"] / 2, r["y"] + r["height"] / 3, steps=6)
+        v = "() => { const c = [...document.querySelectorAll('.pp-big .pp-card')].slice(0, 2), k = e => new DOMMatrix(getComputedStyle(e.querySelector('.pp-in')).transform).a, o = e => +getComputedStyle(e.querySelector('.pp-go')).opacity, s = e => e.querySelector('.pp-in').sc; return [k(c[1]), k(c[0]), o(c[1]), o(c[0]), !!(s(c[1]) && s(c[1]).runs), !!(s(c[0]) && s(c[0]).runs)]; }"
+        try:
+            await p.wait_for_function(f"() => {{ const v = ({v})(); return v[0] > 1.02 && v[2] === 1 && v[4]; }}", timeout=2500 if broken else 15000)
+        except Exception:
+            pass
+        v = await p.evaluate(v); ok(v[0] > 1.02 and v[1] == 1 and v[2] == 1 and v[3] == 0 and v[4] and not v[5], f"{w} {lang}: the picture under the pointer: {v[0]:.2f}, beside it {v[1]:.2f}, its words {v[2]:.0f} and {v[3]:.0f}, its drawing plays {v[4]}, the other one {v[5]}"); await p.mouse.move(5, 5)
+    await to(p, ".pp-filters", .1); await p.wait_for_timeout(600); say = []
     for i in range(await p.locator(".pp-filters button").count()):
-        f = p.locator(".pp-filters button").nth(i); await f.focus(); await p.keyboard.press("Enter"); await p.wait_for_timeout(60); say.append(await p.evaluate("[document.querySelectorAll('.pp-rows li:not([hidden])').length, +document.querySelector('[data-shown]').textContent.match(/\\d+$/)[0], document.querySelectorAll('.pp-filters [aria-pressed=true]').length]"))
+        f = p.locator(".pp-filters button").nth(i); await f.focus(); await p.keyboard.press("Enter"); await p.wait_for_timeout(60); say.append(await p.evaluate("[document.querySelectorAll('.pp-card:not([hidden])').length, +document.querySelector('[data-shown]').textContent.match(/\\d+$/)[0], document.querySelectorAll('.pp-filters [aria-pressed=true]').length]"))
     ok(say[0][0] == 26 and sum(x[0] for x in say[1:]) == 26 and all(x[0] == x[1] and x[2] == 1 for x in say), f"{w} {lang}: the filters by keyboard show {[x[0] for x in say]} and say the same"); await p.context.close()
     # /how-i-work/
     p = await page(b, f"{url}{pre}/how-i-work/", w, h, broken, lang); await p.wait_for_timeout(500)
-    seen = "s => { const e = [...document.querySelectorAll(s + ' :is(.hw-task, .hw-check, .hw-end, .hw-step)')]; return [e.filter(x => +getComputedStyle(x).opacity > .99).length, e.length]; }"
-    for i in (1, 2, 3):
-        q = f".hw-{i} .hw-scene"; await p.evaluate(GO, 0); first = await p.evaluate("s => document.querySelector(s).getBoundingClientRect().top < innerHeight * .8", q); a = await p.evaluate(seen, q); await to(p, q, .15); await p.wait_for_timeout(900); m = await p.evaluate(seen, q)
+    seen = "s => { const e = [...document.querySelectorAll(s + ' :is(.hw-task, .hw-check, .hw-end)')]; return [e.filter(x => +getComputedStyle(x).opacity > .99).length, e.length]; }"
+    if broken:
+        await p.evaluate(DEAF, ".hw-cut, .hw-again, .hw-sorting, .hw-review")
+    for i in (1, 2):
+        q = f".hw-{i} .hw-scene"
+        await p.evaluate(GO, 0); first = await p.evaluate("s => document.querySelector(s).getBoundingClientRect().top < innerHeight * .8", q); a = await p.evaluate(seen, q); await to(p, q, .15); await p.wait_for_timeout(900); m = await p.evaluate(seen, q)
         await p.evaluate(GO, 0); await p.wait_for_timeout(300); off = await p.evaluate("s => document.querySelector(s).getAnimations({ subtree: true }).filter(a => a.playState === 'running').length", q); await to(p, q, .15)
         try:
             await p.wait_for_function(f"s => {{ const [a, b] = ({seen})(s); return a === b; }}", arg=q, timeout=2500 if broken else 40000)
         except Exception:
             pass
-        z = await p.evaluate(seen, q); await p.locator(f"{q} .hw-again").focus(); await p.keyboard.press("Enter"); await p.wait_for_timeout(120); again = await p.evaluate(seen, q)
+        z = await p.evaluate(seen, q)
+        if i == 2:                                               # one value leaves the contract: the file read back fails, and passes again with it
+            state = "() => [document.querySelector('.hw-cut').textContent, document.querySelector('.hw-break .is-back .hw-no').getClientRects().length > 0, +getComputedStyle(document.querySelector('.is-cut dd > span')).opacity > .99, document.querySelector('.hw-2 [role=status]').textContent]"
+            await p.wait_for_function("!document.querySelector('.hw-break').classList.contains('is-broken')", timeout=40000)      # the story it tells once may be running
+            await p.locator(f"{q} .hw-cut").focus(); await p.keyboard.press("Enter"); await p.wait_for_timeout(700); cut = await p.evaluate(state)
+            if not cut[1]:                                       # on a busy server the story took the value out a moment before the key: that press put it back, the next one is the visitor's own
+                await p.keyboard.press("Enter"); await p.wait_for_timeout(700); cut = await p.evaluate(state)
+            await p.keyboard.press("Enter"); await p.wait_for_timeout(700); back = await p.evaluate(state)
+            ok((first or a[0] == 0 and not off) and m[0] < m[1] and z[0] == z[1] and cut[1] and not cut[2] and cut[3] and not back[1] and back[2] and cut[0] != back[0] and cut[3] != back[3], f"{w} {lang}: scene 2 shows {a[0]} of {a[1]} before, {m[0]} after a second, {z[0]} at the end; broken {cut}, fixed {back}; running outside the window {off}")
+            continue
+        await p.locator(f"{q} .hw-again").focus(); await p.keyboard.press("Enter"); await p.wait_for_timeout(120); again = await p.evaluate(seen, q)
         ok((first or a[0] == 0 and not off) and m[0] < m[1] and z[0] == z[1] and again[0] < again[1], f"{w} {lang}: scene {i}{' (seen from the start, so it plays from the start)' if first else ''} shows {a[0]} of {a[1]} before, {m[0]} after a second, {z[0]} at the end, {again[0]} when it plays again; running outside the window {off}")
+    said = []
+    for i in range(3):
+        f = p.locator(".hw-sorting li").nth(i); to_ = int(await f.get_attribute("data-to")); await f.locator("button").nth(to_).focus(); await p.keyboard.press("Enter")
+        said.append(await f.evaluate("e => e.querySelector('[aria-pressed=true]') !== null && !e.classList.contains('is-no') && e.querySelector('.hw-why').textContent.length > 8"))
+    await p.locator(".hw-review button[data-bad]").first.focus(); await p.keyboard.press("Enter"); await p.wait_for_timeout(1500)
+    try:                                                         # the way back is drawn: a busy server needs longer for it
+        await p.wait_for_function("[...document.querySelectorAll('.hw-review code')].map(e => e.textContent.trim().split(/[.( ]/)[0]).slice(1, 3).join() === 'budget,reply'", timeout=1000 if broken else 15000)
+    except Exception:
+        pass
+    order = await p.evaluate("[...document.querySelectorAll('.hw-review code')].map(e => e.textContent.trim().split(/[.( ]/)[0])")
+    ok(all(said) and order[1] == "budget" and order[2] == "reply", f"{w} {lang}: the visitor sorts the three tasks by keyboard {said}, the line sent back comes back in order {order}")
     await p.context.close()
     # /experience/
     p = await page(b, f"{url}{pre}/experience/", w, h, broken, lang); await p.wait_for_timeout(400); grow = []
     for k in (.8, .4, -.2):
-        await to(p, ".yr-line", k); await p.wait_for_timeout(200); grow.append(await p.evaluate("[+new DOMMatrix(getComputedStyle(document.querySelector('.yr-line > i')).transform).d.toFixed(2), document.querySelectorAll('.yr-line .is-past').length]"))
+        await to(p, ".yr-line", k); await p.wait_for_timeout(200)
+        try:                                                     # drawn with the next picture of the page, on a busy server that takes longer
+            await p.wait_for_function("v => +new DOMMatrix(getComputedStyle(document.querySelector('.yr-line > i')).transform).d.toFixed(2) > v", arg=grow[-1][0] if grow else -1, timeout=1000 if broken else 8000)
+        except Exception:
+            pass
+        grow.append(await p.evaluate("[+new DOMMatrix(getComputedStyle(document.querySelector('.yr-line > i')).transform).d.toFixed(2), document.querySelectorAll('.yr-line .is-past').length]"))
     ok(grow[0][0] < grow[1][0] < grow[2][0], f"{w} {lang}: the line of the roles, its length and the roles it has reached: {grow}")
     good = []
-    for i in range(await p.locator(".yr-tools button").count()):
-        f = p.locator(".yr-tools button").nth(i); await f.focus(); await p.keyboard.press("Enter"); good.append(await f.evaluate("b => { const l = [...document.querySelectorAll('.yr-uses li:not([hidden])')].map(e => e.dataset.slug).sort().join(' '); return l !== '' && l === b.dataset.uses.trim().split(/\\s+/).sort().join(' ') && b.getAttribute('aria-pressed') === 'true' && document.querySelector('.yr-uses b').textContent === b.textContent; }"))
-    ok(len(good) > 9 and all(good) and not p.wrong and not broken, f"{w} {lang}: {sum(good)} of {len(good)} tools show their projects by keyboard, errors {p.wrong[:2]}"); await p.context.close()
+    # six pictures at first, for more of them a button that says how many there are and shows the rest (29.12.2026)
+    uses = "b => { const l = [...document.querySelectorAll('.yr-uses li:not([hidden])')].map(e => e.dataset.slug), u = b.dataset.uses.trim().split(/\\s+/), a = document.querySelector('.yr-all'); return [l.length, a.hidden ? 0 : +(a.textContent.match(/\\d+/) || [0])[0], u.length, l.length > 0 && l.every(x => u.includes(x)) && b.getAttribute('aria-pressed') === 'true' && document.querySelector('.yr-uses b').textContent === b.textContent]; }"
+    for i in range(await p.locator(".yr-tools dl button").count()):
+        f = p.locator(".yr-tools dl button").nth(i); await f.focus(); await p.keyboard.press("Enter"); x = await f.evaluate(uses); more = x[2] > 6
+        if x[1]:
+            await p.locator(".yr-all").focus(); await p.keyboard.press("Enter")
+        z = await f.evaluate(uses); good.append(x[0] == min(6, x[2]) and x[1] == (x[2] if more else 0) and x[3] and z[0] == z[2] and z[1] == 0 and z[3])
+    ok(len(good) > 9 and all(good) and not p.wrong and not broken, f"{w} {lang}: {sum(good)} of {len(good)} tools show their projects by keyboard, the rest after the button, errors {p.wrong[:2]}")
+    if broken:
+        await p.evaluate(DEAF, ".yr-axis")
+    month = "() => { const a = document.querySelector('.yr-axis'); return [a.getAttribute('aria-valuetext') || '', document.querySelectorAll('.yr-row.is-then').length, document.querySelectorAll('.yr-then li:not([hidden])').length, document.querySelector('.yr-needle').getClientRects().length]; }"
+    await to(p, ".yr-axis"); await p.locator(".yr-axis").focus(); await p.keyboard.press("Home"); first = await p.evaluate(month); await p.keyboard.press("End"); last = await p.evaluate(month)
+    ok(first[0].startswith("11/2024") and first[1:] == [1, 1, 1] and last[1:] == [2, 2, 1], f"{w} {lang}: the line over the months by keyboard, the first {first}, the last {last}")
+    await p.context.close()
+    await version17(b, url, broken, w, h, lang)
+    # the map of the team on the page of nick!
+    p = await page(b, f"{url}{pre}/work/nick/", w, h, broken, lang); await p.wait_for_timeout(500); await to(p, ".tm-map", .1)
+    if broken:
+        await p.evaluate(DEAF, ".tm-roles")
+    f = p.locator(".tm-roles button").nth(2); n = await p.locator(".tm-roles button").count()
+    if n > 2:
+        await f.focus(); await p.keyboard.press("Enter"); await p.wait_for_timeout(1300)
+    v = await p.evaluate("[document.querySelectorAll('.tm-roles li.is-lit').length, document.querySelectorAll('.tm-roles [aria-pressed=true]').length, document.querySelector('.tm [role=status]').textContent]")
+    ok(n == 9 and v[:2] == [1, 1] and v[2] and not [x for x in p.wrong if "404" not in x], f"{w} {lang}: a role of the map pressed by keyboard: {n} roles, lit {v[0]}, pressed {v[1]}, said {v[2]!r}, errors {p.wrong[:2]}")
+    # the chat has its list, the five other agents their line, the three numbers their texts on one line; the page ends on the picture of the next project, which grows into its page
+    if broken:
+        await p.add_style_tag(content=".tk-list, .tm-rest, .c-np { display: none !important; }")
+    v = await p.evaluate("(() => { const all = s => [...document.querySelectorAll(s)], wide = e => e.getBoundingClientRect().width; return [all('.tk-list li').filter(wide).length, all('.tm-rest').filter(wide).length, new Set(all('.c-nums.is-big dd > span:first-child').map(e => Math.round(e.getBoundingClientRect().top))).size, wide(document.querySelector('.c-np')) / wide(document.querySelector('.c-n'))] })()")
+    ok(v[0] == 7 and v[1] == 1 and (w <= 1000 or v[2] == 1) and v[3] > .6, f"{w} {lang}: nick!: {v[0]} tasks in the chat, line of the others {v[1]}, numbers' texts on {v[2]} lines, the next picture takes {v[3]:.2f} of the end")
+    await p.add_init_script("addEventListener('pagereveal', e => e.viewTransition && e.viewTransition.ready.then(() => { window.grew = document.getAnimations().some(a => String(a.effect.pseudoElement).includes('group(p-pic)')) }))")
+    if broken:
+        await p.add_style_tag(content=".c-np { display: block !important; }"); await p.evaluate("YK.onward = null")
+    want = await p.locator(".c-n").evaluate("a => a.pathname"); await to(p, ".c-np", .1); await p.wait_for_timeout(400); await p.locator(".c-np").click()
+    await p.wait_for_url("**" + want + "*"); await p.wait_for_timeout(1200)
+    grew = await p.evaluate("!!window.grew"); ok(grew, f"{w} {lang}: nick!: the picture of the next project grows into {want}: {grew}"); await p.context.close()
+
+
+async def until(p, js, broken):
+    """a drawn way takes longer on a busy server: wait for its end, what never comes is judged as it stands"""
+    try:
+        await p.wait_for_function(js, timeout=1000 if broken else 15000)
+    except Exception:
+        pass
+
+
+async def version17(b, url, broken, w, h, lang):
+    """the third rule as one scene, the contract that names its checks, the tools, the handle and the run of the chart, the drawing, the two buttons of the end"""
+    pre = "/cs" if lang == "cs" else ""; n = f"{w} {lang}"
+    lines = "() => [...document.querySelectorAll('.hw-code button')].map(e => [e.querySelector('code').textContent.split(/[.( ]/)[0], e.className, Math.round(e.getBoundingClientRect().height), e.querySelector('.hw-sign').getClientRects().length])"
+    stage = "() => [...document.querySelectorAll('.hw-stages li')].findIndex(e => e.classList.contains('is-on'))"
+    why = "() => document.querySelector('.hw-review .hw-why').textContent"
+    p = await page(b, f"{url}{pre}/how-i-work/", w, h, broken, lang, reduced_motion="reduce"); await p.wait_for_timeout(400)
+    if broken:
+        await p.evaluate("document.querySelector('.hw-code [data-bad]').className = ''; document.querySelectorAll('.hw-doc dt')[3].textContent = 'x'")
+    v = await p.evaluate(lines); said = await p.evaluate(why)
+    ok([x[1] for x in v] == ["", "is-marked", "", ""] and len(said) > 20 and all(x[2] >= 44 and x[3] for x in v), f"{n}: the finished review: {v}, said {said[:40]!r}")
+    names = await p.evaluate("[[...document.querySelectorAll('.hw-check b')].slice(0, 3).map(e => e.firstChild.textContent.trim()), [...document.querySelectorAll('.hw-doc dt')].map(e => e.textContent.trim()), [...document.querySelectorAll('.hw-doc dd > span')].filter(e => e.textContent.trim()).length]")
+    await p.context.close()
+    ok(set(names[0]) <= set(names[1]) and names[2] == len(names[1]) == 6, f"{n}: every check has the name of a row of the contract, all rows filled: {names}")
+    p = await page(b, f"{url}{pre}/how-i-work/", w, h, broken, lang); await p.wait_for_timeout(400)
+    if broken:
+        await p.evaluate(DEAF, ".hw-review")
+    start = await p.evaluate(lines); await to(p, ".hw-code", .3); await p.wait_for_timeout(2800); await until(p, f"({stage})() === 1", broken); ready = await p.evaluate(stage)
+    await p.locator(".hw-code button").nth(0).focus(); await p.keyboard.press("Enter"); await p.wait_for_timeout(200); wrong = await p.evaluate(lines); no = await p.evaluate(why)
+    await p.locator(".hw-code button[data-bad]").focus(); await p.keyboard.press("Enter"); await p.wait_for_timeout(1900); await until(p, f"({stage})() === 2", broken); right = await p.evaluate(lines); shipped = await p.evaluate(stage)
+    kept = await p.evaluate("document.activeElement.hasAttribute('data-bad')")
+    ok(all(not x[1] for x in start) and ready == 1 and wrong[0][1] == "is-no" and len(no) > 20 and [x[0] for x in right] == ["def", "budget", "reply", "return"] and right[1][1] == "is-new" and shipped == 2 and kept,
+       f"{n}: the review by keyboard: starts clean {start[1][1]!r}, ready at stage {ready}, the wrong line {wrong[0][1]!r}, after the right one {[x[0] for x in right]}, stage {shipped}, focus kept {kept}")
+    await p.context.close()
+    p = await page(b, f"{url}{pre}/experience/", w, h, broken, lang)
+    if broken:
+        await p.evaluate(DEAF, ".yr-axis"); await p.evaluate("document.querySelectorAll('.yr-uses li').forEach((e, i) => e.hidden = i > 0)")
+    await p.wait_for_timeout(300)
+    most = await p.evaluate("(() => { const of = e => e.dataset.uses.split(' ').length, a = document.querySelector('.yr-all'); return [document.querySelectorAll('.yr-uses li:not([hidden])').length, a.hidden ? 0 : +(a.textContent.match(/\\d+/) || [0])[0], of(document.querySelector('.yr-tools [aria-pressed=true]')), Math.max(...[...document.querySelectorAll('.yr-tools dl button')].map(of))]; })()")
+    ok(most[0] == 6 and most[1] == most[2] == most[3] > 9, f"{n}: the tools open on the one with the most projects, six pictures and a button for all of them: {most}")
+    now = "() => [document.querySelector('.yr-then > b').textContent, Math.round(document.querySelector('.yr-grip').getBoundingClientRect().width), Math.round(document.querySelector('.yr-grip').getBoundingClientRect().height)]"
+    # the page itself notes every month it shows: looked at from outside, a busy server missed most of them
+    await p.evaluate("() => { const b = document.querySelector('.yr-then > b'); window._seen = [b.textContent]; new MutationObserver(() => window._seen.push(b.textContent)).observe(b, { childList: true, characterData: true, subtree: true }); }")
+    await to(p, ".yr-axis", .15)
+    try:
+        await p.wait_for_function("window._seen.length > 2 && !document.querySelector('.yr-axis').classList.contains('is-picking')", timeout=4000 if broken else 20000)
+    except Exception:
+        pass
+    await p.wait_for_timeout(200); seen = await p.evaluate("window._seen")
+    grip = await p.evaluate(now); months = list(dict.fromkeys(seen))
+    ok(len(months) > 4 and seen[-1] == seen[0] and grip[1:] == [44, 44], f"{n}: the chart runs once from the first month to now and has a handle: {months[:8]}, at rest {grip}")
+    d = await p.evaluate("(e => e ? Math.round(e.getBoundingClientRect().width) : 0)(document.querySelector('.yr-line .yr-drawn'))")
+    ok(d >= 200, f"{n}: the role without a project has its drawing, {d} px wide")
+    if w <= 600:
+        r = await p.evaluate("[...document.querySelectorAll('.yr-end .btn')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.width), r.top, r.bottom]; })")
+        ok(r[0][:2] == r[1][:2] and abs(r[1][2] - r[0][3] - 12) < 1.5, f"{n}: the two buttons of the end, one width and 12 px apart: {r}")
+    await p.context.close()
+    # a second visit: the first touch ends the run (broken: nobody touches it, so it goes on)
+    p = await page(b, f"{url}{pre}/experience/", w, h, broken, lang); await to(p, ".yr-axis", .15); await p.wait_for_timeout(1900)
+    if not broken:
+        await p.locator(".yr-axis").focus()
+    a = await p.evaluate(now); await p.wait_for_timeout(1500); z = await p.evaluate(now)
+    ok(a[0] == z[0], f"{n}: the run stops at the first touch: {a[0]}, later {z[0]}"); await p.context.close()
 
 
 SIZES = [(360, 740), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 907)]

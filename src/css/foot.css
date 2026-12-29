@@ -1,12 +1,13 @@
 /* foot.css - the foot of the page: his name as wide as the page, under it a line, under the line one low bar over the whole width: the year and the country, the links in columns, the settings as small buttons and the way up.
    Unbounded: Copyright 2022 The Unbounded Project Authors, SIL Open Font License 1.1 (fonts/unbounded-OFL.txt); the file holds only the letters of his name in both languages.
+   28.12.2026 (his photo: a-v, t-y, y-k were glued): the kerning of this file keeps every two neighbours of the name at least 34/1000 em apart; fonts are cached for a year, so a changed file takes a new name
    Every target is 44 px high; the buttons are drawn 36 px high inside it, as the pill of the header is */
-@font-face { font-family: "Unbounded"; src: url(/fonts/unbounded-name.woff2) format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+20, U+4A-4B, U+59, U+61, U+6B-6C, U+6F, U+72-74, U+76, U+79; }
+@font-face { font-family: "Unbounded"; src: url(/fonts/unbounded-name-2.woff2) format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+20, U+4A-4B, U+59, U+61, U+6B-6C, U+6F, U+72-74, U+76, U+79; }
 .foot { --side: max(var(--gutter), calc((100% - var(--shell)) / 2)); position: relative; overflow: clip; padding: 6px var(--side) 26px; color: var(--text); }
 .ft-name { position: relative; container-type: inline-size; pointer-events: none; user-select: none; -webkit-user-select: none; }
 /* --w = the width of the name in ems at this tracking, measured on the ink: the letters end where the box ends. The canvas is wider than the letters: the pointer pushes the grains out of them */
-.ft-name p { --w: 9.25; font: 500 calc(100cqw / var(--w))/1.18 "Unbounded", "Mona Sans", sans-serif; letter-spacing: -.05em; white-space: nowrap; }
-:lang(cs) .ft-name p { --w: 9.31; }
+.ft-name p { --w: 9.417; font: 500 calc(100cqw / var(--w))/1.18 "Unbounded", "Mona Sans", sans-serif; letter-spacing: -.05em; white-space: nowrap; }
+:lang(cs) .ft-name p { --w: 9.477; }
 .ft-name span { letter-spacing: -.05em; }
 .ft-name.on p { color: transparent; }
 .ft-name canvas { position: absolute; left: calc(var(--gutter) * -1); top: -44px; width: calc(100% + 2 * var(--gutter)); height: calc(100% + 88px); }
@@ -66,8 +67,11 @@ html:not(.js) .ft-set button { display: none; }
   .foot[data-ask] .ft-copy { justify-self: start; margin-right: 0; }
   .foot[data-ask="yes"] { padding-bottom: 72px; }
 }
-/* on a phone the lowest row leaves its right end to the button of the assistant, 112 px at most */
+/* on a phone, low: two columns of five rows, the year and the country in the fifth row of the left one; under them the settings, which leave their right end to the button of the assistant, 112 px at most */
 @media (max-width: 600px) {
-  .foot, .foot[data-ask="yes"] { padding-block: 10px 12px; } .ft-line { margin-top: 10px; } .ft-bar { grid-template: "copy" auto "links" auto "set" auto / minmax(0, 1fr); margin-top: 10px; }
-  .ft-links ul { flex-wrap: wrap; justify-content: flex-start; column-gap: 22px; } .ft-set { justify-content: flex-start; } .ft-top { margin-left: auto; } .foot[data-ask="yes"] .ft-set { padding-right: calc(134px - var(--gutter)); }
+  .foot, .foot[data-ask="yes"] { padding-block: 5px 10px; } .ft-line { margin-top: 6px; } .ft-bar { grid-template: "links" auto "set" 44px / minmax(0, 1fr); row-gap: 2px; margin-top: 4px; }
+  .ft-copy { grid-area: links; align-self: end; justify-self: start; height: 44px; }
+  .ft-links { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; column-gap: 16px; } .ft-links ul { flex-direction: column; align-items: flex-start; } .ft-set { justify-content: flex-start; } .ft-top { margin-left: auto; } .foot[data-ask="yes"] .ft-set { padding-right: calc(134px - var(--gutter)); }
 }
+/* the narrowest phones: beside the right column there is no room for the year and the country in one line */
+@media (max-width: 389px) { .ft-copy { flex-wrap: wrap; align-content: center; max-width: 130px; } }

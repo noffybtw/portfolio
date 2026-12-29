@@ -135,20 +135,23 @@
   /* ---------- a scene plays when it comes into sight and has its light; the end of the play is the scene at rest, as it stands in the page ---------- */
   function scene(el, plan) {
     if (!el) return;
-    var timers = [], on = false, seen = false, set = false, art = el.closest(".p"), turn = !!art.querySelector(".turn s");
-    function rest() { timers.forEach(clearTimeout); timers = []; art.classList.remove("turns"); if (on || set) plan.rest(); on = set = false; }
+    var timers = [], on = false, seen = false, set = false;
+    function stop() { timers.forEach(clearTimeout); timers = []; }
+    function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function rest() { stop(); if (on || set) plan.rest(); on = set = false; }
     function play() {
       if (on || !seen || !YK.motionOn()) return;
       on = true; plan.first();
-      plan.cues.forEach(function (c) { timers.push(setTimeout(c[1], c[0])); });
-      timers.push(setTimeout(rest, plan.end));
+      plan.cues.forEach(function (c) { at(c[0], c[1]); });
+      if (plan.end) at(plan.end, rest);      // without it the last cue sees to the end itself
     }
-    if (YK.motionOn() && el.closest(".route")) { set = true; plan.first(); if (turn) art.classList.add("turns"); }      // the first picture waits in the dark, and the number of before stands there until the scene has earned the new one, once
+    if (YK.motionOn() && el.closest(".route")) { set = true; plan.first(); }      // the first picture waits in the dark; the two numbers under its name stand there from the start
     YK.inView(el, function () { seen = true; lit(el, function () { setTimeout(play, 350); }); }, function () { seen = false; if (on || el.classList.contains("lit")) rest(); }, { threshold: Math.min(.5, .45 * window.innerHeight / el.offsetHeight) });
     YK.onMotion(function (yes) { if (!yes && (on || !document.hidden)) rest(); });
+    return { at: at, stop: stop, rest: rest, playing: function () { return on; }, again: function () { rest(); play(); } };
   }
 
-  /* ---------- Documents agent: every value flies from the message over the edge into its row, then a person presses OK ---------- */
+  /* ---------- Documents agent: every value flies from the message over the edge into its row, then a person presses OK: the visitor, or after six seconds the drawn pointer ---------- */
   (function () {
     var el = document.querySelector(".deal"); if (!el) return;
     var says = all(".dl-msg b", el), rows = all(".dl-r b", el), cur = el.querySelector(".cur"), ok = el.querySelector(".dl-ok i"), art = el.closest(".p"), steps = art.querySelector(".steps"), flies = [], cues = [], LAND = 900 + says.length * 420;
@@ -162,24 +165,40 @@
         c.animate([{ transform: to(a[0], a[1], 0), opacity: 0 }, { transform: to(a[0], a[1], 0), opacity: 1, offset: .14 }, { transform: to((a[0] + b[0]) / 2, (up + (a[1] + b[1]) / 2) / 2, -3), opacity: 1, offset: .55 }, { transform: to(b[0], b[1], 0), opacity: 1 }], { duration: 820, easing: "cubic-bezier(.4,0,.2,1)" }).onfinish = function () { rows[i].classList.add("in"); s.classList.remove("on"); c.remove(); };
       }]);
     });
-    cues.push([LAND + 100, function () {
-      el.classList.add("is-ready"); told(steps, 2); var o = near(ok.getBoundingClientRect());
+    var go = el.querySelector(".dl-btn"), heard = el.querySelector(".dl-told"), waits = false, run;
+    function finish() {                                       // from the press on: the mark on the paper, the file back in the chat
+      cur.classList.remove("down"); el.classList.remove("press"); el.classList.add("is-done");
+      run.at(350, function () { el.classList.add("is-back"); });
+    }
+    function byItself() {
+      var o = near(ok.getBoundingClientRect()); waits = false; el.classList.remove("waits");
       cur.style.transition = "none"; cur.style.transform = "translate(" + (o[0] - 90) + "px," + (o[1] + 60) + "px)"; cur.getBoundingClientRect(); cur.style.transition = "";
       cur.classList.add("on"); cur.style.transform = "translate(" + (o[0] + ok.offsetWidth * .5) + "px," + (o[1] + ok.offsetHeight * .55) + "px)";
-    }], [LAND + 1150, function () { cur.classList.add("down"); el.classList.add("press"); }],
-    [LAND + 1300, function () { cur.classList.remove("down"); el.classList.remove("press"); el.classList.add("is-done"); art.classList.remove("turns"); }],
-    [LAND + 1650, function () { el.classList.add("is-back"); }], [LAND + 2300, function () { cur.classList.remove("on"); }]);
-    scene(el, {
-      first: function () { el.classList.add("plays"); if (el.classList.contains("lit")) told(steps, 0); },
-      rest: function () { el.classList.remove("plays", "is-ready", "is-done", "is-back", "press"); told(steps, -1); cur.classList.remove("on", "down"); flies.forEach(function (c) { c.remove(); }); flies = []; says.concat(rows).forEach(function (b) { b.classList.remove("on", "in"); }); },
-      cues: cues, end: LAND + 2700
+      run.at(1050, function () { cur.classList.add("down"); el.classList.add("press"); });
+      run.at(1200, finish); run.at(2200, function () { cur.classList.remove("on"); }); run.at(2600, run.rest);
+    }
+    cues.push([LAND + 100, function () {
+      el.classList.add("is-ready", "waits"); told(steps, 2); waits = true; go.hidden = false; run.at(6000, byItself);
+    }]);
+    go.addEventListener("click", function () {
+      if (!run.playing()) { heard.textContent = ""; run.again(); return; }      // it has kept the focus: once more from the start
+      if (!waits) return;
+      waits = false; run.stop(); el.classList.remove("waits"); el.classList.add("press");
+      run.at(160, function () { el.classList.add("is-sent"); finish(); heard.textContent = heard.getAttribute("data-said"); });
+      run.at(3200, run.rest);
+    });
+    go.addEventListener("blur", function () { if (!run.playing()) go.hidden = true; });
+    run = scene(el, {
+      first: function () { el.classList.add("plays"); heard.textContent = ""; if (el.classList.contains("lit")) told(steps, 0); },
+      rest: function () { el.classList.remove("plays", "waits", "is-ready", "is-done", "is-back", "is-sent", "press"); waits = false; go.hidden = !(document.activeElement === go && YK.motionOn()); told(steps, -1); cur.classList.remove("on", "down"); flies.forEach(function (c) { c.remove(); }); flies = []; says.concat(rows).forEach(function (b) { b.classList.remove("on", "in"); }); },
+      cues: cues
     });
   })();
 
   /* ---------- Agent Eval Harness: the same 20 questions twice. The first version stays behind the gate and the scene loses its colour, the reworked one goes through and the colour comes back out of the gate ---------- */
   (function () {
     var el = document.querySelector(".exam"); if (!el) return;
-    var names = all(".xm-t span", el), ends = all(".xm-r span", el), num = el.querySelector(".xm-n b"), tiles = all(".xm-d i", el), gate = el.querySelector(".xm-up"), ball = el.querySelector(".xm-ball"), flood = el.querySelector(".flood"), art = el.closest(".p"), rolls = [], sum = 0;
+    var names = all(".xm-t span", el), ends = all(".xm-r span", el), num = el.querySelector(".xm-n b"), tiles = all(".xm-d i", el), gate = el.querySelector(".xm-up"), ball = el.querySelector(".xm-ball"), flood = el.querySelector(".flood"), rolls = [], sum = 0;
     function pick(list, i) { list.forEach(function (s, k) { s.classList.toggle("on", k === i); }); }
     function start(v) { sum = 0; num.textContent = 0; pick(names, v); pick(ends, -1); tiles.forEach(function (t) { t.classList.remove("in", "flip", "ok"); }); }
     function turn(t, v) { var ok = t.dataset.ok[v] === "1"; t.classList.toggle("ok", ok); t.classList.add("in", "flip"); if (ok) num.textContent = ++sum; }
@@ -194,7 +213,7 @@
     cues.push([STOP - 250, function () { var to = gate.offsetLeft - ball.offsetWidth - 2; roll([[0, 0], [to, .42], [to * .35, .72], [to * .45, 1]], 900, "cubic-bezier(.4,0,.4,1)"); }],
       [STOP, function () { el.classList.add("shut"); pour(true, false); }], [STOP + 250, function () { pick(ends, 0); }],
       [B, function () { start(1); var to = gate.offsetLeft - ball.offsetWidth - 2; roll([[to * .45, 0], [0, 1]], 500); }],
-      [PASS, function () { el.classList.remove("shut"); el.classList.add("open"); pour(false, true); art.classList.remove("turns"); }],
+      [PASS, function () { el.classList.remove("shut"); el.classList.add("open"); pour(false, true); }],
       [PASS + 200, function () { var end = new DOMMatrix(getComputedStyle(ball).transform), out = parseFloat(ball.dataset.out); roll([[end.m41, 0], [out, 1]], 900, "cubic-bezier(.3,0,.2,1)"); pick(ends, 1); }]);
     scene(el, {
       first: function () { rolls.forEach(function (a) { a.cancel(); }); rolls = []; ball.dataset.out = new DOMMatrix(getComputedStyle(ball).transform).m41; el.classList.add("plays"); start(0); roll([[0, 0], [0, 1]], 1); },

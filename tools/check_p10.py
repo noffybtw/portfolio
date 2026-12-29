@@ -1,6 +1,6 @@
 """check_p10.py <base-url> [--only line,scenes,panel,phone,all,all-cs,still] [--selftest]: the projects of the home page: the line, the scenes, the panel (version 11 has one scene per project and no steps).
   line    the line draws itself with the scroll and goes back, every disc lights up when it is reached, headings wait below the window and stand complete when they have come, at 1440 px the page has at most 16 screens
-          (14 were meant for this part alone; experience, certificates, tools and languages stand in blocks of their own now, as he wished)
+          (14 were meant for this part alone; experience, certificates, tools and languages stand in blocks of their own now)
   scenes  every scene plays when it comes into sight and stands complete afterwards: the chat answers, the contract is filled and pressed, the exam has its two verdicts, the film stands there
   panel   a press opens the project out of its card, the address is right, Esc, the button, a press outside and back close it, the focus returns, forward and a shared address open it,
           a press during the way turns it round, ctrl + press is left to the browser

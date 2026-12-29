@@ -35,9 +35,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{# his sign: the letters Y and K in the type of the site, one over the other. v changes with the picture, browsers keep an icon for long #}
+<link rel="icon" href="/favicon.ico?v=10" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=10" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png?v=10" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=10">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin.woff2" crossorigin>
 {% if lang == "cs" %}
 <link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin-ext.woff2" crossorigin>
@@ -49,6 +51,8 @@
 <link rel="stylesheet" href="{{ own.css }}">
 <script src="{{ own.js }}" defer></script>
 {% endif %}
+{# a picture is on its way to this page (core.js, yk-pic): the first frame waits for the scripts above, only then #}
+<script>try{if(sessionStorage.getItem("yk-pic")&&"onpagereveal"in window)document.write('<script type="module" blocking="render">0<\/script>')}catch(e){}</script>
 {% if ld %}
 <script type="application/ld+json">{{ ld }}</script>
 {% endif %}
@@ -60,7 +64,7 @@
 <a href="{{ home if page != 'home' else '' }}#{{ n.id }}">{{ t(n.t) }}</a>
 {% endfor %}
 {% endmacro %}
-{% macro langs() %}<span class="lang" role="group" aria-label="{{ ui.lang_label }}">{% if lang == "en" %}<b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="{{ alt }}" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a>{% else %}<a href="{{ alt }}" hreflang="en" lang="en" aria-label="English (EN)">EN</a><i aria-hidden="true">/</i><b aria-current="true">CZ</b>{% endif %}</span>{% endmacro %}
+{% macro langs() %}<span class="lang" role="group" aria-label="{{ ui.lang_label }}"><em aria-hidden="true">{{ ui.lang_label }}</em>{% if lang == "en" %}<b aria-current="true">EN</b><i aria-hidden="true">/</i><a href="{{ alt }}" hreflang="cs" lang="cs" aria-label="Česky (CZ)">CZ</a>{% else %}<a href="{{ alt }}" hreflang="en" lang="en" aria-label="English (EN)">EN</a><i aria-hidden="true">/</i><b aria-current="true">CZ</b>{% endif %}</span>{% endmacro %}
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{{ home }}"><img src="{{ avatar }}" width="96" height="96" alt="" decoding="async">{{ t(S.identity.name) }}</a>

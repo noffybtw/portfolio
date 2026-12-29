@@ -2,11 +2,12 @@
    A real recording or picture where there is one, otherwise the real output, table or text itself: no window around it, no icons. #}
 
 {# a picture or a silent loop; videos get their file only when they come on screen (case.js) #}
+{# m.large: [file, its width], the same picture for a sharp screen; a phone screen is 340 px wide on the page #}
 {% macro shot(m, eager=false) %}
 {% if m.src.endswith(".mp4") %}
 <video class="loop" data-src="{{ media(m.src) }}" poster="{{ media(m.poster) }}" width="{{ m.w }}" height="{{ m.h }}" muted loop playsinline preload="none" aria-label="{{ t(m.alt) }}"></video>
 {% else %}
-<img src="{{ media(m.src) }}" width="{{ m.w }}" height="{{ m.h }}" alt="{{ t(m.alt) }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+<img src="{{ media(m.src) }}"{% if m.large is defined %} srcset="{{ media(m.src) }} {{ m.w }}w, {{ media(m.large[0]) }} {{ m.large[1] }}w" sizes="min({{ 340 if m.h > 1.7 * m.w else m.w }}px, 94vw)"{% endif %} width="{{ m.w }}" height="{{ m.h }}" alt="{{ t(m.alt) }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
 {% endif %}
 {% endmacro %}
 

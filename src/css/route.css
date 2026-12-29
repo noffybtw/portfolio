@@ -4,7 +4,7 @@
    (its picture slides against it), so scrolling only moves layers. It swings from one scene to the door of the next and never touches words ---------- */
 .route { position: relative; margin-top: 40px; }
 .route > :not(.rt) { z-index: 1; }
-.rt { position: absolute; inset: 0; pointer-events: none; }
+.rt { position: absolute; inset: 0; overflow: visible clip; pointer-events: none; }      /* cut at the top: the box of the bright line waits up there, unseen, and would lie over the first screen */
 .rt svg { position: absolute; top: 0; left: 0; overflow: visible; fill: none; stroke: var(--line-2); stroke-width: 1.25; }
 .rt > svg { opacity: .45; }
 .rt-cut { position: absolute; inset: 0 0 0 -40px; overflow: hidden; } .rt-cut > svg { left: 40px; }
@@ -24,7 +24,7 @@
 .js .route.goes .p:not(.on) .disc { color: var(--muted); }
 .disc, .disc::before { transition: color .3s, opacity .3s, transform .5s var(--ease); }
 .route.goes .p:not(.on) .disc::before { opacity: 0; transform: scale(.5); }
-.route.goes .p.on .disc::after { animation: disc-ring .9s var(--ease); }
+.has-motion:not(.motion-off) .route.goes .p.on .disc::after { animation: disc-ring .9s var(--ease); }
 @keyframes disc-ring { from { opacity: .5; transform: none; } to { opacity: 0; transform: scale(2.1); } }
 @keyframes disc-ring-s { from { opacity: .5; transform: none; } to { opacity: 0; transform: scale(1.5); } }
 
@@ -48,7 +48,13 @@
 .pj-grip { display: none; }
 .pj h2 { max-width: 16em; line-height: 1.1; }
 .pj-one { margin-top: 14px; max-width: 36em; font-size: var(--lead); line-height: 1.5; }
-.pj-fly { position: absolute; margin: 0; font-weight: 500; font-stretch: var(--wide); letter-spacing: var(--ls-h2); line-height: 1.1; white-space: nowrap; transform-origin: 0 0; pointer-events: none; }
+/* the name on its way has the colour, the spaces and the lines of the title it lands on: one line and 2 px less became two lines at the end of the way (MCP Server Toolkit on a phone) */
+.pj .pj-fly { color: var(--text); }
+.pj-fly { position: absolute; margin: 0; font-weight: 500; font-stretch: var(--wide); letter-spacing: var(--ls-h2); word-spacing: .07em; line-height: 1.1; white-space: nowrap; transform-origin: 0 0; pointer-events: none; }
+/* the picture on its way: it lies as large as it lands, route.js moves and cuts it; the name passes behind it. Its place on the page is empty as long as the project is open */
+.pj-shot { position: absolute; z-index: 1; top: 0; left: 0; aspect-ratio: 16 / 10; transform-origin: 0 0; pointer-events: none; will-change: transform, clip-path, opacity; }
+.pj-shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.went { opacity: 0; }
 .pj h3 { font-size: var(--h4); line-height: 1.25; letter-spacing: -.02em; }
 /* everything lies on the one surface of the panel: no plate under a picture, a table or a text */
 .pj-pic { position: relative; aspect-ratio: 16 / 10; margin-top: 32px; border-radius: var(--r-frame); overflow: hidden; }
@@ -59,7 +65,7 @@
 .pj-two.none { display: block; } .pj-two.none > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 72px; } .pj-two.none > div > div { margin: 0; }
 .pj p { color: var(--body); } .pj .pj-one { color: var(--text); }
 .pj-num { display: grid; gap: 22px; align-content: start; }
-.pj-num dt { font-size: var(--num); font-weight: 500; font-stretch: var(--wide); line-height: 1.15; letter-spacing: -.03em; color: var(--text); }
+.pj-num dt { font-size: var(--num); font-weight: 500; font-stretch: var(--wide); line-height: 1.15; letter-spacing: var(--ls-h3); color: var(--text); }
 .pj-num dd { margin-top: 4px; font-size: var(--fs-2); line-height: 1.45; color: var(--body); }
 .pj-flow { margin-top: 56px; }
 .pj-flow ol { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 22px; margin-top: 26px; list-style: none; counter-reset: s; }
@@ -102,16 +108,28 @@
   .route { padding-left: 18px; margin-top: 20px; }
   .rt-word, .rt-end { margin-left: -29px; gap: 14px; min-height: 32px; } .rt-end { margin-top: 44px; }
   .disc { left: -22px; width: 26px; height: 26px; margin: 1px 0 0 -13px; font-size: 14px; }
-  .route.goes .p.on .disc::after { animation-name: disc-ring-s; }
+  .has-motion:not(.motion-off) .route.goes .p.on .disc::after { animation-name: disc-ring-s; }
   .p-open { width: 100%; }
   .pj-skin, .pj-box { inset: 10px 0 0; border-radius: 22px 22px 0 0; }
   .pj-box { padding: 0 20px 48px; }
-  .pj-bar { margin-inline: -20px; height: 60px; padding: 10px 10px 0; }
+  .pj-bar { margin-inline: -20px; height: 60px; padding: 10px 10px 0; background: linear-gradient(var(--raise) 46%, transparent); }      /* the words that scroll away end before the grip, they ran straight through it */
   .pj-grip { display: block; position: absolute; left: 50%; top: 10px; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: var(--line-2); }
-  .pj h2 { max-width: 9.5em; } .pj-one { margin-top: 10px; } .pj-pic { margin-top: 22px; }
+  .pj h2 { max-width: min(9.7em, 100% - 46px); } .pj-one { margin-top: 10px; } .pj-pic { margin-top: 22px; }
   .pj-in { margin-top: 32px; } .pj-two { gap: 36px; } .pj-flow, .pj-fig, .pj-foot { margin-top: 44px; }
   .pj-links .btn { width: 100%; justify-self: stretch; }
 }
 /* without motion the line is drawn and every disc is lit */
 .motion-off .rt-light { display: none; }
 @media (prefers-reduced-motion: reduce) { .rt-light { display: none; } .stands-back, .stood-back { transform: none; transition: none; } }
+
+/* ---------- what people write, in the window: reviews of the store, taken over from the page of the project ---------- */
+.pj-voices { margin-top: 56px; }
+.pj-voices ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 72px; margin-top: 22px; }
+.pj-voices li { padding-top: 18px; border-top: 1px solid var(--line); }
+.pj-voices blockquote { margin: 0; font-size: var(--h4); line-height: 1.5; letter-spacing: -.01em; color: var(--text); text-indent: -.42em; text-wrap: pretty; }
+.pj-voices li p { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+.pj-voices .vo-from { margin-top: 22px; font-size: 16px; }
+.pj-voices .link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; }
+.pj-voices .vo-from + .link { margin-top: 2px; }
+@media (max-width: 900px) { .pj-voices ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .pj-voices { margin-top: 44px; } }

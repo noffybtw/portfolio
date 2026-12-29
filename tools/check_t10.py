@@ -107,15 +107,15 @@ def still(b):
     p = page(b, 390, 800, has_touch=True, is_mobile=True); p.touchscreen.tap(200, 300); p.wait_for_timeout(200); ok("off with touch", not p.evaluate(STATE)["on"]); p.context.close()
 
 def hint(b):
-    say = "window.said=[];document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>YK.hint('ask',done=>{said.push(document.querySelector('.read').classList.contains('on')?'over':'alone');done()},100),50))"
+    say = "window.said=[];document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>YK.hint('ask',done=>{said.push(document.querySelector('.read.on,.lang.offered')?'over':'alone');done()},100),50))"
     for loc, first in (("en-GB", "en"), ("cs-CZ", "cs")):
         for w in [x for x in (1280, 360) if x in WIDTHS]:
-            p = page(b, w, 760, "/t/", say, locale=loc); p.wait_for_function("performance.now()>1500"); p.wait_for_timeout(1700); c = p.locator(".read"); n = f"{loc} {w}"
-            ok("offered at the first visit " + n, c.evaluate("e=>e.classList.contains('on')")); ok("the likely one is marked " + n, c.get_attribute("data-likely") == first)          # version 11: one short line "EN / CZ" keeps its order; ok("the assistant waits " + n, p.evaluate("said.length") == 0, p.evaluate("said"))
-            r = c.bounding_box(); ok("slim card inside the page " + n, r["x"] >= 0 and r["x"] + r["width"] <= w and r["height"] < 70, r); ok("targets 44 px " + n, c.evaluate("e=>[...e.querySelectorAll('a,button')].every(x=>{const r=x.getBoundingClientRect();return r.width>=44&&r.height>=44})"))
-            to(p, 720); p.wait_for_timeout(1900); ok("gone after the first screen " + n, not c.is_visible()); ok("then the assistant, alone " + n, p.evaluate("said") == ["alone"], p.evaluate("said"))
-            p.reload(); p.wait_for_timeout(1500); ok("does not come back " + n, not c.is_visible()); p.context.close()
-    p = page(b, init=""); p.wait_for_timeout(1500); p.locator(".read a").focus(); p.keyboard.press("Tab"); ok("keyboard reaches the close button", p.evaluate("document.activeElement.className") == "read-x"); p.keyboard.press("Escape"); p.wait_for_timeout(700); ok("Esc closes", not p.locator(".read").is_visible())
+            p = page(b, w, 760, "/t/", say, locale=loc); p.wait_for_function("performance.now()>1500"); p.wait_for_timeout(1700); up = w > 600; c = p.locator(".header-actions .lang" if up else ".read"); n = f"{loc} {w}"      # 29.12.2026: wider than 600 px the switch of the header itself lights up
+            ok("offered at the first visit " + n, c.evaluate("e=>e.classList.contains('offered')||e.classList.contains('on')")); ok("the likely one is marked " + n, (c.locator(".likely").inner_text() == {"en": "EN", "cs": "CZ"}[first]) if up else c.get_attribute("data-likely") == first)          # version 11: one short line "EN / CZ" keeps its order; ok("the assistant waits " + n, p.evaluate("said.length") == 0, p.evaluate("said"))
+            r = c.bounding_box(); ok("slim card inside the page " + n, r["x"] >= 0 and r["x"] + r["width"] <= w and r["height"] < 70, r); up or ok("targets 44 px " + n, c.evaluate("e=>[...e.querySelectorAll('a,button')].every(x=>{const r=x.getBoundingClientRect();return r.width>=44&&r.height>=44})"))
+            to(p, 720); p.wait_for_timeout(1900); ok("gone after the first screen " + n, not p.locator(".lang.offered").count() if up else not c.is_visible()); ok("then the assistant, alone " + n, p.evaluate("said") == ["alone"], p.evaluate("said"))
+            p.reload(); p.wait_for_timeout(1500); ok("does not come back " + n, not p.locator(".lang.offered").count() if up else not c.is_visible()); p.context.close()
+    p = page(b, 390, init=""); p.wait_for_timeout(1500); p.locator(".read a").focus(); p.keyboard.press("Tab"); ok("keyboard reaches the close button", p.evaluate("document.activeElement.className") == "read-x"); p.keyboard.press("Escape"); p.wait_for_timeout(700); ok("Esc closes", not p.locator(".read").is_visible())
     p.locator(".header-actions .lang a").evaluate("e=>{e.addEventListener('click',x=>x.preventDefault());e.click()}"); ok("the choice in the header is kept", p.evaluate("localStorage.getItem('yk-lang')") == "cs")
     c = p.context; p.close(); p = c.new_page(); p.goto(BASE + "/?a=1", wait_until="commit"); p.wait_for_url("**/cs/?a=1", timeout=15000, wait_until="commit"); ok("the next visit opens in the kept language", True); c.close()
 

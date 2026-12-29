@@ -228,12 +228,13 @@
     "ai": false
    }
   ],
+  "board": {"scene": ["01", "02", "03", "04", "05", "06"], "at": ["0:00", "0:41", "1:26", "2:05", "2:52", "3:30"]},
   "clip": "media/video-loop-540.mp4",
   "poster": "assets/vid-player-610.webp"
  },
  "media": [
   {
-   "src": "assets/vid-board-610.webp",
+   "src": "assets/vid-board-1220.webp",
    "w": 610,
    "h": 381,
    "alt": {

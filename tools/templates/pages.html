@@ -9,3 +9,10 @@
 {% macro way(href, say, name) %}
 <nav class="shell sp-way" aria-label="{{ say }}"><a href="{{ href }}"><span>{{ say }}</span><b>{{ name }}{{ arrow() }}</b></a></nav>
 {% endmacro %}
+{% macro cv(look) %}{% set d = sites[2] %}<a class="btn {{ look }} yr-cv" href="{{ media(t(d.cv_file)) }}" download>{{ t(d.cv) }}<small>PDF</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg></a>{% endmacro %}
+{% macro invite() %}
+<section class="shell yr-end">
+  <h2 data-words>{{ t(sites[2].end) }}</h2>
+  <p><a class="btn btn-light" href="{{ home }}#contact">{{ ui.write }}</a>{{ cv("btn-line") }}<a class="link" href="mailto:{{ S.identity.email }}">{{ S.identity.email }}</a></p>
+</section>
+{% endmacro %}

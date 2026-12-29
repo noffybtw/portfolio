@@ -2,58 +2,124 @@
  "pages": [
   {
    "slug": "projects",
+   "team": {
+    "h": {"en": "Map of the team", "cs": "Mapa týmu"},
+    "lead": {"en": "A model does the work in every agent.", "cs": "V každém agentovi pracuje model."},
+    "static": {"en": "Ten of the 15 by role.", "cs": "Deset z 15 podle role."},
+    "rest": {"en": "The other five make pictures, draft replies and look after private matters.", "cs": "Zbývajících pět dělá obrázky, připravuje odpovědi a stará se o soukromé věci."},
+    "press": {"en": "Press a role to send it a message.", "cs": "Stiskněte roli a poběží k ní zpráva."},
+    "voice": {"en": "A voice note is turned into text first.", "cs": "Hlasová zpráva se nejdřív převede na text."},
+    "job": {"en": "A long task runs as a background job: it outlives an agent restart and reports when it ends.", "cs": "Dlouhá úloha běží na pozadí: přežije restart agenta a na konci se ozve."},
+    "mine": {"en": "Letters to clients and payments wait for my approval.", "cs": "Dopisy klientům a platby čekají na můj souhlas."},
+    "sent": {"en": "Message sent to {r}.", "cs": "Zpráva odeslána: {r}."},
+    "run_is": {"en": "A run is one message, scheduled job or task that an agent finished without an error.", "cs": "Spuštění je jedna zpráva, naplánovaná úloha nebo úkol, které agent dokončil bez chyby."}
+   },
    "name": {"en": "AI agents and automation", "cs": "AI agenti a automatizace"},
-   "desc": {"en": "{n} projects by Yaroslav Kostyk: AI agents for everyday work, tests that check them, automation and small tools. Every project has a page of its own.", "cs": "{n} projektů Jaroslava Kostyka: AI agenti pro každodenní práci, testy, které je hlídají, automatizace a malé nástroje. Každý projekt má vlastní stránku."},
+   "desc": {"en": "{n} projects by Yaroslav Kostyk, AI Engineer: AI agents for everyday work, tests that check them, automation and small tools. Every project has its own page.", "cs": "{n} projektů Jaroslava Kostyka, AI Engineer: AI agenti pro každodenní práci, testy, které je hlídají, automatizace a malé nástroje. Každý projekt má vlastní stránku."},
    "lead": {"en": "Agents that do everyday work, tests that check them, and small tools around them. Every picture leads to a project.", "cs": "Agenti pro každodenní práci, testy, které je hlídají, a malé nástroje kolem nich. Každý obrázek vede k projektu."},
    "five": {"en": "Start with these five", "cs": "Začněte těmito pěti"},
    "all": {"en": "All {n} projects", "cs": "Všech {n} projektů"},
-   "all_lead": {"en": "What each one does, in one line.", "cs": "Co který umí, jednou větou."},
+   "more": {"en": "And {n} more", "cs": "A dalších {n}"},
+   "sixth": {"slug": "mcp-server-toolkit", "one": {"en": "AI works with your tasks and deletes nothing without a yes.", "cs": "AI pracuje s vašimi úkoly a bez potvrzení nic nesmaže."}, "v": {"en": "5 of 5", "cs": "5 z 5"}, "now": {"en": "requests ended as expected in a live run", "cs": "požadavků v živém běhu dopadlo podle očekávání"}},
+   "all_lead": {"en": "What each one does.", "cs": "Co který umí."},
    "way": {"en": "The three rules I work by", "cs": "Tři pravidla, podle kterých pracuji"}
   },
   {
    "slug": "how-i-work",
    "name": {"en": "How I work", "cs": "Jak pracuji"},
    "desc": {"en": "Three rules of Yaroslav Kostyk, AI Engineer: a script before a model, proof with every done, and a review before anything ships. With the projects that use them.", "cs": "Tři pravidla Jaroslava Kostyka, AI Engineer: skript dřív než model, důkaz ke každé hotové věci a kontrola, než jde cokoli ven. S projekty, kde je používám."},
-   "lead": {"en": "Three rules I work by. Below you can watch each one at work and open the projects that use it.", "cs": "Tři pravidla, podle kterých pracuji. Níže uvidíte každé v akci a můžete otevřít projekty, kde ho používám."},
-   "where": {"en": "Where I use it", "cs": "Kde ho používám"},
+   "lead": {"en": "Three rules I work by, and the projects that use them.", "cs": "Tři pravidla, podle kterých pracuji, a projekty, kde je používám."},
    "again": {"en": "Play again", "cs": "Přehrát znovu"},
    "chapters": [
     {
      "id": "script-first",
      "proofs": [["nick", 0], ["igwatch", 1], ["prompt-regression-action", 0]],
+     "own": {"nick": {"t": {"en": "Mail is watched by a script", "cs": "Poštu hlídá skript"}, "x": {"en": "Scripts watch the mail. A model is called only to understand something, such as a voice note.", "cs": "Poštu hlídají skripty. Model se volá, jen když je co pochopit, třeba hlasová zpráva."}}},
+     "also": {"en": "Three projects where a script comes first.", "cs": "Tři projekty, kde má přednost skript."},
      "alt": {"en": "Four tasks of nick!: checks, backups and data collection go to plain scripts, only a message in plain words goes to the model.", "cs": "Čtyři úkoly pro nick!: kontroly, zálohy a sběr dat jdou do obyčejných skriptů, jen zpráva psaná běžnou řečí jde k modelu."},
      "scene": {
       "in": {"en": "Tasks", "cs": "Úkoly"},
       "script": {"en": "Script", "cs": "Skript"},
       "script_x": {"en": "Runs on a schedule", "cs": "Běží podle plánu"},
       "model": {"en": "Model", "cs": "Model"},
-      "model_x": {"en": "Sleeps until something has to be understood", "cs": "Spí, dokud není potřeba něčemu porozumět"},
+      "model_x": {"en": "Asleep until a sentence arrives", "cs": "Spí, dokud nepřijde věta"},
+      "model_on": {"en": "Awake: a sentence arrived", "cs": "Vzhůru: přišla věta"},
       "tasks": [{"en": "Checks", "cs": "Kontroly"}, {"en": "Backups", "cs": "Zálohy"}, {"en": "Data collection", "cs": "Sběr dat"}],
       "say": {"en": "A message in plain words", "cs": "Zpráva běžnou řečí"}
      },
-     "note": {"en": "This is how nick!, my team of agents, divides its work.", "cs": "Takhle si práci dělí nick!, můj tým agentů."}
+     "note": {"en": "This is how nick!, my team of agents, divides its work.", "cs": "Takhle si práci dělí nick!, můj tým agentů."},
+     "try": {
+      "h": {"en": "Your turn: script or model?", "cs": "Teď vy: skript, nebo model?"},
+      "items": [
+       {"t": {"en": "Back up the database every night", "cs": "Každou noc zálohovat databázi"}, "to": 0, "why": {"en": "The same steps every time: a script.", "cs": "Pokaždé stejné kroky: skript."}},
+       {"t": {"en": "Find out what a voice note asks for", "cs": "Zjistit, co po mně chce hlasová zpráva"}, "to": 1, "why": {"en": "Somebody's words have to be understood: the model.", "cs": "Je potřeba porozumět něčím slovům: model."}},
+       {"t": {"en": "Check that the site still answers", "cs": "Zkontrolovat, že web pořád odpovídá"}, "to": 0, "why": {"en": "Yes or no, no words to read: a script.", "cs": "Ano, nebo ne, žádný text ke čtení: skript."}}
+      ],
+      "right": {"en": "Right.", "cs": "Správně."},
+      "wrong": {"en": "I would not.", "cs": "Já ne."}
+     }
     },
     {
      "id": "proof",
      "proofs": [["agent-eval-harness", 0], ["lying-tests-mutation-check", 0], ["docs-agent-demo", 2]],
-     "alt": {"en": "Two runs of the same checks. In the first one dates, sums and IDs pass, reading the finished file back fails and the contract is stopped. After the fix all four pass and it goes on.", "cs": "Dva běhy stejných kontrol. V prvním projdou data, částky a identifikátory, zpětné načtení hotového souboru selže a smlouva se zastaví. Po opravě projdou všechny čtyři a smlouva pokračuje."},
+     "also": {"en": "Three projects where done has to be proved.", "cs": "Tři projekty, kde se hotovo musí dokázat."},
+     "alt": {"en": "A drawn contract and four checks. When one value is missing from the contract, reading the finished file back fails and the contract is stopped. With the value in place all four pass and it goes on to be signed.", "cs": "Nakreslená smlouva a čtyři kontroly. Když ve smlouvě chybí jeden údaj, zpětné načtení hotového souboru selže a smlouva se zastaví. S údajem na místě projdou všechny čtyři a smlouva jde k podpisu."},
      "scene": {
-      "runs": [{"en": "First run", "cs": "První běh"}, {"en": "After the fix", "cs": "Po opravě"}],
-      "checks": [{"en": "Dates", "cs": "Data"}, {"en": "Sums", "cs": "Částky"}, {"en": "IDs", "cs": "Identifikátory"}, {"en": "Finished file read back", "cs": "Zpětné načtení souboru"}],
+      "checks": [{"en": "Dates", "cs": "Termín"}, {"en": "Sums", "cs": "Částky"}, {"en": "IDs", "cs": "Identifikátory"}, {"en": "Finished file read back", "cs": "Zpětné načtení souboru"}],
       "ok": {"en": "passed", "cs": "prošlo"},
       "no": {"en": "failed", "cs": "neprošlo"},
-      "end": [{"en": "Stopped", "cs": "Zastaveno"}, {"en": "Ready to sign", "cs": "Jde k podpisu"}]
+      "end": [{"en": "Stopped", "cs": "Zastaveno"}, {"en": "Ready to sign", "cs": "Jde k podpisu"}],
+      "why": {"en": "Equipment is empty", "cs": "Vybavení je prázdné"},
+      "doc": {
+       "title": {"en": "Equipment rental agreement", "cs": "Smlouva o pronájmu vybavení"},
+       "rows": [
+        {"k": {"en": "Lessor", "cs": "Pronajímatel"}, "v": {"en": "Brackwater Plant Hire", "cs": "Brackwater Plant Hire"}},
+        {"k": {"en": "Lessee", "cs": "Nájemce"}, "v": {"en": "Varnholt Stagecraft", "cs": "Varnholt Stagecraft"}},
+        {"k": {"en": "Equipment", "cs": "Vybavení"}, "v": {"en": "Scissor lift, 12 m platform", "cs": "Nůžková plošina, 12 m"}},
+        {"k": {"en": "Dates", "cs": "Termín"}, "v": {"en": "1 to 7 January 2027", "cs": "1. až 7. ledna 2027"}},
+        {"k": {"en": "Sums", "cs": "Částky"}, "v": {"en": "350 EUR, deposit 35 EUR", "cs": "350 EUR, záloha 35 EUR"}},
+        {"k": {"en": "IDs", "cs": "Identifikátory"}, "v": {"en": "TEST-ID-0101, TEST-ID-0201", "cs": "TEST-ID-0101, TEST-ID-0201"}}
+       ],
+       "empty": {"en": "empty", "cs": "prázdné"}
+      },
+      "break": {"en": "Break it", "cs": "Rozbít to"},
+      "fix": {"en": "Fix it", "cs": "Opravit"},
+      "say": [
+       {"en": "All four checks passed. Ready to sign.", "cs": "Všechny čtyři kontroly prošly. Jde k podpisu."},
+       {"en": "The equipment is gone: reading the finished file back failed, the contract is stopped.", "cs": "Vybavení zmizelo: zpětné načtení souboru neprošlo, smlouva je zastavená."}
+      ]
      },
-     "note": {"en": "The checks of Docs Agent Demo. A value can get lost in a PDF, so the finished file is read back.", "cs": "Kontroly z Docs Agent Demo. Údaj se v PDF může ztratit, proto se hotový soubor načte zpátky."}
+     "note": {"en": "The checks of Docs Agent Demo on a test contract with invented companies. Take one value out and see which check notices.", "cs": "Kontroly z Docs Agent Demo na zkušební smlouvě s vymyšlenými firmami. Vyndejte jeden údaj a uvidíte, která kontrola si toho všimne."}
     },
     {
      "id": "review",
-     "proofs": [["web-studio", 0], ["mcp-server-toolkit", 1], ["failover-llm-client", 1]],
-     "alt": {"en": "Three sheets: an agent writes the code, I read it and mark one line, the corrected version ships.", "cs": "Tři listy: agent napíše kód, já ho přečtu a označím jeden řádek, opravená verze jde ven."},
+     "proofs": [["mcp-server-toolkit", 0], ["rag-over-company-docs", 0], ["llm-cost-meter", 0]],
+     "own": {"mcp-server-toolkit": {"t": {"en": "No delete without a yes", "cs": "Bez potvrzení se nic nesmaže"}, "x": {"en": "The server deletes only after a clear yes. Its own code checks that, not the prompt.", "cs": "Server maže jen po jasném potvrzení. Hlídá to jeho vlastní kód, ne prompt."}}},
+     "alt": {"en": "An agent writes four lines of code, you review them and send back the one that comes too early, then it ships.", "cs": "Agent napíše čtyři řádky kódu, vy je zkontrolujete a vrátíte ten, který přichází moc brzy, a teprve pak jde kód ven."},
      "scene": {
-      "steps": [{"en": "An agent writes", "cs": "Agent píše"}, {"en": "I review", "cs": "Já kontroluji"}, {"en": "It ships", "cs": "Jde to ven"}]
+      "steps": [{"en": "An agent writes", "cs": "Agent píše"}, {"en": "You review", "cs": "Vy kontrolujete"}, {"en": "It ships", "cs": "Jde to ven"}],
+      "back": {"en": "The second line goes back: the money is spent before it is reserved. Reserve first, then call.", "cs": "Druhý řádek se vrací: peníze se utratí dřív, než se vyhradí. Nejdřív vyhradit, potom volat."},
+      "send": {"en": "send back", "cs": "vrátit"},
+      "sent": {"en": "sent back", "cs": "vráceno"},
+      "kept": {"en": "keep", "cs": "nechat"},
+      "new": {"en": "corrected", "cs": "opraveno"}
      },
-     "note": {"en": "The marked line comes back corrected. Only then does the code ship.", "cs": "Označený řádek se vrátí opravený a teprve pak jde kód ven."}
+     "note": {"en": "A small made-up example. The line you send back is corrected, only then does the code ship.", "cs": "Malý vymyšlený příklad. Vrácený řádek se opraví a teprve pak jde kód ven."},
+     "tags": [{"en": "Architecture", "cs": "Architektura"}, {"en": "Acceptance tests", "cs": "Akceptační testy"}, {"en": "Cost limits", "cs": "Limity nákladů"}],
+     "also": {"en": "One decision of mine in each of three projects. In all three Claude Code agents wrote the code and I reviewed it.", "cs": "Po jednom mém rozhodnutí ze tří projektů. Ve všech třech kód napsali agenti Claude Code a já ho zkontroloval."},
+     "try": {
+      "h": {"en": "Money has to be set aside before the call. Which line comes too early?", "cs": "Peníze se musí vyhradit ještě před voláním. Který řádek přichází moc brzy?"},
+      "lines": ["def ask(prompt):", "    reply = model.call(prompt)", "    budget.reserve(price(prompt))", "    return reply"],
+      "bad": 1,
+      "right": {"en": "Yes. The money is spent before it is reserved. A check after the call comes too late when several programs share one limit.", "cs": "Ano. Peníze se utratí dřív, než se vyhradí. Kontrola až po volání přijde pozdě, když se o jeden limit dělí víc programů."},
+      "wrong": [
+       {"en": "This line only gives the function its name. Look for the line that spends money.", "cs": "Tenhle řádek jen pojmenovává funkci. Hledejte ten, který utrácí peníze."},
+       null,
+       {"en": "This line sets the money aside. The trouble is what runs before it.", "cs": "Tenhle řádek peníze vyhrazuje. Potíž je v tom, co běží před ním."},
+       {"en": "This line hands the answer back. By then the money is long spent.", "cs": "Tenhle řádek jen vrací odpověď. To už jsou peníze dávno utracené."}
+      ],
+      "fixed": {"en": "Fixed: reserve first, then call.", "cs": "Opraveno: nejdřív vyhradit, potom volat."}
+     }
     }
    ],
    "way": {"en": "Where I have worked so far", "cs": "Kde jsem zatím pracoval"}
@@ -62,17 +128,32 @@
    "slug": "experience",
    "name": {"en": "Experience", "cs": "Praxe"},
    "desc": {"en": "Yaroslav Kostyk, AI Engineer in the Czech Republic: roles since 11/2024, education, Anthropic Academy certificates, languages and tools.", "cs": "Jaroslav Kostyk, AI Engineer v České republice: praxe od 11/2024, vzdělání, certifikáty Anthropic Academy, jazyky a nástroje."},
-   "lead": {"en": "From electromechanical units to AI agents. The bars are drawn to scale: each one begins and ends in its real month.", "cs": "Od elektromechanických celků k AI agentům. Pruhy jsou v měřítku: každý začíná a končí ve svém skutečném měsíci."},
+   "lead": {"en": "From electromechanical units to AI agents.", "cs": "Od elektromechanických celků k AI agentům."},
    "today": {"en": "now", "cs": "dnes"},
    "roles": {"en": "What I did, and when", "cs": "Co jsem dělal a kdy"},
-   "links": ["nick", "documents-agent", null],
+   "links": [["nick", "agent-eval-harness", "failover-llm-client", "durable-agent-jobs"], "documents-agent", null],
    "seen": {"en": "See the project", "cs": "Zobrazit projekt"},
+   "number": {"en": "No.", "cs": "Č."},
    "tools": {"en": "Tools", "cs": "Nástroje"},
-   "tools_lead": {"en": "Pick one in bold to see the projects built with it.", "cs": "Vyberte tučně psaný nástroj a uvidíte projekty, ve kterých je."},
+   "tools_lead": {"en": "Pick a tool to see the projects built with it.", "cs": "Vyberte nástroj a uvidíte projekty, ve kterých je."},
    "used": {"en": "Built with", "cs": "Použito:"},
+   "used_all": {"en": "Show all {n} projects", "cs": "Ukázat všech {n} projektů"},
    "cv": {"en": "Download CV", "cs": "Stáhnout CV"},
    "cv_file": {"en": "/assets/cv/Yaroslav_Kostyk_CV_EN.pdf", "cs": "/assets/cv/Yaroslav_Kostyk_CV_CS.pdf"},
-   "end": {"en": "Have a task that repeats every week?", "cs": "Máte úkol, který se každý týden opakuje?"}
+   "end": {"en": "Have a task that repeats every week?", "cs": "Máte úkol, který se každý týden opakuje?"},
+   "every": {"en": "All {n} projects", "cs": "Všech {n} projektů"},
+   "month": {"en": "Month on the line of time", "cs": "Měsíc na časové ose"},
+   "uses": {
+    "Claude API": ["failover-llm-client"],
+    "OpenAI API": ["failover-llm-client"],
+    "RAG": ["rag-over-company-docs"],
+    "evals": ["agent-eval-harness", "prompt-regression-action"],
+    "Whisper": ["logram"],
+    "Telegram bots": ["nick", "docs-agent-demo", "igwatch", "telegram-human-handoff"],
+    "REST APIs": ["documents-agent"],
+    "Chrome extensions": ["subtitle-translator"],
+    "Linux VPS": ["nick"]
+   }
   }
  ]
 }

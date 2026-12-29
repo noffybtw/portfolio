@@ -72,8 +72,42 @@
    "cs": "Agenti, kteří | opravdu pracují."
   },
   "lead": {
-   "en": "I am an AI Engineer in Czechia. I design LLM agents and automations, test them and keep their cost in check. 15 of them run on my own server every day.",
-   "cs": "Jsem AI Engineer v Česku. Navrhuji LLM agenty a automatizace, testuji je a hlídám jejich náklady. Na mém vlastním serveru jich každý den běží 15."
+   "en": "I am an AI Engineer in Czechia. I design LLM agents and automations, test them and keep their cost in check. 15\u00a0of them run on my own server every day.",
+   "cs": "Jsem AI Engineer v Česku. Navrhuji LLM agenty a automatizace, testuji je a hlídám jejich náklady. Na mém vlastním serveru jich každý den běží\u00a015."
+  },
+  "live": {
+   "now": {
+    "en": "Today: {n} {runs} so far, | the last one {ago}",
+    "cs": "Dnes zatím {n} {runs}, | poslední {ago}"
+   },
+   "today": {
+    "en": "Today: {n} {runs} so far",
+    "cs": "Dnes zatím {n} {runs}"
+   },
+   "yesterday": {
+    "en": "Yesterday: {n} {runs}",
+    "cs": "Včera {n} {runs}"
+   },
+   "one": {
+    "en": "run",
+    "cs": "spuštění"
+   },
+   "runs": {
+    "en": "runs",
+    "cs": "spuštění"
+   },
+   "just": {
+    "en": "just now",
+    "cs": "právě teď"
+   },
+   "min": {
+    "en": "{t} min ago",
+    "cs": "před {t} min"
+   },
+   "hour": {
+    "en": "{t} h ago",
+    "cs": "před {t} h"
+   }
   },
   "see": {
    "en": "See the projects",
@@ -96,8 +130,8 @@
    "cs": "Zavřít"
   },
   "agents_label": {
-   "en": "Ten of them, by role",
-   "cs": "Deset z nich, podle role"
+   "en": "Ten of the 15, by role",
+   "cs": "Deset z 15, podle role"
   },
   "clock": {
    "en": "It is {t} in Czechia now",
@@ -259,6 +293,16 @@
   }
  ],
  "band": {
+   "hours": ["0:00", "6:00", "12:00", "18:00", "24:00"],
+   "run": {"en": "run", "cs": "spuštění"},
+   "runs": {"en": "runs", "cs": "spuštění"},
+   "busy_today": {"en": "Busiest hour today: {hour}, {n}.", "cs": "Nejrušnější hodina dnes: {hour}, {n}."},
+   "busy_yesterday": {"en": "Busiest hour yesterday: {hour}, {n}.", "cs": "Nejrušnější hodina včera: {hour}, {n}."},
+   "at": {"en": "{a} to {b}", "cs": "{a} až {b}"},
+   "on_today": {"en": "{n} today", "cs": "{n} dnes"},
+   "on_yesterday": {"en": "{n} yesterday", "cs": "{n} včera"},
+   "grain": {"en": "One grain is one run, Czech time. The faint ones are yesterday’s.", "cs": "Jedno zrnko je jedno spuštění, český čas. Bledá zrnka jsou ze včerejška."},
+   "two": {"en": "One column is two hours.", "cs": "Jeden sloupec jsou dvě hodiny."},
   "title": {
    "en": "I use what I build.",
    "cs": "Používám to, co stavím."
@@ -293,7 +337,7 @@
       "now": {"en": "each with its own job, every day", "cs": "každý má svou práci, každý den"},
       "parts": [{"en": "Turn off my PC", "cs": "Vypni počítač"}, {"en": "What is on today?", "cs": "Co je dnes v plánu?"}, {"en": "Move my reminder", "cs": "Přesuň připomínku"}],
       "steps": [{"en": "I write", "cs": "Napíšu"}, {"en": "The right agent takes it", "cs": "Ujme se toho správný agent"}, {"en": "The answer comes back", "cs": "Odpověď přijde zpátky"}],
-      "note": {"en": "Real chats, translated. The task list is an example.", "cs": "Skutečné chaty v překladu. Seznam úkolů je ukázkový."}
+      "note": {"en": "Real chats, translated. The task list is an example. A lock is a private agent.", "cs": "Skutečné chaty v překladu. Seznam úkolů je ukázkový. Zámek je soukromý agent."}
     },
     {
       "slug": "subtitle-translator",
@@ -304,7 +348,7 @@
     {
       "slug": "documents-agent",
       "one": {"en": "One chat message becomes a finished contract, ready to be read and signed.", "cs": "Z jedné zprávy v chatu vznikne hotová smlouva, kterou stačí přečíst a podepsat."},
-      "was": {"en": "about an hour", "cs": "zhruba hodina"},
+      "was": {"en": "about an hour by hand", "cs": "zhruba hodina ručně"}, "was_short": {"en": "about an hour", "cs": "asi hodina"},
       "v": {"en": "2-3 minutes", "cs": "2-3 minuty"},
       "now": {"en": "per document, 100+ so far", "cs": "na dokument, zatím 100+"},
       "steps": [{"en": "One message", "cs": "Jedna zpráva"}, {"en": "The agent fills the contract", "cs": "Agent vyplní smlouvu"}, {"en": "A person presses OK", "cs": "Člověk stiskne OK"}],
@@ -312,6 +356,14 @@
       "msg": [{"b": {"en": "Rental agreement for ", "cs": "Smlouva o pronájmu pro "}, "v": {"en": "Varnholt Stagecraft", "cs": "Varnholt Stagecraft"}, "k": {"en": "Customer", "cs": "Zákazník"}}, {"b": {"en": ": ", "cs": ": "}, "v": {"en": "1 x scissor lift", "cs": "1 x nůžková plošina"}, "k": {"en": "Equipment", "cs": "Vybavení"}}, {"b": {"en": ", ", "cs": ", "}, "v": {"en": "1 to 7 January 2027", "cs": "1. až 7. ledna 2027"}, "k": {"en": "Period", "cs": "Období"}}, {"b": {"en": ", ", "cs": ", "}, "v": {"en": "350 EUR", "cs": "350 EUR"}, "k": {"en": "Rent", "cs": "Nájem"}}, {"b": {"en": ". Contact: ", "cs": ". Kontakt: "}, "v": {"en": "Ada Wrenley", "cs": "Ada Wrenley"}, "k": {"en": "Contact", "cs": "Kontakt"}}],
       "ok": {"en": "OK", "cs": "OK"},
       "done": {"en": "Ready", "cs": "Hotovo"},
+      "press": {
+       "en": "Press OK",
+       "cs": "Stisknout OK"
+      },
+      "said": {
+       "en": "OK pressed. The finished file is back in the chat.",
+       "cs": "OK stisknuto. Hotový soubor je zpátky v chatu."
+      },
       "alt": {"en": "A chat message with the details of a rental goes in, the details fill the contract, a person presses OK. Names and details are made up.", "cs": "Do chatu přijde zpráva s údaji o pronájmu, údaje se doplní do smlouvy a člověk stiskne OK. Jména a údaje jsou smyšlené."},
       "note": {"en": "Made-up names and data.", "cs": "Smyšlená jména a údaje."}
     },
@@ -342,10 +394,10 @@
   "first": [
    "rag-over-company-docs",
    "mcp-server-toolkit",
-   "n8n-plus-python-agent",
-   "igwatch",
    "llm-cost-meter",
-   "etf-landing"
+   "etf-landing",
+   "igwatch",
+   "n8n-plus-python-agent"
   ],
   "lines": {
    "rag-over-company-docs": {"en": "Answers from company PDFs, with the document and page", "cs": "Odpovědi z firemních PDF i s dokumentem a stránkou"},
@@ -363,7 +415,7 @@
    "ad-traffic-quality-scoring": {"en": "Shows which ad sources send fake clicks", "cs": "Ukáže, které zdroje reklamy posílají falešné kliky"},
    "table-booking-agent": {"en": "The agent agrees on a table with a restaurant in Telegram", "cs": "Agent domluví stůl s restaurací v Telegramu"},
    "feedback-to-crm-automation-demo": {"en": "Every review gets an owner, a deadline and a next step", "cs": "Každá recenze dostane řešitele, termín a další krok"},
-   "whisper-stt-benchmark": {"en": "Measures which model writes speech down with fewer mistakes", "cs": "Změří, který model přepíše řeč s méně chybami"},
+   "whisper-stt-benchmark": {"en": "Measures which speech model makes fewer mistakes", "cs": "Změří, který model přepíše řeč s méně chybami"},
    "lying-tests-mutation-check": {"en": "Two green tests hid broken code, the new ones catch it", "cs": "Dva zelené testy skrývaly rozbitý kód, nové ho odhalí"},
    "polymarket-agent": {"en": "Trades on its own and writes down every reason", "cs": "Obchoduje sám a každý důvod si zapíše"},
    "discord-community": {"en": "A community I co-founded, with a bot of its own", "cs": "Komunita, kterou jsem spoluzaložil, s vlastním botem"},
@@ -529,8 +581,8 @@
   "items": [
    {
     "t": {
-     "en": "Cheap by default",
-     "cs": "Nejdřív levné řešení"
+     "en": "Low cost by default",
+     "cs": "Nejdřív nízké náklady"
     },
     "x": {
      "en": "If a task can run as a plain script on a schedule, it runs as a script. The model is called only where something has to be understood.",
@@ -543,7 +595,7 @@
      "cs": "Hotovo znamená doloženo"
     },
     "x": {
-     "en": "Every \"done\" comes with a command output, a file or a screenshot. If something could not be checked, I say so.",
+     "en": "Every “done” comes with a command output, a file or a screenshot. If something could not be checked, I say so.",
      "cs": "Ke každému „hotovo“ patří výstup příkazu, soubor nebo snímek obrazovky. Co se ověřit nedalo, to otevřeně řeknu."
     }
    },
@@ -724,13 +776,22 @@
   }
  },
  "contact": {
+   "doors_label": {"en": "What do you bring?", "cs": "S čím přicházíte?"},
+   "doors": [
+     {"b": {"en": "I am hiring", "cs": "Mám pro vás práci"},
+      "lead": {"en": "I am available now for full-time remote work as an AI Engineer. The five projects above are examples of what I build.", "cs": "Jsem k dispozici ihned na plný úvazek na dálku jako AI Engineer. Pět projektů výše ukazuje, co stavím."},
+      "ph": {"en": "The role and what it is about", "cs": "Jaká je to pozice a o co jde"}},
+     {"b": {"en": "I have a process to automate", "cs": "Chci něco automatizovat"},
+      "lead": {"en": "Have a process to automate? Describe it in two sentences. The five projects above show what that can look like.", "cs": "Chcete něco automatizovat? Popište to dvěma větami. Pět projektů výše ukazuje, jak to může vypadat."},
+      "ph": {"en": "What is done by hand now, and how often", "cs": "Co se dnes dělá ručně a jak často"}}
+   ],
   "title": {
    "en": "Write to me",
    "cs": "Napište mi"
   },
   "lead": {
-   "en": "I am available now for full-time remote work as an AI Engineer.",
-   "cs": "Jsem k dispozici ihned na plný úvazek na dálku jako AI Engineer."
+   "en": "I am available now for full-time remote work as an AI Engineer. Have a process to automate? Describe it in two sentences.",
+   "cs": "Jsem k dispozici ihned na plný úvazek na dálku jako AI Engineer. Chcete něco automatizovat? Popište to dvěma větami."
   },
   "name": {
    "en": "Name",

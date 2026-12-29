@@ -36,10 +36,14 @@
     {% set a, b = two_tone(t(S.hero.title)) %}
     <h1 aria-label="{{ a }} {{ b }}"><span aria-hidden="true">{{ letters(a) }}</span><br> <span class="g" aria-hidden="true">{{ letters(b) }}</span></h1>
     <p class="hero-lead">{{ t(S.hero.lead) }}</p>
+    {# the proof of the last sentence: how often the agents went to work today (pulse.js). Its room is kept, empty it is read by nobody #}
+    <p class="hero-live"{% for k, v in S.hero.live.items() %} data-{{ k }}="{{ t(v) }}"{% endfor %}></p>
     <div class="hero-actions">
       <a class="btn btn-light" href="#contact">{{ ui.write }}</a>
       <a class="btn btn-line" href="#work">{{ t(S.hero.see) }}</a>
     </div>
+    {# a phone says it here, not under the photo (hero.css) #}
+    <p class="hero-status">{{ t(S.hero.status) }}</p>
   </div>
 
   {# the names fly out of him and stand around him on every screen (hero.js turns them into buttons). Without JS: a plain list #}

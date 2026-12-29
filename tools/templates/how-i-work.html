@@ -2,7 +2,7 @@
    Every scene stands finished in this file, the script only plays the way there #}
 {% extends "base.html" %}
 {% import "pages.html" as G with context %}
-{% block head %}{{ G.sheet() }}{% endblock %}
+{% import "pic.html" as P with context %}
 {% macro mark(ok) %}<svg class="hw-mark {{ 'is-ok' if ok else 'is-no' }}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="{{ 'M7 12.4l3.4 3.4L17 9' if ok else 'M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6' }}"/></svg>{% endmacro %}
 {% macro sort(c) %}
 <div class="hw-sort">
@@ -12,39 +12,45 @@
     <div>{% for x in c.scene.tasks %}<span class="hw-task">{{ t(x) }}<i></i></span>{% endfor %}</div>
   </div>
   <div class="hw-lane is-model">
-    <p class="hw-who"><svg viewBox="0 0 24 24"><path d="M12 3.5c.9 4.9 3.6 7.6 8.5 8.5-4.9.9-7.6 3.6-8.5 8.5-.9-4.9-3.6-7.6-8.5-8.5 4.9-.9 7.6-3.6 8.5-8.5z"/></svg><b>{{ t(c.scene.model) }}</b><span>{{ t(c.scene.model_x) }}</span></p>
+    <p class="hw-who"><svg viewBox="0 0 24 24"><path d="M12 3.5c.9 4.9 3.6 7.6 8.5 8.5-4.9.9-7.6 3.6-8.5 8.5-.9-4.9-3.6-7.6-8.5-8.5 4.9-.9 7.6-3.6 8.5-8.5z"/></svg><b>{{ t(c.scene.model) }}</b><span class="hw-state"><i class="is-asleep" aria-hidden="true">{{ t(c.scene.model_x) }}</i><i class="is-awake">{{ t(c.scene.model_on) }}</i></span></p>
     <div><span class="hw-task is-say">{{ t(c.scene.say) }}</span></div>
   </div>
 </div>
 {% endmacro %}
 {% macro runs(c) %}
-<div class="hw-runs">
-  {% for r in c.scene.runs %}
-  {% set last = loop.last %}
-  <div class="hw-run">
-    <p class="hw-name">{{ t(r) }}</p>
-    {% for k in c.scene.checks %}
-    {% set ok = last or not loop.last %}
-    <p class="hw-check{{ '' if ok else ' is-bad' }}">{{ mark(ok) }}<b>{{ t(k) }}</b><span>{{ t(c.scene.ok if ok else c.scene.no) }}</span></p>
-    {% endfor %}
-    <p class="hw-end {{ 'is-ok' if last else 'is-no' }}">{{ t(c.scene.end[loop.index0]) }}</p>
+<div class="hw-break">
+  <div class="hw-doc">
+    <p class="hw-dh">{{ t(c.scene.doc.title) }}</p>
+    <dl>
+      {% for f in c.scene.doc.rows %}
+      <div{% if loop.index0 == 2 %} class="is-cut"{% endif %}><dt>{{ t(f.k) }}</dt><dd><span>{% for w in t(f.v).split(", ") %}<i>{{ w }}{{ "," if not loop.last }}</i>{{ " " if not loop.last }}{% endfor %}</span>{% if loop.index0 == 2 %}<em aria-hidden="true">{{ t(c.scene.doc.empty) }}</em>{% endif %}</dd></div>
+      {% endfor %}
+    </dl>
   </div>
-  {% endfor %}
+  <div class="hw-run">
+    {% for k in c.scene.checks %}
+    <p class="hw-check{{ ' is-back' if loop.last }}">{{ mark(true) }}{% if loop.last %}{{ mark(false) }}{% endif %}<b>{{ t(k) }}{% if loop.last %}<small class="hw-no">{{ t(c.scene.why) }}</small>{% endif %}</b><span class="hw-ok">{{ t(c.scene.ok) }}</span>{% if loop.last %}<span class="hw-no">{{ t(c.scene.no) }}</span>{% endif %}</p>
+    {% endfor %}
+    <p class="hw-end is-ok"><span class="hw-ok">{{ t(c.scene.end[1]) }}</span><span class="hw-no">{{ t(c.scene.end[0]) }}</span></p>
+  </div>
 </div>
 {% endmacro %}
-{% macro sheets(c) %}
-<div class="hw-sheets">
-  {% for s in c.scene.steps %}
-  {% set k = loop.index0 %}
-  <div class="hw-step">
-    <div class="hw-sheet"><svg class="hw-paper" aria-hidden="true"><rect width="100%" height="100%"/></svg>{% for x, w in ((0, 46), (1, 74), (1, 58), (2, 66), (2, 40), (1, 70), (0, 30)) %}<i class="{{ 'hw-l' ~ (' is-marked' if loop.index0 == 3 and k == 1 else '') ~ (' is-new' if loop.index0 == 3 and k == 2 else '') }}" style="--x:{{ x }};--w:{{ w }}%"></i>{% endfor %}{% if k == 1 %}<i class="hw-ray"></i>{% endif %}{% if k == 2 %}{{ mark(true) }}{% endif %}</div>
-    <p>{{ t(s) }}</p>
-  </div>
-  {% endfor %}
+{% macro review(c) %}
+<div class="hw-review" data-right="{{ t(c.try.right) }}" data-fixed="{{ t(c.try.fixed) }}" data-send="{{ t(c.scene.send) }}" data-sent="{{ t(c.scene.sent) }}" data-kept="{{ t(c.scene.kept) }}" data-new="{{ t(c.scene.new) }}">
+  <ol class="hw-stages">
+    {% for s in c.scene.steps %}<li{% if loop.index == 2 %} class="is-on" aria-current="step"{% endif %}>{% if loop.last %}{{ mark(true) }}{% endif %}<span>{{ t(s) }}</span></li>{% endfor %}
+  </ol>
+  <p class="hw-ask">{{ t(c.try.h) }}</p>
+  <ul class="hw-code">
+    {% for l in c.try.lines %}
+    <li><button type="button"{% if loop.index0 == c.try.bad %} class="is-marked" data-bad{% else %} data-wrong="{{ t(c.try.wrong[loop.index0]) }}"{% endif %}><span class="hw-n">{{ loop.index }}</span><code lang="en" translate="no" style="--in:{{ (l | length - l.lstrip() | length) // 4 }}">{{ l.strip() }}</code><span class="hw-sign">{{ t(c.scene.sent if loop.index0 == c.try.bad else c.scene.send) }}</span></button></li>
+    {% endfor %}
+  </ul>
+  <p class="hw-why" role="status">{{ t(c.scene.back) }}</p>
 </div>
 {% endmacro %}
 {% block main %}
-{% set draw = [sort, runs, sheets] %}
+{% set draw = [sort, runs, review] %}
 <div class="sp hw">
 <section class="hw-top">
   <div class="shell">
@@ -55,7 +61,8 @@
     <canvas aria-hidden="true"></canvas>
     <ol class="shell">
       {% for c in d.chapters %}
-      <li><a href="#{{ c.id }}">{{ t(S.rules["items"][loop.index0].t) }}{{ G.arrow() }}</a></li>
+      {% set w = t(S.rules["items"][loop.index0].t).split(", ") %}
+      <li><a href="#{{ c.id }}"><span>{{ w[0] }}{% if w | length > 1 %},<br> {{ w[1] }}{% endif %}</span>{{ G.arrow() }}</a></li>
       {% endfor %}
     </ol>
   </div>
@@ -68,19 +75,32 @@
     <p>{{ t(r.x) }}</p>
   </div>
   <figure class="hw-scene">
-    <div role="img" aria-label="{{ t(c.alt) }}">{{ draw[loop.index0](c) }}</div>
-    <figcaption><span>{{ t(c.note) }}</span><button class="hw-again link" type="button">{{ t(d.again) }}</button></figcaption>
+    <div role="{{ 'img' if loop.first else 'group' }}" aria-label="{{ t(c.alt) }}">{{ draw[loop.index0](c) }}</div>
+    <figcaption><span>{{ t(c.note) }}</span>{% if loop.index == 2 %}<button class="hw-cut btn btn-light" type="button" data-break="{{ t(c.scene.break) }}" data-fix="{{ t(c.scene.fix) }}">{{ t(c.scene.break) }}</button><span class="vh" role="status" data-ok="{{ t(c.scene.say[0]) }}" data-no="{{ t(c.scene.say[1]) }}"></span>{% else %}<button class="hw-again link" type="button">{{ t(d.again) }}</button>{% endif %}</figcaption>
   </figure>
-  <div class="hw-where">
-    <h3>{{ t(d.where) }}</h3>
+  {% if c.try is defined and "items" in c.try %}
+  <div class="hw-try hw-sorting" data-right="{{ t(c.try.right) }}" data-wrong="{{ t(c.try.wrong) }}">
+    <h3>{{ t(c.try.h) }}</h3>
     <ul>
+      {% for q in c.try["items"] %}
+      <li data-to="{{ q.to }}"><p>{{ t(q.t) }}</p><span><button type="button" aria-pressed="false">{{ t(c.scene.script) }}</button><button type="button" aria-pressed="false">{{ t(c.scene.model) }}</button></span><p class="hw-why" role="status" data-why="{{ t(q.why) }}"></p></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  <div class="hw-where">
+    <p class="hw-also">{{ t(c.also) }}</p>
+    <ul>
+      {% set tags = c.tags if c.tags is defined else [] %}
       {% for slug, i in c.proofs %}
-      <li class="mv-up"><a href="{{ case(slug) }}">{{ G.small(slug) }}<span><b>{{ t(by[slug].why[i].t) }}</b><span>{{ t(by[slug].why[i].x) }}</span><em>{{ t(by[slug].name) }}{{ G.arrow() }}</em></span></a></li>
+      {% set w = c.own[slug] if c.own is defined and slug in c.own else by[slug].why[i] %}
+      <li class="mv-up"><a href="{{ case(slug) }}">{{ P.still(slug, "(min-width: 1920px) 502px, (min-width: 1201px) 460px, (min-width: 1001px) 28vw, (min-width: 601px) 200px, min(78vw, 330px)") }}<span><b>{% if tags %}<small>{{ t(tags[loop.index0]) }}</small>{% endif %}{{ t(w.t) }}</b><span>{{ t(w.x) }}</span><em>{{ t(by[slug].name) }}{{ G.arrow() }}</em></span></a></li>
       {% endfor %}
     </ul>
   </div>
 </section>
 {% endfor %}
+{{ G.invite() }}
 {{ G.way(doc("experience"), t(d.way), t(sites[2].name)) }}
 </div>
 {% endblock %}

@@ -978,8 +978,8 @@
    },
    "text": [
     {
-     "en": "With the assistant of this site. My answers are prepared in advance and use only what stands on these pages. For anything else I put your question into the form, and you send it.",
-     "cs": "S asistentem tohoto webu. Odpovědi mám připravené předem a vycházejí jen z toho, co je na těchto stránkách. Cokoli dalšího vám zapíšu do formuláře a odešlete to vy."
+     "en": "With the assistant of this site, an AI model (Claude), not with him. I know only what stands on these pages, and I can be wrong. When the model cannot be reached, I use answers prepared in advance.",
+     "cs": "S asistentem tohoto webu, AI modelem (Claude), ne s ním. Vím jen to, co je na těchto stránkách, a můžu se mýlit. Když model není dostupný, použiju odpovědi připravené předem."
     }
    ],
    "place": [],

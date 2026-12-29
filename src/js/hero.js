@@ -74,11 +74,13 @@
     fig = { top: y + f.fy(r[0]), bottom: Math.min(y + f.fy(r[1]), y + f.h) };
     var b = place(s, nums(s, "him")), at = hero.querySelector(".him-spot").style; at.left = b.x0 - photo.offsetLeft + "px"; at.top = b.y0 - photo.offsetTop + "px"; at.width = b.x1 - b.x0 + "px"; at.height = b.y1 - b.y0 + "px";
   }
-  /* he leaves: it starts when his hair comes near the header, so that it is seen, and is over while his shoes are still on the screen */
+  /* he leaves: it starts when his hair comes near the header, so that it is seen, and is over while his shoes are still on the screen. The scrolling leads the wind, a page that stands still never leaves him half gone */
+  var calm = 0;
   function follow() {
     if (!E || !fig || loose != null) return;
     var head = bar.offsetHeight, vh = window.innerHeight, a = Math.max(24, fig.top - head - vh * .14), b = Math.max(a + (fig.bottom - fig.top) * .75, fig.bottom - head - vh * .3);
-    E.release(isOpen ? 0 : (window.scrollY - a) / (b - a));
+    var r = isOpen ? 0 : (window.scrollY - a) / (b - a); E.release(r);
+    clearTimeout(calm); if (r > 0 && r < 1) calm = setTimeout(function () { if (E) E.release(r > .3 ? 1 : 0); }, 140);      // the page stands still: the wind brings to an end what the scrolling began, no grain hangs in the air
     if (greet && spec && !isOpen && window.scrollY < a && fig.bottom < window.scrollY + vh) greet = !E.wave(spec.box[0] + spec.box[2] / 2, spec.bottom);      // a phone shows half of him at first: the wave runs up when all of him is there
   }
   var near = false;                                                       // the photo was in view since the names opened: the button brings it there first, only then scrolling away closes them
@@ -153,7 +155,7 @@
     var low = rel(hero.querySelector(".hero-bottom")).y0 - 8, top = bar.offsetHeight + 40, door = rel(meet), M = 32;       // over every name its sign has to fit, clear of the header
     var ghost = meet.insertBefore(cap.cloneNode(), cap); ghost.removeAttribute("aria-live"); ghost.style.cssText = "position:absolute;left:0;right:0;visibility:hidden";      // the line over the button grows upwards: the longest one has its room, too
     door.y0 = rel(cap).y1 - Math.max.apply(0, items.map(function (li) { ghost.textContent = li.querySelector("span").textContent; return ghost.offsetHeight; })); meet.removeChild(ghost);
-    var words = lines(hero.querySelector("h1")).concat(lines(hero.querySelector(".hero-lead")), [].map.call(hero.querySelectorAll(".hero-actions a, .hero-bottom > *"), rel)).map(function (r) { r.x1 += 22; return r; });      // the bottom line, too: in a low window the words of Research lay on the clock (light, 1280 x 720)
+    var words = lines(hero.querySelector("h1")).concat(lines(hero.querySelector(".hero-lead")), [].map.call(hero.querySelectorAll(".hero-live, .hero-actions a, .hero-bottom > *"), rel)).map(function (r) { r.x1 += 22; return r; });      // the bottom line, too: in a low window the words of Research lay on the clock (light, 1280 x 720)
     var man = slices(s).map(function (r) { return { x0: r.x0 - 12, y0: r.y0, x1: r.x1 + 12, y1: r.y1 }; });
     var fixed = [B.head, door].concat(man, words, s.dataset.set === "n" ? TOWER.map(function (q) { return place(s, q); }) : []);
     var half = Math.ceil(items.length / 2), f = lie(s), A = arm(s, { jobs: 1 }), from = [true, false].map(function (left) { return items.slice(0, half).map(function (li, k) { var p = A.at(k, half, left); return { x: p.x + f.x, y: p.y + f.y }; }); });

@@ -56,6 +56,9 @@ class Content:
         for lang in self.nums:
             for q in quotes:
                 self.nums[lang] |= nums_of(q)
+        # the number of a certificate is the end of its address, the page shows it in groups of four
+        ends = [c["url"].rsplit("/", 1)[1] for c in json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))["background"]["certificates"]]
+        self.groups = {e[i:i + 4] for e in ends for i in range(0, len(e), 4)}
         n = str(len(list((ROOT / "content/projects").glob("*.json"))))
         for lang in self.nums:
             self.nums[lang].add(n)
@@ -143,9 +146,9 @@ def ld_strings(o):
 
 
 def private_words():
-    pf = os.environ.get("PORTFOLIO_PRIVATE_WORDS", "")
-    words = [l.strip().lower() for l in open(pf, encoding="utf-8") if l.strip() and not l.startswith("#")] if pf else []
-    print(f"private words: {len(words)}" + ("" if pf else " (PORTFOLIO_PRIVATE_WORDS not set)"))
+    pf = os.environ.get("PORTFOLIO_PRIVATE_WORDS") or sys.exit("check_text.py: set PORTFOLIO_PRIVATE_WORDS to the list of private words, or to /dev/null to go on without one")
+    words = [l.strip().lower() for l in open(pf, encoding="utf-8") if l.strip() and not l.startswith("#")]
+    print(f"private words: {len(words)}")
     return words
 
 
@@ -183,7 +186,7 @@ def check(site, C, private):
         chunks = p.chunks + [(s, "ld") for block in p.ld for s in ld_strings(json.loads(block))]
         out += [("link", rel, h) for h in p.links if re.search(r"^/.*(llms\.txt|\.md)$", h)]
         for text, where in chunks:
-            if flat(text) in FREE:
+            if flat(text) in FREE or text in C.groups:
                 continue
             if where != "code" and SIGN.search(text):
                 out.append(("sign", rel, f"'{SIGN.search(text)[0]}' in {where}: {flat(text)[:80]}"))

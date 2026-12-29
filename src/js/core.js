@@ -9,6 +9,9 @@
    YK.quality.level         0 full, 1 pixel ratio 1, 2 half the points and 20 fps, 3 still
    YK.later(el, fn)         lay out a [data-later] block when it is needed, then call fn
    YK.vt(el, name)          mark an element for the page-to-page transition
+   YK.picOf(slug, leaving, was)  every page with pictures of projects says which of them goes along to the next page or comes from the last one: {el, mix, low, place, after} or nothing
+   YK.comes                 a picture is on its way to this page: everything has to stand before the first frame
+   YK.sight(r, top, low)    the part of a box that is seen in the window, under the header (or between top and low)
    YK.arrive(root)          the classes mv-h, mv-line, mv-down, mv-pic, mv-up inside root (base.css says what they do); the page itself is done, call it for what a script adds later
    YK.arrived(el, fn)       fn runs once when el is seen for the first time (at once when it lies in the window already); true is given to it when it came from below and something may move */
 (function () {
@@ -25,6 +28,9 @@
   function changed() { subs.forEach(function (fn) { fn(YK.motionOn()); }); }
   document.addEventListener("visibilitychange", changed);
   if (reduce.addEventListener) reduce.addEventListener("change", function () { d.classList.toggle("has-motion", !reduce.matches); changed(); });
+  /* the sign in the tab turns with the tab (icon.svg asks for the scheme itself); a browser that keeps the picture it drew first is asked to draw it again when the scheme changes */
+  var sign = document.querySelector('link[rel="icon"][type="image/svg+xml"]'), dark = window.matchMedia("(prefers-color-scheme: dark)");
+  if (sign && dark.addEventListener) dark.addEventListener("change", function () { sign.href = sign.href.split("#")[0] + "#" + (dark.matches ? "dark" : "light"); });
 
   /* ---------- theme: dark at the first visit, the choice is kept; ?theme= in the address wins without being kept ---------- */
   var THEME = "yk-theme", fading = 0, goal = "";      // goal: chosen, but the page is not painted yet
@@ -116,7 +122,8 @@
   ["pointerdown", "touchstart"].forEach(function (n) { document.addEventListener(n, function () { d.classList.add("by-hand"); }, { capture: true, passive: true }); });
   document.addEventListener("keydown", function (e) { if (!e.metaKey && !e.ctrlKey && !e.altKey) d.classList.remove("by-hand"); }, true);
 
-  YK.task = function (fn) { setTimeout(fn, 0); };          // the parts of home.js start one after another (tools/build.py)
+  YK.comes = take(); if (YK.comes) d.classList.add("pic-comes");
+  YK.task = function (fn) { if (YK.comes) fn(); else setTimeout(fn, 0); };          // the parts of home.js start one after another (tools/build.py), all at once when a picture has to land on the page
 
   /* a heavy block far down the page: [data-later] is not laid out until YK.later() brings it back (near, or at the first touch, key or scroll) */
   var held = [].slice.call(document.querySelectorAll("[data-later]"));
@@ -133,7 +140,7 @@
   var EASE = "cubic-bezier(.23,1,.32,1)", WAY = ".mv-h, .mv-line, .mv-down, .mv-pic, .mv-up, [data-words]", waits = [], turn = 0, turnAt = 0;
   var gate = "IntersectionObserver" in window && Element.prototype.animate ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) waits.filter(function (w) { return w.el === e.target; }).forEach(function (w) { w.come(YK.motionOn() && e.boundingClientRect.bottom > 0); }); });
-  }, { rootMargin: "100000px 0px -5% 0px" }) : null;                                           // above the window counts as seen: a jump past it leaves nothing behind
+  }, { rootMargin: "100000px 0px 12% 0px" }) : null;                                           // above the window counts as seen: a jump past it leaves nothing behind
   function below(el) { return el.getBoundingClientRect().top >= window.innerHeight; }
   function wait(el, fn, under) {                                                                // under: looked up beforehand for a whole list. One look per line, with writing between them, lays the page out anew every time: half a second on a slow phone
     if (!gate || !YK.motionOn() || !(under === undefined ? below(el) : under)) return false;
@@ -141,7 +148,10 @@
     waits.push(w); gate.observe(el); return true;
   }
   function all() { waits.slice().forEach(function (w) { w.come(false); }); }                        // the movement is switched off, or the page is printed: everything stands
-  YK.onMotion(function () { if (!document.hidden && !YK.motionOn()) all(); }); window.addEventListener("beforeprint", all);
+  function still() {                                                                             // and what is on its way already is there at once: «Pause motion» stops the page, it does not let it run out
+    all(); if (document.getAnimations) document.getAnimations().forEach(function (a) { if (a.playState === "running" && a.effect && a.effect.getComputedTiming().endTime < Infinity) a.finish(); });
+  }
+  YK.onMotion(function () { if (!document.hidden && !YK.motionOn()) { still(); setTimeout(still, 0); } }); window.addEventListener("beforeprint", still);      // once more after all the others have heard it: what they set back does not glide there
   YK.arrived = function (el, fn) { if (!wait(el, fn)) fn(false); };
   function late(step) { var now = performance.now(); turn = now - turnAt < 60 ? Math.min(turn + 1, 4) : 0; turnAt = now; return turn * step; }      // what comes together comes one after the other, the last one no later than a quarter of a second
 
@@ -154,7 +164,7 @@
       var words = [].slice.call(h.querySelectorAll(".wd")), line = -1, top = -1e9, run;
       words.map(function (w) { return w.offsetTop; }).forEach(function (y, i) {
         if (y > top + 4) { top = y; line++; } words[i].classList.remove("dim");
-        run = words[i].firstChild.animate([{ transform: "translateY(112%)" }, { transform: "none" }], { duration: 640, delay: line * 80, easing: EASE, fill: "backwards" });
+        run = words[i].firstChild.animate([{ transform: "translateY(112%)" }, { transform: "none" }], { duration: 500, delay: line * 60, easing: EASE, fill: "backwards" });
       });
       if (run) run.onfinish = run.oncancel = end; else end();
     }, under)) return;
@@ -180,9 +190,9 @@
       var kind = Object.keys(FROM).filter(function (k) { return el.classList.contains(k); })[0], line = kind === "mv-line" || kind === "mv-down";
       if (!wait(el, function (moves) {
         el.classList.remove("mv-wait"); if (!moves) return;
-        var way = { duration: line ? 700 : 520, delay: late(45), easing: line ? "cubic-bezier(.5,0,.1,1)" : EASE, fill: "backwards" };
+        var way = { duration: line ? 500 : 450, delay: late(45), easing: line ? "cubic-bezier(.5,0,.1,1)" : EASE, fill: "backwards" };
         if (kind !== "mv-pic") { el.animate([FROM[kind], {}], way); if (kind === "mv-up") el.animate([{ opacity: 0 }, {}], { duration: 240, delay: way.delay, easing: "linear", fill: "backwards" }); return; }      // readable within half a second, the way itself runs out softly
-        [].forEach.call(el.children, function (c) { c.animate([FROM[kind], {}], { duration: 700, easing: EASE }); c.animate([{ opacity: 0 }, {}], { duration: 260, easing: "linear" }); });
+        [].forEach.call(el.children, function (c) { c.animate([FROM[kind], {}], { duration: 500, easing: EASE }); c.animate([{ opacity: 0 }, {}], { duration: 260, easing: "linear" }); });
       }, under[i])) return;
       el.classList.add("mv-wait");
     });
@@ -190,6 +200,50 @@
   YK.arrive();
 
   YK.vt = function (el, name) { if (el) el.style.viewTransitionName = name || "none"; };
+
+  /* ---------- page to page: the picture of a project goes along. The names p-pic and p-head are there for the moment of the change only.
+     The page that is left keeps in the session what flies, the next one takes it from there (base.html holds its first frame until the scripts have run) ---------- */
+  function get(key) { try { return JSON.parse(sessionStorage.getItem(key)); } catch (e) { return null; } }
+  function put(key, v) { try { if (v) sessionStorage.setItem(key, JSON.stringify(v)); else sessionStorage.removeItem(key); } catch (e) {} }
+  function take() { var f = get("yk-pic"); put("yk-pic"); return f && f.to === location.pathname && Date.now() - f.at < 8000 && !reduce.matches && !d.classList.contains("motion-off") ? f : null; }
+  function slugOf(path) { var m = /\/work\/([\w-]+)\/$/.exec(path); return m && m[1]; }
+  YK.sight = function (r, top, low) {
+    if (top === undefined) { top = document.querySelector(".site-header"); top = top ? Math.max(0, top.getBoundingClientRect().bottom) : 0; }
+    var l = Math.max(0, r.left), t = Math.max(top, r.top); return { l: l, t: t, w: Math.max(0, Math.min(d.clientWidth, r.right) - l), h: Math.max(0, Math.min(window.innerHeight, low === undefined ? 1e9 : low, r.bottom) - t) };
+  };
+  var pressed = "", named = [];
+  function name(p, open) { named = [p.el]; YK.vt(p.el, "p-pic"); if (!open) { named.push(document.querySelector(".site-header")); YK.vt(named[1], "p-head"); } }
+  function unname() { named.forEach(function (el) { YK.vt(el); }); named = []; }
+  function look(slug, leaving, was) {                         // the picture of this page, if it is on the screen: its corners, and how much of it lies under the lower edge of the window that shows it
+    var p = YK.picOf && YK.picOf(slug, leaving, was); if (!p) return null;
+    var r = p.el.getBoundingClientRect(), v = YK.sight(r, p.low === undefined ? undefined : 0); if (!r.height || v.h < r.height * .3 || v.w < r.width * .3) return null;
+    p.r = parseFloat(getComputedStyle(p.el).borderTopLeftRadius) || 0; p.w = r.width; p.cut = p.low === undefined ? 0 : Math.max(0, Math.round((r.bottom - p.low) / r.height * 1000) / 10); return p;
+  }
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href]"); if (a) pressed = a.href; }, true);
+  window.addEventListener("pageswap", function (e) {
+    var here = slugOf(location.pathname), was = get("yk-place"), to = e.activation && e.activation.entry ? e.activation.entry.url : pressed || (here && was ? location.origin + was.page : "");
+    if (!e.viewTransition || !to || reduce.matches || d.classList.contains("motion-off")) return;
+    to = new URL(to).pathname; var there = slugOf(to), slug = here || there;
+    var on = here && there && there === YK.onward; if (on) slug = there;      // from a project to the next one, whose picture ends the page (case.js)
+    if (!slug || here && !on && !/^(\/cs)?\/(projects\/)?$/.test(to)) return;
+    var p = look(slug, true); if (!p) return;
+    name(p, p.low !== undefined);
+    put("yk-pic", { slug: slug, to: to, at: Date.now(), r: p.r, w: p.w, cut: p.cut, mix: p.mix });
+    if (!here) put("yk-place", { page: location.pathname, slug: slug, y: window.scrollY, place: p.place });
+  });
+  window.addEventListener("pagehide", unname);
+  window.addEventListener("pagereveal", function (e) {
+    var f = YK.comes || take(), was = get("yk-place"), vt = e.viewTransition; YK.comes = null; unname(); if (!f || !vt) return;
+    var p = look(f.slug, false, was && was.slug === f.slug && was.page === location.pathname ? was : null); if (!p) return;
+    var img = p.el.querySelector("img"), c = d.classList, mix = p.mix || f.mix, small = p.w < f.w;
+    name(p, p.low !== undefined); c.add("pic-goes"); if (mix) c.add("pic-mix"); else if (small || !img || !img.complete || !img.naturalWidth) c.add("pic-old");      // of the two the larger one is seen, and the new one not before it is there
+    if (!mix && !small && img && c.contains("pic-old")) img.decode().then(function () { c.remove("pic-old"); }, quiet);
+    vt.ready.then(function () {                               // the corners stay round on the whole way
+      d.animate({ clipPath: [[f.cut, f.r], [p.cut, p.r]].map(function (k) { return "inset(0 0 " + k[0] + "% 0 round " + k[1] + "px)"; }) }, { duration: 480, easing: EASE, fill: "both", pseudoElement: "::view-transition-group(p-pic)" });
+    }).catch(quiet);
+    function end() { unname(); c.remove("pic-goes", "pic-mix", "pic-old"); if (p.after) p.after(); }
+    vt.finished.then(end, end);
+  });
 
   function init() {
     /* pause motion (kept between pages) */

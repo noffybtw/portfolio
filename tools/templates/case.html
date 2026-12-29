@@ -3,6 +3,7 @@
 {% import "proof.html" as V with context %}
 {% import "list_pics.html" as Q with context %}
 {% import "pic.html" as pic with context %}
+{% import "pages.html" as G with context %}
 {% block main %}
 {% set name, d = t(p.name), p.panel %}
 {% set size = "h-s" if name | length <= 13 else ("h-m" if name | length <= 21 else "h-l") %}
@@ -25,15 +26,15 @@
         {% if p.links %}
         <div class="c-links">
           {% for l in p.links[:2] %}
-          <a class="btn {{ 'btn-light' if loop.first else 'btn-line' }}" href="{{ l.url }}" target="_blank" rel="noopener">{{ t(l.l) }}<span class="vh"> ({{ ui.new_tab }})</span></a>
+          <a class="btn {{ 'btn-light' if loop.first and d.type != 'agents' else 'btn-line' }}" href="{{ l.url }}" target="_blank" rel="noopener">{{ t(l.l) }}<span class="vh"> ({{ ui.new_tab }})</span></a>
           {% endfor %}
         </div>
         {% endif %}
       </header>
       {% if own %}
-      <figure class="c-pic"><div style="background:{{ Q.grounds[p.slug][1] }}">{{ pic.still(p.slug, "(min-width: 1001px) 56vw, 94vw", t(p.media[0].alt) if shown else t(S.list.alts[p.slug]), false) }}</div>{% if shown %}<figcaption>{{ t(p.media[0].cap) }}</figcaption>{% endif %}</figure>
+      <figure class="c-pic"><div style="background:{{ Q.grounds[p.slug][1] }}">{{ pic.still(p.slug, "(min-width: 1001px) 56vw, 94vw", t(p.media[0].alt) if shown else t(S.list.alts[p.slug]), false, large=true) }}</div>{% if shown %}<figcaption>{{ t(p.media[0].cap) }}</figcaption>{% endif %}</figure>
       {% else %}
-      <div class="c-panel">{{ P.panel(p) }}</div>
+      <div class="c-panel">{% if d.type == "agents" %}{{ talk(d) }}{% else %}{{ P.panel(p) }}{% endif %}</div>
       {% endif %}
       <dl class="c-facts">
         <div><dt>{{ ui.c_kind }}</dt><dd>{{ t(p.kind) }}</dd></div>
@@ -87,14 +88,29 @@
 {% endset %}
 {% set s_numbers %}
   {% if p.numbers %}
-  <section class="shell c-sec c-nums">
+  <section class="shell c-sec c-nums{{ ' is-big' if d.type == 'agents' }}">
     <h2>{{ ui.c_numbers }}</h2>
     <dl>
       {% for n in p.numbers %}
       {% set same = p.links | selectattr("url", "equalto", n.url) | list if n.url is defined else [] %}
-      <div><dt>{{ n.v_cs if lang == "cs" and n.v_cs is defined else n.v }}</dt><dd><span>{{ t(n.l) }}</span>{% if n.url is defined and n.url %}{% set last = n.url.rstrip("/").split("/")[-1].split("#")[0] %} <a class="link" href="{{ n.url }}" target="_blank" rel="noopener">{{ last if last.endswith(".md") else (t(same[0].l) if same else n.url.split("/")[2]) }}<span class="vh"> ({{ ui.new_tab }})</span></a>{% endif %}</dd></div>
+      <div><dt>{{ n.v_cs if lang == "cs" and n.v_cs is defined else n.v }}</dt><dd><span>{{ t(n.l) }}</span>{% if n.url is defined and n.url %}{% set last = n.url.rstrip("/").split("/")[-1].split("#")[0] %} <a class="link" href="{{ n.url }}" target="_blank" rel="noopener">{{ last if last.endswith(".md") else (t(same[0].l) if same else n.url.split("/")[2]) }}<span class="vh"> ({{ ui.new_tab }})</span></a>{% endif %}{% if d.type == "agents" and n.v == "3" %}<span class="ac" aria-hidden="true"><i></i><i></i><i></i></span>{% endif %}</dd></div>
       {% endfor %}
     </dl>
+  </section>
+  {% endif %}
+  {% if p.voices is defined %}
+  {# word for word as they stand in the store; the window on the home page takes this block over (route.js) #}
+  <section class="shell c-sec c-voices">
+    <h2>{{ ui.c_voices }}</h2>
+    <ul>
+      {% for v in p.voices %}
+      <li><blockquote>{{ "„" if lang == "cs" else "“" }}{{ t(v.q) | replace(" …", "\u00a0…") }}{{ "“" if lang == "cs" else "”" }}</blockquote><p>{{ v.who }}, {{ t(v.date) }}</p></li>
+      {% endfor %}
+    </ul>
+    {% if lang == "cs" %}
+    <p class="vo-from">{{ ui.c_voices_tr }}</p>
+    {% endif %}
+    <a class="link" href="{{ p.voices_url }}" target="_blank" rel="noopener">{{ ui.c_voices_all }}<span class="vh"> ({{ ui.new_tab }})</span></a>
   </section>
   {% endif %}
 {% endset %}
@@ -141,7 +157,8 @@
   </section>
   {% endif %}
 {% endset %}
-{% if lead == "numbers" %}{{ s_numbers }}{{ s_three }}{{ s_proof }}{{ s_flow }}{{ s_two }}{{ s_media }}
+{% if d.type == "agents" %}{{ team(p) }}{{ s_numbers }}{{ s_three }}{{ s_two }}{{ s_media }}
+{% elif lead == "numbers" %}{{ s_numbers }}{{ s_three }}{{ s_proof }}{{ s_flow }}{{ s_two }}{{ s_media }}
 {% elif lead == "media" %}{{ s_three }}{{ s_media }}{{ s_flow }}{{ s_numbers }}{{ s_two }}
 {% elif lead == "why" %}{{ s_why }}{{ s_three }}{{ s_proof }}{{ s_flow }}{{ s_numbers }}{{ s_media }}{{ s_limits }}
 {% elif lead == "proof" %}{{ s_proof }}{{ s_three }}{{ s_flow }}{{ s_numbers }}{{ s_two }}
@@ -159,10 +176,75 @@
   </section>
   {% endif %}
 
+{{ G.invite() }}
+
   <nav class="shell c-sec c-next" aria-label="{{ ui.c_next }}">
-    <a class="c-n" href="{{ case(nxt.slug) }}"><span>{{ ui.c_next }}:</span> <b class="link">{{ t(nxt.name) }}</b></a>
+    <a class="c-n" href="{{ case(nxt.slug) }}" data-slug="{{ nxt.slug }}"><span class="c-nw"><span>{{ ui.c_next }}</span> <b class="link">{{ t(nxt.name) }}</b></span><span class="c-np" style="background:{{ Q.grounds[nxt.slug][1] }}">{{ pic.still(nxt.slug, "(min-width: 1001px) 62vw, 94vw", large=true) }}</span></a>
     <a class="c-pv" href="{{ case(prv.slug) }}"><span>{{ ui.c_prev }}:</span> <b class="link">{{ t(prv.name) }}</b></a>
   </nav>
   {{ Q.live(p.slug) }}
 </article>
 {% endblock %}
+
+{# the chat of the first screen, drawn: whole bubbles in the language of the page #}
+{% macro talk(d) %}
+<figure class="tk" role="group" aria-label="{{ ui.px_agents_cap }}">
+  <ol>
+    {% for m in d["items"] %}
+    <li class="tk-{{ m.who }}">
+      {% if m.who == "voice" %}
+      <p class="tk-rec" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span class="tk-wave">{% for h in [5,9,7,14,20,12,8,16,22,13,9,18,11,7,15,21,17,10,6,12,19,14,8,11,16,9,5,7] %}<i style="height:{{ h }}px"></i>{% endfor %}</span><span>{{ m.len }}</span></p>
+      {% endif %}
+      {% if m.who == "file" %}
+      <p class="tk-doc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4"/></svg><span><b>{{ m.s }}</b><small>{{ m.size }}</small></span></p>
+      {% else %}
+      <p>{{ t(m.s) }}</p>
+      {% if m.list is defined %}
+      <ol class="tk-list">{% for x in m.list %}<li>{{ t(x) }}</li>{% endfor %}</ol>
+      <p>{{ t(m.then) }}</p>
+      {% endif %}
+      {% endif %}
+      <time>{{ m.at }}</time>
+    </li>
+    {% endfor %}
+  </ol>
+  <figcaption>{{ ui.px_agents_cap }}<span>{{ t(d.note) }}</span></figcaption>
+</figure>
+{% endmacro %}
+
+{# the map of the team: a message from Telegram, the coordinator, the roles it hands work to (case.js sends the grain) #}
+{% macro team(p) %}
+{% set m, hub = sites[0].team, S.agents[0] %}
+<section class="shell c-sec tm" aria-labelledby="h-team">
+  <div class="tm-head">
+    <div><h2 id="h-team">{{ t(m.h) }}</h2><p>{{ t(m.lead) }} {{ t(m.static) }} <span class="tm-js">{{ t(m.press) }}</span></p></div>
+    <p class="tm-runs waits" data-today="{{ t(S.hero.live.today) }}" data-yesterday="{{ t(S.hero.live.yesterday) }}" data-one="{{ t(S.hero.live.one) }}" data-many="{{ t(S.hero.live.runs) }}"><b></b><span>{{ t(m.run_is) }}</span></p>
+  </div>
+  <div class="tm-map">
+    <div class="tm-stop tm-tg">
+      <i class="tm-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 4.5L3.5 11.2l5.2 1.9 2 6.4 3.2-4 4.6 3.4zM8.7 13.1l8.3-5.6-6.3 7.3"/></svg></i>
+      <p><b>{{ t(p.flow[0].t) }}</b><span>{{ t(p.flow[0].n) }}. {{ t(m.voice) }}</span></p>
+    </div>
+    <i class="tm-wire" aria-hidden="true"></i>
+    <div class="tm-stop tm-hub">
+      <i class="tm-node" aria-hidden="true">nick!</i>
+      <p><b>{{ t(hub.r) }}</b><span>{{ t(hub.j) }}</span></p>
+    </div>
+    <div class="tm-fan" aria-hidden="true">
+      <svg viewBox="0 0 100 900" preserveAspectRatio="none">{% for a in S.agents[1:] %}{% set y = loop.index0 * 100 + 50 %}<path d="M0 450C55 450 45 {{ y }} 100 {{ y }}"/>{% endfor %}</svg>
+    </div>
+    <ol class="tm-roles">
+      {% for a in S.agents[1:] %}
+      <li><b>{{ t(a.r) }}</b><span>{{ t(a.j) }}</span></li>
+      {% endfor %}
+    </ol>
+    <i class="tm-grain" aria-hidden="true"></i>
+    <p class="tm-rest">{{ t(m.rest) }}</p>
+  </div>
+  <ul class="tm-notes">
+    <li>{{ t(m.job) }}</li>
+    <li>{{ t(m.mine) }}</li>
+  </ul>
+  <p class="vh" role="status" data-sent="{{ t(m.sent) }}"></p>
+</section>
+{% endmacro %}

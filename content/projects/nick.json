@@ -22,12 +22,12 @@
   "cs": "Vedu sám několik projektů. Pošta, kód, rešerše, dokumenty i finance potřebují pozornost každý den a jeden chat s jedním asistentem se v tom ztratí."
  },
  "built": {
-  "en": "I send a text or a voice note in Telegram. The coordinator, nick!, decides which agent should take it: the coder, web, video, sales, research, finance or documents. Each has its own role, rules and memory. Long tasks run in the background and report when they end. Scripts watch the mail and prepare digests on a schedule. When a Claude account reaches its limit, work moves to another one.",
-  "cs": "Pošlu v Telegramu text nebo hlasovou zprávu. Koordinátor nick! rozhodne, kdo se úkolu ujme: vývoj, web, video, obchod, rešerše, finance nebo dokumenty. Každý agent má vlastní roli, pravidla a paměť. Dlouhé úlohy běží na pozadí a ozvou se, když skončí. Skripty podle plánu hlídají poštu a připravují přehledy. Když účet Claude narazí na limit, práce přejde na jiný."
+  "en": "I send a text or a voice note in Telegram, and the coordinator, nick!, hands it to the agent whose job it is; each has its own role, rules and memory. Long tasks run in the background and report when they end.",
+  "cs": "Pošlu v Telegramu text nebo hlasovou zprávu a koordinátor nick! ji předá agentovi, do jehož práce patří; každý má vlastní roli, pravidla a paměť. Dlouhé úlohy běží na pozadí a ozvou se, když skončí."
  },
  "result": {
-  "en": "All 15 agents run every day on my own Linux server. The system works with my private accounts, so its code is closed. Two parts of it are open: durable-agent-jobs and openclaw-guardrail-plugins.",
-  "cs": "Všech 15 agentů běží každý den na mém vlastním Linux serveru. Systém pracuje s mými soukromými účty, jeho kód proto není veřejný. Dvě části jsou otevřené: durable-agent-jobs a openclaw-guardrail-plugins."
+  "en": "Mail and tasks now come to me every day in one chat, with a whole team behind it, and a finished video takes 15-20 minutes of my time. The system works with my private accounts, so its code is closed.",
+  "cs": "Pošta i úkoly ke mně teď chodí každý den v jednom chatu, za kterým stojí celý tým, a na hotové video potřebuji jen 15-20 minut svého času. Systém pracuje s mými soukromými účty, jeho kód proto není veřejný."
  },
  "flow": [
   {
@@ -136,8 +136,8 @@
     "cs": "Nejdřív skript, potom model"
    },
    "x": {
-    "en": "Checks, backups and data collection are plain scripts on a schedule. A model is called only when something has to be understood.",
-    "cs": "Kontroly, zálohy a sběr dat jsou obyčejné skripty podle plánu. Model volám, jen když je potřeba něčemu porozumět."
+    "en": "Scripts watch the mail and prepare digests on a schedule; checks, backups and data collection run the same way, without a model.",
+    "cs": "Poštu hlídají a přehledy připravují skripty podle plánu; kontroly, zálohy a sběr dat běží stejně, bez modelu."
    }
   },
   {
@@ -148,16 +148,6 @@
    "x": {
     "en": "It combines meaning and exact words (embeddings and BM25) in SQLite with a local model, so searching needs no paid service.",
     "cs": "Kombinuje význam a přesná slova (embeddingy a BM25) v SQLite s lokálním modelem, takže nepotřebuje placenou službu."
-   }
-  },
-  {
-   "t": {
-    "en": "Limits are part of the design",
-    "cs": "S limity se počítá předem"
-   },
-   "x": {
-    "en": "Work moves to another Claude account, and jobs that failed on a limit run again after the reset.",
-    "cs": "Práce přejde na jiný účet Claude a úlohy, které spadly na limitu, se po jeho obnovení spustí znovu."
    }
   }
  ],
@@ -189,26 +179,23 @@
   {
    "kind": "code",
    "l": {
-    "en": "durable-agent-jobs on GitHub",
-    "cs": "durable-agent-jobs na GitHubu"
+    "en": "Long jobs on GitHub",
+    "cs": "Dlouhé úlohy na GitHubu"
    },
    "url": "https://github.com/noffybtw/durable-agent-jobs"
   },
   {
    "kind": "code",
    "l": {
-    "en": "Guardrail plugins on GitHub",
-    "cs": "Kontrolní pluginy na GitHubu"
+    "en": "Guardrails on GitHub",
+    "cs": "Pojistky na GitHubu"
    },
    "url": "https://github.com/noffybtw/openclaw-guardrail-plugins"
   }
  ],
- "related": [
-  "durable-agent-jobs",
-  "openclaw-guardrail-plugins"
- ],
  "panel": {
   "type": "agents",
+  "note": {"en": "The task list is an example.", "cs": "Seznam úkolů je příklad."},
   "items": [
    {
     "who": "voice",
@@ -225,11 +212,16 @@
      "en": "Today and overdue in Todoist: 7 tasks.",
      "cs": "V Todoistu je na dnešek a po termínu 7 úkolů."
     },
-    "at": "09:39"
-   },
-   {
-    "who": "bot",
-    "s": {
+    "list": [
+     {"en": "Compare three CRM tools for the studio", "cs": "Porovnat tři CRM pro studio"},
+     {"en": "Draft a landing page brief for a new client", "cs": "Zadání landing page pro nového klienta"},
+     {"en": "Find a local text-to-speech model", "cs": "Najít lokální model pro čtení textu"},
+     {"en": "Check which bot hosting is cheapest", "cs": "Zjistit nejlevnější hosting pro bota"},
+     {"en": "Summarise the OpenClaw release notes", "cs": "Shrnout novinky v OpenClaw"},
+     {"en": "Reply to emails", "cs": "Odpovědět na e-maily"},
+     {"en": "Update CV", "cs": "Aktualizovat životopis"}
+    ],
+    "then": {
      "en": "My suggestion: I'll research 1, 3, 4 and 5 myself and send one file with the findings.",
      "cs": "Můj návrh: k úkolům 1, 3, 4 a 5 udělám rešerši sám a výsledky pošlu v jednom souboru."
     },
@@ -243,13 +235,5 @@
    }
   ]
  },
- "media": [],
- "proof": {
-  "type": "roles",
-  "cap": {
-   "en": "A model does the work in every one of them.",
-   "cs": "V každém z nich pracuje model."
-  }
- },
- "lead": "proof"
+ "media": []
 }

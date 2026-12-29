@@ -62,7 +62,7 @@ def press(b, url, broken=False):
 
 def quiet(b, url, broken=False):
     for theme, w in views():
-        p = page(b, w, True, reduced_motion="reduce"); p.goto(f"{url}/?theme={theme}"); p.wait_for_load_state("load"); p.wait_for_timeout(2500); p.add_style_tag(content=".local, .read, .ask, [class*=ask-] { visibility: hidden !important; }")          # the clock, the question about the language and the assistant come and go by themselves
+        p = page(b, w, True, reduced_motion="reduce"); p.goto(f"{url}/?theme={theme}"); p.wait_for_load_state("load"); p.wait_for_timeout(2500); p.add_style_tag(content=".local, .read, .lang, .lang *, .ask, [class*=ask-] { visibility: hidden !important; }")          # the clock, the question about the language, the switch in the header that offers the other language for some seconds (29.12.2026: 1432 px of it were taken for the search) and the assistant come and go by themselves
         grab = lambda: np.asarray(Image.open(io.BytesIO(p.screenshot())).convert("RGB"), int); one = grab()
         p.evaluate("document.querySelector('.meet button').dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }))"); p.wait_for_timeout(400)
         if broken: p.add_style_tag(content=".js .agents { visibility: visible !important; } .js .agents li { opacity: 1 !important; }")

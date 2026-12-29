@@ -113,6 +113,7 @@
  ],
  "links": [],
  "panel": {
+  "cover": {"account": "@nora.studio", "figures": ["52 423", "318", "291"], "days": "30", "growth": "+10 612"},
   "type": "diff",
   "title": {
    "en": "Two snapshots, sample accounts",
@@ -137,6 +138,7 @@
  "media": [
   {
    "src": "assets/igw-events-440.webp",
+   "large": ["assets/igw-events-1170.webp", 1170],
    "w": 440,
    "h": 952,
    "alt": {
@@ -150,6 +152,7 @@
   },
   {
    "src": "assets/igw-overview-440.webp",
+   "large": ["assets/igw-overview-1170.webp", 1170],
    "w": 440,
    "h": 952,
    "alt": {

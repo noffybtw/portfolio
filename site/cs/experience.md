@@ -1,6 +1,6 @@
 # Praxe
 
-Od elektromechanických celků k AI agentům. Pruhy jsou v měřítku: každý začíná a končí ve svém skutečném měsíci.
+Od elektromechanických celků k AI agentům.
 
 - 01/2025 - dosud: AI Engineer, vlastní projekty. Můj systém agentů v Telegramu na vlastním Linux serveru: role, vyhledávání v paměti, přepínání mezi účty, testovací případy pro odpovědi.
 - 09/2026 - dosud: Automatizace dokumentů a procesů, částečný úvazek. Personální agentura, Ukrajina - Nizozemsko, na dálku.

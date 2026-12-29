@@ -61,7 +61,7 @@
 .near-by :is(.bk, .gr, .gr > div, .fl, .fl > div, .cloud) { will-change: transform; }
 .near-by :is(.post, .rim, .moon-pic, .sc > .lit, .pool) { will-change: opacity; }
 
-/* from 601 px on one wide photo is the ground of the whole stage, his shoes at the lower edge, and no edge of the photo is ever seen. He stands at --at of the window, where he stands in his picture: so a window of 1920 px shows the whole of it (his wish of 26.12.2026).
+/* from 601 px on one wide photo is the ground of the whole stage, his shoes at the lower edge, and no edge of the photo is ever seen. He stands at --at of the window, where he stands in his picture: so a window of 1920 px shows the whole of it.
    It is never drawn larger than it is up to a window of 1920 px; over 2560 px it stops and stands at the right */
 .view { position: absolute; inset: 0; overflow: hidden; container-type: size; background: rgb(var(--ink)); }
 @media (min-width: 601px) {
@@ -140,7 +140,7 @@
   .has-motion:not(.motion-off, .photos-off) .view::after { content: ""; position: absolute; inset: 0; background: radial-gradient(96% 24% at 12% 8%, rgba(6, 7, 9, .74) 30%, rgba(6, 7, 9, .5) 58%, rgba(6, 7, 9, 0)); pointer-events: none; }
   .has-motion:not(.motion-off, .photos-off) .rules ul { position: relative; }
   .rules[data-rule] ul::before { content: ""; position: absolute; z-index: -1; inset: -84px calc(-1 * var(--gutter)) calc(-18px - var(--clear)); background: linear-gradient(transparent, rgba(6, 7, 9, .34) 40px, rgba(6, 7, 9, .76) 88px, rgba(6, 7, 9, .82) 55%, rgba(6, 7, 9, .9)); }
-  .rules[data-rule] h3 button { padding: 8px 0; }
+  .rules[data-rule] h3 button { width: fit-content; max-width: 100%; padding: 8px 0; }      /* as wide as its words: over the whole width it kept the button of the assistant from its low corner, and that lay on the text for a moment */
   .lamp { width: 340px; height: 340px; }
 }
 

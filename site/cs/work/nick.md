@@ -10,11 +10,11 @@ Vedu sám několik projektů. Pošta, kód, rešerše, dokumenty i finance potř
 
 ## Co jsem postavil
 
-Pošlu v Telegramu text nebo hlasovou zprávu. Koordinátor nick! rozhodne, kdo se úkolu ujme: vývoj, web, video, obchod, rešerše, finance nebo dokumenty. Každý agent má vlastní roli, pravidla a paměť. Dlouhé úlohy běží na pozadí a ozvou se, když skončí. Skripty podle plánu hlídají poštu a připravují přehledy. Když účet Claude narazí na limit, práce přejde na jiný.
+Pošlu v Telegramu text nebo hlasovou zprávu a koordinátor nick! ji předá agentovi, do jehož práce patří; každý má vlastní roli, pravidla a paměť. Dlouhé úlohy běží na pozadí a ozvou se, když skončí.
 
 ## Výsledek
 
-Všech 15 agentů běží každý den na mém vlastním Linux serveru. Systém pracuje s mými soukromými účty, jeho kód proto není veřejný. Dvě části jsou otevřené: durable-agent-jobs a openclaw-guardrail-plugins.
+Pošta i úkoly ke mně teď chodí každý den v jednom chatu, za kterým stojí celý tým, a na hotové video potřebuji jen 15-20 minut svého času. Systém pracuje s mými soukromými účty, jeho kód proto není veřejný.
 
 ## Jak to funguje
 
@@ -33,9 +33,8 @@ Všech 15 agentů běží každý den na mém vlastním Linux serveru. Systém p
 
 ## Rozhodnutí
 
-- Nejdřív skript, potom model: Kontroly, zálohy a sběr dat jsou obyčejné skripty podle plánu. Model volám, jen když je potřeba něčemu porozumět.
+- Nejdřív skript, potom model: Poštu hlídají a přehledy připravují skripty podle plánu; kontroly, zálohy a sběr dat běží stejně, bez modelu.
 - Hledání v paměti zůstává na serveru: Kombinuje význam a přesná slova (embeddingy a BM25) v SQLite s lokálním modelem, takže nepotřebuje placenou službu.
-- S limity se počítá předem: Práce přejde na jiný účet Claude a úlohy, které spadly na limitu, se po jeho obnovení spustí znovu.
 
 ## Omezení
 
@@ -49,6 +48,6 @@ Claude, OpenClaw, Claude Code, Python, MCP, SQLite, Telegram Bot API, Linux
 
 ## Odkazy
 
-- durable-agent-jobs na GitHubu: https://github.com/noffybtw/durable-agent-jobs
-- Kontrolní pluginy na GitHubu: https://github.com/noffybtw/openclaw-guardrail-plugins
+- Dlouhé úlohy na GitHubu: https://github.com/noffybtw/durable-agent-jobs
+- Pojistky na GitHubu: https://github.com/noffybtw/openclaw-guardrail-plugins
 - Stránka: https://yaroslavkostyk.space/cs/work/nick/

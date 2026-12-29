@@ -77,28 +77,32 @@
   "M2 4.5h20v15H2zM9.8 8.4v7.2l6-3.6z",
   "M3 9.6v4.8h3.6L15 19V5L6.6 9.6zM18 9.2a4 4 0 0 1 0 5.6M20 6.6a8 8 0 0 1 0 10.8",
   "M12 6C9 4.2 5.6 4 2 4.9v13.6c3.6-.9 7-.7 10 1.1c3-1.8 6.4-2 10-1.1V4.9C18.4 4 15 4.2 12 6zM12 6v13.6"] %}
+{# the five that are not named: three locks are his private agents, one makes pictures, one drafts replies #}
+{% set lock = "M5 10.5h14V21H5zM8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.6v2.4" %}
+{% set others = {"lock": lock, "pic": "M3 4.5h18v15H3zM3.4 16.8l5.2-5.2 4.2 4.2 2.8-2.8 5 5M15.8 8.4a1.4 1.4 0 1 0 .01 0", "say": "M3 4.5h18V16h-9.6L6.6 20.2V16H3zM7.4 8.6h9.2M7.4 11.9h6"} %}
 {% macro team(agents) %}
 <div class="team" aria-hidden="true">
-  {% for i in [1, none, 4, 2, none, 7, 0, 3, none, 6, 5, none, 9, 8, none] %}{% if i is none %}<i class="tm"></i>{% else %}<i class="tm is-named{{ ' on' if i == 7 }}" data-agent="{{ i }}"><svg viewBox="0 0 24 24"><path d="{{ signs[i] }}"/></svg><b>{{ t(agents[i].r) }}</b></i>{% endif %}{% endfor %}
+  {% for i in [1, "lock", 4, 2, "pic", 7, 0, 3, "lock", 6, 5, "say", 9, 8, "lock"] %}{% if i is string %}<i class="tm is-{{ i }}"><svg viewBox="0 0 24 24"><path d="{{ others[i] }}"/></svg></i>{% else %}<i class="tm is-named{{ ' on' if i == 7 }}" data-agent="{{ i }}"><svg viewBox="0 0 24 24"><path d="{{ signs[i] }}"/></svg><b>{{ t(agents[i].r) }}</b></i>{% endif %}{% endfor %}
 </div>
 {% endmacro %}
 
 {# ---------- Documents agent: a message goes in, its values fly into the contract, a person presses OK. Data in content/site.json, all of it made up ---------- #}
 {% set tick %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6 10 17l8.5-9.6"/></svg>{% endset %}
 {% macro deal(x) %}
-<div class="sce deal" data-cursor="open" role="img" aria-label="{{ t(x.alt) }}">
+<div class="sce deal" data-cursor="open" role="group" aria-label="{{ t(x.alt) }}">
   <i class="flood"></i>
   <div class="dl-doc" data-deep="-14">
-    <p class="dl-t">{{ t(x.title) }}</p>
-    {% for m in x.msg %}<p class="dl-r"><span>{{ t(m.k) }}</span><b>{{ t(m.v) }}</b></p>{% endfor %}
-    <p class="dl-ok"><em class="dl-end">{{ t(x.done) }}</em><i>{{ t(x.ok) }}{{ tick }}</i></p>
+    <p class="dl-t" aria-hidden="true">{{ t(x.title) }}</p>
+    {% for m in x.msg %}<p class="dl-r" aria-hidden="true"><span>{{ t(m.k) }}</span><b>{{ t(m.v) }}</b></p>{% endfor %}
+    <p class="dl-ok"><em class="dl-end" aria-hidden="true">{{ t(x.done) }}</em><span class="dl-go"><i aria-hidden="true">{{ t(x.ok) }}{{ tick }}</i><button class="dl-btn" type="button" data-cursor="none" aria-label="{{ t(x.press) }}" hidden></button></span></p>
   </div>
-  <div class="dl-say" data-deep="16">
+  <div class="dl-say" data-deep="16" aria-hidden="true">
     <p class="dl-msg">{% for m in x.msg %}{{ t(m.b) }}<b>{{ t(m.v) }}</b>{% endfor %}.</p>
     <p class="dl-back"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.5 2.5h7.2L19.5 8.3V19a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5z"/></svg></span><b>{{ t(x.title) }}</b></p>
   </div>
   <p class="note">{{ t(x.note) }}</p>
-  <svg class="cur" data-audit-pointer viewBox="-1 -1 16 22"><path d="M0 0V16.6L3.9 12.9 6.5 19 9.2 17.9 6.6 11.9H12Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
+  <p class="vh dl-told" aria-live="polite" data-said="{{ t(x.said) }}"></p>
+  <svg class="cur" data-audit-pointer viewBox="-1 -1 16 22" aria-hidden="true"><path d="M0 0V16.6L3.9 12.9 6.5 19 9.2 17.9 6.6 11.9H12Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
 </div>
 {% endmacro %}
 

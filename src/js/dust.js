@@ -10,7 +10,7 @@
      .to(photo)                      the same photo at another place or size
      .gather({ from, quick, at })    he gathers; from = the photo he comes from; at = seconds, a frozen picture
      .here()                         he is there (only the breath moves)
-     .release(0..1)                  he loosens from the hair down, the wind takes the grains
+     .release(0..1)                  he loosens from the hair down, the wind takes the grains; at 1 he has gone: only the place without him is drawn, once, and no hand wakes a grain
      .point(x, y) / .point()         a mouse or a finger over him / gone
      .wave(x, y)                     one wave through the whole figure; true when it runs (not while he gathers)
      .fly(i, curve, delay, back)     ten grains that become names; curve = [x0, y0, x1, y1, x2, y2]
@@ -40,11 +40,12 @@
     "float melt(float y,float d){return smoothstep(0.,.3,C.y-K.w-d-.1*(1.-y));}",
     "float bare(float y){return 1.-smoothstep(0.,.25,C.y-K.x-K.y*(1.-y)-K.z);}",                          // the place without him goes as soon as most of a row has landed: no hole is left in him when he stands
     "float front(vec2 p){return clamp((F.x-p.y+(sin(p.x*.07+1.3)+sin(p.x*.031+p.y*.05))*F.y*.16)/F.y,0.,1.6);}",
-    "vec3 loose(vec2 p){float R=C.z,c=0.,w=0.;vec2 s=vec2(0.);",
+    "vec3 push(vec2 p){float R=C.z,c=0.,w=0.;vec2 s=vec2(0.);",
     "for(int i=0;i<8;i++){vec4 k=P[i];if(k.w<=0.)continue;vec2 d=p-k.xy;float l=length(d)+.01,f=1.-smoothstep(R*.25,R,l);c=max(c,smoothstep(0.,.5,f)*k.w);s+=d/l*f*k.z*smoothstep(0.,R*.3,l);w+=f*abs(k.z);}",
     "s*=R*.56/max(1.,w);",
     "if(W.w>0.){vec2 d=p-W.xy;float l=length(d)+.01,q=(l-W.z)/(C.w*.62),f=exp(-q*q)*W.w;c=max(c,smoothstep(.06,.6,f));s+=d/l*f*C.w*.26;}",
-    "return vec3(max(c,smoothstep(0.,.4,front(p))),s);}"].join("");
+    "return vec3(c,s);}",
+    "vec3 loose(vec2 p){vec3 r=push(p);r.x=max(r.x,smoothstep(0.,.4,front(p)));return r;}"].join("");
 
   var GRAIN_V = ["precision highp float;attribute vec4 a;attribute vec2 b;attribute vec2 o;",
     "uniform vec4 V;uniform vec4 B;uniform vec4 B0;uniform vec2 Y0;uniform vec4 R[16];uniform vec2 H;uniform vec4 Q;uniform vec4 A0;uniform vec4 A1;uniform vec4 N;", LOOSE,       // view, box, box, top and height he comes from, his edges here and there, host size, (mode, dpr, size, from), curve, the patch this stream comes from: middle, width, where on the way it has become one stream
@@ -65,10 +66,10 @@
     "vec3 f=drawn(h);if(f.x>0.){float k=smoothstep(.02,.2,f.x)*(1.-smoothstep(.45,.95,f.x))*step(.66,a.z);al=max(al*(1.-gone(h,f.x)),k*(.45+.55*b.y));p+=(f.yz*(1.+11.*a.w*a.w)*(.7+.3*sin(t*1.3+b.x*44.))+flow(p,t)*1.8)*k;sz*=1.-.45*k;}}}",      // round the patch single grains have lifted and hang there for a moment
     /* 1: the breath of his outline: it rises into the air beside him, over him it is never drawn (his dark clothes would look dusty) */
     "else if(Q.x<1.5){float k=fract(t/(4.5+5.*b.x)+b.y),y=(h.y-Y.x)/Y.y;p+=vec2((a.x-.5)*1.1+.25,-.8)*k*(26.+34.*a.z)+flow(p,t)*k*9.;",
-    "al=smoothstep(0.,.14,k)*pow(1.-k,1.3)*.62*melt(clamp(y,0.,1.),.34)*(1.-loose(h).x);lit=.25+.75*k;rim=1.;sz=Q.z*(.6+.3*a.z);}",
-    /* 2: more and finer grains where a mouse is, in tiles that lie still */
-    "else if(Q.x<2.5){h=A0.xy+a.xy*A0.z;uv=(h-B.xy)/B.zw;p=h;vec3 L=loose(h);float x=smoothstep(.05,.5,L.x);al=uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.?x*(.45+.55*b.y):0.;",
-    "p+=L.yz*(.02+1.45*a.w*a.w)+flow(p,t)*2.5*x;lit=min(1.,length(L.yz)/C.z)*.6*(.3+a.z);sz*=.56;}",
+    "al=smoothstep(0.,.14,k)*pow(1.-k,1.3)*.62*melt(clamp(y,0.,1.),.34)*(1.-loose(h).x)*(1.-Q.w);lit=.25+.75*k;rim=1.;sz=Q.z*(.6+.3*a.z);}",
+    /* 2: more and finer grains where a mouse is, in tiles that lie still. The wind takes them with the rest: without it he came back in flashes under a cursor when he had long left */
+    "else if(Q.x<2.5){h=A0.xy+a.xy*A0.z;uv=(h-B.xy)/B.zw;p=h;vec3 L=push(h);float g=front(h),x=smoothstep(.05,.5,L.x)*(1.-smoothstep(.1,.7,g+(b.y-.5)*.3));al=uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.?x*(.45+.55*b.y):0.;",
+    "p+=L.yz*(.02+1.45*a.w*a.w)+flow(p,t)*2.5*x+F.zw*pow(g,1.5)*(.35+1.3*b.x);lit=min(1.,length(L.yz)/C.z)*.6*(.3+a.z);sz*=.56;}",
     /* 3: a grain that becomes a name */
     "else if(Q.x<3.5){float s=A1.z-a.x*A1.w,n=sin(3.1416*clamp(s,0.,1.));p=way(A0.xy,A0.zw,A1.xy,clamp(s,0.,1.));p+=(vec2(a.w,b.y)-.5)*(2.+n*9.)+flow(p,t)*n*3.;al=step(0.,s)*step(s,1.)*pow(1.-a.x,1.4);lit=1.;sz=1.3+1.3*a.z+1.6*step(a.x,.06);}",
     /* 4: the grains of a sign, each one has its place in it. 5: the stream: a grain from anywhere in the patch, the further from its middle the rarer, slow at first; together they are one stream that opens into the sign; Q.z = how far it has run */
@@ -206,7 +207,7 @@
       gl.uniform4fv(u.P, arr);
       if (wave) { var w = (at - wave.t) / wave.d; gl.uniform4f(u.W, wave.x, wave.y, w * wave.r - ph.wave * .5, w >= 1 ? 0 : Math.min(1, (1 - w) * 4)); } else gl.uniform4f(u.W, 0, 0, 0, 0);
       var tall = ph.bottom - ph.top, soft = tall * .34;
-      gl.uniform4f(u.F, rel > .001 ? ph.top - soft * .2 + rel * (tall + soft * 1.6) : ph.top - 1e4, soft, tall * .3, -tall * .17);
+      gl.uniform4f(u.F, rel > .001 ? ph.top - soft * .2 + rel * (tall + soft * 2.1) : ph.top - 1e4, soft, tall * .3, -tall * .17);
       gl.uniform4fv(u.K, k); gl.uniform4f(u.C, stopped != null ? stopped + 3 : at % 3600, t, R || ph.reach[0], ph.wave);
       gl.uniform4f(u.Y, ph.top, tall, 0, 0); gl.uniform4fv(u.V, ph.view); gl.uniform4fv(u.B, ph.box);
       var D = new Float32Array(12), D2 = new Float32Array(12);              // the three patches that take the most from him
@@ -242,6 +243,7 @@
     function since(m) { return m < HOLD[2] ? HOLD[0] * m / HOLD[2] : HOLD[0] + (HOLD[1] - HOLD[0]) * (1 - Math.pow(1 - (m - HOLD[2]) / (1 - HOLD[2]), 1 / HOLD[3])); }
     function alive(s) { return s && (s.g > 0 || s.m > 0); }
     function resting() { return T() >= timing()[3] + MELT; }
+    function left() { return rel === 1 && relTo === 1 && !gathering; }      // he has gone with the wind: the place without him stands there, no grain is drawn, no hand wakes one
     function draw(all) {                                                  // all: every kind of grain, for the warm-up
       var t = T(), u, at = now(), busy = all || !resting() || pts.length || wave || rel > .001 || signs.some(alive), many = Math.round(ph.land * share);
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -250,6 +252,7 @@
         u = common(plate, t); gl.bindBuffer(gl.ARRAY_BUFFER, corners); gl.enableVertexAttribArray(0); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.vertexAttribPointer(0, 2, gl.UNSIGNED_SHORT, true, 0, 0);
         gl.bindTexture(gl.TEXTURE_2D, ph.tPlate); gl.uniform1i(u.T, 0); gl.uniform4fv(u.G, veil); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
+      if (left() && !all && !signs.some(alive) && !flights.some(function (f) { return f && at - f.t < f.d * 1.5; })) return busy;
       u = common(grain, t); feed(ph.seeds, lights);
       gl.bindTexture(gl.TEXTURE_2D, ph.tHim); gl.uniform1i(u.T, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, (from || ph).tHim); gl.uniform1i(u.T0, 1); gl.activeTexture(gl.TEXTURE0);
       var src = from || ph, dx = src.dx || 0, dy = src.dy || 0, d = canvas.width / ph.view[2], area = ph.fill * ph.box[2] * ph.box[3], size = Math.min(ph.grain[1] / Math.sqrt(share), Math.max(ph.grain[0], Math.sqrt(area / many) * 2.1)), edges = new Float32Array(64), i, q;
@@ -258,7 +261,7 @@
       gl.uniform4f(u.B0, src.box[0] + dx, src.box[1] + dy, src.box[2], src.box[3]); gl.uniform2fv(u.H, ph.size); gl.uniform2f(u.E, 3.5 / ph.box[2], 3.5 / ph.box[3]);
       gl.uniform4fv(u.I, ph.light.concat(ph.glow));
       if (busy) { gl.uniform4f(u.Q, 0, d, size, from && t < 90 ? 1 : 0); gl.drawArrays(gl.POINTS, 0, many); }
-      if (all || t > timing()[3] + .3 && rel < .5) { gl.uniform4f(u.Q, 1, d, Math.min(size, 2.2), 0); gl.drawArrays(gl.POINTS, 0, Math.round(Math.min(many, 4200))); }
+      if (all || t > timing()[3] + .3 && rel < .5) { gl.uniform4f(u.Q, 1, d, Math.min(size, 2.2), all ? 0 : Math.max(0, rel * 2 - .2) / .8); gl.drawArrays(gl.POINTS, 0, Math.round(Math.min(many, 4200))); }
       gl.uniform4f(u.Q, 3, d, 1, 0);
       flights.forEach(function (f, i) {
         var x = f ? stopped != null ? 9 : (at - f.t) / f.d : 9, e; if (x <= 0 || x >= 1.5) return;
@@ -287,7 +290,7 @@
       if (!moving && gap < 31 && !opt.fixed) { raf = requestAnimationFrame(frame); return; }        // at rest half the pictures are enough
       last = ms; var step = Math.min(1, gap / 1000 * 11), sec = Math.min(gap, 50) / 1000;
       if (gathering) { if (hold > 0) hold = gap < STEP ? hold - 1 : ms - begun < 700 ? 2 : 0; else clock += Math.min(gap, STEP) / 1000; if (ms - begun > 9000) clock = 99; }
-      rel += (relTo - rel) * step; if (Math.abs(relTo - rel) < .001) rel = relTo; veil[3] += (veilTo - veil[3]) * step * .8;
+      rel += Math.max(-1.7 * sec, Math.min(1.7 * sec, (relTo - rel) * step)); if (Math.abs(relTo - rel) < .001) rel = relTo; if (left()) { pts = []; cur = wave = null; } veil[3] += (veilTo - veil[3]) * step * .8;
       signs.forEach(function (s, i) {
         if (!s) return; s.g = opt.fixed ? s.to : Math.min(1, Math.max(0, s.g + (s.to ? sec / 1.05 : -sec / .62))); s.run += sec * (s.to ? .46 : -1.15);
         var real = Math.min(gap, 250) / 1000; if (opt.fixed) s.m = s.to && grown(opt.held() == null ? HOLD[1] : opt.held()); else if (s.to) s.m = grown(since(s.m) + real); else s.m = Math.max(0, s.m - real * (.5 + 1.4 * s.m));      // by the clock, not by the pictures
@@ -302,11 +305,11 @@
       if (draw() && moving && !opt.fixed && !opt.keep && gap < 400) {      // too slow: fewer and larger grains; still too slow: the photo stands
         slow += gap; if (++n >= 24) { if (slow / n > 24) { if (share > .3) share *= slow / n > 70 ? .45 : .72; else if (slow / n > 70) { fail(); return; } } slow = n = 0; }
       }
-      if (!opt.fixed) raf = requestAnimationFrame(frame);                 // a frozen picture is drawn once
+      if (!opt.fixed && !(left() && !moving)) raf = requestAnimationFrame(frame);                 // a frozen picture is drawn once, and so is the place he has left
     }
     function kick() { if (!raf && !dead && on && seen) { last = performance.now(); raf = requestAnimationFrame(frame); } }
     var io = new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; kick(); });
-    YK.onMotion(function () { kick(); });
+    YK.onMotion(function () { kick(); }); document.addEventListener("visibilitychange", function () { kick(); });
 
     /* every kind of grain is drawn once and wiped before anybody sees it: Windows compiles a shader at its first use. Then the same picture is timed on this graphics card and the number of grains follows from it */
     function warm() {
@@ -343,7 +346,7 @@
         if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
         ["left", "top", "width", "height"].forEach(function (k, i) { canvas.style[k] = p.view[i] + "px"; });
         if (canvas.parentNode !== p.host) { p.host.insertBefore(canvas, over ? over.nextSibling : null); io.disconnect(); io.observe(p.host); }
-        return api;
+        kick(); return api;
       },
       gather: function (o) {
         from = o.from; quick = !!o.quick; stopped = o.at; on = gathering = true; told = false; clock = 0; hold = quick ? 0 : 2; begun = performance.now(); pts = []; cur = wave = null;
@@ -354,14 +357,14 @@
       point: function (x, y) {
         var at = now();
         if (x == null) { if (cur) { cur.t = at; cur = null; } return; }
-        if (T() < timing()[3] + .3) return;
+        if (T() < timing()[3] + .3 || relTo > .92) return;
         if (cur) speed = Math.max(speed, Math.min(1600, Math.hypot(x - cur.x, y - cur.y) / Math.max(.004, at - cur.at)) * .7);
         if (cur && Math.hypot(x - cur.dx, y - cur.dy) > R * .42) { pts.splice(-1, 0, { x: cur.x, y: cur.y, born: cur.born, t: at }); cur.dx = x; cur.dy = y; if (pts.length > SLOTS) pts.shift(); }
         if (!cur) { cur = { born: at, dx: x, dy: y }; pts.push(cur); }
         cur.x = x; cur.y = y; cur.at = at; kick();
       },
       wave: function (x, y) {
-        if (T() < timing()[3] + .3) return;
+        if (T() < timing()[3] + .3 || relTo > .5) return;
         var b = ph.box, r = Math.hypot(Math.max(x - b[0], b[0] + b[2] - x), Math.max(y - ph.top, ph.bottom - y)) + ph.wave * 1.6;      // to the far corner of him
         wave = { x: x, y: y, t: now(), r: r, d: Math.min(1.25, .5 + r / 900) }; kick(); return true;
       },

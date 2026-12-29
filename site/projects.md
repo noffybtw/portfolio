@@ -30,7 +30,7 @@ Agents that do everyday work, tests that check them, and small tools around them
 - [Table Booking Agent](https://yaroslavkostyk.space/work/table-booking-agent/): The agent agrees on a table with a restaurant in Telegram. Books a restaurant table over chat, 2026, Open code
 - [Feedback to CRM](https://yaroslavkostyk.space/work/feedback-to-crm-automation-demo/): Every review gets an owner, a deadline and a next step. Turns customer reviews into tasks, 2026, Open code, made-up data
 - [LLM Cost Meter](https://yaroslavkostyk.space/work/llm-cost-meter/): What each AI model, day and project cost. What the AI bill is made of, 2026, Open code
-- [Whisper Speech Benchmark](https://yaroslavkostyk.space/work/whisper-stt-benchmark/): Measures which model writes speech down with fewer mistakes. Compares speech-to-text models, 2026, Open code
+- [Whisper Speech Benchmark](https://yaroslavkostyk.space/work/whisper-stt-benchmark/): Measures which speech model makes fewer mistakes. Compares speech-to-text models, 2026, Open code
 - [Tests That Lie](https://yaroslavkostyk.space/work/lying-tests-mutation-check/): Two green tests hid broken code, the new ones catch it. Finds tests that check nothing, 2026, Open code
 - [ETF landing page](https://yaroslavkostyk.space/work/etf-landing/): The European twin of a popular American fund, and its fees. Czech landing page, a test task for a job, 2026, Live
 - [Polymarket Trading Agent](https://yaroslavkostyk.space/work/polymarket-agent/): Trades on its own and writes down every reason. Agent that trades on prediction markets, 2026, My own tool

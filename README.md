@@ -10,6 +10,7 @@ A Python script makes 67 static pages from JSON texts and Jinja templates. The p
 |---|---|
 | `content/` | all texts, both languages side by side; one file per project, its shape is described in [content/SCHEMA.md](content/SCHEMA.md) |
 | `src/` | CSS and JavaScript, the build joins them into bundles |
+| `netlify/` | two small functions: the numbers of the line with my agents' work, and the assistant that answers questions about me (Claude Haiku 5.5, only from the texts of the site) |
 | `tools/build.py`, `tools/templates/` | the build |
 | `tools/check_*.py` | the checks |
 | `site/` | the built site, Netlify serves this folder |

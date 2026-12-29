@@ -13,8 +13,8 @@
   c.setAttribute("aria-hidden", "true");
 
   function build() {
-    if (!A) box.appendChild(c);
-    var dpr = Math.min(window.devicePixelRatio || 1, 2), s = dpr >= 1.75 ? 2 : 1, r = c.getBoundingClientRect(), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr), i, j, n;
+    if (!A) box.appendChild(c); c.style.display = "";      // «Pause motion» may have hidden it before it was ever built (eighth review: getImageData of a canvas 0 wide)
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), s = dpr >= 1.75 ? 2 : 1, r = c.getBoundingClientRect(), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr), i, j, n; if (!W || !H) return false;
     c.width = W; c.height = H; g.fillStyle = "#000"; g.textBaseline = "alphabetic";
     /* the letters where the browser has set them */
     var range = document.createRange();

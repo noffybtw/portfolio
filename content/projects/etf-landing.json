@@ -164,6 +164,20 @@
    "w": 1280,
    "h": 800,
    "alt": {
+    "en": "Two cards: the American fund VOO with a red cross and its European twin VUAA with a green tick",
+    "cs": "Dvě karty: americký fond VOO s červeným křížkem a jeho evropská obdoba VUAA se zeleným zatržením"
+   },
+   "cap": {
+    "en": "The first of the six pairs on the page: the same index, a fund that can be bought here",
+    "cs": "První ze šesti dvojic na stránce: stejný index, fond, který se tu dá koupit"
+   }
+  },
+  {
+   "src": "assets/etf-page-1280.webp",
+   "large": ["assets/etf-page-2560.webp", 2560],
+   "w": 1280,
+   "h": 1060,
+   "alt": {
     "en": "The Czech landing page: the question which fund you know, the fund buttons and the fund pairs",
     "cs": "Česká landing page: otázka, který fond znáte, tlačítka s fondy a dvojice fondů"
    },

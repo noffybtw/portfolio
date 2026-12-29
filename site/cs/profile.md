@@ -34,9 +34,9 @@ AI Engineer se zaměřením na LLM agenty a automatizaci. Navrhuji a provozuji 1
 
 Můj tým 15 AI agentů v Telegramu: každý den za mě vyřizuje e-maily, úkoly, kód, rešerše a dokumenty.
 
-Co jsem postavil: Pošlu v Telegramu text nebo hlasovou zprávu. Koordinátor nick! rozhodne, kdo se úkolu ujme: vývoj, web, video, obchod, rešerše, finance nebo dokumenty. Každý agent má vlastní roli, pravidla a paměť. Dlouhé úlohy běží na pozadí a ozvou se, když skončí. Skripty podle plánu hlídají poštu a připravují přehledy. Když účet Claude narazí na limit, práce přejde na jiný.
+Co jsem postavil: Pošlu v Telegramu text nebo hlasovou zprávu a koordinátor nick! ji předá agentovi, do jehož práce patří; každý má vlastní roli, pravidla a paměť. Dlouhé úlohy běží na pozadí a ozvou se, když skončí.
 
-Výsledek: Všech 15 agentů běží každý den na mém vlastním Linux serveru. Systém pracuje s mými soukromými účty, jeho kód proto není veřejný. Dvě části jsou otevřené: durable-agent-jobs a openclaw-guardrail-plugins.
+Výsledek: Pošta i úkoly ke mně teď chodí každý den v jednom chatu, za kterým stojí celý tým, a na hotové video potřebuji jen 15-20 minut svého času. Systém pracuje s mými soukromými účty, jeho kód proto není veřejný.
 
 Technologie: Claude, OpenClaw, Claude Code, Python, MCP, SQLite, Telegram Bot API, Linux
 
@@ -403,7 +403,7 @@ Stránka: https://yaroslavkostyk.space/cs/work/web-studio/
 
 ## Jak pracuji
 
-- Nejdřív levné řešení: Když úloha může běžet jako obyčejný skript podle plánu, běží jako skript. Model volám jen tam, kde je potřeba něčemu porozumět.
+- Nejdřív nízké náklady: Když úloha může běžet jako obyčejný skript podle plánu, běží jako skript. Model volám jen tam, kde je potřeba něčemu porozumět.
 - Hotovo znamená doloženo: Ke každému „hotovo“ patří výstup příkazu, soubor nebo snímek obrazovky. Co se ověřit nedalo, to otevřeně řeknu.
 - Agenti píšou, já kontroluji: Navrhuji architekturu, akceptační testy a limity nákladů. Kód píšou agenti Claude Code a já ho kontroluji, než jde ven.
 

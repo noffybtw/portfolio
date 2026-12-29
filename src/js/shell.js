@@ -39,27 +39,25 @@
     if (window.scrollY > window.innerHeight * .5) { done(); return; }      // already reading: nobody is asked any more, the header still has both languages
     var likely = "en", all = navigator.languages || [navigator.language || ""], i, id = 0, gone = false;
     for (i = 0; i < all.length; i++) { if (/^(cs|sk)/i.test(all[i])) { likely = "cs"; break; } if (/^en/i.test(all[i])) break; }
-    card.setAttribute("data-likely", likely); card.hidden = false;
-    var box = card.querySelector("div"), sw = document.querySelector(".header-actions .lang");
-    /* under the switch in the header, on a phone at the bottom; where a word or a button of the first screen stands there, it goes beside the word or over the button */
+    /* where the switch stands in the header, this switch itself lights up: nothing lies over the page (29.12.2026: a second switch under the first one stood at the end of a headline). On a phone it lies in the menu, there the offer is
+       one short line at the bottom; where a word or a button of the first screen stands there, it goes over it */
+    var box = card.querySelector("div"), sw = document.querySelector(".header-actions .lang"), seen = function () { return !!sw && sw.offsetWidth > 0; }, up = seen(), el = up ? sw : card, lit = up ? "offered" : "on";
+    card.setAttribute("data-likely", likely);
     function hang() {
-      card.style.left = card.style.bottom = ""; var r = sw ? sw.getBoundingClientRect() : {}, b = box.getBoundingClientRect(), c = card.getBoundingClientRect(), W = card.offsetWidth, most = d.clientWidth - W - 12;
-      if (r.width) card.style.left = Math.round(Math.min(r.left + r.width / 2 - (b.left - c.left) - b.width / 2, most)) + "px";
-      var x = card.offsetLeft, y = card.offsetTop, H = card.offsetHeight, under = [].map.call(document.querySelectorAll(".hero :is(h1 .w, .hero-lead, .btn, .hero-bottom > *)"), function (e) { return e.getBoundingClientRect(); }).filter(function (q) { return q.width && q.left < x + W + 10 && q.right > x - 10 && q.top - 10 < y + H && q.bottom + 4 > y; });
-      if (!under.length) return;
-      if (r.width) card.style.left = Math.round(Math.min(most, Math.max.apply(0, under.map(function (q) { return q.right; })) + 16)) + "px";
-      else card.style.bottom = Math.round(window.innerHeight - Math.min.apply(0, under.map(function (q) { return q.top; })) + 12) + "px";
+      if (seen()) { leave(); return; }
+      card.style.bottom = ""; var x = card.offsetLeft, y = card.offsetTop, W = card.offsetWidth, H = card.offsetHeight, under = [].map.call(document.querySelectorAll(".hero :is(h1 .w, .hero-lead, .hero-live, .btn, .hero-bottom > *)"), function (e) { return e.getBoundingClientRect(); }).filter(function (q) { return q.width && q.left < x + W + 10 && q.right > x - 10 && q.top - 10 < y + H && q.bottom + 4 > y; });
+      if (under.length) card.style.bottom = Math.round(window.innerHeight - Math.min.apply(0, under.map(function (q) { return q.top; })) + 12) + "px";
     }
-    hang(); window.addEventListener("resize", hang);
-    card.classList.add("on");
+    if (up) sw.querySelector(likely === YK.lang ? "b" : "a").classList.add("likely"); else { card.hidden = false; hang(); window.addEventListener("resize", hang); }
+    el.classList.add(lit);
     function leave() {
       if (gone) return; gone = true; clearTimeout(id); keep(SEEN, "1"); window.removeEventListener("scroll", past); window.removeEventListener("resize", hang); document.removeEventListener("click", busy);
       if (card.contains(document.activeElement)) { var b = document.querySelector(".brand"); if (b) b.focus({ preventScroll: true }); }
-      card.classList.remove("on"); setTimeout(function () { card.hidden = true; }, 500); done();
+      el.classList.remove(lit); setTimeout(function () { card.hidden = true; }, 500); done();
     }
     function past() { if (window.scrollY > window.innerHeight * .5) leave(); }
     function busy(e) { if (e.target.closest && e.target.closest(".meet-btn")) leave(); }
-    function wait() { clearTimeout(id); id = setTimeout(function () { if (card.matches(":hover") || card.contains(document.activeElement)) wait(); else leave(); }, 8000); }
+    function wait() { clearTimeout(id); id = setTimeout(function () { if (el.matches(":hover") || el.contains(document.activeElement)) wait(); else leave(); }, 8000); }
     wait(); setTimeout(function () { keep(SEEN, "1"); }, 1500); window.addEventListener("scroll", past, { passive: true }); document.addEventListener("click", busy);
     box.querySelector("button").addEventListener("click", function () { keep(KEEP, YK.lang); leave(); });
     card.querySelector(".read-x").addEventListener("click", leave);

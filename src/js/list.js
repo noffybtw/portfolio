@@ -8,7 +8,7 @@
 
   /* ---------- the drawing: it lies in the page of its project as <template data-scene>, starts and ends as the photograph under it ---------- */
   YK.scene = function (box, tpl) {
-    if (!YK.motionOn() || !box.animate || !box.clientWidth) return;
+    if (!YK.motionOn() || !box.animate || !box.clientWidth || box.closest(".went")) return;      // went: the picture is in the window that is open
     var sc = box.sc, pc;
     if (!sc) {
       if (!tpl) return;
@@ -62,6 +62,12 @@
     });
     enter(shown().filter(function (li) { return stayed.indexOf(li) < 0; }));
   }
+  function reveal(b) {                                        // on a phone the filters are one line that scrolls: the pressed one comes out from under the soft edge
+    var bar = b.parentNode; if (bar.scrollWidth <= bar.clientWidth) return;
+    var r = b.getBoundingClientRect(), box = bar.getBoundingClientRect(), edge = parseFloat(getComputedStyle(bar).paddingLeft);
+    var by = r.left < box.left + edge ? r.left - box.left - edge : Math.max(0, r.right - box.right + 48);
+    if (by) bar.scrollBy({ left: by, behavior: YK.motionOn() ? "smooth" : "auto" });
+  }
   function open(on) {
     list.classList.toggle("open", on); more.setAttribute("aria-expanded", on ? "true" : "false");
     more.textContent = more.getAttribute(on ? "data-fewer-t" : "data-more-t");
@@ -76,12 +82,12 @@
     extra[0].firstElementChild.focus({ preventScroll: true });
   });
   buttons.forEach(function (b) {
-    b.addEventListener("click", function () { if (b.dataset.filter !== "all") open(true); filter(b.dataset.filter); live.textContent = live.dataset.shown + " " + shown().length; pick(shown()[0], 1); });
+    b.addEventListener("click", function () { reveal(b); if (b.dataset.filter !== "all") open(true); filter(b.dataset.filter); live.textContent = live.dataset.shown + " " + shown().length; pick(shown()[0], 1); });
   });
 
   /* a row comes in when its upper edge comes into sight, one after the other; nothing is hidden before, so nothing can stay hidden */
   var queue = 0, last = 0;
-  if ("IntersectionObserver" in window) (function () {
+  if ("IntersectionObserver" in window && !YK.comes) (function () {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -108,18 +114,39 @@
     var low = Math.min(room.height, window.innerHeight - 88 - room.top) - h;      // 88: the button of the assistant stands below the picture, not on it
     lk.style.transform = "translateY(" + Math.round(Math.max(0, Math.min(low, r.top + r.height / 2 - room.top - h / 2))) + "px)";
   }
-  function pick(li, side) {                                   // side: 1 the pointer came from below, -1 from above
+  function pick(li, side, still) {                            // side: 1 the pointer came from below, -1 from above; still: it has to stand there at once
     if (!li || !mouse.matches) return;
+    if (still) { lk.style.transition = "none"; place(li); lk.getBoundingClientRect(); lk.style.transition = ""; }
     place(li); if (li === now) { play(li); return; }
-    var old = now, box = layer(li), mine = ++turn; now = li;
+    var old = now, box = layer(li), mine = ++turn; now = li; swapped = performance.now();
     if (old && old.big) YK.sceneEnd(old.big);
     lk.appendChild(box);
     function done() { if (mine === turn) all(".lk > div", list).forEach(function (b) { if (b !== box) b.remove(); }); }
-    if (!old || !near || !YK.motionOn() || !box.animate) { done(); return; }
+    if (still || !old || !near || !YK.motionOn() || !box.animate) { done(); return; }
     box.firstElementChild.animate([{ transform: "translateY(" + side * -62 + "%)" }, { transform: "none" }], { duration: 640, easing: EASE });
     box.animate([{ transform: "translateY(" + side * 100 + "%)" }, { transform: "none" }], { duration: 640, easing: EASE }).onfinish = done;
     play(li);
   }
+  /* while nobody points at a row, the picture follows the scrolling: the row nearest the middle of the window; a pointer or the focus on a row in sight goes first */
+  var swapped = 0, later = 0, frame = 0;
+  function aimed() {
+    return shown().filter(function (li) { var a = li.firstElementChild, r = a.getBoundingClientRect(); return (a.classList.contains("fill") || a.matches(":focus-visible")) && r.bottom > 0 && r.top < window.innerHeight; })[0];
+  }
+  function middle() {
+    var mid = window.innerHeight / 2, best, least = Infinity;
+    shown().forEach(function (li) { var r = li.getBoundingClientRect(), off = Math.abs(r.top + r.height / 2 - mid); if (off < least) { least = off; best = li; } });
+    return best;
+  }
+  function follow() {
+    frame = 0; clearTimeout(later);
+    if (!near || !mouse.matches || document.querySelector("dialog[open]")) return;
+    var li = aimed() || middle(); if (!li) return;
+    var early = now && li !== now ? 140 - (performance.now() - swapped) : 0;      // a fast wheel does not turn every picture it passes
+    if (early > 0) { place(li); later = setTimeout(follow, early); }
+    else if (li === now) place(li);
+    else pick(li, now && rows.indexOf(now) > rows.indexOf(li) ? -1 : 1, !YK.motionOn());
+  }
+  window.addEventListener("scroll", function () { if (near && !frame) frame = requestAnimationFrame(follow); }, { passive: true });
   function play(li) { sceneOf(li).then(function (tpl) { setTimeout(function () { if (now === li && near && li.at) YK.scene(li.big, tpl); }, 420); }); }
   function side(li, e) { var r = li.getBoundingClientRect(); return e.clientY > r.top + r.height / 2 ? 1 : -1; }
   function from(a, s) {                                       // an empty row takes the side at once, a row that still empties turns round where it is
@@ -145,8 +172,8 @@
   lk.addEventListener("click", function () { if (now) now.firstElementChild.click(); });
   lk.addEventListener("pointerenter", function () { if (now) { now.at = true; play(now); } });
   lk.addEventListener("pointerleave", function () { if (now) { now.at = false; if (now.dataset.slug === "etf-landing") YK.sceneEnd(now.big); } });
-  YK.inView(list, function () { near = true; if (!now) pick(shown()[0], 1); }, function () { near = false; if (now) YK.sceneEnd(now.big); }, { rootMargin: "300px 0px" });
-  if (mouse.addEventListener) mouse.addEventListener("change", function () { if (!now) pick(shown()[0], 1); });
+  YK.inView(list, function () { near = true; follow(); }, function () { near = false; if (now) YK.sceneEnd(now.big); }, { rootMargin: "300px 0px" });
+  if (mouse.addEventListener) mouse.addEventListener("change", follow);
   window.addEventListener("resize", YK.debounce(function () { if (now && mouse.matches) place(now); }, 120));
 
   /* ---------- a finger cannot point: the card that rests in the middle of the screen moves once ---------- */
@@ -166,5 +193,7 @@
 
   var want = YK.params.get("list"), row = want && rows.filter(function (li) { return li.dataset.slug === want; })[0];
   YK.listRow = function (slug) { var li = rows.filter(function (r) { return r.dataset.slug === slug; })[0]; if (li && li.hasAttribute("data-more")) open(true); return li; };      // route.js: a shared address may lie in the closed part
-  if (row) { open(true); row.scrollIntoView({ block: "center", behavior: "instant" }); setTimeout(pick, 0, row, 1); }
+  YK.listPic = function (li) { if (!mouse.matches) return li.querySelector(".mini"); if (now !== li) { clearTimeout(rest); pick(li, 1, true); } return lk; };      // where the picture of a row stands: beside the list or in the row
+  YK.picOf = function (slug) { var li = rows.filter(function (r) { return r.dataset.slug === slug && r.offsetParent; })[0]; return li && { el: YK.listPic(li) }; };
+  if (row) { open(true); row.scrollIntoView({ block: "center", behavior: "instant" }); if (YK.comes) pick(row, 1, true); else setTimeout(pick, 0, row, 1); }
 })();

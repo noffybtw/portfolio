@@ -68,14 +68,18 @@
        "cs": "Připravené odpovědi: vaše otázka se s nimi porovná ve vašem prohlížeči a nikam se neposílá."
       },
       {
-       "en": "Answers of an AI model, from 27 December 2026: your question (up to 500 characters), the language of the page and up to six earlier questions with their answers go through a function at Netlify to Claude, a model of the company Anthropic. Your name or address goes along only if you type it in.",
-       "cs": "Odpovědi AI modelu, od 27. prosince 2026: vaše otázka (nejvýše 500 znaků), jazyk stránky a nejvýše šest předchozích otázek s odpověďmi jdou přes funkci u Netlify do modelu Claude firmy Anthropic. Vaše jméno nebo adresa jen tehdy, když je sami napíšete."
+       "en": "Answers of an AI model: your question (up to 500 characters), the language of the page and up to six earlier questions with their answers go through a function at Netlify to Claude, a model of the company Anthropic. Your name or address goes along only if you type it in.",
+       "cs": "Odpovědi AI modelu: vaše otázka (nejvýše 500 znaků), jazyk stránky a nejvýše šest předchozích otázek s odpověďmi jdou přes funkci u Netlify do modelu Claude firmy Anthropic. Vaše jméno nebo adresa jen tehdy, když je sami napíšete."
       }
      ],
      "after": [
       {
        "en": "This site keeps no copy of the conversation. It is gone when you leave or reload the page. Anthropic says it deletes questions and answers within 30 days, with exceptions such as misuse, and does not train its models on them by default: [how long Anthropic keeps data](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data).",
        "cs": "Tento web si konverzaci neukládá. Zmizí, když stránku opustíte nebo znovu načtete. Anthropic uvádí, že otázky a odpovědi maže do 30 dnů, s výjimkami, jako je zneužití, a že na nich ve výchozím nastavení netrénuje své modely: [jak dlouho Anthropic data uchovává](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)."
+      },
+      {
+       "en": "So that one visitor cannot use up the answers of all, the function holds your IP address in its working memory for a short time. It stores only how many questions all visitors asked together, without addresses.",
+       "cs": "Aby jeden návštěvník nevyčerpal odpovědi všem ostatním, drží funkce krátkou dobu vaši IP adresu v pracovní paměti. Ukládá jen to, kolik otázek položili všichni návštěvníci dohromady, bez adres."
       },
       {
        "en": "The assistant can also write your question into the contact form. Sending it is left to you.",
@@ -128,6 +132,20 @@
        "x": {
         "en": "That you have seen the opening of the home page. Only until you close the tab.",
         "cs": "Že jste viděli úvod domovské stránky. Jen do zavření karty."
+       }
+      },
+      {
+       "k": "yk-place",
+       "x": {
+        "en": "The page you opened a project from and how far down it you were, so that you come back to the same place. Only until you close the tab.",
+        "cs": "Ze které stránky jste projekt otevřeli a jak daleko jste na ní byli, abyste se vrátili na stejné místo. Jen do zavření karty."
+       }
+      },
+      {
+       "k": "yk-pic",
+       "x": {
+        "en": "Which project picture moves along to the next page. Cleared as soon as that page opens.",
+        "cs": "Který obrázek projektu přechází na další stránku. Smaže se hned, jak se stránka otevře."
        }
       },
       {

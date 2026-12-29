@@ -22,7 +22,7 @@ SEEN = "try { localStorage.setItem('yk-lang-seen', '1') } catch (e) {}"
 # part, what is changed in the scripts of the page (from, to) or a style, words of the failure
 BREAK = [("layout", ".p-exam .p-scene { order: -1; grid-column: 2 !important }.p-exam { direction: rtl }", "mirrored"), ("layout", ".p-chat .tg { top: 0 !important; bottom: 0 !important; margin-block: 0 !important; max-height: 70% }", "phone"), ("layout", ".p { padding-bottom: 200px !important }", "px high"),
          ("words", ("route.classList.add(\"goes\")", "all('.one', route).forEach(function (e) { e.textContent += ' and more words'.repeat(8); }); route.classList.add(\"goes\")"), "words beside"), ("words", ".steps, .proof { font-size: 12px !important }", "under 14"),
-         ("play", ("YK.grains(s).burst(", "(function () {})("), "no grain"), ("play", ('el.classList.add("shut"); pour(true, false);', 'el.classList.add("shut");'), "loses its colour"), ("play", ('sign(AGENT[i]); told(steps, 1);', 'told(steps, 1);'), "takes the message"), ("play", ('el.classList.add("is-done"); art.classList.remove("turns");', 'el.classList.add("is-done");'), "number does not turn"),
+         ("play", ("YK.grains(s).burst(", "(function () {})("), "no grain"), ("play", ('el.classList.add("shut"); pour(true, false);', 'el.classList.add("shut");'), "loses its colour"), ("play", ('sign(AGENT[i]); told(steps, 1);', 'told(steps, 1);'), "takes the message"), ("play", ('set = true; plan.first(); }', 'set = true; plan.first(); el.closest(".p").querySelector(".proof b").style.opacity = 0; }'), "two numbers"),
          ("play", ("(-go * long)", "(-0 * long)"), "sideways"), ("read", ("go = clamp((q - .3) / .7)", "go = q"), "cannot be read"), ("film", ("(.86 + .14 * g)", "(1 + 0 * g)"), "does not grow"), ("film", ("keep(yes ? w : null, YK.motionOn())", "0"), "saved ones"),
          ("route", ("d = mid(a.querySelector(\".disc\")), s", "d = mid(a.querySelector(\"h3\")), s"), "misses"), ("route", ("i ? Math.min(c.t, s.t, d[1]) - (side ? 0 : 8) : from[1]", "b0(c, s, d)"), "error"), ("route", ".p-copy { translate: 0 -150px }", "crosses"),
          ("late", ("wrap.hidden = true;", ""), "before its styles"), ("late", ("wrap.hidden = false;", ""), "never comes"),
@@ -109,7 +109,7 @@ async def words(t):
 
 # what happens in a scene is written down inside the page, with the time: a busy server may be too slow to look at the right moment
 WATCH = """s => { const el = document.querySelector('#' + s), sce = el.querySelector('.sce'), t0 = performance.now(), q = x => sce.querySelector(x), log = window.log = []; let was = '';
-  function look() { const g = sce.grains, f = q('.flood'), v = { t: Math.round(performance.now() - t0), lit: sce.classList.contains('lit'), grains: g ? g.count() : 0, clip: getComputedStyle(f).clipPath, turns: el.classList.contains('turns'), num: el.querySelector('.proof b').innerText,
+  function look() { const g = sce.grains, f = q('.flood'), v = { t: Math.round(performance.now() - t0), lit: sce.classList.contains('lit'), grains: g ? g.count() : 0, clip: getComputedStyle(f).clipPath, both: [...el.querySelectorAll('.turn s, .proof b')].every(e => +getComputedStyle(e).opacity > .9), num: el.querySelector('.proof b').innerText,
       step: [...el.querySelectorAll('.steps span')].findIndex(x => x.classList.contains('now')), sign: (q('.tm.on') || { dataset: {} }).dataset.agent || '', rows: sce.querySelectorAll('.dl-r b.in').length, fly: sce.querySelectorAll('.dl-fly').length, done: sce.classList.contains('is-done'), n: (q('.xm-n b') || {}).textContent || '', shut: sce.classList.contains('shut'), open: sce.classList.contains('open'), drained: sce.classList.contains('drained'),
       move: (q('.mo-track') || { style: {} }).style.transform || '', run: sce.classList.contains('runs') };
     const k = JSON.stringify({ ...v, t: 0 }); if (k !== was) { was = k; log.push(v); } }
@@ -143,11 +143,11 @@ async def one(t, slug):
         steps = [k for k in range(3) if any(l["step"] == k for l in on)]; t.ok(steps == [0, 1, 2], f"{slug}: the steps do not go with the message: {steps}")
     if slug == "documents-agent":
         t.ok([k for k in range(6) if any(l["rows"] == k for l in on)] == list(range(6)) and any(l["fly"] for l in on), f"{slug}: the values do not come one after the other")
-        t.ok(all(l["turns"] for l in on if l["rows"] and not l["done"] and l["rows"] < 6 and l["t"] < next((m["t"] for m in on if m["done"]), 0)) and any(l["turns"] for l in log) and any(l["done"] and not l["turns"] for l in on), f"{slug}: the number does not turn when the person presses OK")
+        t.ok(all(l["both"] for l in on), f"{slug}: the two numbers do not stand there through the whole play")
     if slug == "agent-eval-harness":
         t.ok(any(l["shut"] and l["n"] == "4" for l in on), f"{slug}: the gate does not shut at 4 of 20")
         t.ok(any(l["drained"] and l["clip"].startswith("circle(0%") for l in on), f"{slug}: the scene loses its colour? It does not")
-        t.ok(any(l["open"] and l["n"] == "18" and not l["drained"] and not l["turns"] for l in on) and on[-1]["clip"] == "none", f"{slug}: at 18 of 20 the gate does not open, or the colour does not come back")
+        t.ok(any(l["open"] and l["n"] == "18" and not l["drained"] and l["both"] for l in on) and on[-1]["clip"] == "none", f"{slug}: at 18 of 20 the gate does not open, or the colour does not come back")
     if slug == "video-pipeline":
         x = [float(m[1]) for m in (re.search(r"\((-?[\d.]+)px", l["move"]) for l in log) if m]
         t.ok(bool(x) and x == sorted(x, reverse=True) and x[0] - x[-1] > 500, f"{slug}: the strip does not go sideways with the scroll: {x[:1]} {x[-1:]}")

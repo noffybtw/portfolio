@@ -24,6 +24,18 @@
     f.addEventListener("input", function () { if (f.hasAttribute("aria-invalid") && good(f)) check(f); });
   });
 
+  /* two doors: who has come chooses the sentence above and the hint in the message field; a second press takes the choice back */
+  var said = [].slice.call(document.querySelectorAll(".ct-say .ct-lead")), doors = [].slice.call(document.querySelectorAll(".ct-doors button")), told = document.querySelector(".ct-told");
+  doors.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-pressed") !== "true", next = said[on ? i + 1 : 0];
+      doors.forEach(function (o) { o.setAttribute("aria-pressed", o === b && on ? "true" : "false"); });
+      said.forEach(function (p) { p.classList.toggle("is-on", p === next); });
+      text.placeholder = on ? b.getAttribute("data-ph") : ""; told.textContent = next.textContent;
+      if (window.YK.motionOn() && next.animate) next.animate([{ transform: "translateX(" + (on && i ? 24 : -24) + "px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 360, easing: "cubic-bezier(.23,1,.32,1)" });
+    });
+  });
+
   /* the message field grows with the text where the browser does not do it itself */
   if (!(window.CSS && CSS.supports("field-sizing", "content"))) text.addEventListener("input", function () { text.style.height = "auto"; text.style.height = text.scrollHeight + 1 + "px"; });
 

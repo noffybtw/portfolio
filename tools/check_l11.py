@@ -2,7 +2,7 @@
 """check_l11.py URL [--only pics,figure,walk,late,edge,foot,case,still] [--width 1440] [--break]: the cathedral, the edge of the street and the foot of the page.
 
 pics    the photos come in the size the screen shows them, the browser does not stretch them (the square up to 2x of a computer; a phone of 3x: at most a quarter)
-figure  he stands before the light: dark until the last part of the way, in full light at its end; the lamp of the mouse lights the wall beside him and not him on the square; on the street it lights him too (his wish of 26.12.2026)
+figure  he stands before the light: dark until the last part of the way, in full light at its end; the lamp of the mouse lights the wall beside him and not him on the square; on the street it lights him too
 walk    without a mouse the lamp goes by itself, and goes out when the wall is lit; it stands still with "Pause motion"
 late    a picture can be older than the scroll that asked for it (a slow phone, a busy page): the light still goes only towards its goal, never away from it (24.12.2026: from rule 3 to rule 2 he flashed up in full light)
 edge    the photo of the street keeps its light up to the tree, it is nearly dark where the form begins, and the way there has no step
@@ -97,7 +97,7 @@ async def walk(b, url, broken):
 
 
 async def edge(b, url, broken, w, h, theme):
-    p = await page(b, url.replace("theme=dark", "theme=" + theme), w, h, broken); await p.add_style_tag(content=SOFT + " .contact .shell { visibility: hidden !important; }")
+    p = await page(b, url.replace("theme=dark", "theme=" + theme), w, h, broken); await p.add_style_tag(content=SOFT + " .contact .shell, .contact .shell * { visibility: hidden !important; }")          # every word by itself: a line that the page shows with its own visibility (the sentence that follows the two buttons) stays when only its parent is hidden, then it was the brightest place itself
     await p.evaluate("document.getElementById('contact').scrollIntoView({ behavior: 'instant' })"); await p.wait_for_timeout(900)
     await p.evaluate("for (const [f, v] of [['name', 'A'], ['company', 'B'], ['email', 'a@b.cz'], ['message', 'Hi']]) { const e = document.getElementById('f-' + f); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }")
     await p.wait_for_function(L.LIT, timeout=60000); await p.wait_for_timeout(300); r = [0, 0, w * .81, h]; x = grey(await look(p))[int(h * .25):int(h * .9)]; n = r[2] - r[0]
@@ -106,7 +106,7 @@ async def edge(b, url, broken, w, h, theme):
     await p.add_style_tag(content=".contact .ink { display: none !important; }"); await p.wait_for_timeout(300); y = grey(await look(p))[int(h * .25):int(h * .9)]; bare = y[:, :w // 8 * 8].reshape(y.shape[0], -1, 8).mean((0, 2))
     q = w * .57; g = float(np.percentile(far, 20)); lo = int((r[0] + q * .5) // 8); part = (np.maximum(col - g, 0) / np.maximum(bare - g, 1))[lo:int((r[0] + q * 1.12) // 8)]; step = float(np.abs(np.diff(part)).max())      # the curve itself: how much of the picture is left over the ground of the page (g), column by column; q: the middle of the shade in contact.css is at .53 to .56 of the window
     have = lambda k: float(part[min(len(part) - 1, max(0, int((r[0] + q * k) // 8) - lo))]); top = float(np.percentile(x[:, int(r[0] + q * 1.1):], 99.5))
-    # version 13 (his words of 26.12.2026: the picture fades so softly that the eye cannot see where): the fade begins earlier and is flatter, so .7 of the light at .7 of the photo is right, and a step may be half of what it was. Version 12 had .91 to .96 and steps up to .037
+    # version 13 (the picture fades so softly that the eye cannot see where): the fade begins earlier and is flatter, so .7 of the light at .7 of the photo is right, and a step may be half of what it was. Version 12 had .91 to .96 and steps up to .037
     ok(have(.7) > .7 and have(1.07) < .3 and step < .035, f"street {w} {theme}: of the light of the picture {have(.7):.2f} is left at .7 of the photo, {have(.9):.2f} at .9 and {have(1.07):.2f} where the form begins, the largest step from column to column {step:.3f}")
     ok(top < 90, f"street {w} {theme}: {heart:.0f} in the middle of the photo, the brightest place behind the form {top:.0f}")
     await p.context.close()

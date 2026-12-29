@@ -218,7 +218,8 @@ def vienna(src, out):
 
 
 def lantern(x, u, at=LANTERN, wall=(380, 450, 10, 180), cast=(225, 510)):
-    """the street lamp on the left while it is out: the wall under its halo is painted on from around it, what it threw on the houses loses its yellow, a dull glass is left"""
+    """the street lamp on the left while it is out: what it threw on the houses loses its yellow and its brightness, the wall its halo had eaten is taken
+    from the storey above (a blur there was a smudge), and on it hangs the lamp itself, dark"""
     H, W = x.shape[:2]; cx, cy, r = [v * u for v in at]
     Y, X = np.mgrid[:H, :W].astype(np.float32); d = np.hypot(X - cx, Y - cy)
     grey = lambda p: p.mean(2, keepdims=True) + 1
@@ -227,11 +228,28 @@ def lantern(x, u, at=LANTERN, wall=(380, 450, 10, 180), cast=(225, 510)):
     yellow = np.clip((g * float(tint[0] / tint[1]) - b) / grey(x)[..., 0] * 1.6, 0, 1) * (1 - smooth(120 * u, 190 * u, np.hypot(X - cast[0] * u, Y - cast[1] * u)))
     yellow = cv2.GaussianBlur(yellow, (0, 0), 2 * u)[..., None]
     x = x * (1 - yellow) + grey(x) * tint * (1 - .16 * yellow) * yellow
-    hole = (d < r).astype(np.uint8)
-    full = cv2.inpaint(np.clip(x, 0, 255).astype(np.uint8), hole, round(9 * u), cv2.INPAINT_TELEA).astype(np.float32)
-    soft = (1 - smooth(r * .8, r * 1.15, d))[..., None]; x = x * (1 - soft) + full * soft
-    glass = (1 - smooth(.7, 1.15, np.hypot((X - cx) / (7.5 * u), (Y - cy) / (4 * u))))[..., None]
-    return x * (1 - glass) + np.float32((118, 112, 112)) * glass
+    far = round(3.6 * r); lum = x.mean(2); ring = np.round(d).astype(int)
+    prof = np.array([np.percentile(lum[ring == max(i, 1)], 70) for i in range(far + 8)], np.float32)
+    prof = np.convolve(np.pad(prof, 3, mode="edge"), np.ones(7) / 7, mode="valid")
+    gain = np.interp(d, np.arange(len(prof)), np.minimum(1, prof[far] / np.maximum(prof, 1))).astype(np.float32)[..., None]
+    halo = (1 - smooth(far * .55, far, d))[..., None]
+    x = x * (1 - halo) + grey(x) * tint * halo
+    x = np.clip(x * (1 - halo + halo * gain), 0, 255)
+    # the patch: the shift whose edges fit the ring around the hole best, then joined to the light of its new place
+    lum = x.mean(2); edges = cv2.Sobel(lum, cv2.CV_32F, 1, 0), cv2.Sobel(lum, cv2.CV_32F, 0, 1)
+    e = np.hypot(X - cx, (Y - cy) / 1.1); ys, xs = np.where((e > 1.75 * r) & (e < 2.9 * r))
+    _, dx, dy = min((sum(float(np.abs(g[ys + j, xs + i] - g[ys, xs]).mean()) for g in edges), i, j)
+                    for j in range(round(-5.3 * r), round(-2.7 * r)) for i in range(round(-1.05 * r), round(1.05 * r)))
+    hole = (e < 1.75 * r).astype(np.uint8) * 255
+    hy, hx = np.where(hole); mid = (int(hx.min() + hx.max() + 1) // 2, int(hy.min() + hy.max() + 1) // 2)
+    x = cv2.seamlessClone(shift(x, -dx, -dy).astype(np.uint8), x.astype(np.uint8), hole, mid, cv2.NORMAL_CLONE)
+    # the lamp, drawn four times as large and scaled down: its arm from the pole, a dark hood, a dull glass
+    k = 4; big = cv2.resize(x, (W * k, H * k), interpolation=cv2.INTER_CUBIC)
+    at_ = lambda i, j: (round((cx + i * r) * k), round((cy + j * r) * k))
+    cv2.polylines(big, [np.int32([at_(-1.5, .28), at_(-1.05, .02), at_(-.55, -.11), at_(-.1, -.12)])], False, (44, 38, 40), round(.09 * r * k), cv2.LINE_AA)
+    cv2.ellipse(big, at_(0, .09), (round(.27 * r * k), round(.17 * r * k)), 0, 0, 360, (112, 106, 108), -1, cv2.LINE_AA)
+    cv2.ellipse(big, at_(0, .03), (round(.4 * r * k), round(.21 * r * k)), 0, 180, 360, (48, 42, 44), -1, cv2.LINE_AA)
+    return cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)
 
 
 def split(im, him, u, list_):
@@ -274,11 +292,24 @@ def pieces(out, name, lamps, pic):
     return place
 
 
+def burning_low(dusk, im, tall, wide, tower=.5, hung=.68):
+    """the lit tower (its box: `tall`) and the ornaments over the street (`wide`) never go out, they burn low: their own colours, only darker. Taken out they were a green blur and dark smudges in the evening (two juries, 29.12.2026)"""
+    H, W = im.shape[:2]; more = lambda q, x, y: (q[0] - x, q[1] - y, q[2] + x, q[3] + y); b, g, r = cv2.split(im)
+    calm = boxes(W, H, [more((*tall[:3], tall[3] - .007), .012, .007), more(wide, .003, .002)], .004)[..., None]; x = dusk * (1 - calm) + evening(im) * calm      # no lamp was taken out of the sky and the walls around them
+    # the tower is what is gold in its box, with the dark windows between: the sky is violet, near the houses white, never yellow
+    m = smooth(-4, 14, cv2.GaussianBlur((r + g) / 2 - b, (0, 0), .6)); m = (cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)) * boxes(W, H, [tall], .0008))[..., None]
+    x = x * (1 - m) + (im * .82 + im.mean(2, keepdims=True) * .18) * tower * m
+    own = np.clip(np.maximum((r - b - 40) / 40, (np.minimum(r, g) - b - 20) / 40), 0, 1) * smooth(95, 150, r) * boxes(W, H, [wide], .001) * (1 - m[..., 0])
+    own = cv2.GaussianBlur(cv2.dilate(own.astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), .8)[..., None]
+    return x * (1 - own) + im * hung * own
+
+
 def antwerp(src, out):
     """Contact from 601 px on: the lamps and the evening out of the wide photo, which stays as it is"""
     im = cv2.imread(str(src / "antwerp.png")).astype(np.float32); a = cv2.imread(str(src / "antwerp-cut.png"), 0); u = .9105
     lamps, every = split(im, cv2.dilate(a, np.ones((5, 5), np.uint8)).astype(np.float32) / 255, u, ANTWERP_LAMPS)
     dusk = lantern(out_of_light(im, every, u), u, (267.5 / u, 412.5 / u, 25), (320 / u, 385 / u, 20 / u, 172 / u), (225 / u, 440 / u)); H, W = a.shape
+    dusk = burning_low(dusk, im, (.272, .301, .305, .470), (.255, .458, .365, .567))
     for w in WIDE:
         write(out, f"antwerp-street-{w}", resize(im, w, round(w * H / W)), 85, 72)
         write(out, f"antwerp-dusk-{w}", dither(resize(dusk, w, round(w * H / W)), 21, .8), 80, 58)
@@ -293,7 +324,7 @@ def contact(src, out):
     skin = cv2.GaussianBlur(him, (0, 0), 2 * u)[..., None]
     im = (grade(raw, 0, .80) * (1 - skin) + raw * skin) * ebb(W)         # his skin and his clothes keep their colours
     lamps, every = split(im, him, u, {k: [[v * u for v in b] for b in l] for k, l in LAMPS.items()})
-    dusk = lantern(out_of_light(im, every, u), u)
+    dusk = burning_low(lantern(out_of_light(im, every, u), u), im, (.505, .310, .565, .446), (.475, .437, .660, .528))
     sharp = lambda x, w: (lambda y: y + (y - cv2.GaussianBlur(y, (0, 0), 1.6 * w / 1350)) * .15)(resize(x, w, round(w * H / W)))
     w = WIDTHS[0]; write(out, f"contact-street-{w}", sharp(im, w), 80, 58); write(out, f"contact-dusk-{w}", dither(sharp(dusk, w), 21, .8), 80, 58)
     w = WIDTHS[1]; place = pieces(out, "contact", lamps, sharp(im, w));

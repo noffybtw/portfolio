@@ -11,8 +11,8 @@ from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = pathlib.Path(os.environ.get("PORTFOLIO_SOURCES", "/nonexistent"))
-_pf = os.environ.get("PORTFOLIO_PRIVATE_WORDS", "")
-PRIVATE = [l.strip().lower() for l in open(_pf, encoding="utf-8") if l.strip() and not l.startswith("#")] if _pf else []
+_pf = os.environ.get("PORTFOLIO_PRIVATE_WORDS") or sys.exit("check_content.py: set PORTFOLIO_PRIVATE_WORDS to the list of private words, or to /dev/null to go on without one")
+PRIVATE = [l.strip().lower() for l in open(_pf, encoding="utf-8") if l.strip() and not l.startswith("#")]
 AI = r"delve|robust|seamless\w*|leverag\w+|cutting-edge|empower\w*|unlock\w*|passionate|innovative|showcas\w+|pivotal|crucial|boasts?|testament|streamlin\w+|elevat\w+|game.chang\w+|comprehensive|state-of-the-art|not just|not only|additionally|ensuring|enhanc\w+|highlight\w*|foster\w*|meticulous\w*|bezproblémov\w+|revoluční|klíčov\w+ roli|nejen .{3,40} ale i"
 LIMIT = {"name": 32, "kind": 48, "one": 150, "task": 240, "built": 460, "result": 280}
 STATES, GROUPS = {"live", "store", "repo", "demo", "daily", "personal", "paused", "community"}, {"agents", "quality", "automation", "products"}
@@ -223,8 +223,8 @@ def proof(slug, p, out):
 
 def project(fname, d, out):
     keys = {"slug", "order", "chapter", "group", "state", "year", "name", "kind", "one", "task", "built", "result", "flow", "numbers", "why", "limits", "stack", "links", "panel", "media"}
-    if set(d) - {"badge", "related", "lead", "proof"} != keys:
-        out.append(f"{fname}: keys missing {sorted(keys - set(d))}, extra {sorted(set(d) - keys - {'badge', 'related', 'lead', 'proof'})}")
+    if set(d) - {"badge", "related", "lead", "proof", "voices", "voices_url"} != keys:
+        out.append(f"{fname}: keys missing {sorted(keys - set(d))}, extra {sorted(set(d) - keys - {'badge', 'related', 'lead', 'proof', 'voices', 'voices_url'})}")
         return
     s = d["slug"]
     if fname != s: out.append(f"{fname}: slug is {s}")
@@ -242,6 +242,8 @@ def project(fname, d, out):
         if "m" in x: too_long(out, f"{s} flow m", x["m"], 40)
     for x in d["numbers"]: too_long(out, f"{s} number label", x["l"], 64)
     for x in d["why"]: too_long(out, f"{s} why title", x["t"], 52); too_long(out, f"{s} why text", x["x"], 170)
+    for x in d.get("voices", []): too_long(out, f"{s} voice", x["q"], 240)
+    if ("voices" in d) != ("voices_url" in d): out.append(f"{s}: voices and voices_url go together")
     for x in d["limits"]: too_long(out, f"{s} limit", x, 170)
     for x in d["links"]:
         if x["kind"] not in KINDS: out.append(f"{s}: link kind {x['kind']}")
@@ -258,6 +260,7 @@ def project(fname, d, out):
     have, known = source_numbers(s)
     if known:
         for path, p in list(pairs(d)):
+            if path.startswith("voices"): continue          # reviews and their dates stand in the store, not in the repository
             for n in nums(p["en"]):
                 if n not in have and not re.fullmatch(r"[0-9]", n): out.append(f"{s} {path}: number {n} is not in the sources")
         for x in d["numbers"]:

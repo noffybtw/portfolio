@@ -18,6 +18,7 @@ One file per project. Every text a visitor reads is a pair `{"en": "...", "cs": 
 | `result` | what is true now, 1-3 sentences, numbers only from the sources | 280 |
 | `flow` | 3-6 steps `{"t": pair (26), "n": pair (72), "ai": true, "m": pair (40)}`; `ai` only where a language or speech model is really called, then `m` = what the model decides there | |
 | `numbers` | 0-4 of `{"v": "18/20", "v_cs": "18/20", "l": pair (64), "url": "https://..."}`; `url` = the page that proves the number | |
+| `voices` | optional: 1-2 real reviews of the store `{"q": pair (240), "who": "name as it stands there", "date": pair}`, word for word in English, ` …` where the review goes on; `voices_url` = the page with all of them | |
 | `why` | 2-3 decisions `{"t": pair (52), "x": pair (170)}` | |
 | `limits` | 1-3 pairs, honest limits | 170 |
 | `stack` | up to 8 names | |
@@ -43,7 +44,7 @@ Made-up demo data (names in a sample contract, a sample lead) is allowed only as
 - `doc`: `{"type": "doc", "title": pair, "ask": pair (120), "fields": [{"l": pair (24), "v": pair or string (36)}], "stamp": pair (30)}`; 4-6 fields; a chat request becomes a filled page.
 - `diff`: `{"type": "diff", "title": pair, "before": ["code"], "after": ["code"], "note": pair (90)}`; up to 7 lines a side, up to 52 characters.
 - `media`: `{"type": "media"}`: the first item of `media` is the panel.
-- `subtitle`, `video`, `agents`: the recording of subtitle-translator, a video of video-pipeline, the chat of nick (files named in panels.html).
+- `subtitle`, `video`, `agents`: the recording of subtitle-translator, a video of video-pipeline, the chat of nick (files named in panels.html). `board` of the video: scene numbers and start times of its storyboard, drawn in tools/templates/list_pics.html. `cover` of igwatch: the account and the figures of its real sample screen, drawn there too.
 - `list` in content/site.json: `lines` = the one short line of every project beside its picture, `alts` = what the picture shows, for screen readers. The pictures: tools/templates/list_pics.html, made by tools/list_pics.py.
 - A project with phone pictures in `media` (narrower than 700, taller than 700) shows them instead of its panel.
 
