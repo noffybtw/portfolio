@@ -286,7 +286,7 @@ def site_md(s, projects, lang, S, url, case):
             L += ["", f"## {t(r['t'])}", "", t(r["x"]), "", t(c["alt"]), "", t(c["also"]), ""] + [f"- {link(k)}: {t(w['t'])}. {t(w['x'])}" for k, i in c["proofs"] for w in [c.get("own", {}).get(k) or by[k]["why"][i]]]
     else:
         B = S["background"]
-        L += [""] + [f"- {t(x['when'])}: {t(x['what'])}. {t(x['text'])}" for x in B["experience"]] + ["", f"## {u('education')}", "", t(B["education"]), "", f"## {u('certificates')}", "", t(B["cert_issuer"])]
+        L += [""] + [f"- {t(x['when'])}: {t(x['what'])}. {t(x['text'])}" for x in B["experience"]] + ["", f"## {u('education')}", "", f"- {B['education_when']}: {t(B['education'])}", "", f"## {u('certificates')}", "", t(B["cert_issuer"])]
         L += [f"- {c['t']}: {c['url']}" for c in B["certificates"]] + ["", f"## {u('languages')}", ""] + [f"- {t(x['t'])}: {t(x['level'])}" for x in B["languages"]]
         L += ["", f"## {t(s['tools'])}", ""] + [f"- {t(g['t'])}: {', '.join(g['items'])}" for g in B["stack"]]
     if "cv_file" in s: L += ["", f"- {t(s['cv'])}: {'/'.join(url.split('/')[:3])}{t(s['cv_file'])}"]
@@ -307,7 +307,7 @@ def profile_md(S, projects, lang, BASE, case):
     L += ["", f"## {t(S['rules']['title']).replace('|', '').replace('  ', ' ')}", ""] + [f"- {t(r['t'])}: {t(r['x'])}" for r in S["rules"]["items"]]
     L += ["", f"## {u('stack')}", ""] + [f"- {t(g['t'])}: {', '.join(g['items'])}" for g in S["background"]["stack"]]
     L += ["", f"## {u('certificates')}", "", t(S["background"]["cert_issuer"])] + [f"- {c['t']}: {c['url']}" for c in S["background"]["certificates"]]
-    L += ["", f"## {u('education')}", "", t(S["background"]["education"])]
+    L += ["", f"## {u('education')}", "", f"- {S['background']['education_when']}: {t(S['background']['education'])}"]
     return "\n".join(L) + "\n"
 
 

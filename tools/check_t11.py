@@ -87,7 +87,7 @@ def rows(b):
         ok("three jobs, newest beginning first " + l, tx("ul.xp .xp-year") == ["2026", "2025", "2024"], tx("ul.xp .xp-year")); ok("AI Engineer since 2025 " + l, now in tx("ul.xp .when"), tx("ul.xp .when"))
         ok("texts exactly as in site.json " + l, sorted(tx("ul.xp h3")) == sorted(x["what"][l] for x in S["experience"]) and sorted(tx("ul.xp .when")) == sorted(x["when"][l] for x in S["experience"]))
         ok("the sign stands at the two present ones only " + l, p.locator("ul.xp .when i").count() == 2 and p.locator("ul.xp li.is-now").count() == 2)
-        a, e = p.locator("ul.xp li > div").first.bounding_box(), p.locator(".edu .xp-row > div").bounding_box(); ok("the school stands in the form of a job " + l, abs(a["x"] - e["x"]) < 1 and ", ".join(tx(".edu div p")).lower() == S["education"][l].lower(), (a, e)); p.context.close()
+        a, e = p.locator("ul.xp li > div").first.bounding_box(), p.locator(".edu .xp-row > div").bounding_box(); ok("the school stands in the form of a job " + l, abs(a["x"] - e["x"]) < 1 and ", ".join(tx(".edu .xp-row > div p")).lower() == S["education"][l].lower(), (a, e)); p.context.close()
 
 def certs(b):
     p = page(b); p.evaluate("document.querySelector('.certs').scrollIntoView({block:'center',behavior:'instant'})"); p.wait_for_timeout(2500)

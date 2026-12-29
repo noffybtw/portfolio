@@ -425,4 +425,4 @@ Anthropic Academy, 10/2026
 
 ## Education
 
-Lyceum No. 98, Ukraine, secondary education
+- 09/2022 - 05/2024: Lyceum No. 98, Ukraine, secondary education

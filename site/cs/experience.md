@@ -8,7 +8,7 @@ Od elektromechanických celků k AI agentům.
 
 ## Vzdělání
 
-Lyceum č. 98, Ukrajina, středoškolské vzdělání
+- 09/2022 - 05/2024: Lyceum č. 98, Ukrajina, středoškolské vzdělání
 
 ## Certifikáty
 

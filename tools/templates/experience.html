@@ -60,7 +60,7 @@
     {% endfor %}
     {% set school = t(B.education).split(", ") %}
     <li class="yr-edu">
-      <p class="yr-when">{{ ui.education }}</p>
+      <p class="yr-when">{{ ui.education }} <span>{{ B.education_when }}</span></p>
       <div><h2>{{ school[0] }}</h2><p>{{ school[1:] | join(", ") }}</p></div>
     </li>
   </ol>

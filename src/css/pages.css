@@ -62,8 +62,11 @@ a:focus-visible .pp-go { opacity: 1; transform: none; }
 .motion-off .pp-go { transition: none; }
 @media (max-width: 1699px) { .pp-go { justify-content: center; width: 40px; padding: 0; } .pp-go span { display: none; } .pp-card a:hover .pp-go .sp-arrow { transform: none; } }      /* beside a long name there is room for the arrow only */
 @media (hover: hover) { .pp-card a:hover .pp-go { opacity: 1; transform: none; } }
-/* with a finger nothing shows that a card opens: a small arrow stands behind the name, it never goes to a line of its own (named by six reviews) */
-@media (hover: none) { .pp-card :is(h2, h3)::after { content: "\00a0"; padding-left: .7em; background: var(--muted); --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18M13.5 4.5L21 12l-7.5 7.5'/%3E%3C/svg%3E"); -webkit-mask: var(--arrow) 100% 60% / .62em .62em no-repeat; mask: var(--arrow) 100% 60% / .62em .62em no-repeat; } }
+/* with a finger nothing shows that a card opens: a small arrow stands behind the name, it never goes to a line of its own (named by six reviews). A picture in the colour of --muted, one for each theme, never a mask: Safari cuts the mask of an inline box only where its picture lies and paints the rest of the box as a grey block */
+@media (hover: none) {
+  .pp-card :is(h2, h3)::after { content: "\00a0"; padding-left: .7em; background: var(--open) 100% 60% / .62em .62em no-repeat; --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b929c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18M13.5 4.5L21 12l-7.5 7.5'/%3E%3C/svg%3E"); }
+  html[data-theme="light"] .pp-card :is(h2, h3)::after { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6169' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18M13.5 4.5L21 12l-7.5 7.5'/%3E%3C/svg%3E"); }
+}
 @media (max-width: 1399px) { .pp-txt { grid-template-columns: minmax(0, 1fr); } .pp-num { margin-top: 6px; text-align: left; } .pp-num b { font-size: 24px; } .pp-num span { margin-top: 2px; } }      /* the number beside the sentence only where its few words have room for one line */
 @media (max-width: 1000px) { .pp-txt h2 { font-size: 28px; } }
 @media (min-width: 761px) {      /* the last one of an odd number lies across: no empty half beside it */
@@ -302,7 +305,7 @@ html:not(.js) .yr-then { display: none; }
 .yr-line.is-live > li:not(.is-past) .yr-when { opacity: .55; }
 .yr-line h2 { font-size: var(--h3); letter-spacing: var(--ls-h3); word-spacing: .07em; line-height: 1.3; }
 .yr-line h2 + p { margin-top: 10px; max-width: 33em; color: var(--body); }
-.yr-edu { padding-bottom: 0 !important; } .yr-edu .yr-when { font-size: var(--h3); letter-spacing: var(--ls-h3); color: var(--muted); line-height: 1.3; }
+.yr-edu { padding-bottom: 0 !important; } .yr-edu .yr-when { font-size: var(--h3); letter-spacing: var(--ls-h3); color: var(--muted); line-height: 1.3; } .yr-edu .yr-when span { display: block; color: var(--text); }
 .yr-see { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 24px; margin-top: 22px; }
 .yr-see > span { display: grid; gap: 2px; } .yr-see b { font-weight: 500; } .yr-see span span { display: inline-flex; align-items: center; gap: .4em; font-size: var(--fs-2); color: var(--body); }
 @media (max-width: 760px) {

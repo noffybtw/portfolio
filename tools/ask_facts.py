@@ -56,7 +56,7 @@ def build(lang):
         "# How he works (his words)", *[f"{t(r['t'])}: {t(r['x'])}" for r in site["rules"]["items"]],
         "# What he has already solved (his words)", *[f"{t(r['pain'])}: {t(r['fix'])} (project:{r['slug']})" for r in site["fix"]["rows"]],
         "# Experience", *[f"job:{i} = {t(j['when'])}, {t(j['what'])}. {t(j['text'])}" for i, j in enumerate(jobs, 1)],
-        f"Education: {t(back['education'])}.", f"Certificates ({t(back['cert_issuer'])}): " + ", ".join(t(c["t"]) for c in back["certificates"]) + ". Each one links to its verification.",
+        f"Education: {t(back['education'])}, {back['education_when']}.", f"Certificates ({t(back['cert_issuer'])}): " + ", ".join(t(c["t"]) for c in back["certificates"]) + ". Each one links to its verification.",
         "Tools: " + " ".join(f"{t(s['t'])}: {', '.join(t(i) for i in s['items'])}." for s in back["stack"]), "Languages: " + ", ".join(f"{t(l['t'])} {t(l['level'])}" for l in back["languages"]) + ".",
         "# Ten of the 15 agents of nick!, by role (his words)", *[f"{t(a['r'])}: {t(a['j'])}" for a in site["agents"]],
         "# Projects (in his words, I = Yaroslav)", *[project(p) for p in projects],
