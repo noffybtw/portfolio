@@ -10,7 +10,7 @@ src/css, src/js              sources; bundled into css/home.css, css/case.css, j
 Pages: / and /cs/, /work/<slug>/ and /cs/work/<slug>/, /projects/, /how-i-work/, /experience/, /privacy/, /terms/, /accessibility/ and the same under /cs/, /404.html. The home page, the three pages of the foot and each project page has a plain-text twin for language
 models (profile.md, projects.md, work/<slug>.md, same under /cs/), listed in llms.txt. Also sitemap.xml, robots.txt, _headers.
 With another --out the static folders are linked, so two builds can run side by side. Exit code 1 on any gap."""
-import argparse, datetime, hashlib, json, os, pathlib, re, shutil, sys
+import argparse, datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup
 from PIL import Image
@@ -90,6 +90,7 @@ def main():
     args = ap.parse_args()
     out = pathlib.Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    subprocess.run([sys.executable, str(ROOT / "tools/ask.py")], check=True, stdout=subprocess.DEVNULL)      # the files of the assistant come from src/ask and the texts too: they belong to the build, nobody has to remember them
     S = load(ROOT / "content/site.json")
     for extra in sorted((ROOT / "content").glob("ui-*.json")):  # interface strings of one part of the site
         S["ui"].update(load(extra))
@@ -134,7 +135,7 @@ def main():
             text = "".join(t if i % 2 else re.sub(r"<img\b[^>]*>", sized, t) for i, t in enumerate(re.split(r"(<template data-scene.*?</template>)", text, flags=re.S)))
         f.write_text(text, encoding="utf-8")
 
-    ver = {}
+    ver, texts = {}, {}
     for rel, parts in BUNDLES.items():
         kind = rel.split("/")[0]
         src = [(n, (ROOT / "src" / kind / f"{n}.{kind}").read_text(encoding="utf-8")) for n in parts ]
@@ -147,7 +148,7 @@ def main():
             text = re.sub(r"^[ \t]*/\*.*?\*/[ \t]*$", "", text, flags=re.S | re.M)
             text = re.sub(r"(^|[ \t]+)// .*$|^[ \t]+", "", text, flags=re.M)
             text = re.sub(r"\n\s*\n+", "\n", text)
-        write(rel, text)
+        write(rel, text); texts[rel] = text
         ver[rel] = f"/{rel}?v={hashlib.sha256(text.encode()).hexdigest()[:10]}"
 
     def media(src):
@@ -176,7 +177,7 @@ def main():
         t = lambda o: pick(o, lang)
         html = env.get_template(tpl).render(lang=lang, other="cs" if lang == "en" else "en", page=page, url=url, alt=alt, md=md, title=title, desc=desc, ld=json_ld(ld) if ld else "",
                                             t=t, ui={k: t(v) for k, v in S["ui"].items()}, home=home_url(lang), case=lambda s: case_url(s, lang), doc=lambda s: doc_url(s, lang), css=ver[f"css/{'home' if page == 'home' else 'case'}.css"],
-                                            js=ver[f"js/{'home' if page == 'home' else 'case'}.js"], own={k: ver[f"{k}/pages.{k}"] if page in SITES else "" for k in ("css", "js")}, n_projects=len(projects), **kw)
+                                            js=ver[f"js/{'home' if page == 'home' else 'case'}.js"], style=Markup(texts["css/home.css"].strip()) if page == "home" else "", own={k: ver[f"{k}/pages.{k}"] if page in SITES else "" for k in ("css", "js")}, n_projects=len(projects), **kw)
         return bind(html, lang)
 
     pages, twins = [], []

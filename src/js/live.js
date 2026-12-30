@@ -55,7 +55,7 @@
   function told(line, i) { if (!line) return; line.classList.toggle("goes", i >= 0); all("span", line).forEach(function (s, k) { s.classList.toggle("now", k === i); }); }      // the step that is happening now is bright
 
   /* ---------- nick!: one chat, three days. A button plays its day: the days before it stand above, the later ones have not come yet ---------- */
-  (function () {
+  YK.task(function () {
     var tg = document.querySelector(".tg"); if (!tg) return;
     var log = tg.querySelector(".tg-log"), list = log.firstElementChild, first = list.firstElementChild, dots = tg.querySelector(".tg-dots"), run = tg.querySelector(".tg-run"), dur = tg.querySelector(".tg-dur");
     var sce = tg.closest(".sce"), steps = tg.closest(".p").querySelector(".steps"), signs = all(".tm", sce), asks = all(".asks button"), timers = [], playing = false, started = false, day = 0, roll = null, moves = [];
@@ -130,12 +130,12 @@
     function start() { if (seen && !started && YK.motionOn()) ask(1); }
     YK.inView(tg, function () { seen = true; lit(sce, function () { setTimeout(start, 500); }); }, function () { seen = false; if (playing) stand(day); log.blur(); }, { threshold: Math.min(.72, .8 * window.innerHeight / tg.offsetHeight) });      // the message has to be on the screen when it leaves
     YK.onMotion(function (yes) { if (yes || document.hidden && !playing) return; started = true; stand(day); });
-  })();
+  });
 
   /* ---------- a scene plays when it comes into sight and has its light; the end of the play is the scene at rest, as it stands in the page ---------- */
   function scene(el, plan) {
     if (!el) return;
-    var timers = [], on = false, seen = false, set = false;
+    var timers = [], on = false, seen = false, set = false, part = Math.min(.5, .45 * window.innerHeight / el.offsetHeight);      // read before the first picture is written
     function stop() { timers.forEach(clearTimeout); timers = []; }
     function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
     function rest() { stop(); if (on || set) plan.rest(); on = set = false; }
@@ -146,13 +146,13 @@
       if (plan.end) at(plan.end, rest);      // without it the last cue sees to the end itself
     }
     if (YK.motionOn() && el.closest(".route")) { set = true; plan.first(); }      // the first picture waits in the dark; the two numbers under its name stand there from the start
-    YK.inView(el, function () { seen = true; lit(el, function () { setTimeout(play, 350); }); }, function () { seen = false; if (on || el.classList.contains("lit")) rest(); }, { threshold: Math.min(.5, .45 * window.innerHeight / el.offsetHeight) });
+    YK.inView(el, function () { seen = true; lit(el, function () { setTimeout(play, 350); }); }, function () { seen = false; if (on || el.classList.contains("lit")) rest(); }, { threshold: part });
     YK.onMotion(function (yes) { if (!yes && (on || !document.hidden)) rest(); });
     return { at: at, stop: stop, rest: rest, playing: function () { return on; }, again: function () { rest(); play(); } };
   }
 
   /* ---------- Documents agent: every value flies from the message over the edge into its row, then a person presses OK: the visitor, or after six seconds the drawn pointer ---------- */
-  (function () {
+  YK.task(function () {
     var el = document.querySelector(".deal"); if (!el) return;
     var says = all(".dl-msg b", el), rows = all(".dl-r b", el), cur = el.querySelector(".cur"), ok = el.querySelector(".dl-ok i"), art = el.closest(".p"), steps = art.querySelector(".steps"), flies = [], cues = [], LAND = 900 + says.length * 420;
     function near(r) { var b = el.getBoundingClientRect(); return [r.left - b.left, r.top - b.top]; }
@@ -193,10 +193,10 @@
       rest: function () { el.classList.remove("plays", "waits", "is-ready", "is-done", "is-back", "is-sent", "press"); waits = false; go.hidden = !(document.activeElement === go && YK.motionOn()); told(steps, -1); cur.classList.remove("on", "down"); flies.forEach(function (c) { c.remove(); }); flies = []; says.concat(rows).forEach(function (b) { b.classList.remove("on", "in"); }); },
       cues: cues
     });
-  })();
+  });
 
   /* ---------- Agent Eval Harness: the same 20 questions twice. The first version stays behind the gate and the scene loses its colour, the reworked one goes through and the colour comes back out of the gate ---------- */
-  (function () {
+  YK.task(function () {
     var el = document.querySelector(".exam"); if (!el) return;
     var names = all(".xm-t span", el), ends = all(".xm-r span", el), num = el.querySelector(".xm-n b"), tiles = all(".xm-d i", el), gate = el.querySelector(".xm-up"), ball = el.querySelector(".xm-ball"), flood = el.querySelector(".flood"), rolls = [], sum = 0;
     function pick(list, i) { list.forEach(function (s, k) { s.classList.toggle("on", k === i); }); }
@@ -223,10 +223,10 @@
       },
       cues: cues, end: PASS + 1500
     });
-  })();
+  });
 
   /* ---------- Video pipeline: the strip is moved by the scroll (route.js), so is what happens on it: the sentence is spoken, its pictures come, the film runs ---------- */
-  (function () {
+  YK.task(function () {
     var el = document.querySelector(".movie"); if (!el) return;
     var words = all(".mo-say span", el), pics = all(".mo-pics span", el), wave = el.querySelector(".mo-run"), subs = all(".mo-film span", el), steps = el.closest(".p").querySelector(".steps"), was = "", gone = 0, seen = false;
     function part(list, k) { list.forEach(function (x, i) { x.classList.toggle("in", i < Math.round(k * list.length)); }); }
@@ -244,14 +244,10 @@
     new MutationObserver(function () { if (!tick) speak(); }).observe(el, { attributes: true, attributeFilter: ["class"] });
     YK.inView(el, function () { seen = true; runs(); }, function () { seen = false; runs(); told(steps, -1); }, { threshold: .2 });
     YK.inView(el, function () { all("img", el).forEach(function (i) { i.loading = "eager"; }); }, null, { rootMargin: "120% 0px", threshold: 0 });      // the film waits outside the window, there a browser fetches nothing by itself: it slid in as an empty plate
-  })();
+  });
 
-  /* ---------- the page of a project, fetched once, and its figure in a box of its own: the styles of that page stay inside.
+  /* ---------- the figure of a project's page (YK.page, list.js) in a box of its own: the styles of that page stay inside.
      It lies on the surface of the panel: the plates, borders and paddings it has on its own page are taken off ---------- */
-  var pages = {};
-  YK.page = function (url) {
-    return pages[url] = pages[url] || fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).catch(function (e) { delete pages[url]; throw e; });
-  };
   YK.figure = function (doc, into) {
     var fig = doc.querySelector(".ex-pics, .ex"), css = doc.querySelector('link[rel="stylesheet"]'); if (!fig || !css) return Promise.reject(0);
     var box = document.createElement("section"), root = box.attachShadow({ mode: "open" }), link = document.createElement("link"), mine = document.createElement("style"), wrap = document.createElement("div");

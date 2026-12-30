@@ -172,7 +172,7 @@
     fetch("/api/pulse.json", { cache: "no-cache" }).then(function (r) {
       if (r.ok) return r.json().then(function (o) { pause = MIN; return o; }, function () { pause *= 2; });
       pause = r.status === 404 ? Infinity : pause * 2;        // a place without this file is not asked again, a server in trouble less and less often
-    }).then(function (o) { data = clean(o); show(); day(truth()); }, function () { pause *= 2; });      // no numbers: the line goes; no connection: it stays and grows old
+    }).then(function (o) { data = clean(o); show(); setTimeout(function () { day(truth()); }); }, function () { pause *= 2; });      // no numbers: the line goes; no connection: it stays and grows old
   }
   function tick() { if (document.hidden) return; show(); day(truth()); if (Date.now() - asked > pause - 1000) ask(); }
   setInterval(tick, 15000); document.addEventListener("visibilitychange", tick);

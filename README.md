@@ -12,6 +12,7 @@ A Python script makes 67 static pages from JSON texts and Jinja templates. The p
 | `src/` | CSS and JavaScript, the build joins them into bundles |
 | `netlify/` | two small functions: the numbers of the line with my agents' work, and the assistant that answers questions about me (Claude Haiku 5.5, only from the texts of the site) |
 | `tools/build.py`, `tools/templates/` | the build |
+| `tools/fonts.py` | cuts the fonts of `src/fonts/` to the letters and weights the pages use |
 | `tools/check_*.py` | the checks |
 | `site/` | the built site, Netlify serves this folder |
 

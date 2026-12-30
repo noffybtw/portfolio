@@ -93,16 +93,16 @@ html[data-theme="light"] .hero { --back: .64; }
 /* ---------- the opening ----------
    One movement of 1.2 s for the whole first screen (html.intro is set before the first picture and leaves at the end; .intro-again: seen in this visit, half as long). --u is one second of it.
    The photo settles from 1.06, the letters come up out of a mask and close ranks, the text, the buttons and the line below follow, the header is last. Only transform and opacity move */
-.intro { --u: 1s; }
-.intro-again { --u: .5s; }
+:is(.hero, .site-header) { --u: 1s; }
+.intro-again :is(.hero, .site-header) { --u: .5s; }      /* not on html: a value everything inherits would make the browser style the whole page anew when the opening ends */
 .intro:not(.motion-off) .shot { animation: open-photo calc(1.25 * var(--u)) var(--ease) backwards paused; }
 .intro:not(.motion-off) .hero.go .shot { animation-play-state: running; }
 .intro:not(.motion-off) .hero h1 .w { clip-path: inset(-.08em -3em -.2em -.2em); }
 .intro:not(.motion-off) .hero h1 i { animation: open-letter calc(.8 * var(--u)) var(--ease) calc((.02 + var(--i) * .011) * var(--u)) backwards; }
 .intro:not(.motion-off) .hero h1 .g i { animation-delay: calc((.12 + var(--i) * .011) * var(--u)); }
 .intro:not(.motion-off) .hero-lead { animation: open-text calc(.7 * var(--u)) var(--ease) calc(.24 * var(--u)) backwards; }
-.intro:not(.motion-off) .hero-actions > * { animation: open-up calc(.7 * var(--u)) var(--ease) calc(.34 * var(--u)) backwards; }
-.intro:not(.motion-off) .hero-actions > * + * { animation-delay: calc(.41 * var(--u)); }
+.intro:not(.motion-off) .hero-actions > a { animation: open-up calc(.7 * var(--u)) var(--ease) calc(.34 * var(--u)) backwards; }
+.intro:not(.motion-off) .hero-actions > a + a { animation-delay: calc(.41 * var(--u)); }
 .intro:not(.motion-off) .hero :is(.meet, .hero-bottom) { animation: open-up calc(.7 * var(--u)) var(--ease) calc(.46 * var(--u)) backwards; }
 .intro:not(.motion-off) .site-header { animation: open-down calc(.65 * var(--u)) var(--ease) calc(.55 * var(--u)) backwards; }
 @keyframes open-photo { from { transform: translate(-3%, -3%) scale(1.06); } }

@@ -294,8 +294,9 @@
   },
   {
    "src": "media/st-crop-dual.webp",
-   "w": 900,
-   "h": 450,
+   "large": ["media/st-crop-dual-1600.webp", 1600],
+   "w": 960,
+   "h": 480,
    "alt": {
     "en": "Two subtitle lines, English on top and a Russian translation below",
     "cs": "Dva řádky titulků, nahoře anglicky a pod nimi ruský překlad"
@@ -307,8 +308,9 @@
   },
   {
    "src": "media/st-crop-study.webp",
-   "w": 880,
-   "h": 440,
+   "large": ["media/st-crop-study-1600.webp", 1600],
+   "w": 960,
+   "h": 480,
    "alt": {
     "en": "Flashcard with the word stubborn, its translation and the sentence it came from",
     "cs": "Kartička se slovem stubborn, jeho překladem a větou, ze které pochází"

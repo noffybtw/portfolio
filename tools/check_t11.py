@@ -24,8 +24,10 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]; f = SITE / path.lstrip("/"); kind = path.rsplit(".", 1)[-1]
         if path in ("/t/", "/t/cs/"):
-            s = (SITE / path[3:] / "index.html").read_text(); s = s[:s.index('<main id="main">')] + '<main id="main"><section class="shell" style="height:1300px"><h1>Test</h1><p>Running text.</p><button class="pause" type="button" aria-pressed="false" data-pause="Pause motion" data-play="Play motion"><span>Pause motion</span></button></section>' + s[s.index('<div class="about">'):]
-            if A.broken: s = s.replace("01/2025 - now", "01/2026 - now")
+            s = (SITE / path[3:] / "index.html").read_text(); s = s[:s.index('<main id="main">')] + '<main id="main"><section class="shell" style="height:1300px"><h1>Test</h1><p>Running text.</p><button class="pause" type="button" aria-pressed="false" data-pause="Pause motion" data-play="Play motion"><span>Pause motion</span></button></section>' + s[s.index('<div class="about"'):]
+            if A.broken:
+                s = s.replace("01/2025 - now", "01/2026 - now")
+                for a, b in FAULT["css"]: s = s.replace(a, b)                     # 30.12.2026: the style of the home page stands inside the page
         elif A.broken and kind in FAULT and f.is_file():
             s = f.read_text()
             for a, b in FAULT[kind]: s = s.replace(a, b)

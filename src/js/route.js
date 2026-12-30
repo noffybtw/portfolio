@@ -15,7 +15,7 @@
   window.addEventListener("scroll", wake, { passive: true });
 
   /* ---------- the line ---------- */
-  (function () {
+  YK.task(function () {
     var route = document.querySelector(".route"), rt = route && route.querySelector(".rt"); if (!rt) return;
     var NS = "http://www.w3.org/2000/svg", arts = all(".p", route), wide = window.matchMedia("(min-width: 1101px)");
     var scenes = arts.map(function (a) { return a.querySelector(".sce"); });
@@ -37,30 +37,30 @@
       function mid(e) { var r = e.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; }
       function rect(e) { var r = e.getBoundingClientRect(); return { l: r.left - box.left, t: r.top - box.top, b: r.bottom - box.top, w: r.width, h: r.height }; }
       var from = mid(route.querySelector(".rt-word .rt-dot")), stop = mid(route.querySelector(".rt-end .rt-dot")), film = scenes[1], was = film.style.scale, low = from[1]; film.style.scale = "";
-      parts = []; ends = []; doors = [];
+      parts = []; ends = []; doors = []; var put = [];
       arts.forEach(function (a, i) {
         var d = mid(a.querySelector(".disc")), s = rect(scenes[i]), c = rect(a.querySelector(".p-copy")), side = 0, door = d;
         if (wide.matches) { side = i === 0 || i === 2 ? -1 : i === 3 ? 1 : 0; parts.push(way(from, d, low, i ? Math.min(c.t, s.t, d[1]) - (side ? 0 : 8) : from[1], side)); from = [mid(a.querySelector(".rt-out"))[0], s.b]; low = rect(a).b; }
         else { door = [d[0], s.t]; parts.push([[from, from, d, d], [d, d, door, door]]); from = [d[0], s.b]; }
         ends.push(d[1]); doors.push(door[1]);
-        scenes[i].style.setProperty("--fx", Math.round(door[0] - s.l) + "px"); scenes[i].style.setProperty("--fy", Math.round(door[1] - s.t) + "px");
+        put.push(function () { scenes[i].style.setProperty("--fx", Math.round(door[0] - s.l) + "px"); scenes[i].style.setProperty("--fy", Math.round(door[1] - s.t) + "px"); });
       });
-      parts.push(way(from, stop, from[1], stop[1], 0)); last = stop[1]; film.style.scale = was;
+      parts.push(way(from, stop, from[1], stop[1], 0)); last = stop[1]; film.style.scale = was; put.forEach(function (fn) { fn(); });      // written when everything is measured: a look after every write would style the scenes anew each time
       var path = parts.map(function (p) { return "M" + p[0][0].map(Math.round).join(" ") + p.map(function (c) { return "C" + [c[1], c[2], c[3]].map(function (q) { return q.map(function (v) { return Math.round(v * 10) / 10; }).join(" "); }).join(" "); }).join(""); }).join("");
       [faint, bright].forEach(function (s) { s.setAttribute("width", W); s.setAttribute("height", H); s.firstChild.setAttribute("d", path); });
       /* where the line is at every height: the light follows this table */
       parts = parts.map(function (p) {
         var xs = []; p.forEach(function (c) { for (var k = 0; k <= 30; k++) { var t = k / 30, u = 1 - t, m = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]; xs.push([m[0] * c[0][1] + m[1] * c[1][1] + m[2] * c[2][1] + m[3] * c[3][1], m[0] * c[0][0] + m[1] * c[1][0] + m[2] * c[2][0] + m[3] * c[3][0]]); } }); return xs;
       });
-      aim(); y = goal; draw(true);
+      aim(box.top); y = goal; draw(true);
     }
     function at(xs, v) {
       var lo = 0, hi = xs.length - 1; if (v <= xs[0][0]) return xs[0][1]; if (v >= xs[hi][0]) return xs[hi][1];
       while (hi - lo > 1) { var m = (lo + hi) >> 1; if (xs[m][0] <= v) lo = m; else hi = m; }
       var a = xs[lo], b = xs[hi]; return b[0] === a[0] ? a[1] : a[1] + (b[1] - a[1]) * (v - a[0]) / (b[0] - a[0]);
     }
-    function aim() {
-      goal = YK.reduce.matches || root.classList.contains("motion-off") ? last : Math.max(parts[0][0][0] || parts[0][0][1], Math.min(last, window.innerHeight * .62 - route.getBoundingClientRect().top));
+    function aim(top) {
+      goal = YK.reduce.matches || root.classList.contains("motion-off") ? last : Math.max(parts[0][0][0] || parts[0][0][1], Math.min(last, window.innerHeight * .62 - (top === undefined ? route.getBoundingClientRect().top : top)));
     }
     function light(i, still) {                                // the light has come to the door of a scene: once, and it stays on
       var s = scenes[i]; if (s.classList.contains("lit")) return;
@@ -91,11 +91,11 @@
     var again = YK.debounce(function () { if (!document.querySelector(".pj[open]")) build(); }, 60);
     if ("ResizeObserver" in window) new ResizeObserver(again).observe(route); else window.addEventListener("resize", again);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
-  })();
+  });
 
   /* ---------- depth: things in the scenes move a little slower or faster than the page, the film grows, the strip of the video slides against the scroll.
      Places are measured when the page changes its size, a scroll only counts and moves layers ---------- */
-  (function () {
+  YK.task(function () {
     var film = document.querySelector(".film"), strip = document.querySelector(".movie"), track = strip && strip.querySelector(".mo-track"); if (!film || !strip) return;
     var deep = all("[data-deep]").map(function (e) { return { e: e, by: +e.dataset.deep, of: e.closest(".sce") }; }), boxes = [], long = 0, on = false, s = 0, raf = 0, then = 0;
     function place(e) { var r = e.getBoundingClientRect(); return [r.top + window.scrollY, r.height]; }
@@ -125,9 +125,10 @@
     YK.onMotion(function () { if (!document.hidden) measure(); });
     var again = YK.debounce(measure, 80);
     if ("ResizeObserver" in window) { var ro = new ResizeObserver(again); ro.observe(document.body); } window.addEventListener("resize", again);
-  })();
+  });
 
   /* ---------- the project that opens ---------- */
+  YK.task(function () {
   var pj = document.querySelector(".pj"); if (!pj || !pj.showModal) return;
   var back = pj.querySelector(".pj-back"), skin = pj.querySelector(".pj-skin"), box = pj.querySelector(".pj-box"), title = pj.querySelector("h2"), one = pj.querySelector(".pj-one"), pic = pj.querySelector(".pj-pic"), inner = pj.querySelector(".pj-in"), x = pj.querySelector(".pj-x");
   var say = pj.dataset, now = null, runs = [], pushed = false, fly = null, small = window.matchMedia("(max-width: 600px)");
@@ -380,4 +381,5 @@
 
   var first = YK.params.get("project"), link = first && linkOf(first);
   if (link) { link.closest("[data-card]").scrollIntoView({ block: "center", behavior: "instant" }); open(first, link, true); }
+  });
 })();

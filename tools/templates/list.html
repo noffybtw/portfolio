@@ -5,7 +5,7 @@
 {% macro row(p, more) %}
 <li data-group="{{ p.group }}" data-slug="{{ p.slug }}" data-card="{{ p.slug }}"{% if more %} data-more{% endif %}><a href="{{ case(p.slug) }}" data-open="{{ p.slug }}"><span class="mini" style="background:{{ Q.grounds[p.slug][1] }}" aria-hidden="true">{{ pic.still(p.slug, "(min-width: 1001px) 400px, (min-width: 601px) 46vw, 92vw") }}</span><b>{{ t(p.name) }}</b> <span class="say">{{ t(S.list.lines[p.slug]) }}</span></a></li>
 {% endmacro %}
-<section class="list" id="projects" aria-labelledby="h-list">
+<section class="list" data-far id="projects" aria-labelledby="h-list">
   <div class="shell">
     <h2 id="h-list" data-words>{{ t(S.list.title) }}</h2>
     <div class="filters" role="group" aria-label="{{ ui.filter_label }}">

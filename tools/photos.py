@@ -11,8 +11,10 @@ Better originals later: put them into the folder under the same names and run it
 Writes site/assets/hero/, site/assets/photos/ and tools/templates/photos.html (sizes and tiny placeholders for the templates).
 Only crop, scale and soft outer edges: light, contrast and colours stay as they are in the picture."""
 import argparse, ast, base64, pathlib, sys
+from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
+from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIMIT = 160 * 1024
@@ -72,6 +74,23 @@ def save(path, x, q=84, limit=LIMIT):
     path.write_bytes(buf.tobytes())
     print(f"{path.name:22} {x.shape[1]}x{x.shape[0]} {len(buf) // 1024:4} KB  q{q}")
     return x
+
+
+def avif(path, x, q):
+    """the lighter twin of a photo: as close to the picture as its webp, a quarter to a third smaller"""
+    Image.fromarray(cv2.cvtColor(np.clip(np.round(x), 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB)).save(path, "AVIF", quality=q, speed=5)
+    print(f"{path.name:22} {x.shape[1]}x{x.shape[0]} {path.stat().st_size // 1024:4} KB  q{q}")
+
+
+def twins(src, out):
+    """the photos of the first screen once more as AVIF. Every other browser takes the webp"""
+    work = []
+    for key, name in CITY.items():
+        im = read(src, HERO[key][0]).astype(np.float32); p = crop(im, HERO[key][1]); pw = min(1170, max(780, round(.9 * p.shape[1])))
+        work += [(f"{key}-tall-780", p, 780, 64), (f"{key}-tall", p, pw, 66)]
+        im = read(src, name).astype(np.float32); work += [(f"{name}-{w}", im, w, 72) for w in WIDTHS]
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lambda j: avif(out / f"hero/{j[0]}.avif", resize(j[1], j[2], round(j[2] * j[1].shape[0] / j[1].shape[1])), j[3]), work))
 
 
 def steps(x):
@@ -262,9 +281,11 @@ def main():
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", default=str(ROOT / "site/assets"))
     ap.add_argument("--me", default="0,0.185,1", help="square of the round picture: left, top, side as parts of the frame")
-    ap.add_argument("--only", choices=("wide",), help="only the wide pictures, everything else as it stands in photos.html")
+    ap.add_argument("--only", choices=("wide", "avif"), help="wide: only the wide pictures, everything else as it stands in photos.html; avif: only the lighter twins of the first screen")
     a = ap.parse_args()
     src, out, data = pathlib.Path(a.src), pathlib.Path(a.out), {}
+    if a.only == "avif":
+        twins(src, out); return 0
     if a.only:
         data = stands()
     else:

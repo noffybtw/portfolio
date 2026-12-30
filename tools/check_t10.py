@@ -28,8 +28,12 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]; f = SITE / path.lstrip("/"); kind = path.rsplit(".", 1)[-1]
         if path in ("/t/", "/t/cs/"):
-            s = (SITE / path[3:] / "index.html").read_text(); s = s[:s.index('<main id="main">')] + TEST + s[s.index('<div class="about">'):]
-            if A.broken: s = s.replace('data-cursor="open"', 'style="font-size:11px"')
+            s = (SITE / path[3:] / "index.html").read_text(); s = s[:s.index('<main id="main">')] + TEST + s[s.index('<div class="about"'):]
+            if A.broken:
+                s = s.replace('data-cursor="open"', 'style="font-size:11px"')
+                for a, b in FAULT["css"]: s = s.replace(a, b)                     # 30.12.2026: the style of the home page stands inside the page, no css file is asked for
+                s, n = re.subn(r"--w: ?9\.\d+", "--w: 8.2", s)                          # the width of the name in the foot, whatever it is today
+                if not n: print("no fault planted in the name of the foot", path)
         elif A.broken and kind in FAULT and f.is_file():
             s = f.read_text()
             for a, b in FAULT[kind]: s = s.replace(a, b)

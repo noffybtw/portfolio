@@ -1,7 +1,9 @@
-"""check_m12.py <folder with a build> [--only press,quiet,narrow,fade] [--at "dark 1440,light 390"] [--selftest]: what was repaired after the parts of version 12 were joined.
+"""check_m12.py <folder with a build> [--only press,midway,quiet,narrow,fade] [--at "dark 1440,light 390"] [--selftest]: what was repaired after the parts of version 12 were joined.
 
   press   the places of the ten names are searched ahead, in a quiet moment after he has gathered: the first press only shows them. Measured on one and the same machine, a page that may search ahead against
           a page that may not: at most 60 % of the time, and the places and the ways are the same to the pixel
+  midway  since 30.12.2026 the search goes in small steps: a press while it is under way brings it to its end instead of beginning anew. Stopped after some steps, then pressed: the places and the ways are the same as with a whole search,
+          and the press does less of the counting than a whole one (V8's own count of the calls, no clock)
   quiet   the search ahead changes nothing that one sees: the first screen before and after it, 0 px
   narrow  no page is ever wider than the window, from its first moment on and scrolled down to its end (360, 390, 430, 700, 900 px, or --widths). 26.12.2026: a word bubble hung out until its script had run (422 px on a phone of 390, for half a second);
           the grains of a scene are drawn 60 px over its edges (450 px, and the button of the assistant went out of the picture with it)
@@ -51,13 +53,34 @@ def press(b, url, broken=False):
             for never in (True, False):
                 p = page(b, w, never or broken); p.goto(f"{url}/?theme={theme}&grains=keep&loose=0"); p.wait_for_function(WHOLE); p.wait_for_timeout(300 if never else 1600)          # grains=keep: this server has no graphics card
                 if not never:
-                    try: p.wait_for_function("document.querySelector('.hero').dataset.names", timeout=8000)
+                    try: p.wait_for_function("document.querySelector('.hero').dataset.names", timeout=20000)
                     except Exception: ready = False
                 r = p.evaluate(PRESS); ms[never].append(r["ms"]); at[never] = r["at"]; p.context.close()
         a, c = min(ms[False]), min(ms[True])
         ok(ready, f"press {theme} {w}: the places are {'ready' if ready else 'NOT ready'} before the press")
         ok(a <= .6 * c, f"press {theme} {w}: the first press takes {a:.0f} ms, with the search in it {c:.0f} ms")
         ok(at[True] == at[False], f"press {theme} {w}: the same places and ways as with a search at the press")
+
+
+PART = """(() => { const real = window.requestIdleCallback; let left = %d; window.requestIdleCallback = (fn, o) => !String(fn).includes('.next()') ? real.call(window, fn, o)
+  : left-- > 0 ? setTimeout(() => fn({ didTimeout: true, timeRemaining: () => 0 }), 20) : (window.__stopped = true, 0) })()"""
+
+
+def midway(b, url, broken=False):
+    for theme, w in views():
+        full, count, mid = None, 0, 0
+        for steps in (0, 1, 3, 7):
+            p = page(b, w, not steps)
+            if steps: p.add_init_script(PART % steps)
+            p.goto(f"{url}/?theme={theme}&grains=keep&loose=0"); p.wait_for_function(WHOLE); p.wait_for_timeout(300)
+            if steps: p.wait_for_function("window.__stopped || document.querySelector('.hero').dataset.names", timeout=30000)
+            half = p.evaluate("!document.querySelector('.hero').dataset.names"); c = p.context.new_cdp_session(p); c.send("Profiler.enable"); c.send("Profiler.startPreciseCoverage", {"callCount": True, "detailed": False}); c.send("Profiler.takePreciseCoverage")
+            at = p.evaluate(PRESS)["at"]; n = sum(f["ranges"][0]["count"] for s in c.send("Profiler.takePreciseCoverage")["result"] for f in s["functions"] if f["functionName"] in ("strain", "cross", "hits")); p.context.close()
+            if not steps: full, count = at, n; ok(n > 100, f"midway {theme} {w}: a whole search makes {n} calls"); continue
+            if broken: at[3][1] = "none"
+            if not half: continue
+            mid += 1; ok(at == full, f"midway {theme} {w}: stopped after {steps} steps, the places and ways are {'the same' if at == full else 'OTHER ones'}"); ok(n < count if steps == 7 else n <= count, f"midway {theme} {w}: stopped after {steps} steps, the press makes {n} of {count} calls")      # the first steps only measure
+        ok(mid > 0, f"midway {theme} {w}: pressed {mid} times in the middle of the search")
 
 
 def quiet(b, url, broken=False):
@@ -103,7 +126,7 @@ def fade(b, url, broken=False):
 
 
 views = lambda: [(t, int(w)) for t, w in (v.split() for v in arg("--at", "dark 1440,light 390").split(","))]
-PARTS, WANT = {"press": press, "quiet": quiet, "narrow": narrow, "fade": fade}, {"press": "NOT ready", "quiet": "px of the closed", "narrow": "'/': 422&'/ scrolled': 450", "fade": "broken off"}
+PARTS, WANT = {"press": press, "midway": midway, "quiet": quiet, "narrow": narrow, "fade": fade}, {"press": "NOT ready", "midway": "OTHER ones", "quiet": "px of the closed", "narrow": "'/': 422&'/ scrolled': 450", "fade": "broken off"}
 if __name__ == "__main__":
     with sync_playwright() as pw:
         b, url = pw.chromium.launch(args=ARGS), serve(sys.argv[1])

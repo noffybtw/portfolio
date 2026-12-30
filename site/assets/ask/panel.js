@@ -395,12 +395,13 @@ A.find = function (p) { return find(p); };
 var tip = $(".ask-tip", at), KEY = "yk-ask", spoke = YK.params.get("ask") !== null, undo = null, over = function () {}, tries = 0, seen = "";
 try { spoke = spoke || !!sessionStorage.getItem(KEY); } catch (e) {}
 function drop() { spoke = true; tip.classList.remove("on"); setTimeout(function () { tip.hidden = true; }, 300); over(); }
+function onArt(r) { return window.innerWidth > 900 && [].some.call(document.querySelectorAll(".sce, .p-copy"), function (e) { var c = e.getBoundingClientRect(); return c.width && c.right > r.left && c.left < r.right && c.bottom > r.top && c.top < r.bottom; }); }
 function speak(done) {
 over = done || over; if (spoke || A.open) { over(); return; }
 var s = A.side(), w = at.classList.contains("has-word") ? s.w : s.d, ok = false, ways, r, here; tip.hidden = false;
 function box() { var q = at.getBoundingClientRect(), x = q.left + tip.offsetLeft, y = q.top + tip.offsetTop; return { left: x, top: y, right: x + tip.offsetWidth, bottom: y + tip.offsetHeight }; }
 ways = [[w + 8, (s.d - tip.offsetHeight) / 2], [0, 8], [0, 20], [0, 32], [0, 44], [0, 60], [0, 76]].map(function (g, i) { return i ? [0, s.d + g[1]] : g; });
-if (at.dataset.at === "out") ok = ways.some(function (g, i) { tip.style.setProperty("--x", g[0] + "px"); tip.style.setProperty("--y", s.up + g[1] + "px"); r = box(); here = i + " " + Math.round(window.scrollY); return r.left > 8 && r.top > 90 && A.clear(r.left - 4, r.top - 2, r.right + 4, r.bottom + 2); });
+if (at.dataset.at === "out") ok = ways.some(function (g, i) { tip.style.setProperty("--x", g[0] + "px"); tip.style.setProperty("--y", s.up + g[1] + "px"); r = box(); here = i + " " + Math.round(window.scrollY); return r.left > 8 && r.top > 90 && !onArt(r) && A.clear(r.left - 4, r.top - 2, r.right + 4, r.bottom + 2); });
 if (!ok || here !== seen) { seen = ok ? here : ""; tip.hidden = true; if (++tries < 60) setTimeout(speak, ok ? 900 : 1000); else over(); return; }
 spoke = true; try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
 tip.classList.add("on");

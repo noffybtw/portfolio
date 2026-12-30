@@ -3,7 +3,7 @@
 {% set I = S.identity %}
 {% set first, last = t(I.name).split(" ") %}
 {% macro to(url_, name) %}<li><a href="{{ url_ }}"{% if url == url_ %} aria-current="page"{% endif %}>{{ name }}</a></li>{% endmacro %}
-<footer class="site-footer foot" data-ask="{{ 'yes' if page == 'home' else 'no' }}">
+<footer class="site-footer foot" data-far data-ask="{{ 'yes' if page == 'home' else 'no' }}">
   <div class="ft-name" aria-hidden="true"><p><span class="ft-a">{{ first }}</span> <span class="ft-b">{{ last }}</span></p></div>
   <i class="ft-line mv-line" aria-hidden="true"></i>
   <div class="ft-bar">

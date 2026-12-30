@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#060709" data-dark="#060709" data-light="#eef0f2">
 {# theme and motion before the first paint; a browser that skips its own page-to-page transition on a slow line must not leave an error in the console #}
 <script>(function(d){var c=d.classList,t,m;c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("has-motion");try{t=localStorage.getItem("yk-theme");if(localStorage.getItem("yk-motion")==="off")c.add("motion-off")}catch(e){}m=/[?&]theme=(light|dark)/.exec(location.search);if(m)t=m[1];if(t==="light"){d.setAttribute("data-theme",t);m=document.querySelector('meta[name="theme-color"]');m.setAttribute("content",m.getAttribute("data-light"))}addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="AbortError"&&/transition was skipped/i.test(r.message))e.preventDefault()})})(document.documentElement)</script>
+{% block first %}{% endblock %}
 {% if page == "home" %}
 {# the language chosen earlier: only when somebody arrives from outside, never on a step back, a reload or a link of the site itself #}
 <script>try{(function(k){var n=performance.getEntriesByType("navigation")[0];if(k&&k!=="{{ lang }}"&&/^(en|cs)$/.test(k)&&n&&n.type==="navigate"&&document.referrer.indexOf(location.origin+"/")!==0)location.replace("{{ alt }}"+location.search+location.hash)})(localStorage.getItem("yk-lang"))}catch(e){}</script>
@@ -45,8 +46,13 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/mona-sans-latin-ext.woff2" crossorigin>
 {% endif %}
 {% block head %}{% endblock %}
+{% if page == "home" %}
+{# the style of the home page stands in the page itself: one way less before the first words. The script: home.html #}
+<style>{{ style }}</style>
+{% else %}
 <link rel="stylesheet" href="{{ css }}">
 <script src="{{ js }}" defer></script>
+{% endif %}
 {% if own.css %}
 <link rel="stylesheet" href="{{ own.css }}">
 <script src="{{ own.js }}" defer></script>

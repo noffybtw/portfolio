@@ -128,3 +128,6 @@ html.js:not([data-theme="light"]) .band:has(+ .day:not([hidden])) .shell { paddi
 @container day (max-width: 899.98px) { .day figcaption { flex-flow: column nowrap; } }
 @container day (min-width: 576px) { .day-two { display: none; } }
 @media (max-width: 600px) { .day figcaption { flex-flow: column nowrap; } .day-now { min-height: 3em; } }
+
+/* while the page opens, only the first screen is laid out; the script in home.html brings the blocks under it once the photo stands (.laid) */
+.near [data-far]:not(.laid) { content-visibility: auto; contain-intrinsic-size: none 1200px; }

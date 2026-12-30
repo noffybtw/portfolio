@@ -14,8 +14,15 @@
         <img class="patch" style="--l: {{ (100 * x0)|round(3) }}%; --w: {{ (100 * (x1 - x0))|round(3) }}%; --t: {{ (100 * y0)|round(3) }}%; --h: {{ (100 * (y1 - y0))|round(3) }}%; --tl: {{ (100 * u0)|round(3) }}%; --tw: {{ (100 * (u1 - u0))|round(3) }}%; --tt: {{ (100 * v0)|round(3) }}%; --th: {{ (100 * (v1 - v0))|round(3) }}%" src="{{ media('assets/hero/' ~ p.city ~ '-empty.webp') }}" width="{{ ((x1 - x0) * p.w)|round|int }}" height="{{ ((y1 - y0) * p.h)|round|int }}" alt="" loading="lazy" decoding="async" fetchpriority="high">
       </picture>
 {% endif %}
+      {# AVIF first, a third lighter than the webp and as close to the picture (tools/photos.py) #}
       <picture>
+{% if p.city %}
+        <source type="image/avif" media="(max-width: 600px)" srcset="{{ media('assets/hero/' ~ f ~ '-tall-780.avif') }} 780w, {{ media('assets/hero/' ~ f ~ '-tall.avif') }} {{ p.tw }}w" sizes="100vw" width="{{ p.tw }}" height="{{ p.th }}">
+{% endif %}
         <source media="(max-width: 600px)" srcset="{% if p.tall|length > 1 %}{{ media('assets/hero/' ~ f ~ '-tall-780.webp') }} 780w, {{ media('assets/hero/' ~ f ~ '-tall.webp') }} {{ p.tw }}w" sizes="100vw"{% else %}{{ media('assets/hero/' ~ f ~ '-tall.webp') }}"{% endif %} width="{{ p.tw }}" height="{{ p.th }}">
+{% if p.city %}
+        <source type="image/avif" srcset="{{ wide_set(p, 'avif') }}" sizes="{{ wide_sizes[k[0]] }}">
+{% endif %}
         {% set name = p.city or f %}<img class="base" src="{{ media('assets/hero/' ~ name ~ '-' ~ p.widths[0] ~ '.webp') }}"{% if p.city %} srcset="{{ wide_set(p) }}" sizes="{{ wide_sizes[k[0]] }}"{% endif %} width="{{ p.w }}" height="{{ p.h }}" alt="" loading="lazy" decoding="async" fetchpriority="high">
       </picture>
       <div class="veil" data-over></div>
@@ -28,6 +35,8 @@
   <script>(function(c,q,h){if(!c.contains("has-motion")||c.contains("motion-off")||h.length>1||/[?&](t|loose|agents)=/.test(q))return;c.add("intro");try{if(sessionStorage.getItem("yk-seen"))c.add("intro-again");sessionStorage.setItem("yk-seen","1")}catch(e){}})(document.documentElement.classList,location.search,location.hash)</script>
   <div class="hero-photo" aria-hidden="true">
 {% for k in ("n", "d") %}{{ shot(k) }}{% endfor %}
+    {# the photo of the current theme belongs to the page: the load event waits for it, and with it for the script (home.html) #}
+    <script>document.querySelector('.shot[data-set="'+(document.documentElement.dataset.theme==="light"?"d":"n")+'"] .base').loading="eager"</script>
     <div class="fade"></div>
     <div class="him-spot" data-cursor="none"></div>
   </div>

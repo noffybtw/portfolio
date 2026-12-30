@@ -148,7 +148,7 @@
     for (k = i = 0; k < n; k++) { while (i < 90 && way[i][1] < way[90][1] * k / (n - 1) - .01) i++; out.push([a * Math.sin(way[i][0]), -b * Math.cos(way[i][0]), way[i][0]]); }
     return out;
   }
-  function wide(s, care) {                                                // care: how much a name gives way so that its line of words stands beside it
+  function* wide(s, care) {                                                // care: how much a name gives way so that its line of words stands beside it
     var B = body(s), W = hero.clientWidth, side = parseFloat(getComputedStyle(hero).paddingRight), sizes = items.map(function (li) { return { w: li.offsetWidth, h: li.offsetHeight }; });
     var end = W - (W > 2600 ? 96 : side) + 10, spans = items.map(function (li) { var e = li.querySelector("span"); e.style.width = LINE + "px"; return e; }), tall = spans.map(function (e) { return e.scrollHeight; });      // a very wide window: he stands at its right, beside the shell of the page
     seat();
@@ -164,8 +164,8 @@
     function type(b, left) { return { x0: b.x0 + (left ? 0 : 13), x1: b.x1 - (left ? 13 : 0), y0: b.y0 + 9, y1: b.y0 + 35 }; }
     function sign(b, left) { return { x0: left ? b.x1 - 21 - M : b.x0 + 21, x1: left ? b.x1 - 21 : b.x0 + 21 + M, y0: b.y0 - 6 - M, y1: b.y0 - 6 }; }
     function line(b, left, i) { return { x0: left ? b.x1 - 21 - LINE : b.x0 + 21, x1: left ? b.x1 - 21 : b.x0 + 21 + LINE, y0: b.y0 + UNDER, y1: b.y0 + UNDER + tall[i] }; }      // where its line of words wants to stand
-    [0, 26, 52, 78, 104, 130, 156].forEach(function (lift) { var crown = over - lift, high = (foot - crown) / (Math.cos(OPEN / (2 * half - 1)) - Math.cos(OPEN)); if (crown < top + 22) return;      // a low window leaves little room beside him: then the crown of the ring stands higher
-    [1.45, 1.35, 1.25, 1.15, 1.05, .95, .86, .78, .7, .62].forEach(function (k) {
+    for (var lift of [0, 26, 52, 78, 104, 130, 156]) { var crown = over - lift, high = (foot - crown) / (Math.cos(OPEN / (2 * half - 1)) - Math.cos(OPEN)); if (crown < top + 22) continue;      // a low window leaves little room beside him: then the crown of the ring stands higher
+    for (var wider of [1.45, 1.35, 1.25, 1.15, 1.05, .95, .86, .78, .7, .62]) { yield; (function (k) {
       var ring = oval(k * high, high, half), taken = [], letters = [], signs = [], spots = [], sum = Math.abs(k - 1.1) * 30 + lift * .5;
       for (var j = 0; j < half; j++) for (var r = 0; r < 2; r++) {
         var i = j + r * half, w = sizes[i].w, h = sizes[i].h, t = ring[j], here = null, out = t[0] - w / 2 * Math.max(0, Math.cos(t[2]));       // where its inner end stands: up on the shoulder of the ring it is the middle of the name that lies on it
@@ -193,11 +193,11 @@
         taken.push(here.b); letters.push(type(here.b, !r)); signs.push(sign(here.b, !r)); if (r && spots[j]) sum += Math.abs(spots[j].b.y0 - here.b.y0) * .1;
       }
       if (!best || sum < best.sum) best = { sum: sum, spots: spots };
-    }); });
+    })(wider); } }
     items.forEach(function (li, i) {
       var q = best.spots[i]; li.hidden = !q; if (!q) return; put(li, q.b.x0, q.b.y0, i < half);
     });
-    s.style.removeProperty("--open"); hero.dataset.names = best.spots.filter(Boolean).length; mark = M;
+    s.style.removeProperty("--open"); mark = M;
     var busy = words.map(function (r) { return { x0: r.x0, y0: r.y0, x1: r.x1 - 12, y1: r.y1 }; }).concat(slices(s), [rel(btn)]);
     return { jobs: function () { jobs(busy, side, end); }, k: 1, x: 0, y: 0 };
   }
@@ -224,16 +224,17 @@
   }
   /* a phone, a tablet: the same ring. The first pair stands over his hair with the place of their signs between them, four names go down on each side on a calm arc that keeps the same distance to his outline. The photo moves and grows as little as the names need */
   var FORMS = [[2.5, 3.4, 0], [2.5, 3.4, 14], [2.5, 3.4, 28], [4, 4.6, 0], [4, 4.6, 10], [4, 4.6, 20], [4, 4.6, 30], [4, 4.6, 40], [2.5, 3.4, 42], [2.5, 3.4, 56], [2.5, 3.4, 70], [4, 4.6, 54], [4, 4.6, 70]];       // the row where the arc is widest, its half height in rows, how much wider than his outline needs
-  function round(s, care) {                                               // care: how much the ring gives way downwards so that the signs of the first two stand clear of the soft upper edge of the photo
+  function* round(s, care) {                                               // care: how much the ring gives way downwards so that the signs of the first two stand clear of the soft upper edge of the photo
     var f = lie(s), W = photo.clientWidth, H = photo.clientHeight, ox = s.offsetLeft, oy = s.offsetTop, r = nums(s, "rows"), n = (r.length - 2) / 2, half = Math.ceil(items.length / 2), high = 44, edge = W <= 600 ? 10 : 28, clear = 9, best = null;
     var wds = items.map(function (li) { return li.offsetWidth; }), top = f.fy(r[0]), tall = f.fy(r[1]) - top, l = [], rr = [], i;
     r.slice(2).forEach(function (v, i) { (i % 2 ? rr : l).push(f.fx(v)); });
     var axis = (Math.min.apply(0, l) + Math.max.apply(0, rr)) / 2, hair = (l[0] + rr[0]) / 2, foot = H - (cap.offsetHeight + 22), from = [];
-    [1, 1.06, 1.12, 1.18, 1.24, 1.3, 1.36, 1.42].forEach(function (k) {
+    for (var k of [1, 1.06, 1.12, 1.18, 1.24, 1.3, 1.36, 1.42]) {
       var tx = Math.min(0, Math.max(W - k * f.w, W / 2 - axis * k)) - ox, cx = (axis + hair) / 2 * k + tx + ox;
       for (var up = 0; up <= 1.001; up += .125) {
         var ty = Math.min(-oy, H - oy - k * f.h) * (1 - up) + -oy * up, hy = oy + ty + top * k;          // hy: his hair on the screen
         if (hy < 30 || hy > H * .62) continue;
+        yield;
         var A = arm(s, { x: tx, y: ty, k: k }); for (i = 0; i < 2 * half; i++) { var p = A.at(i % half, half, i < half); from[i] = { x: p.x * k + tx + ox, y: p.y * k + ty + oy }; }
         var tight = Math.max(0, A.all * k * .085 - Math.min(Math.hypot(from[1].x - from[0].x, from[1].y - from[0].y), Math.hypot(from[half + 1].x - from[half].x, from[half + 1].y - from[half].y))) * 240;          // the places on his arm need room between them
         [46, 50, 54, 58, 62].forEach(function (step) {
@@ -278,10 +279,10 @@
           }
         });
       }
-    });
+    }
     mark = Math.min(24, best.step - 26);
     items.forEach(function (li, q) { li.hidden = li.near = false; put(li, best.spots[q].x + photo.offsetLeft, best.spots[q].y + photo.offsetTop, best.spots[q].left); });
-    s.style.setProperty("--open", "translate(" + best.x.toFixed(1) + "px," + best.y.toFixed(1) + "px) scale(" + best.k + ")"); hero.dataset.names = items.length;
+    s.style.setProperty("--open", "translate(" + best.x.toFixed(1) + "px," + best.y.toFixed(1) + "px) scale(" + best.k + ")");
     return best;
   }
   /* where the streams leave him: the places of one side lie evenly along his outline, from the shoulder to the hand. Both ends come out of his outline: the shoulder is the first slice with two thirds of his greatest width, the hand the last one before he gets narrow.
@@ -322,13 +323,19 @@
   }
   /* places for the names, and for each one the way of its grain: from his body in an arc to the dot. This is the heavy part of the press, so it is done ahead, in a quiet moment after he has gathered or when the pointer comes to the button */
   var ahead = YK.debounce(function () {
-    (window.requestIdleCallback || function (fn) { fn(); })(function () { if (!isOpen && !document.hidden && (!E || hero.dataset.him)) ring(); });
+    if (isOpen || document.hidden || E && !hero.dataset.him) return;
+    delete hero.dataset.names; var g = hunt = search(), idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 0); };
+    idle(function step(dl) { if (hunt !== g) return; var t = performance.now(); do { if (g.next().done) { hunt = null; hero.dataset.names = "1"; return; } } while (performance.now() - t < 5 || dl && !dl.didTimeout && dl.timeRemaining() > 3); idle(step, { timeout: 200 }); }, { timeout: 200 });
   }, 1500);
-  function ring(again) {
+  /* The search in small steps: a tenth of a second and more of pure counting, on a phone the page would stand still for it. ahead(): some milliseconds of it in every quiet moment.
+     ring(): somebody waits for the names, all steps at once; a search that is already on its way is brought to its end and not begun anew, the next one only looks whether everything still stands as it did. data-names: the places are ready */
+  var hunt = null;
+  function ring() { var g = hunt; hunt = null; if (g) while (!g.next().done); g = search(); while (!g.next().done); hero.dataset.names = "1"; }
+  function* search(again) {
     var s = shot(), care = again || 0; if (!s || !s.dataset.rows) return;
     items.forEach(function (li) { li.hidden = false; });
     var now = state(s); if (now === known) { items.forEach(function (li, i) { li.hidden = gone[i]; }); hole(s); return; }
-    var z = narrow.matches ? round(s, [30, 14, 4][care]) : wide(s, [16, 5, 0][care]), f = lie(s), r = nums(s, "rows"), n = (r.length - 2) / 2, top = f.fy(r[0]), tall = f.fy(r[1]) - top;
+    var z = yield* narrow.matches ? round(s, [30, 14, 4][care]) : wide(s, [16, 5, 0][care]), f = lie(s), r = nums(s, "rows"), n = (r.length - 2) / 2, top = f.fy(r[0]), tall = f.fy(r[1]) - top;
     var fx = function (x) { return (x - f.x - z.x) / z.k; }, fy = function (y) { return (y - f.y - z.y) / z.k; };
     curves = items.map(function (li, i) {
       if (li.hidden || !li.at) return null;
@@ -340,13 +347,14 @@
     var A = arm(s, z), B = shown(s, z), stand = [], keep = function (x0, y0, x1, y1, cost) { stand.push({ x0: x0, y0: y0, x1: x1, y1: y1, cost: cost }); }, H = B.head, w = (H.x1 - H.x0) * .16;
     items.forEach(function (o) { if (o.hidden || !o.at) return; var a = o.at.x, b = a + o.offsetWidth, l = o.at.left; o.word = { x0: a + (l ? 3 : 19), y0: o.at.y + 10, x1: b - (l ? 19 : 3), y1: o.at.y + 34 }; keep(a + (l ? 10 : 5), o.at.y + 14, b - (l ? 5 : 10), o.at.y + 30, .5); keep(o.word.x0, o.word.y0, o.word.x1, o.word.y1, 6); });
     keep(H.x0 - 6, H.y0 - 6, H.x1 + 6, H.y1, .7); keep(H.x0 + w, H.y0, H.x1 - w, H.y1, 9);
-    function ways(d) {                                                      // answers how much is in the way of the worst one
+    function* ways(d) {                                                      // answers how much is in the way of the worst one
       beams = []; var worst = 0;
-      [true, false].forEach(function (left) {
-        var mine = items.filter(function (li) { return !li.hidden && li.at && li.at.left === left; }).sort(function (p, q) { return p.at.y - q.at.y; }), all = mine.map(function (li, k) { return paths(li, k, mine.length, left, d); });
+      for (var left of [true, false]) {
+        var mine = items.filter(function (li) { return !li.hidden && li.at && li.at.left === left; }).sort(function (p, q) { return p.at.y - q.at.y; }), all = [];
+        for (var k = 0; k < mine.length; k++) { yield; all.push(paths(mine[k], k, mine.length, left, d)); }
         /* the ways of one side as a fan: every bend of a name with the best bend of the one above it that it does not cross; the smallest sum of the whole side wins */
-        for (var k = 1; k < all.length; k++) {
-          var above = all[k - 1].sort(function (a, b) { return a.sum - b.sum; });
+        for (k = 1; k < all.length; k++) {
+          yield; var above = all[k - 1].sort(function (a, b) { return a.sum - b.sum; });
           all[k].forEach(function (q) {
             for (var i = 0, least = Infinity; i < above.length && above[i].sum < least; i++) { var o = above[i], over = cross(o.trail, q.trail) ? 6 : 0; if (o.sum + over < least) { least = o.sum + over; q.up = o; q.over = over; } }
             q.sum = q.cost + least;
@@ -354,7 +362,7 @@
         }
         var q = all.length && all[all.length - 1].reduce(function (a, b) { return b.sum < a.sum ? b : a; });
         for (k = mine.length - 1; k >= 0; k--, q = q.up) { mine[k].trail = q.trail.slice(1).map(function (v) { return { x0: v.x - 10, x1: v.x + 10, y0: v.y - 8, y1: v.y + 8 }; }); beams[items.indexOf(mine[k])] = mine[k].way = q.way; worst = Math.max(worst, q.cost + (q.over || 0)); }
-      });
+      }
       return worst;
     }
     /* one soft bend: the middle of the way lies up to a quarter of the distance beside the straight line, better a tenth. It goes over no word and not over his face */
@@ -372,9 +380,9 @@
       return out;
     }
     var at = [21 + mark / 2, 21, 12], got = [];                             // names over his shoulders: the signs stand nearer to the dots if a stream had to go over letters or through another one, all of them or none
-    do got.push(ways(at[got.length])); while (got[got.length - 1] > 2 && !z.jobs && got.length < 3);
-    if (got.length === 3 && Math.min(got[0], got[1]) <= got[2]) ways(at[got[0] <= got[1] ? 0 : 1]);
-    if (care < 2 && (Math.min.apply(0, got) > 2 || z.jobs && (items.some(function (li) { return li.hidden; }) || Math.abs(items[0].at.y - items[items.length / 2].at.y) > 16))) return ring(care + 1);      // a low window or a narrow phone has no room for everything: first ten names on clean ways, then the rest
+    do got.push(yield* ways(at[got.length])); while (got[got.length - 1] > 2 && !z.jobs && got.length < 3);
+    if (got.length === 3 && Math.min(got[0], got[1]) <= got[2]) yield* ways(at[got[0] <= got[1] ? 0 : 1]);
+    if (care < 2 && (Math.min.apply(0, got) > 2 || z.jobs && (items.some(function (li) { return li.hidden; }) || Math.abs(items[0].at.y - items[items.length / 2].at.y) > 16))) { yield* search(care + 1); return; }      // a low window or a narrow phone has no room for everything: first ten names on clean ways, then the rest
     curves.forEach(function (c, i) { if (c && beams[i]) { c[0] = beams[i][0]; c[1] = beams[i][1]; } });        // the grain that becomes the name comes out of the same place
     if (z.jobs) z.jobs();
     mark /= z.k; known = now; gone = items.map(function (li) { return li.hidden; });
@@ -441,9 +449,10 @@
   }
   function other(ms) { if (!(navigator.connection && navigator.connection.saveData)) setTimeout(fetchOther, ms); }
   document.querySelectorAll(".theme").forEach(function (b) { ["pointerenter", "focus", "pointerdown"].forEach(function (n) { b.addEventListener(n, fetchOther, { once: true }); }); });
-  window.addEventListener("load", function () { other(6000); ahead(); });
+  function afterPage() { other(6000); ahead(); }
+  if (document.readyState === "complete") afterPage(); else window.addEventListener("load", afterPage);      // the parts of the page may start after the window is loaded (YK.task)
 
-  function again() { if (isOpen) { ring(); lead(); veil(); var li = items.filter(function (x) { return x.classList.contains("on"); })[0]; if (li) say(li); } else { seat(); ahead(); } }
+  function again() { if (isOpen) { ring(); lead(); veil(); var li = items.filter(function (x) { return x.classList.contains("on"); })[0]; if (li) say(li); } else { hunt = null; seat(); ahead(); } }
   function seat() {                                                       // the button stands clear of the arm at its own height, where the window is narrow the line over it breaks earlier
     var s = shot(); if (!s || !s.dataset.him || narrow.matches) return; var end = hero.clientWidth - parseFloat(getComputedStyle(hero).paddingRight), foot = rel(meet).y1;
     var x = Math.min(end - 170, slices(s).reduce(function (x, r) { return r.y1 > foot - 130 && r.y0 < foot ? Math.max(x, r.x1) : x; }, 0) + 28); meet.style.setProperty("--meet-x", Math.round(x) + "px"); meet.style.setProperty("--meet-w", Math.floor(end - x) + "px");

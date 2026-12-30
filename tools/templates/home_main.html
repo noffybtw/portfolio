@@ -51,7 +51,7 @@
 {% macro steps(x) %}<p class="steps mv-up">{% for s in x.steps %}<span>{{ t(s) }}</span>{% endfor %}</p>{% endmacro %}
 {% set nick, st, docs, exam, vid = S.work["items"] %}
 {% set loop_no = {nick.slug: 1, st.slug: 2, docs.slug: 3, exam.slug: 4, vid.slug: 5} %}
-<section class="work" id="work" aria-labelledby="h-work">
+<section class="work" data-far id="work" aria-labelledby="h-work">
   <div class="shell">
     <h2 id="h-work" data-words>{{ t(S.work.title) }}</h2>
     <div class="route" style="--grain: url({{ media('assets/list/grain.webp') }})">
@@ -59,7 +59,7 @@
       <p class="rt-word"><i class="rt-dot"></i>{{ t(S.work.start) }}</p>
 
     {# the chat itself, no picture: live.js plays the second day once, a button plays the day it asks about. The message goes to one of the agents beside it and comes back as the answer #}
-    <article class="p p-chat" id="nick">
+    <article data-far class="p p-chat" id="nick">
 {{ copy(nick) }}
       <div class="p-scene mv-up">
         <div class="sce talk">
@@ -76,7 +76,7 @@
     </article>
 
     {# the film is the subject. subs.js plays it while it is on the screen and answers for the words of the subtitle #}
-    <article class="p p-film" id="subtitle-translator">
+    <article data-far class="p p-film" id="subtitle-translator">
 {% set badge = by[st.slug].badge %}
 {% set store %}<p class="p-store">{% for l in by[st.slug].links if "chromewebstore" in l.url %}<a class="link" href="{{ l.url }}" target="_blank" rel="noopener">Chrome Web Store</a>{% endfor %}<a class="mark" href="{{ badge.url }}" target="_blank" rel="noopener"><img class="is-night" src="{{ media(badge.img) }}" width="440" height="120" alt="{{ ui.c_listed }}" loading="lazy" decoding="async"><img class="is-day" src="{{ media('assets/polyglotscout-listed-light.webp') }}" width="440" height="120" alt="{{ ui.c_listed }}" loading="lazy" decoding="async"></a></p>{% endset %}
 {{ copy(st, store) }}
@@ -99,17 +99,17 @@
       </div>
     </article>
 
-    <article class="p p-deal" id="documents-agent">
+    <article data-far class="p p-deal" id="documents-agent">
 {{ copy(docs) }}
       <div class="p-scene mv-up">{{ live.deal(docs) }}{{ steps(docs) }}</div>
     </article>
 
-    <article class="p p-exam" id="agent-eval-harness">
+    <article data-far class="p p-exam" id="agent-eval-harness">
 {{ copy(exam) }}
       <div class="p-scene mv-up">{{ live.exam(exam) }}</div>
     </article>
 
-    <article class="p p-movie" id="video-pipeline">
+    <article data-far class="p p-movie" id="video-pipeline">
 {{ copy(vid) }}
       <div class="p-scene mv-up">{{ live.movie(t(vid.alt)) }}{{ steps(vid) }}</div>
     </article>
@@ -135,7 +135,7 @@
 </dialog>
 
 {% import "light.html" as light with context %}
-<section class="rules has-photo" id="rules" data-photo="rules" aria-labelledby="h-rules">
+<section class="rules has-photo" data-far id="rules" data-photo="rules" aria-labelledby="h-rules">
   {{ photo("rules", t(S.rules.alt), upright=true) }}
   <div class="stage">
     {{ light.scene(t(S.rules.alt)) }}

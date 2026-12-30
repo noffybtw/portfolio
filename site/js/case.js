@@ -95,7 +95,25 @@ if (v && !was) { was = true; on && on(el); } else if (!v && was) { was = false; 
 ["pointerdown", "touchstart"].forEach(function (n) { document.addEventListener(n, function () { d.classList.add("by-hand"); }, { capture: true, passive: true }); });
 document.addEventListener("keydown", function (e) { if (!e.metaKey && !e.ctrlKey && !e.altKey) d.classList.remove("by-hand"); }, true);
 YK.comes = take(); if (YK.comes) d.classList.add("pic-comes");
-YK.task = function (fn) { if (YK.comes) fn(); else setTimeout(fn, 0); };
+var jobs = [], more = null; YK.done = !!YK.comes;
+function next() {
+if (window.ykLay && window.ykLay()) { setTimeout(next, 10); return; }
+var fn = jobs.shift(); more = [];
+try { fn(); } finally { jobs = more.concat(jobs); more = null; if (jobs.length) setTimeout(next, 0); else settle(); }
+}
+var asked = !!location.hash && (performance.getEntriesByType("navigation")[0] || {}).type === "navigate", moves = ["wheel", "touchmove", "keydown"];
+function onMove() { asked = false; } function onPlace() { asked = !!location.hash; }
+moves.forEach(function (n) { window.addEventListener(n, onMove, { passive: true }); }); window.addEventListener("hashchange", onPlace);
+function settle() {
+var y = -1, same = 0; YK.done = true;
+(function look() {
+if (asked) { same = window.scrollY === y ? same + 1 : 0; y = window.scrollY; if (same < 3) { setTimeout(look, 60); return; } }
+moves.forEach(function (n) { window.removeEventListener(n, onMove); }); window.removeEventListener("hashchange", onPlace);
+var to = asked && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+if (to && Math.abs(to.getBoundingClientRect().top) < window.innerHeight) to.scrollIntoView();
+})();
+}
+YK.task = function (fn) { if (YK.comes) fn(); else if (more) more.push(fn); else if (jobs.push(fn) === 1) setTimeout(next, 0); };
 var held = [].slice.call(document.querySelectorAll("[data-later]"));
 held.forEach(function (el) { el.classList.add("later"); });
 YK.later = function (el, fn) {
@@ -163,7 +181,7 @@ if (kind !== "mv-pic") { el.animate([FROM[kind], {}], way); if (kind === "mv-up"
 el.classList.add("mv-wait");
 });
 };
-YK.arrive();
+if (!window.ykLay) YK.arrive();
 YK.vt = function (el, name) { if (el) el.style.viewTransitionName = name || "none"; };
 function get(key) { try { return JSON.parse(sessionStorage.getItem(key)); } catch (e) { return null; } }
 function put(key, v) { try { if (v) sessionStorage.setItem(key, JSON.stringify(v)); else sessionStorage.removeItem(key); } catch (e) {} }
@@ -271,7 +289,9 @@ tick(); setInterval(tick, 20000);
 var onScroll = function () { bar.classList.toggle("is-scrolled", window.scrollY > 8); };
 window.addEventListener("scroll", onScroll, { passive: true }); requestAnimationFrame(onScroll);
 }
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else if (window.ykLay) { var way = document.querySelector(".route"); if (way) way.classList.add("goes"); YK.task(YK.arrive); YK.task(init); }
+else init();
 })();
 (function () {
 "use strict";
@@ -579,6 +599,10 @@ function gone() { sc.classList.remove("on"); setTimeout(function () { if (!sc.ru
 if (!page || !YK.motionOn()) { gone(); return; }
 sc.runs = back;
 page.animate([{ transform: getComputedStyle(page).transform }, { transform: "none" }], { duration: 640, easing: EASE }).onfinish = function () { if (sc.runs === back) { sc.runs = null; gone(); } };
+};
+var pages = {};
+YK.page = function (url) {
+return pages[url] = pages[url] || fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).catch(function (e) { delete pages[url]; throw e; });
 };
 function sceneOf(li) {
 return li.scene = li.scene || YK.page(li.firstElementChild.href).then(function (html) { return new DOMParser().parseFromString(html, "text/html").querySelector("template[data-scene]"); }).catch(function () { li.scene = null; });

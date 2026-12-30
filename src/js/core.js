@@ -123,7 +123,28 @@
   document.addEventListener("keydown", function (e) { if (!e.metaKey && !e.ctrlKey && !e.altKey) d.classList.remove("by-hand"); }, true);
 
   YK.comes = take(); if (YK.comes) d.classList.add("pic-comes");
-  YK.task = function (fn) { if (YK.comes) fn(); else setTimeout(fn, 0); };          // the parts of home.js start one after another (tools/build.py), all at once when a picture has to land on the page
+  /* the parts of home.js start one after another, each in a task of its own (tools/build.py), so the page answers between them; what a part puts here itself comes right after it. The first one waits until the blocks under the first screen are laid out
+     (window.ykLay, home.html): every part measures them. All at once when a picture has to land on the page */
+  var jobs = [], more = null; YK.done = !!YK.comes;                       // YK.done: every part stands. The window is loaded before that
+  function next() {
+    if (window.ykLay && window.ykLay()) { setTimeout(next, 10); return; }
+    var fn = jobs.shift(); more = [];
+    try { fn(); } finally { jobs = more.concat(jobs); more = null; if (jobs.length) setTimeout(next, 0); else settle(); }
+  }
+  /* a place further down that was asked for while the blocks above it still changed their height (the address, a press on the menu in the first second): there once more when everything stands, unless the visitor has moved on */
+  var asked = !!location.hash && (performance.getEntriesByType("navigation")[0] || {}).type === "navigate", moves = ["wheel", "touchmove", "keydown"];
+  function onMove() { asked = false; } function onPlace() { asked = !!location.hash; }
+  moves.forEach(function (n) { window.addEventListener(n, onMove, { passive: true }); }); window.addEventListener("hashchange", onPlace);
+  function settle() {
+    var y = -1, same = 0; YK.done = true;
+    (function look() {                                                                             // the glide to that place is over: it was aimed at where the place was when it began
+      if (asked) { same = window.scrollY === y ? same + 1 : 0; y = window.scrollY; if (same < 3) { setTimeout(look, 60); return; } }
+      moves.forEach(function (n) { window.removeEventListener(n, onMove); }); window.removeEventListener("hashchange", onPlace);
+      var to = asked && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (to && Math.abs(to.getBoundingClientRect().top) < window.innerHeight) to.scrollIntoView();
+    })();
+  }
+  YK.task = function (fn) { if (YK.comes) fn(); else if (more) more.push(fn); else if (jobs.push(fn) === 1) setTimeout(next, 0); };
 
   /* a heavy block far down the page: [data-later] is not laid out until YK.later() brings it back (near, or at the first touch, key or scroll) */
   var held = [].slice.call(document.querySelectorAll("[data-later]"));
@@ -197,7 +218,7 @@
       el.classList.add("mv-wait");
     });
   };
-  YK.arrive();
+  if (!window.ykLay) YK.arrive();
 
   YK.vt = function (el, name) { if (el) el.style.viewTransitionName = name || "none"; };
 
@@ -320,5 +341,7 @@
     var onScroll = function () { bar.classList.toggle("is-scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", onScroll, { passive: true }); requestAnimationFrame(onScroll);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else if (window.ykLay) { var way = document.querySelector(".route"); if (way) way.classList.add("goes"); YK.task(YK.arrive); YK.task(init); }      // the class of route.js already here: as long as the scenes are not laid out it costs nothing
+  else init();
 })();

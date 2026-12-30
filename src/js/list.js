@@ -36,6 +36,10 @@
     sc.runs = back;                                           // a page that was scrolling rolls back to its top first: two half pages are never seen through each other
     page.animate([{ transform: getComputedStyle(page).transform }, { transform: "none" }], { duration: 640, easing: EASE }).onfinish = function () { if (sc.runs === back) { sc.runs = null; gone(); } };
   };
+  var pages = {};                                             // the page of a project, fetched once. Made here and not in live.js: a row can ask for it before that part has started
+  YK.page = function (url) {
+    return pages[url] = pages[url] || fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).catch(function (e) { delete pages[url]; throw e; });
+  };
   function sceneOf(li) {                                      // the drawing of a row, from the page of the project, fetched once
     return li.scene = li.scene || YK.page(li.firstElementChild.href).then(function (html) { return new DOMParser().parseFromString(html, "text/html").querySelector("template[data-scene]"); }).catch(function () { li.scene = null; });
   }

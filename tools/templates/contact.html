@@ -1,7 +1,7 @@
 {# the form goes to Netlify Forms; contact.js sends it without leaving the page, without JS the browser posts it itself #}
 {% set I, C = S.identity, S.contact %}
 {% import "scene.html" as SC with context %}
-<section class="contact has-photo" id="contact" data-photo="contact" data-cursor="none" aria-labelledby="h-contact">
+<section class="contact has-photo" data-far id="contact" data-photo="contact" data-cursor="none" aria-labelledby="h-contact">
   {# contact.js lays the template over the photo when the section is near: the same street with its lamps low, the lamps one by one, the lamp of the visitor, which lights him too (tools/scene.py) #}
   {# up to 600 px the upright photo (contact-), wider the wide one (antwerp-), each with its own places: --l of the first, --k of the second #}
   {% set L, A = SC.lamps, SC.antwerp %}

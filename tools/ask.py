@@ -3,7 +3,7 @@
   python3 tools/ask.py            writes them from src/ask/ and content/ask.json
   python3 tools/ask.py --check    writes nothing, exit code 1 when a committed file is not what the sources give
 
-Run it before tools/build.py after every change in src/ask/, content/ask.json or the name or the sentence of a project."""
+tools/build.py runs it first, so the files are never older than src/ask/, content/ask.json or the names and sentences of the projects."""
 import json, pathlib, re, sys
 from build import bind, pick
 
