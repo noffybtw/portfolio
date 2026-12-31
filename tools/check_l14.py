@@ -5,7 +5,7 @@ cases   every answer of /api/pulse.json has its sentence, English and Czech: fre
 roll    the line waits for the end of the opening, the figure stands at n - 1 and rolls once to n, a higher number rolls the same way, with "Pause motion" and with reduced motion it simply stands there
 place   360, 390, 768, 1024, 1440, 1920: the buttons, the photo and "Meet the agents" stand at the same place without and with the line; one line on a computer, two on a phone and in a narrow desktop window (900 to 1199 px) as soon as the sentence has its second half; clear of him, of the buttons and of the names round him
 light   4.5 : 1 at least on what really lies behind the letters, both photos
-voices  the two reviews word for word, both languages, on the page and in the window right after the first block, two columns and one, contrast; nowhere else, not in the home page either
+voices  the three reviews word for word, both languages, on the page and in the window right after the first block, two columns and one, contrast; nowhere else, not in the home page either
 The clock of the page is put forward for all this, nothing waits a real minute. Start it through slot.sh, the parts one or two in a call. --selftest plants faults in every part named and has to find each of them.
 Last line: L14 OK n checks or L14 PROBLEMS n. Exit 1 on problems."""
 import datetime, functools, http.server, io, json, os, pathlib, re, sys, threading
@@ -21,9 +21,10 @@ plain = lambda s: re.sub(r"\s+", " ", (s or "").replace(" ", " ").replace("⁠"
 SIZES = [(360, 740), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 907)]
 WIDTHS = [int(x) for x in arg("--width").split(",") if x]
 STORE = "https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf/reviews"
-# as they stood in the store on 27.12.2026: written here a second time on purpose, a slip in content/ is found
-VOICES = {"en": ["“Really useful extension for learning English while watching movies and TV shows. I like that you can translate words without switching tabs and save them for later. …”", "Vlad B., 29 November 2026", "“very good extension. I use it every day. its very useful”", "egorkazabey, 13 September 2026"],
-          "cs": ["„Opravdu užitečné rozšíření k učení angličtiny při sledování filmů a seriálů. Líbí se mi, že slova můžu překládat bez přepínání karet a ukládat si je na později. …“", "Vlad B., 29. listopadu 2026", "„Velmi dobré rozšíření. Používám ho každý den. Je moc užitečné.“", "egorkazabey, 13. září 2026"]}
+# as they stood in the store on 30.12.2026 (two of them translated, the note says so): written here a second time on purpose, a slip in content/ is found
+VOICES = {"en": ["“Really useful extension for learning English while watching movies and TV shows. I like that you can translate words without switching tabs and save them for later. …”", "Vlad B., 29 November 2026", "“Hello! Thank you for the extension! Could it be made to work with the subtitles on BBC iPlayer?”", "Stanislav, 14 October 2026", "My answer: added in version 1.20.0, still a beta.", "“Thank you so much, OH MY GOD, you're a lifesaver!”", "Vlada I., 3 October 2026"],
+          "cs": ["„Opravdu užitečné rozšíření k učení angličtiny při sledování filmů a seriálů. Líbí se mi, že slova můžu překládat bez přepínání karet a ukládat si je na později. …“", "Vlad B., 29. listopadu 2026", "„Dobrý den! Děkuji za rozšíření! Šlo by, aby fungovalo i s titulky na BBC iPlayeru?“", "Stanislav, 14. října 2026", "Moje odpověď: přidáno ve verzi 1.20.0, zatím jako beta.", "„Obrovské díky, BOŽEEE, vy jste zachránce!“", "Vlada I., 3. října 2026"]}
+NOTE = {"en": "Stanislav and Vlada wrote in Russian, I translated their words.", "cs": "Vlad psal anglicky, Stanislav a Vlada rusky. Přeložil jsem to já."}
 HEAD = {"en": ("What people write", "All reviews in the Chrome Web Store"), "cs": ("Co lidé píší", "Všechny recenze v Chrome Web Store")}
 CLOCK = """window.__add = window.__ticks = window.__wait = 0; { const n = Date.now.bind(Date), s = window.setInterval.bind(window), f = window.fetch.bind(window), end = () => setTimeout(() => { __wait--; }, 40); Date.now = () => n() + window.__add;
   window.setInterval = (g, ms, ...a) => ms === 15000 ? s(() => { g(); __ticks++; }, 60) : s(g, ms, ...a); window.fetch = (u, o) => { if (!/pulse/.test(u)) return f(u, o); __wait++; const p = f(u, o); p.then(r => r.clone().text()).then(end, end); return p; }; }"""
@@ -177,7 +178,7 @@ LOW = """q => { const n = c => c.match(/[\\d.]+/g).map(Number), L = c => { const
 
 def voices(b, slip="", **f):
     at = pathlib.Path(sys.argv[1]); there = [p for p in (at / "work/subtitle-translator/index.html", at / "cs/work/subtitle-translator/index.html")]
-    marks = ("egorkazabey", "Vlad B.", "c-voices", "What people write", "Co lidé píší")
+    marks = ("Vlada I.", "Vlad B.", "c-voices", "What people write", "Co lidé píší")
     files = [p for d in (at, at / "cs", at / "work", *(at / x for x in ("projects", "experience", "how-i-work"))) for p in (d.rglob("*") if d != at else d.glob("*")) if p.suffix in (".html", ".md", ".txt", ".xml") and p not in there]
     seen = [str(p.relative_to(at)) for p in files if any(m in p.read_text(encoding="utf-8") for m in marks)]; ok(len(files) > 60 and not seen, f"voices: {len(files)} other files, the reviews are also in {seen}")
     for p in there: ok('"Review"' not in p.read_text(encoding="utf-8"), f"voices: structured data for reviews in {p}")
@@ -193,7 +194,7 @@ def voices(b, slip="", **f):
                     v = s.p.evaluate(BLOCK, q)
                     if not v: ok(False, f"{n}: no reviews there"); continue
                     words = [plain(x) for x in v["words"]]; ok(words == VOICES[lang], f"{n}: the words {[x for x, y in zip(words, VOICES[lang]) if x != y] or words}"); ok(plain(v["head"]) == HEAD[lang][0] and plain(v["link"][0]) == HEAD[lang][1] and v["link"][1] == STORE and v["link"][2] == "_blank" and "noopener" in v["link"][3], f"{n}: heading {v['head']!r}, link {v['link']}")
-                    ok(plain(v["from"]) == ("Přeloženo z angličtiny" if lang == "cs" else ""), f"{n}: the note about the translation {v['from']!r}"); ok(v["cols"] == (2 if w > 900 else 1) and v["line"] == ["1px"] * 2 and v["quote"] == [v["h4"]] * 2 and v["who"] == ["16px"] * 2 and v["tall"] >= 43.5 and v["over"] <= 1 and not v["pics"], f"{n}: the look {[(k, v[k]) for k in ('cols', 'line', 'quote', 'h4', 'who', 'tall', 'over', 'pics')]}")
+                    ok(plain(v["from"]) == NOTE[lang], f"{n}: the note about the translation {v['from']!r}"); ok(v["cols"] == (2 if w > 900 else 1) and v["line"] == ["1px"] * 3 and v["quote"] == [v["h4"]] * 3 and v["who"] == ["16px"] * 3 and v["tall"] >= 43.5 and v["over"] <= 1 and not v["pics"], f"{n}: the look {[(k, v[k]) for k in ('cols', 'line', 'quote', 'h4', 'who', 'tall', 'over', 'pics')]}")
                     ok(q == ".c-voices" and "c-nums" in v["prev"] or q == ".pj-voices" and "pj-two" in v["prev"], f"{n}: stands after {v['prev']!r}"); k = s.p.evaluate(LOW, q); ok(k >= 4.5, f"{n}: contrast {k:.2f}")
                 ok(not [x for x in s.wrong if "404" not in x], f"voices: {w} {lang} errors {s.wrong[:3]}")
                 if w == 1440 and theme == "dark" and lang == "en" and not SELF: s.p.goto(f"{root}/?project=video-pipeline"); s.p.wait_for_selector(".pj-two"); ok(s.p.evaluate("!document.querySelector('.pj-voices')"), "voices: another project has them, too")

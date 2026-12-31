@@ -57,7 +57,7 @@ def has():                                                                    # 
 
 
 def empty(film, people):
-    marks = ([] if film else ["c-film", "fm-box", "#film", "Watch a real recording", "skutečný záznam"]) + ([] if people else ['id="people"', "What it's like to work with me", "se mnou pracovat"]); at = pages(); ok(len(at) > 100, f"empty: only {len(at)} pages")
+    marks = ([] if film else ["c-film", "fm-box", "#film", "Watch a real recording", "skutečný záznam"]) + ([] if people else ['id="people"', "What people say about working", "o spolupráci se mnou", "What I do there"]); at = pages(); ok(len(at) > 100, f"empty: only {len(at)} pages")
     for m in marks: hit = [str(f.relative_to(root)) for f in at if m in re.sub(r"<style.*?</style>", "", f.read_text(encoding="utf-8"), flags=re.S)]; ok(not hit, f"empty: «{m}» stands in {hit[:3]}")
     ok(len(film) in (0, 2) and len(people) in (0, 2), f"empty: the recording is on {len(film)} pages, the words of people on {len(people)}: both languages or none")
 

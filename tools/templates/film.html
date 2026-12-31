@@ -21,6 +21,9 @@
       <li data-at="{{ m.at }}"><time>{{ "%d:%02d" | format(m.at // 60, m.at % 60) }}</time> <span>{{ t(m.x) }}</span></li>
       {% endfor %}
     </ol>
+    {% if f.pdf is defined %}
+    <a class="btn btn-line fm-pdf" href="{{ media(f.pdf.src) }}" target="_blank" rel="noopener">{{ t(f.pdf.l) }}<span class="vh"> ({{ ui.new_tab }})</span></a>
+    {% endif %}
     <p class="fm-note">{{ t(f.note) }}</p>
   </div>
 </section>

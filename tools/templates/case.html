@@ -107,14 +107,12 @@
   {# word for word as they stand in the store; the window on the home page takes this block over (route.js) #}
   <section class="shell c-sec c-voices">
     <h2>{{ ui.c_voices }}</h2>
-    <ul>
+    <ul data-n="{{ p.voices | length }}">
       {% for v in p.voices %}
-      <li><blockquote>{{ "„" if lang == "cs" else "“" }}{{ t(v.q) | replace(" …", "\u00a0…") }}{{ "“" if lang == "cs" else "”" }}</blockquote><p>{{ v.who }}, {{ t(v.date) }}</p></li>
+      <li><blockquote>{{ "„" if lang == "cs" else "“" }}{{ t(v.q) | replace(" …", "\u00a0…") }}{{ "“" if lang == "cs" else "”" }}</blockquote><p>{{ v.who }}, {{ t(v.date) }}</p>{% if v.re is defined %}<p class="vo-re">{{ t(v.re) }}</p>{% endif %}</li>
       {% endfor %}
     </ul>
-    {% if lang == "cs" %}
-    <p class="vo-from">{{ ui.c_voices_tr }}</p>
-    {% endif %}
+    <p class="vo-from">{{ t(p.voices_note) }}</p>
     <a class="link" href="{{ p.voices_url }}" target="_blank" rel="noopener">{{ ui.c_voices_all }}<span class="vh"> ({{ ui.new_tab }})</span></a>
   </section>
   {% endif %}

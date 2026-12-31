@@ -25,6 +25,9 @@ projects = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "c
 jobs = sorted(back["experience"], key=lambda j: j["from"], reverse=True)      # the order of the page, job:1 is the first one there
 
 
+SAME = ", a user of the store: not the client of the same name whose words stand on the home page"
+
+
 def project(p):
     other = {"en": "cs", "cs": "en"}[LANG]
     name = t(p["name"]) + (f" ({'Czech' if other == 'cs' else 'English'}: {clean(p['name'][other])})" if isinstance(p["name"], dict) and p["name"]["cs"] != p["name"]["en"] else "")
@@ -32,6 +35,8 @@ def project(p):
     if p.get("numbers"): rows.append("Numbers: " + "; ".join(f"{n_(n)} {t(n['l'])}" for n in p["numbers"]) + ".")
     if p.get("why"): rows.append("Decisions: " + " ".join(f"{t(w['t'])}: {t(w['x'])}" for w in p["why"]))
     rows.append("Limits: " + " ".join(t(x) for x in p["limits"]))
+    if "film" in p: rows.append(f"A real recording of it stands on its page: {t(p['film']['title'])}. {t(p['film']['text'])} {t(p['film']['note'])}")
+    if p.get("voices"): rows.append("What people write about it in the Chrome Web Store: " + " ".join(f"“{t(v['q'])}” ({t(v['who'])}{SAME if t(v['who']) in [t(x['who']) for x in site['people']['items']] else ''})" for v in p["voices"]))
     rows.append("Made with: " + ", ".join(p["stack"]) + ".")
     rows.append("Its code is open on GitHub." if p["state"] in OPEN else "Its code is private.")
     return "\n".join(rows)
@@ -55,6 +60,7 @@ def build(lang):
         "# Numbers of the site", *[f"{n_(n)} {t(n['l'])} ({t(n['src'])})" for n in site["numbers"]], t({"en": f"{len(projects)} projects in all, {code} of them with open code on GitHub.", "cs": f"Celkem {len(projects)} projektů, {code} z nich má otevřený kód na GitHubu."}),
         "# How he works (his words)", *[f"{t(r['t'])}: {t(r['x'])}" for r in site["rules"]["items"]],
         "# What he has already solved (his words)", *[f"{t(r['pain'])}: {t(r['fix'])} (project:{r['slug']})" for r in site["fix"]["rows"]],
+        *(["# What people say about working with him", *[f"{t(x['who'])}, {t(x['role'])}: “{t(x['q'])}” ({t(x['from'])}){'. The picture beside these words is a drawing, not a photo.' if 'face' in x else ''}" for x in site["people"]["items"]]] if site["people"]["items"] else []),
         "# Experience", *[f"job:{i} = {t(j['when'])}, {t(j['what'])}. {t(j['text'])}" for i, j in enumerate(jobs, 1)],
         f"Education: {t(back['education'])}, {back['education_when']}.", f"Certificates ({t(back['cert_issuer'])}): " + ", ".join(t(c["t"]) for c in back["certificates"]) + ". Each one links to its verification.",
         "Tools: " + " ".join(f"{t(s['t'])}: {', '.join(t(i) for i in s['items'])}." for s in back["stack"]), "Languages: " + ", ".join(f"{t(l['t'])} {t(l['level'])}" for l in back["languages"]) + ".",

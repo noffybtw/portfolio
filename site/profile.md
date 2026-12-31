@@ -392,9 +392,9 @@ Stack: Claude Code, OpenClaw, HTML, CSS, JavaScript, Google Sheets API
 
 Page: https://yaroslavkostyk.space/work/web-studio/
 
-## What it's like to work with me
+## What people say about working with me
 
-- "It's all good. I like having you with us, on the team." - Stas, Recruitment agency, Ukraine - Netherlands (Translated from Russian)
+- "It's all good. I like having you with us, on the team." - Stanislav, Runs a recruitment agency, Ukraine - Netherlands (Translated from Russian)
 
 ## What I fix for a team.
 

@@ -232,14 +232,15 @@ html[lang="cs"] .hero h1 { font-size: clamp(38px, 4.7vw, 74px); }
 .lv-d b { display: inline-block; font-weight: inherit; }
 .lv-d i { position: absolute; left: 0; top: 0; font-style: normal; }
 html:not(.js) .hero-live { display: none; }
-@media (min-width: 900.1px) and (max-width: 1199.9px) { .hero-live { min-width: 15em; min-height: 3em; margin-top: 4px; line-height: 1.5; } .lv-p { display: block; } .hero-copy .hero-actions { margin-top: 24px; } }
+@media (min-width: 900.1px) and (max-width: 1199.9px) { .hero-live { min-width: 15em; min-height: 3em; margin-top: 4px; line-height: 1.5; } .lv-p { display: block; } .hero-copy .hero-actions { gap: 10px; margin-top: 24px; } .hero-actions .btn { padding-inline: 17px; font-size: 14px; } }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-.hero-cv { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding-inline: 10px; font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--text); white-space: nowrap; }
-.hero-cv i { font-style: normal; } .hero-cv span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; }
-.hero-cv svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .hero-cv path { transition: transform .25s var(--ease); }
-@media (hover: hover) { .hero-cv:hover path { transform: translateY(2px); } }
-@media (max-width: 600px) { .hero-cv i { display: none; } }
-@media (min-width: 900.1px) and (max-width: 1439.9px) { .hero-actions { position: relative; } .hero-actions .hero-cv { position: absolute; left: -10px; top: calc(100% + 2px); } }      
+.hero-cv { position: relative; flex: none; align-self: center; width: 36px; height: 46px; border-radius: 8px; color: var(--text); transition: transform .3s var(--ease); }
+.hero-cv::after { content: ""; position: absolute; inset: 0 -7px; }
+.hero-cv svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hero-cv :is(.cv-page, .cv-fold) { stroke: var(--line-2); stroke-width: 1; transition: stroke .15s; } .hero-cv .cv-page { fill: color-mix(in srgb, var(--bg) 45%, transparent); } .hero-cv .cv-arrow { transition: transform .3s var(--ease); }
+.hero-cv span { position: absolute; inset: 12px 0 auto; font-size: 15px; font-weight: 600; line-height: 1; text-align: center; }
+@media (hover: hover) { .hero-cv:hover { transform: translateY(-3px) rotate(-5deg); } .hero-cv:hover :is(.cv-page, .cv-fold) { stroke: var(--text); } .hero-cv:hover .cv-arrow { transform: translateY(2px); } }
+.hero-cv:active { transform: scale(.96); }
 .hero-photo { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
 .shot { display: none; position: absolute; isolation: isolate; transform-origin: 0 0; right: var(--in); width: var(--pw); aspect-ratio: var(--ar); }
 .shot .base { position: relative; width: 100%; height: 100%; object-fit: cover; background: var(--tiny) center / 100% 100%; }
@@ -396,9 +397,10 @@ html[data-theme="light"] .one li:not(.on) .who { opacity: .74; }
   .hero-bottom .pause { grid-row: 1 / 3; grid-column: 2; }
 }
 @media (max-width: 600px) {
-  .hero-status { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--text); }
+  .hero-status { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 12px; margin-top: 18px; font-size: 16px; line-height: 1.5; color: var(--text); }
   .hero-actions .hero-cv { display: none; }
-  .hero-status .hero-cv { min-height: 44px; margin-block: -10px; padding-inline: 0; font-size: 16px; }
+  .hero-status .hero-cv { margin-block: -8px; }
+  html[lang="cs"] .hero-status { font-size: 15px; }
   .hero-bottom :is(.status, .pause) { display: none; }
   .hero-bottom .local { grid-row: 1; }
 }
@@ -510,14 +512,22 @@ html.js:not([data-theme="light"]) .band:has(+ .day:not([hidden])) .shell { paddi
 @container day (max-width: 899.98px) { .day figcaption { flex-flow: column nowrap; } }
 @container day (min-width: 576px) { .day-two { display: none; } }
 @media (max-width: 600px) { .day figcaption { flex-flow: column nowrap; } .day-now { min-height: 3em; } }
-.people > .shell { padding-block: clamp(20px, 3vw, 48px) clamp(36px, 4vw, 64px); }
-.people ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 76px); margin-top: 40px; }
-.people ul[data-n="1"] { grid-template-columns: minmax(0, 1fr); } .people ul[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.people li { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line-2); }
-.people blockquote { margin: 0; max-width: 24em; font-size: var(--h3); font-weight: 500; line-height: 1.35; letter-spacing: var(--ls-h3); padding-left: .42em; text-wrap: pretty; } .people blockquote > i { display: inline-block; width: .42em; margin-left: -.42em; font-style: normal; text-align: right; }      
-.people [data-n="3"] blockquote { font-size: var(--h4); }
-.people li p { font-size: var(--fs); line-height: 1.5; color: var(--body); } .people li :is(b, span, small) { display: block; } .people b { font-weight: 500; color: var(--text); } .people small { margin-top: 2px; font-size: var(--fs-3); color: var(--muted); }
-@media (max-width: 900px) { .people ul, .people ul[data-n="3"] { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; } .people li { gap: 16px; } }
+.people > .shell { padding-block: clamp(36px, 5vw, 80px) clamp(44px, 5vw, 80px); }
+.people ul { display: grid; gap: 56px clamp(28px, 3vw, 48px); margin-top: clamp(28px, 3vw, 44px); }
+.people li { display: grid; grid-template-rows: auto auto 1fr; }
+.people blockquote { position: relative; margin: 0; padding: clamp(26px, 3.4vw, 50px) clamp(24px, 4vw, 60px); border-radius: 28px; background: var(--text); color: var(--bg); font-size: clamp(25px, 3vw, 44px); font-weight: 500; font-stretch: var(--wide); line-height: 1.24; letter-spacing: var(--ls-h2); text-indent: 0; text-wrap: balance; }
+.people blockquote > i { display: inline-block; width: .5em; margin-left: -.5em; font-style: normal; text-align: right; }      
+.people blockquote::after { content: ""; position: absolute; left: 40px; top: calc(100% - 1px); width: 34px; height: 22px; background: inherit; clip-path: path("M0 0H34C26 3 12 10 2 22C4 14 3 6 0 0Z"); }
+.people blockquote::selection, .people blockquote > i::selection { background: var(--bg); color: var(--text); }
+.pe-who { display: flex; align-items: center; gap: 16px; margin-top: 36px; }
+.pe-face { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--line); font-size: 24px; font-weight: 500; font-stretch: var(--wide); }
+.pe-who p > * { display: block; line-height: 1.5; color: var(--body); } .pe-who b { font-size: var(--h4); font-weight: 500; font-stretch: var(--wide); line-height: 1.3; letter-spacing: var(--ls-row); color: var(--text); } .pe-who small { margin-top: 2px; font-size: var(--fs-3); color: var(--muted); }
+.pe-work { margin-top: 28px; } .pe-work h3 { font-size: var(--h4); line-height: 1.3; letter-spacing: var(--ls-row); } .pe-work p { margin-top: 8px; max-width: 34em; line-height: 1.5; color: var(--body); } .pe-work .link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; }
+@media (min-width: 900.1px) {
+  .people [data-n="1"] li { grid-template: "say work" auto "who work" auto / minmax(0, 1.9fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 88px); } .people [data-n="1"] .pe-work { grid-area: work; align-self: center; margin-top: 0; }
+  .people [data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } .people [data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .people :is([data-n="2"], [data-n="3"]) li { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; } .people :is([data-n="2"], [data-n="3"]) blockquote { padding: clamp(24px, 2.4vw, 36px); font-size: clamp(21px, 1.9vw, 27px); line-height: 1.3; }
+}
 .near [data-far]:not(.laid) { content-visibility: auto; contain-intrinsic-size: none 1200px; }
 .list .shell { overflow-anchor: none; }
 .rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 52px 32px; margin-top: 52px; }
@@ -1439,9 +1449,9 @@ html:is(:not(.has-motion), .motion-off) .ask-at.ask-at * { transition: none; }
     <div class="hero-actions">
       <a class="btn btn-light" href="#contact">Write to me</a>
       <a class="btn btn-line" href="#work">See the projects</a>
-      <a class="hero-cv" href="/assets/cv/Yaroslav_Kostyk_CV_EN.pdf?v=d23d1636" download aria-label="Download CV, PDF"><span><i>Download </i>CV</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg></a>
+      <a class="hero-cv" href="/assets/cv/Yaroslav_Kostyk_CV_EN.pdf?v=d23d1636" download aria-label="Download CV, PDF"><svg viewBox="0 0 36 46" aria-hidden="true"><path class="cv-page" d="M6.5.5h18l11 11v28a6 6 0 0 1-6 6h-23a6 6 0 0 1-6-6v-33a6 6 0 0 1 6-6z"/><path class="cv-fold" d="M24.5.5v8a3 3 0 0 0 3 3h8"/><path d="M12.5 39.5h11"/><path class="cv-arrow" d="M18 28v7.5M14.5 32.2l3.5 3.5 3.5-3.5"/></svg><span>CV</span></a>
     </div>
-    <p class="hero-status"><span>Open to full-time remote work</span> <a class="hero-cv" href="/assets/cv/Yaroslav_Kostyk_CV_EN.pdf?v=d23d1636" download aria-label="Download CV, PDF"><span><i>Download </i>CV</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg></a></p>
+    <p class="hero-status"><span>Open to full-time remote work</span> <a class="hero-cv" href="/assets/cv/Yaroslav_Kostyk_CV_EN.pdf?v=d23d1636" download aria-label="Download CV, PDF"><svg viewBox="0 0 36 46" aria-hidden="true"><path class="cv-page" d="M6.5.5h18l11 11v28a6 6 0 0 1-6 6h-23a6 6 0 0 1-6-6v-33a6 6 0 0 1 6-6z"/><path class="cv-fold" d="M24.5.5v8a3 3 0 0 0 3 3h8"/><path d="M12.5 39.5h11"/><path class="cv-arrow" d="M18 28v7.5M14.5 32.2l3.5 3.5 3.5-3.5"/></svg><span>CV</span></a></p>
   </div>
 
   <div class="meet">
@@ -1685,9 +1695,13 @@ html:is(:not(.has-motion), .motion-off) .ask-at.ask-at * { transition: none; }
 
 <section class="people" data-far id="people" aria-labelledby="h-people">
   <div class="shell">
-    <h2 id="h-people" data-words>What it&#39;s like to work with me</h2>
+    <h2 id="h-people" data-words>What people say about working with me</h2>
     <ul data-n="1">
-      <li class="mv-up"><blockquote><i>“</i>It&#39;s all good. I like having you with us, on the team.”</blockquote><p><b>Stas</b><span>Recruitment agency, Ukraine - Netherlands</span><small>Translated from Russian</small></p></li>
+      <li class="mv-up">
+        <blockquote><i>“</i>It&#39;s all good. I like having you with us, on the team.”</blockquote>
+        <div class="pe-who"><img class="pe-face" src="/assets/people/stanislav.webp?v=cbcb3a9c" width="72" height="72" alt="" loading="lazy" decoding="async"><p><b>Stanislav</b><span>Runs a recruitment agency, Ukraine - Netherlands</span><small>Translated from Russian</small></p></div>
+        <div class="pe-work"><h3>What I do there</h3><p>Contracts and paperwork for the agency, part-time since September 2026. My agent makes a document in 2⁠-⁠3 minutes, by hand it took about an hour.</p><a class="link" href="/work/documents-agent/">See the documents agent</a></div>
+      </li>
     </ul>
   </div>
 </section>

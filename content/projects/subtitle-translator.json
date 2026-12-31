@@ -143,16 +143,32 @@
   },
   {
    "q": {
-    "en": "very good extension. I use it every day. its very useful",
-    "cs": "Velmi dobré rozšíření. Používám ho každý den. Je moc užitečné."
+    "en": "Hello! Thank you for the extension! Could it be made to work with the subtitles on BBC iPlayer?",
+    "cs": "Dobrý den! Děkuji za rozšíření! Šlo by, aby fungovalo i s titulky na BBC iPlayeru?"
    },
-   "who": "egorkazabey",
+   "who": "Stanislav",
    "date": {
-    "en": "13 September 2026",
-    "cs": "13. září 2026"
+    "en": "14 October 2026",
+    "cs": "14. října 2026"
+   },
+   "re": {
+    "en": "My answer: added in version 1.20.0, still a beta.",
+    "cs": "Moje odpověď: přidáno ve verzi 1.20.0, zatím jako beta."
+   }
+  },
+  {
+   "q": {
+    "en": "Thank you so much, OH MY GOD, you're a lifesaver!",
+    "cs": "Obrovské díky, BOŽEEE, vy jste zachránce!"
+   },
+   "who": "Vlada I.",
+   "date": {
+    "en": "3 October 2026",
+    "cs": "3. října 2026"
    }
   }
  ],
+ "voices_note": {"en": "Stanislav and Vlada wrote in Russian, I translated their words.", "cs": "Vlad psal anglicky, Stanislav a Vlada rusky. Přeložil jsem to já."},
  "voices_url": "https://chromewebstore.google.com/detail/subtitle-translator-trans/floomboamhlmkalghefpabefhciknllf/reviews",
  "why": [
   {

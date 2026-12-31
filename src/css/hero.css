@@ -24,15 +24,16 @@ html[lang="cs"] .hero h1 { font-size: clamp(38px, 4.7vw, 74px); }
 .lv-d i { position: absolute; left: 0; top: 0; font-style: normal; }
 html:not(.js) .hero-live { display: none; }
 /* a narrow desktop window (a tablet on its side): the sentence in one line stuck out 40 px past the lead and its reserved room 100 px, the agents' names gave way to it and their ways crossed (light, 1024 and 1081 x 768). Two lines there, after the comma, as on a small phone */
-@media (min-width: 900.1px) and (max-width: 1199.9px) { .hero-live { min-width: 15em; min-height: 3em; margin-top: 4px; line-height: 1.5; } .lv-p { display: block; } .hero-copy .hero-actions { margin-top: 24px; } }
+@media (min-width: 900.1px) and (max-width: 1199.9px) { .hero-live { min-width: 15em; min-height: 3em; margin-top: 4px; line-height: 1.5; } .lv-p { display: block; } .hero-copy .hero-actions { gap: 10px; margin-top: 24px; } .hero-actions .btn { padding-inline: 17px; font-size: 14px; } }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-/* the CV, the third and quietest way: a word and an arrow, no frame. On a phone it stands beside the line about the work, so the buttons keep their row and nothing gets higher */
-.hero-cv { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding-inline: 10px; font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--text); white-space: nowrap; }
-.hero-cv i { font-style: normal; } .hero-cv span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; }
-.hero-cv svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .hero-cv path { transition: transform .25s var(--ease); }
-@media (hover: hover) { .hero-cv:hover path { transform: translateY(2px); } }
-@media (max-width: 600px) { .hero-cv i { display: none; } }
-@media (min-width: 900.1px) and (max-width: 1439.9px) { .hero-actions { position: relative; } .hero-actions .hero-cv { position: absolute; left: -10px; top: calc(100% + 2px); } }      /* a smaller window: beside the buttons it takes the room of an agent (1280 x 600: nine names of ten), so it goes under them. Nothing else moves */
+/* the CV: a small sheet of paper beside the two buttons and as high as they are, an extra and not a third button. Under a mouse it is picked up. On a phone it lies beside the line about the work, so the two others keep their row */
+.hero-cv { position: relative; flex: none; align-self: center; width: 36px; height: 46px; border-radius: 8px; color: var(--text); transition: transform .3s var(--ease); }
+.hero-cv::after { content: ""; position: absolute; inset: 0 -7px; }
+.hero-cv svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hero-cv :is(.cv-page, .cv-fold) { stroke: var(--line-2); stroke-width: 1; transition: stroke .15s; } .hero-cv .cv-page { fill: color-mix(in srgb, var(--bg) 45%, transparent); } .hero-cv .cv-arrow { transition: transform .3s var(--ease); }
+.hero-cv span { position: absolute; inset: 12px 0 auto; font-size: 15px; font-weight: 600; line-height: 1; text-align: center; }
+@media (hover: hover) { .hero-cv:hover { transform: translateY(-3px) rotate(-5deg); } .hero-cv:hover :is(.cv-page, .cv-fold) { stroke: var(--text); } .hero-cv:hover .cv-arrow { transform: translateY(2px); } }
+.hero-cv:active { transform: scale(.96); }
 
 /* ---------- the photo ----------
    A phone shows the upright frame. From 601 px on it is one wide picture of 1920 x 1080, never larger than its own pixels up to a window of 1920 px, there nearly the whole of it is seen:
@@ -220,9 +221,10 @@ html[data-theme="light"] .one li:not(.on) .who { opacity: .74; }
 }
 /* a phone: what an employer looks for stands under the buttons; the switch of the movement stays in the foot */
 @media (max-width: 600px) {
-  .hero-status { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--text); }
+  .hero-status { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 12px; margin-top: 18px; font-size: 16px; line-height: 1.5; color: var(--text); }
   .hero-actions .hero-cv { display: none; }
-  .hero-status .hero-cv { min-height: 44px; margin-block: -10px; padding-inline: 0; font-size: 16px; }
+  .hero-status .hero-cv { margin-block: -8px; }
+  html[lang="cs"] .hero-status { font-size: 15px; }
   .hero-bottom :is(.status, .pause) { display: none; }
   .hero-bottom .local { grid-row: 1; }
 }

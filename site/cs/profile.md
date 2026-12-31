@@ -392,9 +392,9 @@ Technologie: Claude Code, OpenClaw, HTML, CSS, JavaScript, Google Sheets API
 
 Stránka: https://yaroslavkostyk.space/cs/work/web-studio/
 
-## Jaké to je se mnou pracovat
+## Co lidé říkají o spolupráci se mnou
 
-- "Všechno v pohodě, líbí se mi, že jsi s námi v týmu." - Stas, Personální agentura, Ukrajina - Nizozemsko (Přeloženo z ruštiny)
+- "Všechno v pohodě, líbí se mi, že jsi s námi v týmu." - Stanislav, Vede personální agenturu, Ukrajina - Nizozemsko (Přeloženo z ruštiny)
 
 ## Co v týmu vyřeším.
 

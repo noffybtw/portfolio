@@ -234,6 +234,8 @@ def main():
     for g, extra in (("/fonts/*", "  Access-Control-Allow-Origin: *\n"), ("/assets/*", ""), ("/media/*", ""), ("/css/*", ""), ("/js/*", "")):
         H.append(f"{g}\n  Cache-Control: public, max-age=31536000, immutable\n{extra}")
     H.append("/subtitle-translator/a/*\n  Cache-Control: public, max-age=604800\n")
+    for p in projects:
+        if "pdf" in p.get("film", {}): H.append(f"/{p['film']['pdf']['src']}\n  X-Robots-Tag: noindex\n")      # made-up companies: a sample for who looks at the recording, nothing for a search
     H.append("/assets/cv/*\n  X-Robots-Tag: noindex\n")      # the CV is for the visitor who asks for it, not for a search result; its caching comes from /assets/* above
     for g in ("/", "/index.html", "/404.html", "/cs/*", "/work/*", *(f"/{s}/*" for s in SITES), *(f"/{d['slug']}/*" for d in docs), *(f"/{s}.md" for s in SITES), "/profile.md", "/llms.txt"):
         H.append(f"{g}\n  Cache-Control: public, max-age=0, must-revalidate\n" + ("  Content-Type: text/plain; charset=utf-8\n" if g.endswith((".md", ".txt")) else ""))

@@ -17,6 +17,9 @@
 /subtitle-translator/a/*
   Cache-Control: public, max-age=604800
 
+/media/Rental-agreement-Varnholt-Stagecraft.pdf
+  X-Robots-Tag: noindex
+
 /assets/cv/*
   X-Robots-Tag: noindex
 

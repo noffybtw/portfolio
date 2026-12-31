@@ -10,7 +10,7 @@ Last line: H13 OK n checks or H13 PROBLEMS n. Exit 1 on problems."""
 import io, sys
 import numpy as np
 from PIL import Image
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as Late, sync_playwright
 import check_h12 as T
 
 bad, done = [], 0
@@ -126,6 +126,8 @@ def words(b, url, broken=None):
             p.set_viewport_size({"width": w, "height": h}); p.goto(f"{url}/{lang}?theme={theme}&agents=1"); p.add_style_tag(content=".read, .ask, [class*=ask-], .local { display: none !important; }"); p.evaluate("document.fonts.ready"); p.wait_for_timeout(700)
             if broken: p.add_style_tag(content=".agents li { margin-left: -60px; } .js .agents li span { width: 420px !important; }")
             if w <= 900: p.evaluate("document.querySelector('.hero-photo').scrollIntoView({ block: 'start', behavior: 'instant' })")
+            try: p.wait_for_function("() => { const l = [...document.querySelectorAll('#agents li')]; return l.length && l.every(e => e.hidden || e.at && e.way); }", timeout=30000)      # on a loaded machine the names stood nowhere yet after 0.7 s: thirty false faults (31.12.2026)
+            except Late: ok(False, f"words: {theme} {w}x{h} {lang[:2] or 'en'}: the names never found their places"); continue
             v = p.evaluate(STAND); him = T.Him(theme, p.evaluate(T.READ), w <= 600); N = v["names"]; what = f"words: {theme} {w}x{h} {lang[:2] or 'en'}"; near = 0; M = 12 if w <= 900 else 16
             ok(len(N) == v["all"], f"{what}: {len(N)} names of {v['all']}")
             for i, n in enumerate(N):

@@ -279,6 +279,13 @@
   "alt": {
    "en": "Screen recording from a phone: a message to nick! in Telegram, 28 seconds later the finished rental agreement as a PDF",
    "cs": "Záznam obrazovky telefonu: zpráva pro nick! v Telegramu, za 28 sekund hotová nájemní smlouva v PDF"
+  },
+  "pdf": {
+   "src": "media/Rental-agreement-Varnholt-Stagecraft.pdf",
+   "l": {
+    "en": "Open the PDF from the recording",
+    "cs": "Otevřít PDF ze záznamu"
+   }
   }
  },
  "media": []

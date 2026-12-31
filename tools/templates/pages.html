@@ -10,8 +10,8 @@
 <nav class="shell sp-way" aria-label="{{ say }}"><a href="{{ href }}"><span>{{ say }}</span><b>{{ name }}{{ arrow() }}</b></a></nav>
 {% endmacro %}
 {% macro cv(look) %}{% set d = sites[2] %}<a class="btn {{ look }} yr-cv" href="{{ media(t(d.cv_file)) }}" download>{{ t(d.cv) }}<small>PDF</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg></a>{% endmacro %}
-{# the same file as a quiet link: the first screen of the home page. Where the room is short only «CV» is seen (hero.css), read aloud it is always the whole name #}
-{% macro cv_quiet() %}{% set d = sites[2] %}{% set verb, cv = t(d.cv).rsplit(" ", 1) %}<a class="hero-cv" href="{{ media(t(d.cv_file)) }}" download aria-label="{{ t(d.cv) }}, PDF"><span><i>{{ verb }} </i>{{ cv }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg></a>{% endmacro %}
+{# the same file on the first screen of the home page: a small sheet of paper beside the two buttons, an extra and not a third button (hero.css). Read aloud it is the whole name #}
+{% macro cv_sheet() %}{% set d = sites[2] %}<a class="hero-cv" href="{{ media(t(d.cv_file)) }}" download aria-label="{{ t(d.cv) }}, PDF"><svg viewBox="0 0 36 46" aria-hidden="true"><path class="cv-page" d="M6.5.5h18l11 11v28a6 6 0 0 1-6 6h-23a6 6 0 0 1-6-6v-33a6 6 0 0 1 6-6z"/><path class="cv-fold" d="M24.5.5v8a3 3 0 0 0 3 3h8"/><path d="M12.5 39.5h11"/><path class="cv-arrow" d="M18 28v7.5M14.5 32.2l3.5 3.5 3.5-3.5"/></svg><span>CV</span></a>{% endmacro %}
 {% macro invite() %}
 <section class="shell yr-end">
   <h2 data-words>{{ t(sites[2].end) }}</h2>

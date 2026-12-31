@@ -131,9 +131,13 @@ def page(site, uis, projects, out):
     if filters[:1] != ["all"] or set(filters[1:]) != GROUPS: out.append(f"list.filters are {filters}")
     for g in GROUPS:
         if not any(p.get("group") == g and s not in full for s, p in projects.items()): out.append(f"filter {g} would show nothing")
-    if set(site["people"]) != {"title", "items"} or len(site["people"]["items"]) > 3: out.append("people: a title and at most three quotes")
+    if set(site["people"]) != {"title", "there", "items"} or len(site["people"]["items"]) > 3: out.append("people: a title, the heading over what he does there and at most three quotes")
     for x in site["people"]["items"]:
-        if set(x) != {"q", "who", "role", "from"}: out.append(f"people: keys {sorted(x)}"); continue
+        if set(x) - {"work", "face"} != {"q", "who", "role", "from"} or "work" in x and set(x["work"]) != {"x", "slug", "l"}: out.append(f"people: keys {sorted(x)}"); continue
+        if "face" in x and not (ROOT / "site" / x["face"]).is_file(): out.append(f"people: no picture {x['face']}")
+        if "work" in x:
+            too_long(out, "people work", x["work"]["x"], 170); too_long(out, "people link", x["work"]["l"], 34)
+            if x["work"]["slug"] not in projects: out.append(f"people: no project {x['work']['slug']}")
         for k, n in (("q", 180), ("who", 40), ("role", 60), ("from", 40)): too_long(out, f"people {k}", x[k], n)
     C = site["contact"]
     for k, mark in (("sent", "{name}"), ("failed", "{email}")):
@@ -227,8 +231,8 @@ def proof(slug, p, out):
 
 def project(fname, d, out):
     keys = {"slug", "order", "chapter", "group", "state", "year", "name", "kind", "one", "task", "built", "result", "flow", "numbers", "why", "limits", "stack", "links", "panel", "media"}
-    if set(d) - {"badge", "related", "lead", "proof", "voices", "voices_url", "film"} != keys:
-        out.append(f"{fname}: keys missing {sorted(keys - set(d))}, extra {sorted(set(d) - keys - {'badge', 'related', 'lead', 'proof', 'voices', 'voices_url', 'film'})}")
+    if set(d) - {"badge", "related", "lead", "proof", "voices", "voices_url", "voices_note", "film"} != keys:
+        out.append(f"{fname}: keys missing {sorted(keys - set(d))}, extra {sorted(set(d) - keys - {'badge', 'related', 'lead', 'proof', 'voices', 'voices_url', 'voices_note', 'film'})}")
         return
     s = d["slug"]
     if fname != s: out.append(f"{fname}: slug is {s}")
@@ -246,13 +250,16 @@ def project(fname, d, out):
         if "m" in x: too_long(out, f"{s} flow m", x["m"], 40)
     for x in d["numbers"]: too_long(out, f"{s} number label", x["l"], 64)
     for x in d["why"]: too_long(out, f"{s} why title", x["t"], 52); too_long(out, f"{s} why text", x["x"], 170)
-    for x in d.get("voices", []): too_long(out, f"{s} voice", x["q"], 240)
-    if ("voices" in d) != ("voices_url" in d): out.append(f"{s}: voices and voices_url go together")
+    for x in d.get("voices", []): too_long(out, f"{s} voice", x["q"], 240); too_long(out, f"{s} answer to a voice", x.get("re", x["date"]), 70)
+    if len({k in d for k in ("voices", "voices_url", "voices_note")}) > 1: out.append(f"{s}: voices, voices_url and voices_note go together")
     if "film" in d:
         f = d["film"]; ats = [m["at"] for m in f["marks"]]
         for k, n in (("title", 44), ("text", 200), ("note", 130), ("alt", 200)): too_long(out, f"{s} film {k}", f[k], n)
         for m in f["marks"]: too_long(out, f"{s} film moment", m["x"], 48)
         if not 2 <= len(ats) <= 4 or ats != sorted(set(ats)) or ats[-1] >= f["sec"]: out.append(f"{s}: film moments at {ats} of {f['sec']} s")
+        if "pdf" in f:
+            too_long(out, f"{s} film pdf", f["pdf"]["l"], 40)
+            if not (ROOT / "site" / f["pdf"]["src"]).is_file(): out.append(f"{s}: no file {f['pdf']['src']}")
         for x in ("webm", "mp4", "webp"):
             if not (ROOT / "site" / f"{f['src']}.{x}").is_file(): out.append(f"{s}: no file {f['src']}.{x}")
     for x in d["limits"]: too_long(out, f"{s} limit", x, 170)

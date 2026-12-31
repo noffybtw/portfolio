@@ -120,14 +120,20 @@
   </div>
 </section>
 
-{# what people he works with have written, only with their yes; nobody yet = no block. The words are translated, and it says so #}
+{# what people he works with say, only with their yes; nobody yet = no block. A bubble says at once that somebody speaks, under its tail stands who it is, beside it what he does there. The words are translated, and it says so #}
 {% if S.people["items"] %}
 <section class="people" data-far id="people" aria-labelledby="h-people">
   <div class="shell">
     <h2 id="h-people" data-words>{{ t(S.people.title) }}</h2>
     <ul data-n="{{ S.people["items"] | length }}">
       {% for x in S.people["items"] %}
-      <li class="mv-up"><blockquote><i>{{ "„" if lang == "cs" else "“" }}</i>{{ t(x.q) }}{{ "“" if lang == "cs" else "”" }}</blockquote><p><b>{{ t(x.who) }}</b><span>{{ t(x.role) }}</span><small>{{ t(x["from"]) }}</small></p></li>
+      <li class="mv-up">
+        <blockquote><i>{{ "„" if lang == "cs" else "“" }}</i>{{ t(x.q) }}{{ "“" if lang == "cs" else "”" }}</blockquote>
+        <div class="pe-who">{% if x.face is defined %}<img class="pe-face" src="{{ media(x.face) }}" width="72" height="72" alt="" loading="lazy" decoding="async">{% else %}<span class="pe-face" aria-hidden="true">{{ t(x.who)[0] }}</span>{% endif %}<p><b>{{ t(x.who) }}</b><span>{{ t(x.role) | replace(" - ", "\u00a0- ") }}</span><small>{{ t(x["from"]) }}</small></p></div>
+        {% if x.work is defined %}
+        <div class="pe-work"><h3>{{ t(S.people.there) }}</h3><p>{{ t(x.work.x) }}</p><a class="link" href="{{ case(x.work.slug) }}">{{ t(x.work.l) }}</a></div>
+        {% endif %}
+      </li>
       {% endfor %}
     </ul>
   </div>

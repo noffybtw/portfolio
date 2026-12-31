@@ -50,10 +50,10 @@
     <div class="hero-actions">
       <a class="btn btn-light" href="#contact">{{ ui.write }}</a>
       <a class="btn btn-line" href="#work">{{ t(S.hero.see) }}</a>
-      {{ G.cv_quiet() }}
+      {{ G.cv_sheet() }}
     </div>
     {# a phone says it here, not under the photo (hero.css), and the CV stands beside it: what an employer needs, in one line #}
-    <p class="hero-status"><span>{{ t(S.hero.status) }}</span> {{ G.cv_quiet() }}</p>
+    <p class="hero-status"><span>{{ t(S.hero.status) }}</span> {{ G.cv_sheet() }}</p>
   </div>
 
   {# the names fly out of him and stand around him on every screen (hero.js turns them into buttons). Without JS: a plain list #}

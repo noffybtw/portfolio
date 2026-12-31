@@ -388,18 +388,23 @@
  },
  "people": {
   "title": {
-   "en": "What it's like to work with me",
-   "cs": "Jaké to je se mnou pracovat"
+   "en": "What people say about working with me",
+   "cs": "Co lidé říkají o spolupráci se mnou"
+  },
+  "there": {
+   "en": "What I do there",
+   "cs": "Co tam dělám"
   },
   "items": [
    {
     "who": {
-     "en": "Stas",
-     "cs": "Stas"
+     "en": "Stanislav",
+     "cs": "Stanislav"
     },
+    "face": "assets/people/stanislav.webp",
     "role": {
-     "en": "Recruitment agency, Ukraine - Netherlands",
-     "cs": "Personální agentura, Ukrajina - Nizozemsko"
+     "en": "Runs a recruitment agency, Ukraine - Netherlands",
+     "cs": "Vede personální agenturu, Ukrajina - Nizozemsko"
     },
     "from": {
      "en": "Translated from Russian",
@@ -408,6 +413,17 @@
     "q": {
      "en": "It's all good. I like having you with us, on the team.",
      "cs": "Všechno v pohodě, líbí se mi, že jsi s námi v týmu."
+    },
+    "work": {
+     "x": {
+      "en": "Contracts and paperwork for the agency, part-time since September 2026. My agent makes a document in 2-3 minutes, by hand it took about an hour.",
+      "cs": "Smlouvy a dokumenty pro agenturu, na částečný úvazek od září 2026. Můj agent připraví dokument za 2-3 minuty, ručně to trvalo zhruba hodinu."
+     },
+     "slug": "documents-agent",
+     "l": {
+      "en": "See the documents agent",
+      "cs": "Prohlédnout agenta pro dokumenty"
+     }
     }
    }
   ]

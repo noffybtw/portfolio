@@ -18,8 +18,8 @@ One file per project. Every text a visitor reads is a pair `{"en": "...", "cs": 
 | `result` | what is true now, 1-3 sentences, numbers only from the sources | 280 |
 | `flow` | 3-6 steps `{"t": pair (26), "n": pair (72), "ai": true, "m": pair (40)}`; `ai` only where a language or speech model is really called, then `m` = what the model decides there | |
 | `numbers` | 0-4 of `{"v": "18/20", "v_cs": "18/20", "l": pair (64), "url": "https://..."}`; `url` = the page that proves the number | |
-| `voices` | optional: 1-2 real reviews of the store `{"q": pair (240), "who": "name as it stands there", "date": pair}`, word for word in English, ` …` where the review goes on; `voices_url` = the page with all of them | |
-| `film` | optional: a recording from the phone right after the first screen: `{"src": "media/name"` (name.webm, name.mp4 and the first picture name.webp, no sound), `"w", "h", "sec"`, `"play"`: how far down the button stands in percent, `"title"` (44), `"text"` (200), `"marks"`: 2-4 of `{"at": second, "x": pair (48)}`, `"note"` (130), `"alt"` (200)`}` | |
+| `voices` | optional: 1-3 real reviews of the store, the newest first: `{"q": pair (240), "who": "name as it stands there", "date": pair, "re": his answer (70, optional)}`, word for word, ` …` where the review goes on; `voices_note` = pair, which of them are translated; `voices_url` = the page with all of them | |
+| `film` | optional: a recording from the phone right after the first screen: `{"src": "media/name"` (name.webm, name.mp4 and the first picture name.webp, no sound), `"w", "h", "sec"`, `"play"`: how far down the button stands in percent, `"title"` (44), `"text"` (200), `"marks"`: 2-4 of `{"at": second, "x": pair (48)}`, `"note"` (130), `"alt"` (200), optional `"pdf": {"src": "media/name.pdf", "l": pair (40)}` = the file that came out of it`}` | |
 | `why` | 2-3 decisions `{"t": pair (52), "x": pair (170)}` | |
 | `limits` | 1-3 pairs, honest limits | 170 |
 | `stack` | up to 8 names | |
@@ -46,6 +46,7 @@ Made-up demo data (names in a sample contract, a sample lead) is allowed only as
 - `diff`: `{"type": "diff", "title": pair, "before": ["code"], "after": ["code"], "note": pair (90)}`; up to 7 lines a side, up to 52 characters.
 - `media`: `{"type": "media"}`: the first item of `media` is the panel.
 - `subtitle`, `video`, `agents`: the recording of subtitle-translator, a video of video-pipeline, the chat of nick (files named in panels.html). `board` of the video: scene numbers and start times of its storyboard, drawn in tools/templates/list_pics.html. `cover` of igwatch: the account and the figures of its real sample screen, drawn there too.
+- `people` in content/site.json: `items` = one to three quotes with the yes of whoever said them: `{"who": pair (40), "role": pair (60), "from": pair (40), which language it was said in, "q": pair (180)}`; optional `face` = a drawn picture under site/, square, 216 px or more (without it the first letter stands there), and `work` = what he does there, `{"x": pair (170), "slug": project, "l": pair (34)}`.
 - `list` in content/site.json: `lines` = the one short line of every project beside its picture, `alts` = what the picture shows, for screen readers. The pictures: tools/templates/list_pics.html, made by tools/list_pics.py.
 - A project with phone pictures in `media` (narrower than 700, taller than 700) shows them instead of its panel.
 
