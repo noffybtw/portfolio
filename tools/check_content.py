@@ -131,6 +131,10 @@ def page(site, uis, projects, out):
     if filters[:1] != ["all"] or set(filters[1:]) != GROUPS: out.append(f"list.filters are {filters}")
     for g in GROUPS:
         if not any(p.get("group") == g and s not in full for s, p in projects.items()): out.append(f"filter {g} would show nothing")
+    if set(site["people"]) != {"title", "items"} or len(site["people"]["items"]) > 3: out.append("people: a title and at most three quotes")
+    for x in site["people"]["items"]:
+        if set(x) != {"q", "who", "role", "from"}: out.append(f"people: keys {sorted(x)}"); continue
+        for k, n in (("q", 180), ("who", 40), ("role", 60), ("from", 40)): too_long(out, f"people {k}", x[k], n)
     C = site["contact"]
     for k, mark in (("sent", "{name}"), ("failed", "{email}")):
         for l in ("en", "cs"):
@@ -223,8 +227,8 @@ def proof(slug, p, out):
 
 def project(fname, d, out):
     keys = {"slug", "order", "chapter", "group", "state", "year", "name", "kind", "one", "task", "built", "result", "flow", "numbers", "why", "limits", "stack", "links", "panel", "media"}
-    if set(d) - {"badge", "related", "lead", "proof", "voices", "voices_url"} != keys:
-        out.append(f"{fname}: keys missing {sorted(keys - set(d))}, extra {sorted(set(d) - keys - {'badge', 'related', 'lead', 'proof', 'voices', 'voices_url'})}")
+    if set(d) - {"badge", "related", "lead", "proof", "voices", "voices_url", "film"} != keys:
+        out.append(f"{fname}: keys missing {sorted(keys - set(d))}, extra {sorted(set(d) - keys - {'badge', 'related', 'lead', 'proof', 'voices', 'voices_url', 'film'})}")
         return
     s = d["slug"]
     if fname != s: out.append(f"{fname}: slug is {s}")
@@ -244,6 +248,13 @@ def project(fname, d, out):
     for x in d["why"]: too_long(out, f"{s} why title", x["t"], 52); too_long(out, f"{s} why text", x["x"], 170)
     for x in d.get("voices", []): too_long(out, f"{s} voice", x["q"], 240)
     if ("voices" in d) != ("voices_url" in d): out.append(f"{s}: voices and voices_url go together")
+    if "film" in d:
+        f = d["film"]; ats = [m["at"] for m in f["marks"]]
+        for k, n in (("title", 44), ("text", 200), ("note", 130), ("alt", 200)): too_long(out, f"{s} film {k}", f[k], n)
+        for m in f["marks"]: too_long(out, f"{s} film moment", m["x"], 48)
+        if not 2 <= len(ats) <= 4 or ats != sorted(set(ats)) or ats[-1] >= f["sec"]: out.append(f"{s}: film moments at {ats} of {f['sec']} s")
+        for x in ("webm", "mp4", "webp"):
+            if not (ROOT / "site" / f"{f['src']}.{x}").is_file(): out.append(f"{s}: no file {f['src']}.{x}")
     for x in d["limits"]: too_long(out, f"{s} limit", x, 170)
     for x in d["links"]:
         if x["kind"] not in KINDS: out.append(f"{s}: link kind {x['kind']}")
@@ -260,7 +271,7 @@ def project(fname, d, out):
     have, known = source_numbers(s)
     if known:
         for path, p in list(pairs(d)):
-            if path.startswith("voices"): continue          # reviews and their dates stand in the store, not in the repository
+            if path.startswith(("voices", "film")): continue          # reviews and their dates stand in the store, what happens in a recording is seen in it
             for n in nums(p["en"]):
                 if n not in have and not re.fullmatch(r"[0-9]", n): out.append(f"{s} {path}: number {n} is not in the sources")
         for x in d["numbers"]:
@@ -311,7 +322,8 @@ def selftest():
     faults = {"long dash": lambda d: d["one"].update(en=d["one"]["en"][:-1] + " \u2014 yes."), "numbers differ": lambda d: d["result"].update(cs=d["result"]["cs"].replace("18", "19")), "not in the sources": lambda d: d["numbers"][0].update(v="77/20", v_cs="77/20"),
               "limit": lambda d: d["kind"].update(en="x" * 60), "AI-writing": lambda d: d["task"].update(en="A robust task."), "language is empty": lambda d: d["name"].update(cs=""), "host": lambda d: d["links"][0].update(url="https://example.com/a"),
               "allowed": lambda d: d["flow"].clear(), "row results": lambda d: d["panel"]["rows"][0].update(r=["ok"]), "keys missing": lambda d: d.pop("why"), "no file": lambda d: d["media"].append({"src": "assets/none.webp", "w": 1, "h": 1, "alt": {"en": "a", "cs": "a"}, "cap": {"en": "a", "cs": "a"}})}
-    faults |= {"panel file": lambda d: d["panel"].update(film="media/none.mp4"), "lead": lambda d: d.update(lead="logo"), "proof": lambda d: d.update(proof={"type": "chart"}), "together": lambda d: next(x for x in d["flow"] if x.get("ai")).pop("m")}
+    faults |= {"panel file": lambda d: d["panel"].update(film="media/none.mp4"), "lead": lambda d: d.update(lead="logo"), "proof": lambda d: d.update(proof={"type": "chart"}), "together": lambda d: next(x for x in d["flow"] if x.get("ai")).pop("m"),
+               "film moments": lambda d: d.update(film={"src": "media/none", "w": 1, "h": 1, "sec": 5, "marks": [{"at": 4, "x": {"en": "a", "cs": "a"}}, {"at": 9, "x": {"en": "b", "cs": "b"}}], **{k: {"en": "a", "cs": "a"} for k in ("title", "text", "note", "alt")}})}
     if PRIVATE: faults["private word"] = lambda d: d["task"].update(en="about " + PRIVATE[0] + " here")
     missed = []
     for want, plant in faults.items():
@@ -321,7 +333,7 @@ def selftest():
     site, uis = json.loads((ROOT / "content/site.json").read_text(encoding="utf-8")), {"ui-x.json": {"c_task": {"en": "a", "cs": "a"}, "zz_none": {"en": "a", "cs": "a"}}}
     whole = {"no section": lambda s: s["nav"][0].update(id="none"), "has no file": lambda s: s["work"]["items"][0].update(slug="none"), "shown in full": lambda s: s["list"]["first"].append(s["work"]["items"][0]["slug"]), "is there twice": lambda s: s["list"]["first"].append(s["list"]["first"][0]),
              "list.filters": lambda s: s["list"]["filters"].pop(), "{name} has": lambda s: s["contact"]["sent"].update(en="Thank you."), "{email} has": lambda s: s["contact"]["failed"].update(cs="Nic."), "made for 4": lambda s: s["nav"].pop(), "made for 5": lambda s: s["work"]["items"].pop(),
-             "middle dot": lambda s: s["identity"]["status"].update(en="a \u00b7 b"), "no template uses": lambda s: None, "is also in": lambda s: None}
+             "people: keys": lambda s: s["people"]["items"].append({"q": {"en": "a", "cs": "a"}}), "middle dot": lambda s: s["identity"]["status"].update(en="a \u00b7 b"), "no template uses": lambda s: None, "is also in": lambda s: None}
     for want, plant in whole.items():
         d = copy.deepcopy(site); plant(d); out = []
         common("site.json", d, out); page(d, uis, ps, out)

@@ -10,6 +10,8 @@
 <nav class="shell sp-way" aria-label="{{ say }}"><a href="{{ href }}"><span>{{ say }}</span><b>{{ name }}{{ arrow() }}</b></a></nav>
 {% endmacro %}
 {% macro cv(look) %}{% set d = sites[2] %}<a class="btn {{ look }} yr-cv" href="{{ media(t(d.cv_file)) }}" download>{{ t(d.cv) }}<small>PDF</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg></a>{% endmacro %}
+{# the same file as a quiet link: the first screen of the home page. Where the room is short only «CV» is seen (hero.css), read aloud it is always the whole name #}
+{% macro cv_quiet() %}{% set d = sites[2] %}{% set verb, cv = t(d.cv).rsplit(" ", 1) %}<a class="hero-cv" href="{{ media(t(d.cv_file)) }}" download aria-label="{{ t(d.cv) }}, PDF"><span><i>{{ verb }} </i>{{ cv }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg></a>{% endmacro %}
 {% macro invite() %}
 <section class="shell yr-end">
   <h2 data-words>{{ t(sites[2].end) }}</h2>

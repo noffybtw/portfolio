@@ -248,11 +248,11 @@
 
   /* ---------- the figure of a project's page (YK.page, list.js) in a box of its own: the styles of that page stay inside.
      It lies on the surface of the panel: the plates, borders and paddings it has on its own page are taken off ---------- */
-  YK.figure = function (doc, into) {
-    var fig = doc.querySelector(".ex-pics, .ex"), css = doc.querySelector('link[rel="stylesheet"]'); if (!fig || !css) return Promise.reject(0);
+  YK.figure = function (doc, into, what) {
+    var fig = doc.querySelector(what || ".ex-pics, .ex"), css = doc.querySelector('link[rel="stylesheet"]'); if (!fig || !css) return Promise.reject(0);
     var box = document.createElement("section"), root = box.attachShadow({ mode: "open" }), link = document.createElement("link"), mine = document.createElement("style"), wrap = document.createElement("div");
     link.rel = "stylesheet"; link.href = css.getAttribute("href");
-    mine.textContent = ":host{display:block}.ex-body{padding:0;border-radius:0;background:none}.ex-pics{justify-content:flex-start;overflow:visible;margin:0;padding:0}.ex-pic:not(.is-phone){flex:0 1 var(--w)}.ex-shot{background:none;border-radius:10px}.chat li{background:var(--bubble)}.chat .c-user{background:var(--bubble-me)}.chat .c-note{background:none}@media(max-width:600px){.ex-pics:has(>:nth-child(2)){flex-wrap:wrap}.ex-pics>.ex-pic{width:100%;flex:1 1 100%}}";
+    mine.textContent = ":host{display:block}.c-film{width:auto;margin:0;padding:0}.fm-stage{margin:0;padding:8px 0;border-radius:0;background:none}.ex-body{padding:0;border-radius:0;background:none}.ex-pics{justify-content:flex-start;overflow:visible;margin:0;padding:0}.ex-pic:not(.is-phone){flex:0 1 var(--w)}.ex-shot{background:none;border-radius:10px}.chat li{background:var(--bubble)}.chat .c-user{background:var(--bubble-me)}.chat .c-note{background:none}@media(max-width:600px){.ex-pics:has(>:nth-child(2)){flex-wrap:wrap}.ex-pics>.ex-pic{width:100%;flex:1 1 100%}}";
     fig = document.importNode(fig, true); all("img", fig).forEach(function (i) { i.loading = "eager"; });
     wrap.hidden = true;      // it comes together with its styles: on a slow line the recording stood 1280 px wide in the panel of a phone until they were there, and without them no figure at all is better
     wrap.appendChild(fig); root.appendChild(link); root.appendChild(mine); root.appendChild(wrap); into.appendChild(box);

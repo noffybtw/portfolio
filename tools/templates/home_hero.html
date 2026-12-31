@@ -1,4 +1,4 @@
-{% import "photos.html" as PH with context %}
+{% import "photos.html" as PH with context %}{% import "pages.html" as G with context %}
 {# ---------- the first screen ----------
    one wide photo per theme, on a phone the upright frame it was made from: n = night (dark theme), d = day (light theme). Sizes, his place in the
    frame, his outline, the lights and the placeholders come from photos.html (tools/photos.py writes it), where a photo stands on the screen is in hero.css #}
@@ -50,9 +50,10 @@
     <div class="hero-actions">
       <a class="btn btn-light" href="#contact">{{ ui.write }}</a>
       <a class="btn btn-line" href="#work">{{ t(S.hero.see) }}</a>
+      {{ G.cv_quiet() }}
     </div>
-    {# a phone says it here, not under the photo (hero.css) #}
-    <p class="hero-status">{{ t(S.hero.status) }}</p>
+    {# a phone says it here, not under the photo (hero.css), and the CV stands beside it: what an employer needs, in one line #}
+    <p class="hero-status"><span>{{ t(S.hero.status) }}</span> {{ G.cv_quiet() }}</p>
   </div>
 
   {# the names fly out of him and stand around him on every screen (hero.js turns them into buttons). Without JS: a plain list #}

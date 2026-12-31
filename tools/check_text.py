@@ -59,6 +59,9 @@ class Content:
         # the number of a certificate is the end of its address, the page shows it in groups of four
         ends = [c["url"].rsplit("/", 1)[1] for c in json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))["background"]["certificates"]]
         self.groups = {e[i:i + 4] for e in ends for i in range(0, len(e), 4)}
+        for f in (ROOT / "content/projects").glob("*.json"):              # the moments of a recording: seconds in the content, 0:08 on the page
+            for m in json.loads(f.read_text(encoding="utf-8")).get("film", {}).get("marks", []):
+                for lang in self.nums: self.nums[lang].add("%d:%02d" % divmod(m["at"], 60))
         n = str(len(list((ROOT / "content/projects").glob("*.json"))))
         for lang in self.nums:
             self.nums[lang].add(n)

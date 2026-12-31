@@ -16,6 +16,12 @@ I send a text or a voice note in Telegram, and the coordinator, nick!, hands it 
 
 Mail and tasks now come to me every day in one chat, with a whole team behind it, and a finished video takes 15-20 minutes of my time. The system works with my private accounts, so its code is closed.
 
+## From one message to a finished PDF
+
+A real recording from my phone. I write who rents what, and nick! fills in the agreement, checks the dates and sums and sends the file back. The companies and the task are made up. The chat, the agent and the PDF are real. Older messages are covered, the wait is cut.
+
+- Watch a real recording: https://yaroslavkostyk.space/work/nick/#film
+
 ## How it works
 
 1. Telegram message: A text or a voice note from my phone

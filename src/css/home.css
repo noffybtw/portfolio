@@ -129,5 +129,15 @@ html.js:not([data-theme="light"]) .band:has(+ .day:not([hidden])) .shell { paddi
 @container day (min-width: 576px) { .day-two { display: none; } }
 @media (max-width: 600px) { .day figcaption { flex-flow: column nowrap; } .day-now { min-height: 3em; } }
 
+/* ---------- what people he works with have written: nothing but type ---------- */
+.people > .shell { padding-block: clamp(20px, 3vw, 48px) clamp(36px, 4vw, 64px); }
+.people ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 76px); margin-top: 40px; }
+.people ul[data-n="1"] { grid-template-columns: minmax(0, 1fr); } .people ul[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.people li { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line-2); }
+.people blockquote { margin: 0; max-width: 24em; font-size: var(--h3); font-weight: 500; line-height: 1.35; letter-spacing: var(--ls-h3); padding-left: .42em; text-wrap: pretty; } .people blockquote > i { display: inline-block; width: .42em; margin-left: -.42em; font-style: normal; text-align: right; }      /* the mark in a box of its own: with a V behind it (Czech) the pair moved together and the first line began 5 px beside the others */
+.people [data-n="3"] blockquote { font-size: var(--h4); }
+.people li p { font-size: var(--fs); line-height: 1.5; color: var(--body); } .people li :is(b, span, small) { display: block; } .people b { font-weight: 500; color: var(--text); } .people small { margin-top: 2px; font-size: var(--fs-3); color: var(--muted); }
+@media (max-width: 900px) { .people ul, .people ul[data-n="3"] { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; } .people li { gap: 16px; } }
+
 /* while the page opens, only the first screen is laid out; the script in home.html brings the blocks under it once the photo stands (.laid) */
 .near [data-far]:not(.laid) { content-visibility: auto; contain-intrinsic-size: none 1200px; }

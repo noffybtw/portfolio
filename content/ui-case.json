@@ -23,6 +23,8 @@
  "px_agents_cap": {"en": "A morning in Telegram with nick!", "cs": "Ráno v Telegramu s nick!"},
  "px_subtitle": {"en": "Screen recording of the extension on YouTube", "cs": "Záznam rozšíření na YouTube"},
  "px_video": {"en": "A few seconds of a video the pipeline made", "cs": "Pár sekund z videa, které pipeline vytvořila"},
+ "fm_play": {"en": "Play the recording", "cs": "Přehrát záznam"},
+ "fm_watch": {"en": "Watch a real recording", "cs": "Podívat se na skutečný záznam"},
  "c_kind": {"en": "What it is", "cs": "Co to je"},
  "flow_ai_dec": {"en": "The model decides", "cs": "Model určuje"},
  "flow_ai_step": {"en": "A model does this step", "cs": "Tento krok dělá model"}

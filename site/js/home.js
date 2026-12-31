@@ -1946,16 +1946,45 @@ new MutationObserver(function () { if (!tick) speak(); }).observe(el, { attribut
 YK.inView(el, function () { seen = true; runs(); }, function () { seen = false; runs(); told(steps, -1); }, { threshold: .2 });
 YK.inView(el, function () { all("img", el).forEach(function (i) { i.loading = "eager"; }); }, null, { rootMargin: "120% 0px", threshold: 0 });
 });
-YK.figure = function (doc, into) {
-var fig = doc.querySelector(".ex-pics, .ex"), css = doc.querySelector('link[rel="stylesheet"]'); if (!fig || !css) return Promise.reject(0);
+YK.figure = function (doc, into, what) {
+var fig = doc.querySelector(what || ".ex-pics, .ex"), css = doc.querySelector('link[rel="stylesheet"]'); if (!fig || !css) return Promise.reject(0);
 var box = document.createElement("section"), root = box.attachShadow({ mode: "open" }), link = document.createElement("link"), mine = document.createElement("style"), wrap = document.createElement("div");
 link.rel = "stylesheet"; link.href = css.getAttribute("href");
-mine.textContent = ":host{display:block}.ex-body{padding:0;border-radius:0;background:none}.ex-pics{justify-content:flex-start;overflow:visible;margin:0;padding:0}.ex-pic:not(.is-phone){flex:0 1 var(--w)}.ex-shot{background:none;border-radius:10px}.chat li{background:var(--bubble)}.chat .c-user{background:var(--bubble-me)}.chat .c-note{background:none}@media(max-width:600px){.ex-pics:has(>:nth-child(2)){flex-wrap:wrap}.ex-pics>.ex-pic{width:100%;flex:1 1 100%}}";
+mine.textContent = ":host{display:block}.c-film{width:auto;margin:0;padding:0}.fm-stage{margin:0;padding:8px 0;border-radius:0;background:none}.ex-body{padding:0;border-radius:0;background:none}.ex-pics{justify-content:flex-start;overflow:visible;margin:0;padding:0}.ex-pic:not(.is-phone){flex:0 1 var(--w)}.ex-shot{background:none;border-radius:10px}.chat li{background:var(--bubble)}.chat .c-user{background:var(--bubble-me)}.chat .c-note{background:none}@media(max-width:600px){.ex-pics:has(>:nth-child(2)){flex-wrap:wrap}.ex-pics>.ex-pic{width:100%;flex:1 1 100%}}";
 fig = document.importNode(fig, true); all("img", fig).forEach(function (i) { i.loading = "eager"; });
 wrap.hidden = true;
 wrap.appendChild(fig); root.appendChild(link); root.appendChild(mine); root.appendChild(wrap); into.appendChild(box);
 return new Promise(function (ok, no) { link.onload = ok; link.onerror = no; }).then(function () { wrap.hidden = false; return box; });
 };
+})();
+});
+YK.task(function () {
+(function () {
+"use strict";
+var YK = window.YK;
+YK.film = function (root) {
+[].forEach.call(root.querySelectorAll(".c-film"), function (sec) {
+var box = sec.querySelector(".fm-box"), v = box.querySelector("video"), rows = [].slice.call(sec.querySelectorAll(".fm-marks li")), big = document.createElement("button");
+function go(at) {
+big.hidden = true; v.controls = true;
+if (at !== undefined) { if (v.readyState) v.currentTime = at; else v.addEventListener("loadedmetadata", function () { v.currentTime = at; }, { once: true }); }
+var p = v.play(); if (p) p.catch(function () {});
+}
+function light() { var now = -1; if (!v.ended && (v.currentTime || !v.paused)) rows.forEach(function (li, i) { if (v.currentTime >= li.dataset.at - .05) now = i; }); rows.forEach(function (li, i) { li.classList.toggle("on", i === now); }); }
+big.type = "button"; big.className = "fm-play"; big.setAttribute("aria-label", box.dataset.play);
+big.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z"/></svg>';
+big.addEventListener("click", function () { go(); v.focus({ preventScroll: true }); });
+v.controls = false; box.appendChild(big);
+rows.forEach(function (li) {
+var b = document.createElement("button"); b.type = "button"; while (li.firstChild) b.appendChild(li.firstChild); li.appendChild(b);
+b.addEventListener("click", function () { go(+li.dataset.at); });
+});
+["timeupdate", "play", "seeked"].forEach(function (n) { v.addEventListener(n, light); });
+v.addEventListener("ended", function () { light(); v.controls = false; big.hidden = false; v.load(); });
+YK.inView(v, null, function () { v.pause(); }, { threshold: .1 });
+});
+};
+YK.film(document);
 })();
 });
 YK.task(function () {
@@ -2098,6 +2127,9 @@ var f = document.createDocumentFragment(), two = el("div", nums.length ? "pj-two
 [[say.task, three[0]], [say.result, three[2]]].forEach(function (s) { var d = el("div"); d.appendChild(el("h3", "", s[0])); d.appendChild(el("p", "", text(s[1]))); left.appendChild(d); });
 nums.slice(0, 3).forEach(function (n) { var d = el("div"); d.appendChild(el("dt", "", text(n.querySelector("dt")))); d.appendChild(el("dd", "", text(n.querySelector("dd span")))); dl.appendChild(d); });
 two.appendChild(left); if (nums.length) two.appendChild(dl); f.appendChild(two);
+if (doc.querySelector(".c-film")) {
+var reel = el("div", "pj-reel"); f.appendChild(reel); YK.figure(doc, reel, ".c-film").then(function (b) { YK.film(b.shadowRoot); }, function () { reel.remove(); });
+}
 var said = doc.querySelector(".c-voices");
 if (said) { var vo = el("div", "pj-voices"); vo.appendChild(el("h3", "", text(said.querySelector("h2")))); all("ul, .vo-from, a", said).forEach(function (e) { vo.appendChild(document.importNode(e, true)); }); f.appendChild(vo); }
 if (steps.length) {

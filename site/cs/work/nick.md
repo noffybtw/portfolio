@@ -16,6 +16,12 @@ Pošlu v Telegramu text nebo hlasovou zprávu a koordinátor nick! ji předá ag
 
 Pošta i úkoly ke mně teď chodí každý den v jednom chatu, za kterým stojí celý tým, a na hotové video potřebuji jen 15-20 minut svého času. Systém pracuje s mými soukromými účty, jeho kód proto není veřejný.
 
+## Z jedné zprávy hotové PDF
+
+Skutečný záznam z mého telefonu. Napíšu, kdo si co půjčuje, a nick! vyplní smlouvu, zkontroluje termíny i částky a pošle hotový soubor. Firmy i úkol jsou vymyšlené. Chat, agent i PDF jsou skutečné. Starší zprávy jsou zakryté, čekání je zkrácené.
+
+- Podívat se na skutečný záznam: https://yaroslavkostyk.space/cs/work/nick/#film
+
 ## Jak to funguje
 
 1. Zpráva v Telegramu: Text nebo hlasová zpráva z mého telefonu

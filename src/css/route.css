@@ -133,3 +133,7 @@
 .pj-voices .vo-from + .link { margin-top: 2px; }
 @media (max-width: 900px) { .pj-voices ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .pj-voices { margin-top: 44px; } }
+
+/* the recording of a project (film.css inside a shadow root); its room is kept while its styles are on their way */
+.pj-reel { margin-top: 56px; min-height: calc(clamp(300px, 100svh - 200px, 676px) + 16px); }
+@media (max-width: 600px) { .pj-reel { margin: 44px 0 0; min-height: calc(142vw + 380px); } }

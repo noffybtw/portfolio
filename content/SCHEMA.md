@@ -19,6 +19,7 @@ One file per project. Every text a visitor reads is a pair `{"en": "...", "cs": 
 | `flow` | 3-6 steps `{"t": pair (26), "n": pair (72), "ai": true, "m": pair (40)}`; `ai` only where a language or speech model is really called, then `m` = what the model decides there | |
 | `numbers` | 0-4 of `{"v": "18/20", "v_cs": "18/20", "l": pair (64), "url": "https://..."}`; `url` = the page that proves the number | |
 | `voices` | optional: 1-2 real reviews of the store `{"q": pair (240), "who": "name as it stands there", "date": pair}`, word for word in English, ` …` where the review goes on; `voices_url` = the page with all of them | |
+| `film` | optional: a recording from the phone right after the first screen: `{"src": "media/name"` (name.webm, name.mp4 and the first picture name.webp, no sound), `"w", "h", "sec"`, `"play"`: how far down the button stands in percent, `"title"` (44), `"text"` (200), `"marks"`: 2-4 of `{"at": second, "x": pair (48)}`, `"note"` (130), `"alt"` (200)`}` | |
 | `why` | 2-3 decisions `{"t": pair (52), "x": pair (170)}` | |
 | `limits` | 1-3 pairs, honest limits | 170 |
 | `stack` | up to 8 names | |

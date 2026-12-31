@@ -386,6 +386,32 @@
     }
   ]
  },
+ "people": {
+  "title": {
+   "en": "What it's like to work with me",
+   "cs": "Jaké to je se mnou pracovat"
+  },
+  "items": [
+   {
+    "who": {
+     "en": "Stas",
+     "cs": "Stas"
+    },
+    "role": {
+     "en": "Recruitment agency, Ukraine - Netherlands",
+     "cs": "Personální agentura, Ukrajina - Nizozemsko"
+    },
+    "from": {
+     "en": "Translated from Russian",
+     "cs": "Přeloženo z ruštiny"
+    },
+    "q": {
+     "en": "It's all good. I like having you with us, on the team.",
+     "cs": "Všechno v pohodě, líbí se mi, že jsi s námi v týmu."
+    }
+   }
+  ]
+ },
  "list": {
   "title": {
    "en": "More projects",

@@ -157,6 +157,9 @@
     [[say.task, three[0]], [say.result, three[2]]].forEach(function (s) { var d = el("div"); d.appendChild(el("h3", "", s[0])); d.appendChild(el("p", "", text(s[1]))); left.appendChild(d); });
     nums.slice(0, 3).forEach(function (n) { var d = el("div"); d.appendChild(el("dt", "", text(n.querySelector("dt")))); d.appendChild(el("dd", "", text(n.querySelector("dd span")))); dl.appendChild(d); });
     two.appendChild(left); if (nums.length) two.appendChild(dl); f.appendChild(two);
+    if (doc.querySelector(".c-film")) {                       // the recording stands high: it says more than the words under it
+      var reel = el("div", "pj-reel"); f.appendChild(reel); YK.figure(doc, reel, ".c-film").then(function (b) { YK.film(b.shadowRoot); }, function () { reel.remove(); });
+    }
     var said = doc.querySelector(".c-voices");                // what people write: the block of the page as it is, under a heading of the window
     if (said) { var vo = el("div", "pj-voices"); vo.appendChild(el("h3", "", text(said.querySelector("h2")))); all("ul, .vo-from, a", said).forEach(function (e) { vo.appendChild(document.importNode(e, true)); }); f.appendChild(vo); }
     if (steps.length) {

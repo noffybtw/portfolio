@@ -60,7 +60,8 @@
 
     {# the chat itself, no picture: live.js plays the second day once, a button plays the day it asks about. The message goes to one of the agents beside it and comes back as the answer #}
     <article data-far class="p p-chat" id="nick">
-{{ copy(nick) }}
+{% set watch %}{% if by[nick.slug].film is defined %}<p class="p-store mv-up"><a class="link" href="{{ case(nick.slug) }}#film">{{ ui.fm_watch }}</a></p>{% endif %}{% endset %}
+{{ copy(nick, watch) }}
       <div class="p-scene mv-up">
         <div class="sce talk">
           <i class="flood" aria-hidden="true"></i>
@@ -118,6 +119,20 @@
     </div>
   </div>
 </section>
+
+{# what people he works with have written, only with their yes; nobody yet = no block. The words are translated, and it says so #}
+{% if S.people["items"] %}
+<section class="people" data-far id="people" aria-labelledby="h-people">
+  <div class="shell">
+    <h2 id="h-people" data-words>{{ t(S.people.title) }}</h2>
+    <ul data-n="{{ S.people["items"] | length }}">
+      {% for x in S.people["items"] %}
+      <li class="mv-up"><blockquote><i>{{ "„" if lang == "cs" else "“" }}</i>{{ t(x.q) }}{{ "“" if lang == "cs" else "”" }}</blockquote><p><b>{{ t(x.who) }}</b><span>{{ t(x.role) }}</span><small>{{ t(x["from"]) }}</small></p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 
 {% include "list.html" %}
 

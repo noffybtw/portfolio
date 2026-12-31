@@ -8,6 +8,8 @@ html[data-theme="light"]:not(.photos-off) .about { border-radius: 0; background-
 .ab { padding-block: 42px; }
 .ab-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; }
 .ab-head p { color: var(--body); }
+.ab-head .yr-cv { align-self: center; gap: 9px; margin-block: 8px; } .yr-cv small { font-size: var(--fs-3); font-weight: 400; } .yr-cv svg { width: 18px; height: 18px; margin-right: -4px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .yr-cv path { transition: transform .25s var(--ease); }
+@media (hover: hover) { .yr-cv:hover path { transform: translateY(2px); } }
 
 /* ---------- experience and education: the year large and quiet, the work beside it, the exact dates at the end of the row ---------- */
 .xp { margin-top: 28px; }

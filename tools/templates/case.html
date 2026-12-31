@@ -4,6 +4,7 @@
 {% import "list_pics.html" as Q with context %}
 {% import "pic.html" as pic with context %}
 {% import "pages.html" as G with context %}
+{% import "film.html" as F with context %}
 {% block main %}
 {% set name, d = t(p.name), p.panel %}
 {% set size = "h-s" if name | length <= 13 else ("h-m" if name | length <= 21 else "h-l") %}
@@ -54,6 +55,10 @@
       </dl>
     </div>
   </section>
+
+  {% if p.film is defined %}
+{{ F.film(p.film, p.slug) }}
+  {% endif %}
 
   {% if own and not shown %}
   <section class="shell c-sec c-real" aria-label="{{ ui.c_media }}">{{ P.panel(p) }}</section>

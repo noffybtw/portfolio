@@ -18,8 +18,8 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STATIC = ROOT / "site"
 LANGS = ("en", "cs")
-BUNDLES = {"css/home.css": ["base", "shade", "hero", "home", "list", "live", "route", "light", "about", "contact", "foot", "shell", "ask"], "css/case.css": ["base", "panels", "list", "case", "legal", "foot", "shell"],
-           "js/home.js": ["core", "shell", "dust", "hero", "pulse", "list", "subs", "live", "route", "light", "signs", "about", "contact", "foot", "ask"], "js/case.js": ["core", "shell", "foot", "list", "case"],
+BUNDLES = {"css/home.css": ["base", "shade", "hero", "home", "list", "live", "route", "light", "about", "contact", "foot", "shell", "ask"], "css/case.css": ["base", "panels", "list", "case", "film", "legal", "foot", "shell"],
+           "js/home.js": ["core", "shell", "dust", "hero", "pulse", "list", "subs", "live", "film", "route", "light", "signs", "about", "contact", "foot", "ask"], "js/case.js": ["core", "shell", "foot", "list", "case", "film"],
            "css/pages.css": ["pages"], "js/pages.js": ["signs", "pages"]}
 SITES = ("projects", "how-i-work", "experience")
 
@@ -252,7 +252,10 @@ def val(n, lang):
 def project_md(p, lang, S, url):
     t, u = (lambda o: pick(o, lang)), (lambda k: pick(S["ui"][k], lang))
     L = [f"# {t(p['name'])}", "", f"{t(p['kind'])}, {p['year']}, {t(S['states'][p['state']])}", "", t(p["one"]), "", f"## {u('c_task')}", "", t(p["task"]), "", f"## {u('c_built')}", "", t(p["built"]), "",
-         f"## {u('c_result')}", "", t(p["result"]), "", f"## {u('c_flow')}", ""]
+         f"## {u('c_result')}", "", t(p["result"]), ""]
+    if "film" in p:
+        L += [f"## {t(p['film']['title'])}", "", f"{t(p['film']['text'])} {t(p['film']['note'])}", "", f"- {u('fm_watch')}: {url}#film", ""]
+    L += [f"## {u('c_flow')}", ""]
     L += [f"{i}. {t(n['t'])}{' (' + u('flow_ai') + ')' if n.get('ai') else ''}: {t(n['n'])}" for i, n in enumerate(p["flow"], 1)]
     if p["numbers"]:
         L += ["", f"## {u('c_numbers')}", ""] + [f"- {val(n, lang)}: {t(n['l'])}" + (f" ({n['url']})" if n.get("url") else "") for n in p["numbers"]]
@@ -304,6 +307,8 @@ def profile_md(S, projects, lang, BASE, case):
     for p in projects:
         L += [f"### {t(p['name'])}", "", f"{t(p['kind'])}, {p['year']}, {t(S['states'][p['state']])}", "", t(p["one"]), "", f"{u('c_built')}: {t(p['built'])}", "", f"{u('c_result')}: {t(p['result'])}", "",
               f"{u('c_stack')}: {', '.join(p['stack'])}", "", f"{u('page')}: {case(p['slug'])}", ""]
+    if S["people"]["items"]:
+        L += [f"## {t(S['people']['title'])}", ""] + [f"- \"{t(x['q'])}\" - {t(x['who'])}, {t(x['role'])} ({t(x['from'])})" for x in S["people"]["items"]] + [""]
     L += [f"## {t(S['fix']['title']).replace('|', '').replace('  ', ' ')}", ""] + [f"- {t(r['pain'])} -> {t(r['fix'])}" for r in S["fix"]["rows"]]
     L += ["", f"## {t(S['rules']['title']).replace('|', '').replace('  ', ' ')}", ""] + [f"- {t(r['t'])}: {t(r['x'])}" for r in S["rules"]["items"]]
     L += ["", f"## {u('stack')}", ""] + [f"- {t(g['t'])}: {', '.join(g['items'])}" for g in S["background"]["stack"]]

@@ -235,5 +235,51 @@
    }
   ]
  },
+ "film": {
+  "src": "media/nick-film",
+  "w": 720,
+  "h": 1468,
+  "sec": 17,
+  "play": 66,
+  "title": {
+   "en": "From one message to a finished PDF",
+   "cs": "Z jedné zprávy hotové PDF"
+  },
+  "text": {
+   "en": "A real recording from my phone. I write who rents what, and nick! fills in the agreement, checks the dates and sums and sends the file back.",
+   "cs": "Skutečný záznam z mého telefonu. Napíšu, kdo si co půjčuje, a nick! vyplní smlouvu, zkontroluje termíny i částky a pošle hotový soubor."
+  },
+  "marks": [
+   {
+    "at": 1,
+    "x": {
+     "en": "I send one message with the terms",
+     "cs": "Pošlu jednu zprávu s podmínkami"
+    }
+   },
+   {
+    "at": 6,
+    "x": {
+     "en": "28 seconds later the finished PDF is in the chat",
+     "cs": "Za 28 sekund je v chatu hotové PDF"
+    }
+   },
+   {
+    "at": 10,
+    "x": {
+     "en": "I open it: one page, ready to sign",
+     "cs": "Otevřu ho: jedna strana, připravená k podpisu"
+    }
+   }
+  ],
+  "note": {
+   "en": "The companies and the task are made up. The chat, the agent and the PDF are real. Older messages are covered, the wait is cut.",
+   "cs": "Firmy i úkol jsou vymyšlené. Chat, agent i PDF jsou skutečné. Starší zprávy jsou zakryté, čekání je zkrácené."
+  },
+  "alt": {
+   "en": "Screen recording from a phone: a message to nick! in Telegram, 28 seconds later the finished rental agreement as a PDF",
+   "cs": "Záznam obrazovky telefonu: zpráva pro nick! v Telegramu, za 28 sekund hotová nájemní smlouva v PDF"
+  }
+ },
  "media": []
 }

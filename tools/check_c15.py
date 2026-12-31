@@ -221,10 +221,12 @@ HOLD = """(() => { let s = 1; Math.random = () => { s = (s * 16807) % 2147483647
 CANVAS = "() => [...document.querySelectorAll('.certs li')].map(l => { const c = l.querySelector('canvas'); return (c ? c.toDataURL() : 'none') + l.firstElementChild.style.cssText; })"
 
 
-async def home_shots(browser, base, width, path, theme, edit=None):
+async def home_shots(browser, base, width, path, theme, edit=None, down=0):
     phone = width < 700
     ctx = await browser.new_context(viewport={"width": width, "height": WIDTHS[width]}, is_mobile=phone, has_touch=phone)
     await ctx.add_init_script(HOLD)
+    if down:          # before the first layout: the browser keeps the part of a pixel on which a card was painted first, a style that comes later changes nothing in the picture
+        await ctx.add_init_script("new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.style.paddingTop = '%.6fpx'; o.disconnect(); } }).observe(document, { childList: true })" % down)
     if edit:
         async def other(route):
             r = await route.fetch()
@@ -257,12 +259,17 @@ async def home_shots(browser, base, width, path, theme, edit=None):
             await page.wait_for_timeout(30)
             await page.evaluate("stepped(30)")
             out.append((f"pointer on {i + 1}", await page.evaluate(CANVAS)))
+    at = await page.evaluate("document.querySelector('.certs').getBoundingClientRect().top + scrollY")
     await ctx.close()
-    return out
+    return out, at
 
 
 async def home(browser, base, old, width, path, theme, edit=None):
-    a, b = await asyncio.gather(home_shots(browser, old, width, path, theme), home_shots(browser, base, width, path, theme, edit))
+    (a, y), (b, z) = await asyncio.gather(home_shots(browser, old, width, path, theme), home_shots(browser, base, width, path, theme, edit))
+    # a new block above (31.12: the words of people, 568.44 px high) moves this one by a part of a pixel, and the browser then sets «Verify» one pixel lower in its card. So the version before is looked at once more, moved by the same part: 1715 px differ without it, none with it
+    if .01 < (z - y) % 1 < .99:
+        a, y = await home_shots(browser, old, width, path, theme, down=(z - y) % 1)
+        assert abs((z - y + .5) % 1 - .5) < .02, f"the two blocks stand on different parts of a pixel ({y:.3f}, {z:.3f})"
     out = []
     for (what, x), (_, y) in zip(a, b):
         if isinstance(x, bytes):

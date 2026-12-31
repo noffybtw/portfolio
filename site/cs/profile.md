@@ -392,6 +392,10 @@ Technologie: Claude Code, OpenClaw, HTML, CSS, JavaScript, Google Sheets API
 
 Stránka: https://yaroslavkostyk.space/cs/work/web-studio/
 
+## Jaké to je se mnou pracovat
+
+- "Všechno v pohodě, líbí se mi, že jsi s námi v týmu." - Stas, Personální agentura, Ukrajina - Nizozemsko (Přeloženo z ruštiny)
+
 ## Co v týmu vyřeším.
 
 - Dokumenty se hodiny opisují ručně -> Agent vyplní vaše vlastní šablony a člověk výsledek zkontroluje. V personální agentuře to trvá 2-3 minuty na dokument místo zhruba hodiny.

@@ -527,7 +527,16 @@ async def live(p):
                 p.ok(True, "")
             except PWError:
                 p.ok(False, f"{how}: the picture beside the list is not the one of row {n + 1}")
-        await at(0, "at first")
+        # nobody points at a row: the picture is the one of the row nearest the middle of the window and follows the scrolling (since 29.12.2026). Until 31.12 this asked for row 1, and found it only because the block before the list had brought that picture a moment earlier
+        await p.pg.mouse.move(2, 450)
+        near = "() => { const d = [...document.querySelectorAll('.rows li')].map(l => { const r = l.getBoundingClientRect(); return l.offsetParent ? Math.abs(r.top + r.height / 2 - innerHeight / 2) : Infinity; }); return d.indexOf(Math.min(...d)); }"
+        seen = []
+        for by in (0, 300):
+            await p.js("y => scrollBy({ top: y, behavior: 'instant' })", by); n = await p.js(near); seen.append(n)
+            await at(n, f"nobody points, {by} px on"); await p.pg.wait_for_timeout(800)
+            p.ok(await p.js(same, n), f"nobody points, {by} px on, a moment later: the picture beside the list is not the one of row {n + 1}")
+        p.ok(seen[0] != seen[1], f"300 px on the same row {n + 1} is the nearest: nothing was tested")
+        await p.js(see, ".rows")
         for n in (3, 1, 4):
             await p.pg.hover(f".rows li:nth-child({n + 1}) a")
             await at(n, "mouse")
@@ -568,6 +577,7 @@ BREAK = {"light": (STOP % "this === window && n === 'scroll'", "rule 2 does not 
          "light slow": ("addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '#rules .stage * { transition-duration: 99s !important }'; document.head.append(s); });", "does not come to rest"),
          "light queue": (QUEUE, "leaves a queue"),
          "menu": (STOP % "this === window && n === 'scroll'", "scrolling"), "theme": ("Storage.prototype.setItem = function () {};", "stored"),
+         "live list": (STOP % "n === 'scroll' && String(f).includes('follow')", "300 px on: the picture beside the list"),
          "live": (STOP % "this.closest && this.closest('.asks')", "button 1: the chat does not end with day 1"), "live again": ("const wait = window.setTimeout; window.setTimeout = (f, ms, ...a) => wait(f, ms > 800 ? ms * 2.6 : ms, ...a);", "a short day takes"), "list": (STOP % "this.dataset && this.dataset.filter", "filter"), "list again": ("addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '.list:not(.open) .filters { display: none !important }'; document.head.append(s); });", "the filters do not stand there"), "agents": (STOP % "n === 'keydown'", "Esc"),
          "agents again": ("addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '.js .agents, .js .agents li { position: static !important; transform: none !important }'; document.head.append(s); });", "around him"),
          "form": ("Object.defineProperty(Response.prototype, 'ok', { get: () => true });", "failure"),
@@ -578,7 +588,7 @@ BREAK = {"light": (STOP % "this === window && n === 'scroll'", "rule 2 does not 
 async def run(base, names, shots=None, broken=False):
     jobs, found, done = asyncio.Queue(), [], 0
     for n in ([k for k in BREAK if k.split()[0] in names or k in names] if broken else names):
-        for size in (("phone",) if broken else [k for k in SIZES if ONLY_SIZE in ("", k)]):
+        for size in (("computer" if n == "live list" else "phone",) if broken else [k for k in SIZES if ONLY_SIZE in ("", k)]):
             for theme_, lang in ((("dark", "en"),) if broken else (("dark", "en"), ("light", "cs")) if n in ("menu", "list", "agents", "anchors", "live") else (("dark", "en"), ("light", "en"), ("dark", "cs"), ("light", "cs"))):
                 jobs.put_nowait((n, size, theme_, lang))
 

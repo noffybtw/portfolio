@@ -392,6 +392,10 @@ Stack: Claude Code, OpenClaw, HTML, CSS, JavaScript, Google Sheets API
 
 Page: https://yaroslavkostyk.space/work/web-studio/
 
+## What it's like to work with me
+
+- "It's all good. I like having you with us, on the team." - Stas, Recruitment agency, Ukraine - Netherlands (Translated from Russian)
+
 ## What I fix for a team.
 
 - Documents take hours of copying by hand -> An agent fills your own templates and a person checks the result. At a recruitment agency it takes 2-3 minutes per document instead of about an hour.
